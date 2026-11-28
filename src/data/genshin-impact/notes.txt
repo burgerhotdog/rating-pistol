@@ -183,7 +183,6 @@ Characters:
         Deaths crossing not accurate
         No constellations
     Sucrose
-        Element must be there at apply time to be absorbed
         No C6
     Tartaglia
         A4 doesn't need crit

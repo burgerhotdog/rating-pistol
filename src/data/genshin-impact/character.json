@@ -16668,22 +16668,37 @@
           "cooldown": 2000,
           "action": "elementalBurst.2"
         },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "c6_pyro"
+            },
+            {
+              "type": "remove",
+              "ref": "c6_hydro"
+            },
+            {
+              "type": "remove",
+              "ref": "c6_electro"
+            },
+            {
+              "type": "remove",
+              "ref": "c6_cryo"
+            }
+          ]
+        },
         "absorbElement": true
       },
       {
-        "stores": "$team",
+        "ref": "a1_pyro",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "pyro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "pyro"
             }
           },
           "duration": 8000
@@ -16700,19 +16715,14 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "a1_hydro",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "hydro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "hydro"
             }
           },
           "duration": 8000
@@ -16729,19 +16739,14 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "a1_electro",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "electro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "electro"
             }
           },
           "duration": 8000
@@ -16758,26 +16763,17 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "a1_cryo",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "OR": [
-                {
-                  "AND": [
-                    {
-                      "reaction": "swirl"
-                    },
-                    {
-                      "elements": "cryo"
-                    }
-                  ]
-                },
-                {
-                  "reaction": "stellarSwirl"
-                }
-              ]
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ],
+              "elements": "cryo"
             }
           },
           "duration": 8000
@@ -16794,6 +16790,7 @@
         }
       },
       {
+        "ref": "a4",
         "stores": "$ally",
         "apply": {
           "when": "hit",
@@ -16822,9 +16819,10 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchesEveRite_small",
         "stores": "$team",
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
@@ -16846,9 +16844,10 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchesEveRite_large",
         "stores": "$team",
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -16859,7 +16858,7 @@
         "buff": {
           "filter": {
             "character": {
-              "hexerei": true
+              "HAS": "hexerei"
             }
           },
           "stats": {
@@ -16894,6 +16893,111 @@
             }
           }
         }
+      },
+      {
+        "rank": 6,
+        "stores": "global",
+        "rule": "sucrose_c6"
+      },
+      {
+        "rank": 6,
+        "ref": "c6_pyro",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "pyroDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "pyroDmgBonus%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6_hydro",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "hydroDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "hydroDmgBonus%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6_electro",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "electroDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "electroDmgBonus%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6_cryo",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "cryoDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "cryoDmgBonus%": 0.2
+            }
+          }
+        ]
       }
     ],
     "skills": {
