@@ -11,23 +11,16 @@ Characters:
         No constellations
     Barbara
         No A4
-    Bennett
-        No 70% health restriction for healing
-        No C4
     Columbina
         Moonridge Dew has no 18s cooldown
         No constellations
     Charlotte
         No C4, C6
     Chasca
-        Skill element ordFer is fixed ECHPA
+        Skill element order is fixed ECHPA
         A1 is not 33%/66%/100% but 0%/100% with starting with 2 PHCE elements
         A1 shell follows reverse priority order (ECHP)
         No constellations
-    Chevreuse
-        No C1
-        No C4 cooldown
-        C6 Buff goes to first not healed
     Chiori
         No C2, C4, C6
     Chongyun
@@ -79,8 +72,7 @@ Characters:
         Movement is approximated
         Overflow handling is inaccurate
     Ifa
-        No A1
-        No C2, C4, C6
+        C6 50% chance is simulated
     Illuga
         No geo construct rule
     Ineffa
@@ -143,8 +135,6 @@ Characters:
     Nicole
         coordinated attack uses own stats
         No constellations
-    Nilou
-        No constellations
     Ningguang
         No A4
     Noelle
@@ -152,10 +142,6 @@ Characters:
         No A4 cooldown reduction
         Burst and C6 Buffs aren't snapshotted at cast
         No C6 duration increase
-    Odette
-        Only plume
-        Marvelous Splendor applies to $ally
-        No constellations
     Ororon
         C2 simplified for single target
     Prune
@@ -196,9 +182,6 @@ Characters:
     Skirk
         Deaths crossing not accurate
         No constellations
-    Sucrose
-        Element must be there at apply time to be absorbed
-        No C6
     Tartaglia
         A4 doesn't need crit
         No C4, C6
@@ -246,9 +229,8 @@ Characters:
         No second half A4
         No constellations
     Yumemizuki Mizuki
-        Ult always does damage
+        Burst healing not increased if Mizuki picks up snack
         A1 always extended
-        No constellations
     Zhongli
         No constellations
 

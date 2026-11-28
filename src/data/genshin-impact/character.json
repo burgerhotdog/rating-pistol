@@ -465,11 +465,7 @@
             "damage": {
               "element": "cryo",
               "gauge": 1,
-              "icd": {
-                "tag": "Alternate Sprint",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Alternate Sprint",
               "multipliers": [
                 {
                   "flat": 0
@@ -527,11 +523,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -588,11 +580,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -1393,11 +1381,7 @@
             "name": "Normal Attack 1",
             "type": "normalAttack",
             "damage": {
-              "icd": {
-                "tag": "Lisa Electro DMG",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Lisa Electro DMG",
               "multipliers": [
                 {
                   "mv": [
@@ -1425,11 +1409,7 @@
             "name": "Normal Attack 2",
             "type": "normalAttack",
             "damage": {
-              "icd": {
-                "tag": "Lisa Electro DMG",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Lisa Electro DMG",
               "multipliers": [
                 {
                   "mv": [
@@ -1457,11 +1437,7 @@
             "name": "Normal Attack 3",
             "type": "normalAttack",
             "damage": {
-              "icd": {
-                "tag": "Lisa Electro DMG",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Lisa Electro DMG",
               "multipliers": [
                 {
                   "mv": [
@@ -1489,11 +1465,7 @@
             "name": "Normal Attack 4",
             "type": "normalAttack",
             "damage": {
-              "icd": {
-                "tag": "Lisa Electro DMG",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Lisa Electro DMG",
               "multipliers": [
                 {
                   "mv": [
@@ -1582,11 +1554,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Lisa Electro DMG",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Lisa Electro DMG",
               "multipliers": [
                 {
                   "mv": [
@@ -1749,11 +1717,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -2122,11 +2086,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -2290,11 +2250,7 @@
             "name": "Ring Contact",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "flat": 0
@@ -3893,11 +3849,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst Extra",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst Extra",
               "multipliers": [
                 {
                   "mv": [
@@ -3926,11 +3878,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst Extra",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst Extra",
               "multipliers": [
                 {
                   "mv": [
@@ -3959,11 +3907,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst Extra",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst Extra",
               "multipliers": [
                 {
                   "mv": [
@@ -3992,11 +3936,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst Extra",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst Extra",
               "multipliers": [
                 {
                   "mv": [
@@ -4675,11 +4615,7 @@
             "damage": {
               "element": "anemo",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              }
+              "icd": "Normal Attack"
             }
           }
         },
@@ -5707,11 +5643,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -5907,11 +5839,7 @@
           "action": {
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": 0.2
@@ -6330,11 +6258,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -6886,11 +6810,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -7649,11 +7569,7 @@
             "name": "Charged Attack",
             "type": "chargedAttack",
             "damage": {
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -7681,11 +7597,7 @@
             "name": "Star Jade",
             "damage": {
               "type": "chargedAttack",
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -7812,11 +7724,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -8204,11 +8112,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -8237,11 +8141,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -8280,11 +8180,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -8736,11 +8632,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -8770,11 +8662,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -8803,11 +8691,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -9623,7 +9507,7 @@
     "energy": 60,
     "effects": [
       {
-        "ref": "inspirationField",
+        "ref": "burst_field",
         "apply": {
           "when": "hit",
           "filter": {
@@ -9631,16 +9515,33 @@
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 12000
+          "duration": 12000,
+          "offset": 1000
         },
         "use": {
           "when": "interval",
           "cooldown": 1000,
+          "commands": {
+            "type": "use",
+            "filter": {
+              "onFieldHealth": {
+                "<=": 0.7
+              }
+            },
+            "ref": "burst_healing"
+          }
+        }
+      },
+      {
+        "ref": "burst_healing",
+        "use": {
+          "when": "command",
           "action": "elementalBurst.1"
         }
       },
       {
         "rank": -1,
+        "ref": "burst_fieldBuff",
         "stores": "$team",
         "apply": {
           "when": "hit",
@@ -9653,16 +9554,10 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "health": {
-                  ">": 0.7
-                }
-              }
-            ]
+            "field": "onField",
+            "health": {
+              ">": 0.7
+            }
           },
           "statRefs": {
             "atk": "elementalBurst.2"
@@ -9671,6 +9566,7 @@
       },
       {
         "rank": 1,
+        "ref": "burst_fieldBuff",
         "stores": "$team",
         "apply": {
           "when": "hit",
@@ -9725,6 +9621,40 @@
         }
       },
       {
+        "rank": 4,
+        "apply": {
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "duration": 1000,
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "normalAttack"
+              }
+            }
+          },
+          "action": "elementalSkill.3"
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.3"
+            }
+          },
+          "stats": {
+            "damageMv%": 0.35
+          }
+        }
+      },
+      {
         "rank": 6,
         "stores": "$team",
         "apply": {
@@ -9739,25 +9669,17 @@
         "modify": {
           "type": "action",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "character": {
-                  "type": [
-                    "sword",
-                    "claymore",
-                    "polearm"
-                  ]
-                }
-              },
-              {
-                "action": {
-                  "category": "normalAttack"
-                }
-              }
-            ]
+            "field": "onField",
+            "character": {
+              "type": [
+                "sword",
+                "claymore",
+                "polearm"
+              ]
+            },
+            "action": {
+              "category": "normalAttack"
+            }
           },
           "spec": {
             "damage": {
@@ -9767,20 +9689,14 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "character": {
-                  "type": [
-                    "sword",
-                    "claymore",
-                    "polearm"
-                  ]
-                }
-              }
-            ]
+            "field": "onField",
+            "character": {
+              "type": [
+                "sword",
+                "claymore",
+                "polearm"
+              ]
+            }
           },
           "stats": {
             "pyroDmgBonus%": 0.15
@@ -10035,7 +9951,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Hold: Charge Level 1",
+            "name": "Elemental Skill: Hold: Level 1",
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
@@ -10082,7 +9998,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Hold: Charge Level 2",
+            "name": "Elemental Skill: Hold: Level 2",
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
@@ -10124,16 +10040,7 @@
                     2.16,
                     2.28
                   ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Elemental Skill: Hold: Explosion",
-            "damage": {
-              "type": "elementalSkill",
-              "gauge": 1,
-              "multipliers": [
+                },
                 {
                   "mv": [
                     1.32,
@@ -10151,6 +10058,34 @@
                     2.805,
                     2.97,
                     3.135
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Extra Attack (C4)",
+            "damage": {
+              "type": "elementalSkill",
+              "gauge": 1,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.92,
+                    0.989,
+                    1.058,
+                    1.15,
+                    1.219,
+                    1.288,
+                    1.38,
+                    1.472,
+                    1.564,
+                    1.656,
+                    1.748,
+                    1.84,
+                    1.955,
+                    2.07,
+                    2.185
                   ]
                 }
               ]
@@ -10263,7 +10198,7 @@
             }
           },
           {
-            "name": "Base ATK Buff Ratio: C1",
+            "name": "Base ATK Buff Ratio (C1)",
             "buff": {
               "baseAttr": "baseAtk",
               "multipliers": [
@@ -10609,11 +10544,7 @@
               "type": "normalAttack",
               "element": "hydro",
               "gauge": 1,
-              "icd": {
-                "tag": "Riptide",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Riptide",
               "multipliers": [
                 {
                   "mv": [
@@ -10733,11 +10664,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -10767,11 +10694,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -10801,11 +10724,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -10834,11 +10753,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -10867,11 +10782,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -10900,11 +10811,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -10952,11 +10859,7 @@
             "type": "chargedAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -11302,11 +11205,7 @@
           "action": {
             "damage": {
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": 4
@@ -11542,11 +11441,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "def",
               "multipliers": [
                 {
@@ -11695,11 +11590,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -12557,11 +12448,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill New",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill New",
               "multipliers": [
                 {
                   "mv": [
@@ -12634,11 +12521,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -12711,11 +12594,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill New",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill New",
               "multipliers": [
                 {
                   "mv": [
@@ -13889,11 +13768,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -14842,11 +14717,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -14918,11 +14789,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -14994,11 +14861,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -15060,11 +14923,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -15093,11 +14952,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst DMG",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst DMG",
               "multipliers": [
                 {
                   "mv": [
@@ -15867,11 +15722,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -15934,11 +15785,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "flat": 0
@@ -15951,11 +15798,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -16199,11 +16042,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": 0.5,
@@ -16598,11 +16437,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -16631,11 +16466,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -16671,11 +16502,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -16704,11 +16531,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -16737,11 +16560,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -16849,22 +16668,37 @@
           "cooldown": 2000,
           "action": "elementalBurst.2"
         },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "c6_pyro"
+            },
+            {
+              "type": "remove",
+              "ref": "c6_hydro"
+            },
+            {
+              "type": "remove",
+              "ref": "c6_electro"
+            },
+            {
+              "type": "remove",
+              "ref": "c6_cryo"
+            }
+          ]
+        },
         "absorbElement": true
       },
       {
-        "stores": "$team",
+        "ref": "a1_pyro",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "pyro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "pyro"
             }
           },
           "duration": 8000
@@ -16881,19 +16715,14 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "a1_hydro",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "hydro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "hydro"
             }
           },
           "duration": 8000
@@ -16910,19 +16739,14 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "a1_electro",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "electro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "electro"
             }
           },
           "duration": 8000
@@ -16939,26 +16763,17 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "a1_cryo",
+        "stores": "$ally",
         "apply": {
           "when": "reaction",
           "filter": {
             "reaction": {
-              "OR": [
-                {
-                  "AND": [
-                    {
-                      "reaction": "swirl"
-                    },
-                    {
-                      "elements": "cryo"
-                    }
-                  ]
-                },
-                {
-                  "reaction": "stellarSwirl"
-                }
-              ]
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ],
+              "elements": "cryo"
             }
           },
           "duration": 8000
@@ -16975,6 +16790,7 @@
         }
       },
       {
+        "ref": "a4",
         "stores": "$ally",
         "apply": {
           "when": "hit",
@@ -17003,9 +16819,10 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchesEveRite_small",
         "stores": "$team",
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
@@ -17027,9 +16844,10 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchesEveRite_large",
         "stores": "$team",
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -17040,7 +16858,7 @@
         "buff": {
           "filter": {
             "character": {
-              "hexerei": true
+              "HAS": "hexerei"
             }
           },
           "stats": {
@@ -17075,6 +16893,111 @@
             }
           }
         }
+      },
+      {
+        "rank": 6,
+        "stores": "global",
+        "rule": "sucrose_c6"
+      },
+      {
+        "rank": 6,
+        "ref": "c6_pyro",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "pyroDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "pyroDmgBonus%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6_hydro",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "hydroDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "hydroDmgBonus%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6_electro",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "electroDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "electroDmgBonus%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6_cryo",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": [
+          {
+            "filter": {
+              "character": {
+                "HAS": "hexerei"
+              }
+            },
+            "stats": {
+              "cryoDmgBonus%": 0.2857142
+            }
+          },
+          {
+            "stats": {
+              "cryoDmgBonus%": 0.2
+            }
+          }
+        ]
       }
     ],
     "skills": {
@@ -17967,11 +17890,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst Pyro",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst Pyro",
               "multipliers": [
                 {
                   "mv": [
@@ -20634,11 +20553,7 @@
             "damage": {
               "element": "pyro",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              }
+              "icd": "Normal Attack"
             }
           }
         },
@@ -20901,11 +20816,7 @@
             "damage": {
               "type": "chargedAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -21003,11 +20914,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -21035,11 +20942,7 @@
             "name": "Aurous Blaze Explosion",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -21533,11 +21436,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -22118,11 +22017,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -22742,11 +22637,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -22836,11 +22727,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Musou Isshin Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Musou Isshin Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -22870,11 +22757,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Musou Isshin Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Musou Isshin Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -22904,11 +22787,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Musou Isshin Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Musou Isshin Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -22938,11 +22817,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Musou Isshin Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Musou Isshin Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -22991,11 +22866,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Musou Isshin Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Musou Isshin Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -23025,11 +22896,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Musou Isshin Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Musou Isshin Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -23291,7 +23158,9 @@
           {
             "when": "interval",
             "filter": {
-              "special": "sayu_burstAbove"
+              "onFieldHealth": {
+                ">": 0.7
+              }
             },
             "cooldown": 1700,
             "action": "elementalBurst.1"
@@ -23650,11 +23519,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -23739,11 +23604,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill Other",
               "multipliers": [
                 {
                   "mv": [
@@ -23875,11 +23736,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -25238,11 +25095,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "def",
               "multipliers": [
                 {
@@ -25797,11 +25650,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -27613,11 +27462,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -27646,11 +27491,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -27679,11 +27520,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -27712,11 +27549,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -29214,11 +29047,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": 2
@@ -29599,11 +29428,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -29694,11 +29519,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -29847,11 +29668,7 @@
             "damage": {
               "element": "cryo",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              }
+              "icd": "Normal Attack"
             }
           }
         },
@@ -30813,11 +30630,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -31899,11 +31712,7 @@
             },
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -31932,11 +31741,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -32016,11 +31821,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "hp",
               "multipliers": [
                 {
@@ -32437,11 +32238,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -32471,11 +32268,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -32505,11 +32298,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -32603,11 +32392,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -32806,11 +32591,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Sprout",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Sprout",
               "multipliers": [
                 {
                   "mv": 0.4
@@ -33219,11 +33000,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -33394,11 +33171,7 @@
             "name": "Jinni Toop",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "C2",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "C2",
               "multipliers": [
                 {
                   "mv": 0.5
@@ -33629,11 +33402,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -33662,11 +33431,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -34250,11 +34015,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -34283,11 +34044,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -34352,7 +34109,7 @@
     "energy": 70,
     "effects": [
       {
-        "ref": "tranquilityAura",
+        "ref": "skill_tranquilityAura",
         "apply": {
           "when": "use",
           "filter": {
@@ -34384,7 +34141,7 @@
         }
       },
       {
-        "ref": "lingeringAeon",
+        "ref": "burst_lingeringAeon",
         "apply": {
           "when": "use",
           "filter": {
@@ -34423,50 +34180,7 @@
             }
           }
         },
-        "ref": "a1_1",
-        "stores": "$team",
-        "apply": {
-          "by": "$any",
-          "when": "hit",
-          "filter": {
-            "action": {
-              "damage": {
-                "type": "bloom"
-              }
-            }
-          },
-          "duration": 10000
-        },
-        "buff": {
-          "stats": {
-            "elementalMastery": 100
-          }
-        }
-      },
-      {
-        "enable": {
-          "counts": {
-            "element": {
-              "AND": [
-                {
-                  "NOT": {
-                    "HAS": [
-                      "pyro",
-                      "electro",
-                      "anemo",
-                      "geo",
-                      "cryo"
-                    ]
-                  }
-                },
-                {
-                  "HAS": "dendro"
-                }
-              ]
-            }
-          }
-        },
-        "ref": "a1_2",
+        "ref": "a1_goldenChalicesBounty",
         "stores": "global",
         "apply": {
           "when": "use",
@@ -34483,12 +34197,36 @@
         "rule": "nilouBountifulCores"
       },
       {
+        "ref": "a1_bountyEmBuff",
+        "stores": "$team",
+        "apply": {
+          "by": "$any",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "bloom"
+              }
+            },
+            "effectStacks": {
+              "HAS": "a1_goldenChalicesBounty"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "elementalMastery": 100
+          }
+        }
+      },
+      {
         "ref": "a4",
         "stores": "global",
         "buff": {
           "filter": {
             "effectStacks": {
-              "HAS": "a1_2"
+              "HAS": "a1_goldenChalicesBounty"
             }
           },
           "specs": {
@@ -34498,6 +34236,148 @@
               "offset": 30000,
               "value": 0.09,
               "maxValue": 4
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.3"
+            }
+          },
+          "stats": {
+            "dmgBonus%": 0.65
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "modify": {
+          "type": "effect",
+          "ref": "skill_tranquilityAura",
+          "spec": {
+            "apply": {
+              "duration": 6000
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "stores": "global",
+        "apply": {
+          "by": "$team",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "element": "hydro"
+              }
+            },
+            "effectStacks": {
+              "HAS": "a1_goldenChalicesBounty"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "hydroResReduction%": 0.35
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "stores": "global",
+        "apply": {
+          "by": "$any",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "bloom",
+                  "lunarBloom"
+                ]
+              }
+            },
+            "effectStacks": {
+              "HAS": "a1_goldenChalicesBounty"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "dendroResReduction%": 0.35
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.3",
+                "elementalSkill.6"
+              ]
+            }
+          },
+          "action": {
+            "restoreEnergy": {
+              "flat": 15
+            }
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.3",
+                "elementalSkill.6"
+              ]
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalBurst.0",
+                "elementalBurst.1"
+              ]
+            }
+          },
+          "stats": {
+            "dmgBonus%": 0.5
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "buff": {
+          "specs": {
+            "critRate%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": 0.006,
+              "maxValue": 0.3
+            },
+            "critDmg%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": 0.012,
+              "maxValue": 0.6
             }
           }
         }
@@ -34672,11 +34552,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -34707,11 +34583,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -34742,11 +34614,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -34777,11 +34645,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -34811,11 +34675,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -34845,11 +34705,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -34879,11 +34735,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -35637,11 +35489,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -35671,11 +35519,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -35705,11 +35549,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -35739,11 +35579,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -35792,11 +35628,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -38177,11 +38009,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "hp",
               "multipliers": [
                 {
@@ -38548,11 +38376,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -40532,11 +40356,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": {
@@ -41676,11 +41496,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -41709,11 +41525,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -42524,7 +42336,9 @@
       {
         "buff": {
           "filter": {
-            "special": "baizhu1"
+            "onFieldHealth": {
+              "<": 0.5
+            }
           },
           "stats": {
             "healingBonus%": 0.2
@@ -42534,7 +42348,9 @@
       {
         "buff": {
           "filter": {
-            "special": "baizhu2"
+            "onFieldHealth": {
+              ">=": 0.5
+            }
           },
           "stats": {
             "dendroDmgBonus%": 0.25
@@ -43550,11 +43366,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -43583,11 +43395,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -43616,11 +43424,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Vivid Shot",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Vivid Shot",
               "multipliers": [
                 {
                   "mv": [
@@ -44883,11 +44687,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -44920,11 +44720,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -44961,11 +44757,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -44994,11 +44786,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -45055,11 +44843,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -45116,11 +44900,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -45957,11 +45737,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -46608,11 +46384,7 @@
             "name": "Charged Attack: Equitable Judgment",
             "type": "chargedAttack",
             "damage": {
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "attr": "hp",
               "multipliers": [
                 {
@@ -46747,11 +46519,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "hp",
               "multipliers": [
                 {
@@ -46781,11 +46549,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "hp",
               "multipliers": [
                 {
@@ -47218,11 +46982,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -47251,11 +47011,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -48486,7 +48242,28 @@
     "arkhe": true,
     "effects": [
       {
-        "ref": "overchargedBall",
+        "ref": "skill_healing",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1"
+              ]
+            }
+          },
+          "duration": 12000,
+          "offset": 1000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "action": "elementalSkill.4"
+        }
+      },
+      {
+        "ref": "skill_overchargedBall",
         "apply": {
           "by": "$team",
           "when": "reaction",
@@ -48498,72 +48275,38 @@
         }
       },
       {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.1"
-                }
+        "ref": "skill_useBall",
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
               },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "overchargedBall"
-                  }
-                }
+              "effectStacks": {
+                "HAS": "skill_overchargedBall"
               }
-            ]
-          },
-          "action": "elementalSkill.2"
-        }
-      },
-      {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.1"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "overchargedBall"
-                }
-              }
-            ]
-          },
-          "action": "elementalSkill.3",
-          "commands": {
-            "type": "remove",
-            "ref": "overchargedBall"
-          }
-        }
-      },
-      {
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "elementalSkill.0",
-                "elementalSkill.1"
-              ]
+            },
+            "action": "elementalSkill.3",
+            "commands": {
+              "type": "remove",
+              "ref": "skill_overchargedBall"
             }
           },
-          "duration": 12000
-        },
-        "use": {
-          "when": "interval",
-          "cooldown": 1000,
-          "action": "elementalSkill.4"
-        }
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": "elementalSkill.2"
+          }
+        ]
       },
       {
-        "apply": {
+        "ref": "surgingBlade",
+        "use": {
           "when": "hit",
           "filter": {
             "action": {
@@ -48574,15 +48317,11 @@
             }
           },
           "cooldown": 10000,
-          "uses": 1,
-          "offset": 1000
-        },
-        "use": {
-          "when": "interval",
           "action": "elementalSkill.5"
         }
       },
       {
+        "ref": "burst_shells",
         "apply": {
           "when": "hit",
           "filter": {
@@ -48616,15 +48355,13 @@
                   }
                 },
                 {
-                  "HAS": "pyro"
-                },
-                {
                   "HAS": "electro"
                 }
               ]
             }
           }
         },
+        "ref": "a1",
         "stores": "global",
         "apply": {
           "by": "$team",
@@ -48644,9 +48381,10 @@
         }
       },
       {
+        "ref": "a4",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.3"
@@ -48674,6 +48412,26 @@
         }
       },
       {
+        "rank": 1,
+        "use": {
+          "by": "$ally",
+          "when": "reaction",
+          "filter": {
+            "field": "onField",
+            "reaction": {
+              "reaction": "overloaded"
+            }
+          },
+          "cooldown": 10000,
+          "action": {
+            "restoreEnergy": {
+              "targets": "$onField",
+              "flat": 6
+            }
+          }
+        }
+      },
+      {
         "rank": 2,
         "apply": {
           "when": "hit",
@@ -48693,11 +48451,7 @@
               "damage": {
                 "type": "elementalSkill",
                 "gauge": 1,
-                "icd": {
-                  "tag": "C2",
-                  "time": 2500,
-                  "hits": 3
-                },
+                "icd": "C2",
                 "multipliers": [
                   {
                     "mv": 1.2
@@ -48709,11 +48463,7 @@
               "damage": {
                 "type": "elementalSkill",
                 "gauge": 1,
-                "icd": {
-                  "tag": "C2",
-                  "time": 2500,
-                  "hits": 3
-                },
+                "icd": "C2",
                 "multipliers": [
                   {
                     "mv": 1.2
@@ -48756,9 +48506,10 @@
       },
       {
         "rank": 6,
-        "stores": "$first",
+        "stores": "$applier",
         "apply": {
-          "when": "hit",
+          "by": "$team",
+          "when": "healed",
           "filter": {
             "action": {
               "ref": "elementalSkill.4"
@@ -48772,7 +48523,8 @@
             "electroDmgBonus%": 0.2
           }
         },
-        "maxStacks": 3
+        "maxStacks": 3,
+        "independentStacks": true
       }
     ],
     "skills": {
@@ -49057,6 +48809,7 @@
           {
             "name": "Healing Over Time",
             "healing": {
+              "targets": "$onField",
               "attr": "hp",
               "multipliers": [
                 {
@@ -50213,11 +49966,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -50754,11 +50503,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -52885,11 +52630,7 @@
               "type": "chargedAttack",
               "element": "electro",
               "gauge": 1,
-              "icd": {
-                "tag": "Dusk Bolt",
-                "time": 2500,
-                "hits": 3
-              }
+              "icd": "Dusk Bolt"
             }
           }
         },
@@ -54000,11 +53741,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -54034,11 +53771,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -54072,11 +53805,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -54105,11 +53834,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -54138,11 +53863,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -54221,11 +53942,7 @@
             ],
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -54872,11 +54589,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -55330,11 +55043,7 @@
               "type": "elementalSkill",
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "def",
               "multipliers": [
                 {
@@ -55368,11 +55077,7 @@
               "type": "elementalSkill",
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "def",
               "multipliers": [
                 {
@@ -55879,11 +55584,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -55914,11 +55615,7 @@
               "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -56975,11 +56672,7 @@
             "type": "normalAttack",
             "damage": {
               "nightsoulAligned": true,
-              "icd": {
-                "tag": "Blade Roller",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Blade Roller",
               "attr": "def",
               "multipliers": [
                 {
@@ -57009,11 +56702,7 @@
             "type": "normalAttack",
             "damage": {
               "nightsoulAligned": true,
-              "icd": {
-                "tag": "Blade Roller",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Blade Roller",
               "attr": "def",
               "multipliers": [
                 {
@@ -57043,11 +56732,7 @@
             "type": "normalAttack",
             "damage": {
               "nightsoulAligned": true,
-              "icd": {
-                "tag": "Blade Roller",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Blade Roller",
               "attr": "def",
               "multipliers": [
                 {
@@ -57077,11 +56762,7 @@
             "type": "normalAttack",
             "damage": {
               "nightsoulAligned": true,
-              "icd": {
-                "tag": "Blade Roller",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Blade Roller",
               "attr": "def",
               "multipliers": [
                 {
@@ -57177,11 +56858,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "def",
               "multipliers": [
                 {
@@ -57244,11 +56921,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "def",
               "multipliers": [
                 {
@@ -57324,11 +56997,7 @@
               "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "attr": "def",
               "multipliers": [
                 {
@@ -58860,11 +58529,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Tap",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Tap",
               "multipliers": [
                 {
                   "mv": [
@@ -59500,11 +59165,7 @@
               "damage": {
                 "nightsoulAligned": true,
                 "gauge": 1,
-                "icd": {
-                  "tag": "Elemental Skill",
-                  "time": 2500,
-                  "hits": 3
-                },
+                "icd": "Elemental Skill",
                 "multipliers": [
                   {
                     "mv": 1.6
@@ -59709,11 +59370,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": 3.2
@@ -59875,11 +59532,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -60476,11 +60129,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60510,11 +60159,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60544,11 +60189,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60578,11 +60219,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60612,11 +60249,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60645,11 +60278,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60680,11 +60309,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60715,11 +60340,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -60749,11 +60370,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Flamestrider",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Flamestrider",
               "multipliers": [
                 {
                   "mv": [
@@ -61440,11 +61057,7 @@
               "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Spiritvessel Skull",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Spiritvessel Skull",
               "multipliers": [
                 {
                   "mv": [
@@ -61904,11 +61517,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -61937,11 +61546,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill Absorbed",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill Absorbed",
               "multipliers": [
                 {
                   "mv": [
@@ -61976,11 +61581,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 2,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -62045,34 +61646,45 @@
     "energyMax": 1.3,
     "effects": [
       {
-        "ref": "dreamdrifter",
+        "ref": "skill_dreamdrifter",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 10000,
-          "commands": {
-            "type": "apply",
-            "ref": "dreamdrifterBuff",
-            "spec": {
-              "duration": 10000
-            }
-          }
+          "duration": 10000
         },
         "use": {
           "when": "interval",
           "cooldown": 800,
           "action": "elementalSkill.1"
+        },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "revelation"
+            },
+            {
+              "type": "remove",
+              "ref": "revelation_radiance"
+            }
+          ]
         }
       },
       {
-        "ref": "dreamdrifterBuff",
+        "ref": "skill_dreamdrifterBuff",
         "stores": "$team",
         "apply": {
-          "when": "command"
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
         },
         "buff": {
           "specRefs": {
@@ -62090,46 +61702,55 @@
         }
       },
       {
-        "ref": "miniBaku",
+        "rank": -4,
+        "ref": "burst_miniBaku",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 12000
+          "duration": 12000,
+          "offset": 1500
         },
-        "use": {
-          "when": "interval",
-          "cooldown": 1500,
-          "action": "elementalBurst.1"
-        }
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "onFieldHealth": {
+                ">": 0.7
+              }
+            },
+            "cooldown": 1500,
+            "action": "elementalBurst.1"
+          },
+          {
+            "when": "interval",
+            "cooldown": 1500,
+            "action": "elementalBurst.2"
+          }
+        ]
       },
       {
+        "ref": "a4",
         "apply": {
           "by": "$ally",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "element": [
-                      "pyro",
-                      "hydro",
-                      "cryo",
-                      "electro"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "dreamdrifter"
-                }
+            "action": {
+              "damage": {
+                "element": [
+                  "pyro",
+                  "hydro",
+                  "cryo",
+                  "electro"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "skill_dreamdrifter"
+            }
           },
           "duration": 4000
         },
@@ -62140,31 +61761,22 @@
         }
       },
       {
+        "ref": "revelation",
         "apply": {
           "when": "reaction",
           "filter": {
-            "AND": [
-              {
-                "reaction": {
-                  "reaction": [
-                    "swirl",
-                    "stellarSwirl"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "dreamdrifter"
-                }
-              }
-            ]
+            "reaction": {
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "skill_dreamdrifter"
+            }
           },
           "cooldown": 2500,
-          "uses": 1,
-          "commands": {
-            "type": "apply",
-            "ref": "radianceExtraAttack"
-          }
+          "uses": 1
         },
         "buff": {
           "filter": {
@@ -62182,24 +61794,43 @@
         }
       },
       {
-        "ref": "radianceExtraAttack",
+        "ref": "revelation_radiance",
         "apply": {
-          "when": "command"
+          "when": "reaction",
+          "filter": {
+            "reaction": {
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "skill_dreamdrifter"
+            }
+          },
+          "cooldown": 2500,
+          "uses": 1
         },
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarSwirl"
-              },
-              {
-                "action": {
-                  "ref": "elementalSkill.1"
-                }
-              }
-            ]
+            "action": {
+              "ref": "elementalSkill.1"
+            }
           },
+          "commands": {
+            "type": "use",
+            "ref": "revelation_radianceExtraAttack",
+            "filter": {
+              "radiance": "stellarSwirl"
+            }
+          }
+        }
+      },
+      {
+        "ref": "revelation_radianceExtraAttack",
+        "use": {
+          "when": "command",
           "action": {
             "damage": {
               "type": "stellarSwirl",
@@ -62214,25 +61845,349 @@
         }
       },
       {
+        "ref": "revelation_allyBuff",
         "stores": "$ally",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarSwirl"
-              },
-              {
-                "effectStates": {
-                  "HAS": "dreamdrifter"
-                }
-              }
-            ]
+            "radiance": "stellarSwirl",
+            "effectStates": {
+              "HAS": "skill_dreamdrifter"
+            }
           },
           "specs": {
             "elementalMastery": {
               "attr": "elementalMastery",
               "step": 1,
               "value": 0.1
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3500,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "c1_twentyThreeBuff",
+              "spec": {
+                "duration": 3000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "c1_twentyThree",
+              "spec": {
+                "duration": 3000,
+                "uses": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_twentyThreeBuff",
+        "stores": "global",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "AND": [
+                {
+                  "NOT": {
+                    "HAS": "ownerId"
+                  }
+                },
+                {
+                  "damage": {
+                    "type": [
+                      "swirl",
+                      "stellarSwirl"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "specs": {
+            "swirlFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 11
+            },
+            "stellarSwirlFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 5.5
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_twentyThree",
+        "apply": {
+          "when": "command"
+        },
+        "use": [
+          {
+            "by": "$any",
+            "when": "hit",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "AND": [
+                  {
+                    "NOT": {
+                      "HAS": "ownerId"
+                    }
+                  },
+                  {
+                    "damage": {
+                      "type": [
+                        "swirl",
+                        "stellarSwirl"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "action": {
+              "damage": {
+                "type": "stellarSwirl",
+                "attr": "elementalMastery",
+                "multipliers": [
+                  {
+                    "mv": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "by": "$any",
+            "when": "hit",
+            "filter": {
+              "action": {
+                "AND": [
+                  {
+                    "NOT": {
+                      "HAS": "ownerId"
+                    }
+                  },
+                  {
+                    "damage": {
+                      "type": [
+                        "swirl",
+                        "stellarSwirl"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "action": {
+              "damage": {
+                "gauge": 1,
+                "attr": "elementalMastery",
+                "multipliers": [
+                  {
+                    "mv": 10
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "specs": {
+            "pyroDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            },
+            "hydroDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            },
+            "cryoDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            },
+            "electroDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "pyroResReduction%": 0.2,
+            "hydroResReduction%": 0.2,
+            "cryoResReduction%": 0.2,
+            "electroResReduction%": 0.2,
+            "anemoResReduction%": 0.2
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "ref": "burst_miniBaku",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 12000,
+          "offset": 1500
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1500,
+          "action": [
+            "elementalBurst.1",
+            "elementalBurst.2",
+            {
+              "healing": {
+                "targets": "$lowest",
+                "attr": "elementalMastery",
+                "multipliers": [
+                  {
+                    "mv": 2.66
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 4,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 12000,
+          "uses": 4,
+          "offset": 1500
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1500,
+          "action": {
+            "restoreEnergy": {
+              "flat": 5
+            }
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "rule": "mizuki_c6"
+      },
+      {
+        "rank": 6,
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "stellarSwirl"
+              }
+            }
+          },
+          "stats": {
+            "critRate%": 0.1,
+            "critDmg%": 0.2
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "buff": {
+          "specs": {
+            "critRate%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "offset": 500,
+              "value": 0.0004,
+              "maxValue": 0.2
+            },
+            "critDmg%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "offset": 500,
+              "value": 0.0016,
+              "maxValue": 0.8
             }
           }
         }
@@ -62538,11 +62493,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -62569,6 +62520,7 @@
           {
             "name": "Snack Pick-Up HP Regeneration",
             "healing": {
+              "targets": "$onField",
               "attr": "elementalMastery",
               "multipliers": [
                 {
@@ -63464,11 +63416,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -63819,11 +63767,7 @@
             "type": "chargedAttack",
             "damage": {
               "nightsoulAligned": true,
-              "icd": {
-                "tag": "Varesa General",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Varesa General",
               "multipliers": [
                 {
                   "mv": [
@@ -63964,11 +63908,7 @@
             "type": "chargedAttack",
             "damage": {
               "nightsoulAligned": true,
-              "icd": {
-                "tag": "Varesa General",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Varesa General",
               "multipliers": [
                 {
                   "mv": [
@@ -64037,11 +63977,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Varesa General",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Varesa General",
               "multipliers": [
                 {
                   "mv": [
@@ -64071,11 +64007,7 @@
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Varesa General",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Varesa General",
               "multipliers": [
                 {
                   "mv": [
@@ -64173,11 +64105,7 @@
               "type": "plungingAttack",
               "nightsoulAligned": true,
               "gauge": 1,
-              "icd": {
-                "tag": "Varesa General",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Varesa General",
               "multipliers": [
                 {
                   "mv": [
@@ -64816,7 +64744,7 @@
     "nightsoul": 80,
     "effects": [
       {
-        "ref": "blessing",
+        "ref": "skill_startBlessing",
         "apply": {
           "when": "use",
           "filter": {
@@ -64834,11 +64762,8 @@
             }
           },
           "commands": {
-            "type": "apply",
-            "ref": "endBlessing",
-            "spec": {
-              "uses": 1
-            }
+            "type": "use",
+            "ref": "skill_endBlessing"
           }
         },
         "use": {
@@ -64852,12 +64777,9 @@
         }
       },
       {
-        "ref": "endBlessing",
-        "apply": {
-          "when": "command"
-        },
+        "ref": "skill_endBlessing",
         "use": {
-          "when": "interval",
+          "when": "command",
           "action": {
             "nightsoul": {
               "blessing": false
@@ -64866,36 +64788,202 @@
         }
       },
       {
-        "ref": "sedationMark",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
+        "ref": "burst_applySedationMark",
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
               },
-              {
-                "states": {
-                  "aura": {
-                    "HAS": [
-                      "hydro",
-                      "pyro",
-                      "cryo",
-                      "electro"
-                    ]
-                  }
+              "states": {
+                "aura": {
+                  "HAS": "pyro"
                 }
               }
-            ]
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "burst_sedationMarkPyro",
+              "spec": {
+                "uses": 1,
+                "offset": 2000
+              }
+            }
           },
-          "uses": 1,
-          "offset": 2000
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "states": {
+                "aura": {
+                  "HAS": "hydro"
+                }
+              }
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "burst_sedationMarkHydro",
+              "spec": {
+                "uses": 1,
+                "offset": 2000
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "states": {
+                "aura": {
+                  "HAS": "electro"
+                }
+              }
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "burst_sedationMarkElectro",
+              "spec": {
+                "uses": 1,
+                "offset": 2000
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "states": {
+                "aura": {
+                  "HAS": "cryo"
+                }
+              }
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "burst_sedationMarkCryo",
+              "spec": {
+                "uses": 1,
+                "offset": 2000
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ref": "burst_sedationMarkPyro",
+        "apply": {
+          "when": "command"
+        },
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
+          "spec": {
+            "damage": {
+              "element": "pyro"
+            }
+          }
         },
         "use": {
           "when": "interval",
           "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_sedationMarkHydro",
+        "apply": {
+          "when": "command"
+        },
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
+          "spec": {
+            "damage": {
+              "element": "hydro"
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_sedationMarkElectro",
+        "apply": {
+          "when": "command"
+        },
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
+          "spec": {
+            "damage": {
+              "element": "electro"
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_sedationMarkCryo",
+        "apply": {
+          "when": "command"
+        },
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
+          "spec": {
+            "damage": {
+              "element": "cryo"
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "a1",
+        "stores": "$team",
+        "buff": {
+          "filter": {
+            "nightsoul": {
+              "blessing": true
+            }
+          },
+          "stats": {
+            "swirlReactionBonus%": 0.015,
+            "electroChargedReactionBonus%": 0.015,
+            "lunarChargedReactionBonus%": 0.002,
+            "stellarSwirlReactionBonus%": 0.0024
+          },
+          "rule": "ifa_a1"
         }
       },
       {
@@ -64926,6 +65014,41 @@
               "flat": 6
             }
           }
+        }
+      },
+      {
+        "rank": 2,
+        "stores": "global",
+        "rule": "ifa_c2"
+      },
+      {
+        "rank": 4,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 15000
+        },
+        "buff": {
+          "stats": {
+            "elementalMastery": 100
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 1000,
+          "action": "elementalSkill.2"
         }
       }
     ],
@@ -65089,7 +65212,7 @@
               "nightsoulAligned": true,
               "gauge": 1,
               "icd": {
-                "tag": "Normal Attack 2",
+                "tag": "Tonicshot",
                 "time": 12000,
                 "hits": 2
               },
@@ -65158,6 +65281,66 @@
               ]
             },
             "duration": 600
+          },
+          {
+            "name": "Extra Tonicshot (C6)",
+            "damage": {
+              "type": "normalAttack",
+              "nightsoulAligned": true,
+              "gauge": 1,
+              "icd": {
+                "tag": "Tonicshot",
+                "time": 12000,
+                "hits": 2
+              },
+              "multipliers": [
+                {
+                  "mv": 1.2
+                }
+              ]
+            },
+            "healing": {
+              "targets": "$team",
+              "attr": "elementalMastery",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.2016,
+                    0.2167,
+                    0.2318,
+                    0.252,
+                    0.2671,
+                    0.2822,
+                    0.3024,
+                    0.3226,
+                    0.3427,
+                    0.3629,
+                    0.383,
+                    0.4032,
+                    0.4284,
+                    0.4536,
+                    0.4788
+                  ],
+                  "flat": [
+                    48.1485,
+                    52.964,
+                    58.1808,
+                    63.7989,
+                    69.8183,
+                    76.239,
+                    83.061,
+                    90.2842,
+                    97.9088,
+                    105.9347,
+                    114.3618,
+                    123.1903,
+                    132.42,
+                    142.051,
+                    152.0834
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -65198,6 +65381,7 @@
             "name": "Sedation Mark",
             "damage": {
               "type": "elementalBurst",
+              "gauge": 1,
               "icd": {
                 "tag": "Sedation Mark",
                 "time": 2000
@@ -66052,11 +66236,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -66085,11 +66265,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -66118,11 +66294,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -66170,11 +66342,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -66222,11 +66390,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -66255,11 +66419,7 @@
             "type": "chargedAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -66332,11 +66492,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -66366,11 +66522,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -68710,11 +68862,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -68743,11 +68891,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -68776,11 +68920,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -68809,11 +68949,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -68843,11 +68979,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -69501,11 +69633,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -69563,11 +69691,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -69973,11 +70097,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": {
@@ -70026,11 +70146,7 @@
             "verdantDew": 1,
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": {
@@ -70188,11 +70304,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": {
@@ -71003,11 +71115,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -71106,11 +71214,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst A",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst A",
               "multipliers": [
                 {
                   "mv": [
@@ -71177,11 +71281,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst B",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst B",
               "multipliers": [
                 {
                   "mv": [
@@ -71395,7 +71495,9 @@
           {
             "when": "interval",
             "filter": {
-              "special": "jahoda_70"
+              "onFieldHealth": {
+                ">": 0.7
+              }
             },
             "cooldown": 2000,
             "action": [
@@ -75350,11 +75452,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75383,11 +75481,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -75416,11 +75510,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75449,11 +75539,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -75482,11 +75568,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75515,11 +75597,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75548,11 +75626,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -75581,11 +75655,7 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75614,11 +75684,7 @@
             "damage": {
               "type": "normalAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Normal Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Normal Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -75647,11 +75713,7 @@
             "type": "chargedAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75680,11 +75742,7 @@
             "damage": {
               "type": "chargedAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -75713,11 +75771,7 @@
             "type": "chargedAttack",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75746,11 +75800,7 @@
             "damage": {
               "type": "chargedAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -75779,11 +75829,7 @@
             "damage": {
               "type": "chargedAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack Other",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack Other",
               "multipliers": [
                 {
                   "mv": [
@@ -75812,11 +75858,7 @@
             "damage": {
               "type": "chargedAttack",
               "gauge": 1,
-              "icd": {
-                "tag": "Charged Attack Anemo",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack Anemo",
               "multipliers": [
                 {
                   "mv": [
@@ -76654,11 +76696,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -76694,11 +76732,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -77199,11 +77233,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "def",
               "multipliers": [
                 {
@@ -79150,11 +79180,7 @@
             "damage": {
               "type": "chargedAttack",
               "element": "cryo",
-              "icd": {
-                "tag": "Condensed Beam",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Condensed Beam",
               "multipliers": [
                 {
                   "mv": [
@@ -79301,11 +79327,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -79394,11 +79416,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -79428,11 +79446,7 @@
             "damage": {
               "type": "elementalBurst",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -80107,11 +80121,7 @@
             "name": "Charged Attack: Gradient Detonation",
             "type": "chargedAttack",
             "damage": {
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -80231,11 +80241,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "multipliers": [
                 {
                   "mv": [
@@ -81902,11 +81908,7 @@
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -81936,11 +81938,7 @@
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Skill",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Skill",
               "attr": "hp",
               "multipliers": [
                 {
@@ -82702,11 +82700,7 @@
             "name": "Charged Attack",
             "type": "chargedAttack",
             "damage": {
-              "icd": {
-                "tag": "Charged Attack",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Charged Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -83706,11 +83700,11 @@
       "critDmg%": 0.384
     },
     "energy": 60,
-    "energyMax": 1.3,
     "effects": [
       {
+        "ref": "skill_danceDoublePlume",
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -83720,97 +83714,149 @@
             }
           },
           "duration": 20000,
-          "commands": {
-            "type": "apply",
-            "ref": "marvelousSplendor",
-            "spec": {
-              "duration": 20000,
-              "stacks": 4
+          "offset": 2000
+        },
+        "remove": {
+          "ref": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
             }
           }
         },
         "use": {
           "when": "interval",
-          "cooldown": 2000,
+          "cooldown": 4000,
           "action": "elementalSkill.4"
         }
       },
       {
+        "ref": "skill_danceDoubleWing",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          },
+          "duration": 20000,
+          "offset": 4000
+        },
+        "remove": {
+          "ref": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 4000,
+          "action": "elementalSkill.7"
+        }
+      },
+      {
+        "ref": "skill_codaGlimmer",
+        "use": [
+          {
+            "when": "end",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": "elementalSkill.3"
+          },
+          {
+            "when": "end",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": "elementalSkill.2"
+          }
+        ]
+      },
+      {
+        "ref": "skill_plumeWingGlimmer",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
+        },
+        "remove": {
+          "ref": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          }
+        },
         "use": [
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.4"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalSkill.4"
+              }
             },
             "action": "elementalSkill.5"
           },
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarSwirl"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.4"
-                  }
-                }
-              ]
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalSkill.4"
+              }
             },
             "action": "elementalSkill.6"
-          }
-        ]
-      },
-      {
-        "use": [
-          {
-            "when": "end",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.1"
-                  }
-                }
-              ]
-            },
-            "action": "elementalSkill.2"
           },
           {
-            "when": "end",
+            "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarSwirl"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.1"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalSkill.7"
+              }
             },
-            "action": "elementalSkill.3"
+            "action": "elementalSkill.8"
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalSkill.7"
+              }
+            },
+            "action": "elementalSkill.9"
           }
         ]
       },
       {
-        "ref": "snowSwansDream",
+        "ref": "burst_snowSwansDream",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -83825,19 +83871,112 @@
         }
       },
       {
-        "ref": "marvelousSplendor",
-        "stores": "$ally",
+        "ref": "a1_self",
         "apply": {
-          "when": "command"
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          },
+          "duration": 20000,
+          "stacks": 4
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          }
         },
         "buff": {
           "stats": {
             "stellarGlimmerReactionBonus%": 0.15
           }
         },
-        "maxStacks": 4
+        "maxStacks": 6
       },
       {
+        "ref": "a1_ally",
+        "stores": "$ally",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "by": 10000150,
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          }
+        },
+        "buff": {
+          "stats": {
+            "stellarGlimmerReactionBonus%": 0.15
+          }
+        },
+        "maxStacks": 6
+      },
+      {
+        "rank": -1,
+        "ref": "a1_moveStacks",
+        "apply": {
+          "when": "swapOff",
+          "filter": {
+            "effectStacks": {
+              "HAS": "a1_self"
+            }
+          },
+          "duration": 20000,
+          "offset": 1000,
+          "uses": 4
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "field": "offField",
+          "cooldown": 1000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "a1_self",
+              "spec": {
+                "stacks": 1
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "a1_ally",
+              "spec": {
+                "stacks": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "a4",
         "buff": {
           "filter": {
             "action": {
@@ -83861,6 +84000,7 @@
         }
       },
       {
+        "ref": "stellarJubilee",
         "stores": "global",
         "buff": {
           "specs": {
@@ -83870,6 +84010,285 @@
               "value": 0.007,
               "maxValue": 0.14
             }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "use": [
+          {
+            "when": "end",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": {
+              "damage": {
+                "type": "stellarSwirl",
+                "multipliers": [
+                  {
+                    "mv": 4.5
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "when": "end",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": {
+              "damage": {
+                "type": "stellarConduct",
+                "multipliers": [
+                  {
+                    "mv": 3
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "rank": 1,
+        "modify": {
+          "type": "effect",
+          "ref": "a1_self",
+          "spec": {
+            "apply": {
+              "stacks": 2
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "a1_moveStacks",
+        "apply": {
+          "when": "swapOff",
+          "filter": {
+            "effectStacks": {
+              "HAS": "a1_self"
+            }
+          },
+          "duration": 20000,
+          "offset": 1000,
+          "uses": 3
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalBurst.0"
+              ]
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "field": "offField",
+          "cooldown": 1000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "a1_self",
+              "filter": {
+                "effectStacks": {
+                  "NOT": {
+                    "HAS": "c6"
+                  }
+                }
+              },
+              "spec": {
+                "stacks": 2
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "a1_ally",
+              "spec": {
+                "stacks": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 2,
+        "modify": {
+          "type": "effect",
+          "ref": "a1_self",
+          "spec": {
+            "buff": {
+              "stats": {
+                "atk%": 0.07
+              }
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "modify": {
+          "type": "effect",
+          "ref": "a1_ally",
+          "spec": {
+            "buff": {
+              "stats": {
+                "atk%": 0.07
+              }
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "stores": "global",
+        "buff": [
+          {
+            "filter": {
+              "radiance": "stellarConduct",
+              "effectStacks": {
+                "HAS": "skill_danceDoublePlume"
+              }
+            },
+            "stats": {
+              "cryoResReduction%": 0.2,
+              "electroResReduction%": 0.2
+            }
+          },
+          {
+            "filter": {
+              "radiance": "stellarSwirl",
+              "effectStacks": {
+                "HAS": "skill_danceDoublePlume"
+              }
+            },
+            "stats": {
+              "cryoResReduction%": 0.2,
+              "anemoResReduction%": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "stores": "$ally",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 20000
+        },
+        "buff": {
+          "statRefs": {
+            "stellarGlimmerReactionBonus%": "elementalBurst.2"
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "use": [
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "damage": {
+                  "type": [
+                    "stellarConduct",
+                    "stellarSwirl"
+                  ]
+                }
+              }
+            },
+            "cooldown": 3500,
+            "action": {
+              "damage": {
+                "type": "stellarSwirl",
+                "multipliers": [
+                  {
+                    "mv": 0.99
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "stellarConduct",
+                    "stellarSwirl"
+                  ]
+                }
+              }
+            },
+            "cooldown": 3500,
+            "action": {
+              "damage": {
+                "type": "stellarConduct",
+                "multipliers": [
+                  {
+                    "mv": 0.66
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "ref": "c6"
+      },
+      {
+        "rank": 6,
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": "a1_self"
+            }
+          },
+          "stats": {
+            "elevation%": 0.25
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "stores": "$ally",
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": "a1_ally"
+            }
+          },
+          "stats": {
+            "elevation%": 0.25
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "buff": {
+          "stats": {
+            "elevation%": 0.2
           }
         }
       }
@@ -84121,7 +84540,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Adagio: Coda at Dawn's Tolling",
+            "name": "Elemental Skill: Coda at Dawn's Tolling",
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
@@ -84154,7 +84573,7 @@
             }
           },
           {
-            "name": "Adagio: Coda at Dawn's Tolling: Stellar-Conduct",
+            "name": "Coda at Dawn's Tolling: Stellar-Conduct",
             "damage": {
               "type": "stellarConduct",
               "multipliers": [
@@ -84181,7 +84600,7 @@
             }
           },
           {
-            "name": "Adagio: Coda at Dawn's Tolling: Stellar Swirl",
+            "name": "Coda at Dawn's Tolling: Stellar Swirl",
             "damage": {
               "type": "stellarSwirl",
               "multipliers": [
@@ -84382,11 +84801,7 @@
             "type": "elementalBurst",
             "damage": {
               "gauge": 1,
-              "icd": {
-                "tag": "Elemental Burst",
-                "time": 2500,
-                "hits": 3
-              },
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -84431,7 +84846,7 @@
             }
           },
           {
-            "name": "Snow Swan's Dream Stellar Glimmer Reaction DMG Bonus",
+            "name": "Snow Swan's Dream",
             "buff": {
               "multipliers": [
                 {
@@ -84451,6 +84866,32 @@
                     0.62,
                     0.66,
                     0.7
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Ally Snow Swan's Dream (C4)",
+            "buff": {
+              "multipliers": [
+                {
+                  "flat": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15,
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25,
+                    0.27,
+                    0.29,
+                    0.31,
+                    0.33,
+                    0.35
                   ]
                 }
               ]
