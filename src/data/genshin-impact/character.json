@@ -9515,7 +9515,8 @@
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 12000
+          "duration": 12000,
+          "offset": 1000
         },
         "use": {
           "when": "interval",
@@ -48137,7 +48138,28 @@
     "arkhe": true,
     "effects": [
       {
-        "ref": "overchargedBall",
+        "ref": "skill_healing",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1"
+              ]
+            }
+          },
+          "duration": 12000,
+          "offset": 1000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "action": "elementalSkill.4"
+        }
+      },
+      {
+        "ref": "skill_overchargedBall",
         "apply": {
           "by": "$team",
           "when": "reaction",
@@ -48149,72 +48171,38 @@
         }
       },
       {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.1"
-                }
+        "ref": "skill_useBall",
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
               },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "overchargedBall"
-                  }
-                }
+              "effectStacks": {
+                "HAS": "skill_overchargedBall"
               }
-            ]
-          },
-          "action": "elementalSkill.2"
-        }
-      },
-      {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.1"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "overchargedBall"
-                }
-              }
-            ]
-          },
-          "action": "elementalSkill.3",
-          "commands": {
-            "type": "remove",
-            "ref": "overchargedBall"
-          }
-        }
-      },
-      {
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "elementalSkill.0",
-                "elementalSkill.1"
-              ]
+            },
+            "action": "elementalSkill.3",
+            "commands": {
+              "type": "remove",
+              "ref": "skill_overchargedBall"
             }
           },
-          "duration": 12000
-        },
-        "use": {
-          "when": "interval",
-          "cooldown": 1000,
-          "action": "elementalSkill.4"
-        }
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": "elementalSkill.2"
+          }
+        ]
       },
       {
-        "apply": {
+        "ref": "surgingBlade",
+        "use": {
           "when": "hit",
           "filter": {
             "action": {
@@ -48225,15 +48213,11 @@
             }
           },
           "cooldown": 10000,
-          "uses": 1,
-          "offset": 1000
-        },
-        "use": {
-          "when": "interval",
           "action": "elementalSkill.5"
         }
       },
       {
+        "ref": "burst_shells",
         "apply": {
           "when": "hit",
           "filter": {
@@ -48267,15 +48251,13 @@
                   }
                 },
                 {
-                  "HAS": "pyro"
-                },
-                {
                   "HAS": "electro"
                 }
               ]
             }
           }
         },
+        "ref": "a1",
         "stores": "global",
         "apply": {
           "by": "$team",
@@ -48295,9 +48277,10 @@
         }
       },
       {
+        "ref": "a4",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.3"
@@ -48320,6 +48303,26 @@
               "step": 1000,
               "value": 0.01,
               "maxValue": 0.4
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "use": {
+          "by": "$ally",
+          "when": "reaction",
+          "filter": {
+            "field": "onField",
+            "reaction": {
+              "reaction": "overloaded"
+            }
+          },
+          "cooldown": 10000,
+          "action": {
+            "restoreEnergy": {
+              "targets": "$onField",
+              "flat": 6
             }
           }
         }
@@ -48399,9 +48402,10 @@
       },
       {
         "rank": 6,
-        "stores": "$first",
+        "stores": "$applier",
         "apply": {
-          "when": "hit",
+          "by": "$team",
+          "when": "healed",
           "filter": {
             "action": {
               "ref": "elementalSkill.4"
@@ -48415,7 +48419,8 @@
             "electroDmgBonus%": 0.2
           }
         },
-        "maxStacks": 3
+        "maxStacks": 3,
+        "independentStacks": true
       }
     ],
     "skills": {
@@ -48700,6 +48705,7 @@
           {
             "name": "Healing Over Time",
             "healing": {
+              "targets": "$onField",
               "attr": "hp",
               "multipliers": [
                 {
