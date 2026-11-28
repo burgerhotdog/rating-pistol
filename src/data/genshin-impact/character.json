@@ -9507,7 +9507,7 @@
     "energy": 60,
     "effects": [
       {
-        "ref": "inspirationField",
+        "ref": "burst_field",
         "apply": {
           "when": "hit",
           "filter": {
@@ -9520,11 +9520,27 @@
         "use": {
           "when": "interval",
           "cooldown": 1000,
+          "commands": {
+            "type": "use",
+            "filter": {
+              "onFieldHealth": {
+                "<=": 0.7
+              }
+            },
+            "ref": "burst_healing"
+          }
+        }
+      },
+      {
+        "ref": "burst_healing",
+        "use": {
+          "when": "command",
           "action": "elementalBurst.1"
         }
       },
       {
         "rank": -1,
+        "ref": "burst_fieldBuff",
         "stores": "$team",
         "apply": {
           "when": "hit",
@@ -9537,16 +9553,10 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "health": {
-                  ">": 0.7
-                }
-              }
-            ]
+            "field": "onField",
+            "health": {
+              ">": 0.7
+            }
           },
           "statRefs": {
             "atk": "elementalBurst.2"
@@ -9555,6 +9565,7 @@
       },
       {
         "rank": 1,
+        "ref": "burst_fieldBuff",
         "stores": "$team",
         "apply": {
           "when": "hit",
@@ -9609,6 +9620,40 @@
         }
       },
       {
+        "rank": 4,
+        "apply": {
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "duration": 1000,
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "normalAttack"
+              }
+            }
+          },
+          "action": "elementalSkill.3"
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.3"
+            }
+          },
+          "stats": {
+            "damageMv%": 0.35
+          }
+        }
+      },
+      {
         "rank": 6,
         "stores": "$team",
         "apply": {
@@ -9623,25 +9668,17 @@
         "modify": {
           "type": "action",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "character": {
-                  "type": [
-                    "sword",
-                    "claymore",
-                    "polearm"
-                  ]
-                }
-              },
-              {
-                "action": {
-                  "category": "normalAttack"
-                }
-              }
-            ]
+            "field": "onField",
+            "character": {
+              "type": [
+                "sword",
+                "claymore",
+                "polearm"
+              ]
+            },
+            "action": {
+              "category": "normalAttack"
+            }
           },
           "spec": {
             "damage": {
@@ -9651,20 +9688,14 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "character": {
-                  "type": [
-                    "sword",
-                    "claymore",
-                    "polearm"
-                  ]
-                }
-              }
-            ]
+            "field": "onField",
+            "character": {
+              "type": [
+                "sword",
+                "claymore",
+                "polearm"
+              ]
+            }
           },
           "stats": {
             "pyroDmgBonus%": 0.15
@@ -9919,7 +9950,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Hold: Charge Level 1",
+            "name": "Elemental Skill: Hold: Level 1",
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
@@ -9966,7 +9997,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Hold: Charge Level 2",
+            "name": "Elemental Skill: Hold: Level 2",
             "type": "elementalSkill",
             "damage": {
               "gauge": 1,
@@ -10008,16 +10039,7 @@
                     2.16,
                     2.28
                   ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Elemental Skill: Hold: Explosion",
-            "damage": {
-              "type": "elementalSkill",
-              "gauge": 1,
-              "multipliers": [
+                },
                 {
                   "mv": [
                     1.32,
@@ -10035,6 +10057,34 @@
                     2.805,
                     2.97,
                     3.135
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Extra Attack (C4)",
+            "damage": {
+              "type": "elementalSkill",
+              "gauge": 1,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.92,
+                    0.989,
+                    1.058,
+                    1.15,
+                    1.219,
+                    1.288,
+                    1.38,
+                    1.472,
+                    1.564,
+                    1.656,
+                    1.748,
+                    1.84,
+                    1.955,
+                    2.07,
+                    2.185
                   ]
                 }
               ]
@@ -10147,7 +10197,7 @@
             }
           },
           {
-            "name": "Base ATK Buff Ratio: C1",
+            "name": "Base ATK Buff Ratio (C1)",
             "buff": {
               "baseAttr": "baseAtk",
               "multipliers": [
@@ -23003,7 +23053,9 @@
           {
             "when": "interval",
             "filter": {
-              "special": "sayu_burstAbove"
+              "onFieldHealth": {
+                ">": 0.7
+              }
             },
             "cooldown": 1700,
             "action": "elementalBurst.1"
@@ -42179,7 +42231,9 @@
       {
         "buff": {
           "filter": {
-            "special": "baizhu1"
+            "onFieldHealth": {
+              "<": 0.5
+            }
           },
           "stats": {
             "healingBonus%": 0.2
@@ -42189,7 +42243,9 @@
       {
         "buff": {
           "filter": {
-            "special": "baizhu2"
+            "onFieldHealth": {
+              ">=": 0.5
+            }
           },
           "stats": {
             "dendroDmgBonus%": 0.25
@@ -70974,7 +71030,9 @@
           {
             "when": "interval",
             "filter": {
-              "special": "jahoda_70"
+              "onFieldHealth": {
+                ">": 0.7
+              }
             },
             "cooldown": 2000,
             "action": [

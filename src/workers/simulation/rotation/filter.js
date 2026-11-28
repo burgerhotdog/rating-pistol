@@ -11,20 +11,6 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
   const nsState = ctx.states.nightsoul?.[effOwnerId];
 
   switch (special) {
-    case 'jahoda_70':
-      return ctx.states.memberHealth[onFieldId] > 0.7;
-
-    case 'sayu_burstAbove':
-      return ctx.states.memberHealth[onFieldId] > 0.7;
-
-    case 'chiori_tamato2':
-      return countGeoConstructs(ctx) > 0;
-
-    case 'baizhu1':
-      return ctx.states.memberHealth[onFieldId] < 0.5;
-    case 'baizhu2':
-      return ctx.states.memberHealth[onFieldId] >= 0.5;
-
     case 'furina1':
     case 'furina2':
     case 'furina3':
@@ -43,6 +29,9 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
 
       return count === required;
     }
+
+    case 'chiori_tamato2':
+      return countGeoConstructs(ctx) > 0;
 
     case 'iansanMovement': {
       const { action } = event;
@@ -153,6 +142,7 @@ export function createEventFilter(ctx) {
       character: CHARACTER[gameId][fieldId],
       field: fieldId === states.onFieldId ? 'onField' : 'offField',
       health: states.memberHealth[fieldId],
+      onFieldHealth: states.memberHealth[states.onFieldId],
       attrMap: ctx.attrMaps[effOwnerId],
       get effectStacks() {
         const value = {};
