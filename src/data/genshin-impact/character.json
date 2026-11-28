@@ -61646,34 +61646,45 @@
     "energyMax": 1.3,
     "effects": [
       {
-        "ref": "dreamdrifter",
+        "ref": "skill_dreamdrifter",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 10000,
-          "commands": {
-            "type": "apply",
-            "ref": "dreamdrifterBuff",
-            "spec": {
-              "duration": 10000
-            }
-          }
+          "duration": 10000
         },
         "use": {
           "when": "interval",
           "cooldown": 800,
           "action": "elementalSkill.1"
+        },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "revelation"
+            },
+            {
+              "type": "remove",
+              "ref": "revelation_radiance"
+            }
+          ]
         }
       },
       {
-        "ref": "dreamdrifterBuff",
+        "ref": "skill_dreamdrifterBuff",
         "stores": "$team",
         "apply": {
-          "when": "command"
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
         },
         "buff": {
           "specRefs": {
@@ -61691,46 +61702,55 @@
         }
       },
       {
-        "ref": "miniBaku",
+        "rank": -4,
+        "ref": "burst_miniBaku",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 12000
+          "duration": 12000,
+          "offset": 1500
         },
-        "use": {
-          "when": "interval",
-          "cooldown": 1500,
-          "action": "elementalBurst.1"
-        }
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "onFieldHealth": {
+                ">": 0.7
+              }
+            },
+            "cooldown": 1500,
+            "action": "elementalBurst.1"
+          },
+          {
+            "when": "interval",
+            "cooldown": 1500,
+            "action": "elementalBurst.2"
+          }
+        ]
       },
       {
+        "ref": "a4",
         "apply": {
           "by": "$ally",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "element": [
-                      "pyro",
-                      "hydro",
-                      "cryo",
-                      "electro"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "dreamdrifter"
-                }
+            "action": {
+              "damage": {
+                "element": [
+                  "pyro",
+                  "hydro",
+                  "cryo",
+                  "electro"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "skill_dreamdrifter"
+            }
           },
           "duration": 4000
         },
@@ -61741,31 +61761,22 @@
         }
       },
       {
+        "ref": "revelation",
         "apply": {
           "when": "reaction",
           "filter": {
-            "AND": [
-              {
-                "reaction": {
-                  "reaction": [
-                    "swirl",
-                    "stellarSwirl"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "dreamdrifter"
-                }
-              }
-            ]
+            "reaction": {
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "skill_dreamdrifter"
+            }
           },
           "cooldown": 2500,
-          "uses": 1,
-          "commands": {
-            "type": "apply",
-            "ref": "radianceExtraAttack"
-          }
+          "uses": 1
         },
         "buff": {
           "filter": {
@@ -61783,24 +61794,43 @@
         }
       },
       {
-        "ref": "radianceExtraAttack",
+        "ref": "revelation_radiance",
         "apply": {
-          "when": "command"
+          "when": "reaction",
+          "filter": {
+            "reaction": {
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "skill_dreamdrifter"
+            }
+          },
+          "cooldown": 2500,
+          "uses": 1
         },
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarSwirl"
-              },
-              {
-                "action": {
-                  "ref": "elementalSkill.1"
-                }
-              }
-            ]
+            "action": {
+              "ref": "elementalSkill.1"
+            }
           },
+          "commands": {
+            "type": "use",
+            "ref": "revelation_radianceExtraAttack",
+            "filter": {
+              "radiance": "stellarSwirl"
+            }
+          }
+        }
+      },
+      {
+        "ref": "revelation_radianceExtraAttack",
+        "use": {
+          "when": "command",
           "action": {
             "damage": {
               "type": "stellarSwirl",
@@ -61815,25 +61845,349 @@
         }
       },
       {
+        "ref": "revelation_allyBuff",
         "stores": "$ally",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarSwirl"
-              },
-              {
-                "effectStates": {
-                  "HAS": "dreamdrifter"
-                }
-              }
-            ]
+            "radiance": "stellarSwirl",
+            "effectStates": {
+              "HAS": "skill_dreamdrifter"
+            }
           },
           "specs": {
             "elementalMastery": {
               "attr": "elementalMastery",
               "step": 1,
               "value": 0.1
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3500,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "c1_twentyThreeBuff",
+              "spec": {
+                "duration": 3000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "c1_twentyThree",
+              "spec": {
+                "duration": 3000,
+                "uses": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_twentyThreeBuff",
+        "stores": "global",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "AND": [
+                {
+                  "NOT": {
+                    "HAS": "ownerId"
+                  }
+                },
+                {
+                  "damage": {
+                    "type": [
+                      "swirl",
+                      "stellarSwirl"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "specs": {
+            "swirlFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 11
+            },
+            "stellarSwirlFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 5.5
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_twentyThree",
+        "apply": {
+          "when": "command"
+        },
+        "use": [
+          {
+            "by": "$any",
+            "when": "hit",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "AND": [
+                  {
+                    "NOT": {
+                      "HAS": "ownerId"
+                    }
+                  },
+                  {
+                    "damage": {
+                      "type": [
+                        "swirl",
+                        "stellarSwirl"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "action": {
+              "damage": {
+                "type": "stellarSwirl",
+                "attr": "elementalMastery",
+                "multipliers": [
+                  {
+                    "mv": 4
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "by": "$any",
+            "when": "hit",
+            "filter": {
+              "action": {
+                "AND": [
+                  {
+                    "NOT": {
+                      "HAS": "ownerId"
+                    }
+                  },
+                  {
+                    "damage": {
+                      "type": [
+                        "swirl",
+                        "stellarSwirl"
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "action": {
+              "damage": {
+                "gauge": 1,
+                "attr": "elementalMastery",
+                "multipliers": [
+                  {
+                    "mv": 10
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "specs": {
+            "pyroDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            },
+            "hydroDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            },
+            "cryoDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            },
+            "electroDmgBonus%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.0004
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "pyroResReduction%": 0.2,
+            "hydroResReduction%": 0.2,
+            "cryoResReduction%": 0.2,
+            "electroResReduction%": 0.2,
+            "anemoResReduction%": 0.2
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "ref": "burst_miniBaku",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 12000,
+          "offset": 1500
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1500,
+          "action": [
+            "elementalBurst.1",
+            "elementalBurst.2",
+            {
+              "healing": {
+                "targets": "$lowest",
+                "attr": "elementalMastery",
+                "multipliers": [
+                  {
+                    "mv": 2.66
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 4,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 12000,
+          "uses": 4,
+          "offset": 1500
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1500,
+          "action": {
+            "restoreEnergy": {
+              "flat": 5
+            }
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "rule": "mizuki_c6"
+      },
+      {
+        "rank": 6,
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "stellarSwirl"
+              }
+            }
+          },
+          "stats": {
+            "critRate%": 0.1,
+            "critDmg%": 0.2
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "buff": {
+          "specs": {
+            "critRate%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "offset": 500,
+              "value": 0.0004,
+              "maxValue": 0.2
+            },
+            "critDmg%": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "offset": 500,
+              "value": 0.0016,
+              "maxValue": 0.8
             }
           }
         }
@@ -62166,6 +62520,7 @@
           {
             "name": "Snack Pick-Up HP Regeneration",
             "healing": {
+              "targets": "$onField",
               "attr": "elementalMastery",
               "multipliers": [
                 {

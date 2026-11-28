@@ -182,8 +182,6 @@ Characters:
     Skirk
         Deaths crossing not accurate
         No constellations
-    Sucrose
-        No C6
     Tartaglia
         A4 doesn't need crit
         No C4, C6
@@ -231,9 +229,8 @@ Characters:
         No second half A4
         No constellations
     Yumemizuki Mizuki
-        Ult always does damage
+        Burst healing not increased if Mizuki picks up snack
         A1 always extended
-        No constellations
     Zhongli
         No constellations
 
