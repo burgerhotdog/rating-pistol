@@ -1,6 +1,6 @@
 import { getBuffMap } from '../../getStatMap';
-import { auraCheck } from '../aura';
 import { applyCooldown } from '../cooldowns';
+import { absorbElement } from './absorbElement';
 import { runRemoveEffect } from './runRemoveEffect';
 
 export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
@@ -74,7 +74,7 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
       state.useCooldown ??= apply.offset;
     }
 
-    if (effect.snapshotBuffs) {
+    if (Object.hasOwn(effect, 'snapshotBuffs')) {
       state.snapshotBuffs = effect.use.map((use) =>
         use.action.map((action) =>
           getBuffMap(ctx, { memberId: effect.ownerId, action, snapshot: 'frozen' })
@@ -82,40 +82,8 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
       );
     }
 
-    if (effect.absorbElement) {
-      const auraElement = auraCheck(ctx, effect.ownerId);
-
-      if (auraElement) {
-        state.absorbElement = auraElement;
-        state.absorbCooldown = null;
-
-        if (
-          effect.ownerId === 10000043 &&
-          effect.ref === 'burst_dotAbsorption' &&
-          ctx.hasRule('sucrose_c6')
-        ) {
-          let key;
-          switch (auraElement) {
-            case 'pyro':
-              key = '10000043.10000043:effect12';
-              break;
-            case 'hydro':
-              key = '10000043.10000043:effect13';
-              break;
-            case 'electro':
-              key = '10000043.10000043:effect14';
-              break;
-            case 'cryo':
-              key = '10000043.10000043:effect15';
-              break;
-          }
-
-          ctx.runCommands([{ type: 'apply', key }], 10000043, 10000043);
-        }
-      } else {
-        state.absorbElement = null;
-        state.absorbCooldown = 300;
-      }
+    if (Object.hasOwn(effect, 'absorbElement')) {
+      absorbElement(ctx, state);
     }
 
     // If same effect was already applied by another member
