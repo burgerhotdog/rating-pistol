@@ -1,6 +1,11 @@
 import { consumeAura } from '../../states';
 
-export function reactQuicken(ctx, ownerId, auraElement, gaugeUnits) {
+const quickenReaction = {
+  reaction: 'quicken',
+  elements: ['dendro', 'electro'],
+};
+
+export function reactQuicken(ctx, ownerId, auraElement, gaugeUnits, action) {
   const store = ctx.states.aura;
   const prevQuickenGauge = store.quicken?.gauge ?? 0;
 
@@ -20,11 +25,7 @@ export function reactQuicken(ctx, ownerId, auraElement, gaugeUnits) {
 
   const excessGaugeUnits = consumeAura(ctx.states.aura, auraElement, gaugeUnits);
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'quicken',
-    elements: ['dendro', 'electro'],
-    ownerId,
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: quickenReaction });
 
   return excessGaugeUnits;
 }

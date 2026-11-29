@@ -5,7 +5,7 @@ const burningReaction = {
   elements: ['pyro', 'dendro'],
 };
 
-export function reactBurning(ctx, applier, gaugeElement, gaugeUnits) {
+export function reactBurning(ctx, applier, gaugeElement, gaugeUnits, action) {
   ctx.states.aura.burning ??= {
     reaction: 'burning',
     gauge: 2,
@@ -15,7 +15,7 @@ export function reactBurning(ctx, applier, gaugeElement, gaugeUnits) {
 
   applyAura(ctx, gaugeElement, gaugeUnits);
 
-  ctx.runEffects('reaction', { ownerId: applier, reaction: burningReaction });
+  ctx.runEffects('reaction', { ownerId: applier, action, reaction: burningReaction });
 
   return 0;
 }

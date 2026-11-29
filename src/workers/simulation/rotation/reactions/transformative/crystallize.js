@@ -6,7 +6,7 @@ const mockAction = {
   },
 };
 
-export function reactCrystallize(ctx, ownerId, auraElement, gaugeUnits) {
+export function reactCrystallize(ctx, ownerId, auraElement, gaugeUnits, action) {
   const auraState = ctx.states.aura;
   const units = gaugeUnits / 2;
 
@@ -24,7 +24,7 @@ export function reactCrystallize(ctx, ownerId, auraElement, gaugeUnits) {
       excess = consumeAura(auraState, auraElement, units);
     }
 
-    ctx.runEffects('reaction', { ownerId, reaction: {
+    ctx.runEffects('reaction', { ownerId, action, reaction: {
       reaction: 'crystallize',
       elements: ['geo', auraElement],
     }});

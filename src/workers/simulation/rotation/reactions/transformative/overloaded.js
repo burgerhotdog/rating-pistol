@@ -13,7 +13,7 @@ const overloadedReaction = {
   elements: ['pyro', 'electro'],
 };
 
-export function reactOverloaded(ctx, ownerId, auraElement, gaugeUnits) {
+export function reactOverloaded(ctx, ownerId, auraElement, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
 
   let wasHit;
@@ -42,7 +42,7 @@ export function reactOverloaded(ctx, ownerId, auraElement, gaugeUnits) {
     excess = consumeAura(auraStore, 'electro', gaugeUnits);
   }
 
-  ctx.runEffects('reaction', { ownerId, reaction: overloadedReaction });
+  ctx.runEffects('reaction', { ownerId, action, reaction: overloadedReaction });
 
   if (wasHit) {
     ctx.runEffects('hit', { action: overloadedAction });

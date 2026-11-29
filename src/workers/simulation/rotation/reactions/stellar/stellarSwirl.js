@@ -21,7 +21,7 @@ const stellarSwirlAnemoAction = {
   },
 };
 
-export function reactStellarSwirl(ctx, ownerId, auraKey, gaugeUnits) {
+export function reactStellarSwirl(ctx, ownerId, auraKey, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const hasWV = ctx.hasRule('wanderingVortex');
 
@@ -80,7 +80,7 @@ export function reactStellarSwirl(ctx, ownerId, auraKey, gaugeUnits) {
     }
   }
 
-  ctx.runEffects('reaction', { ownerId, reaction: stellarSwirlReaction });
+  ctx.runEffects('reaction', { ownerId, action, reaction: stellarSwirlReaction });
   ctx.runEffects('hit', { action: stellarSwirlAnemoAction });
 
   if (detonated) {

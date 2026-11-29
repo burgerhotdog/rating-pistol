@@ -13,7 +13,7 @@ const burgeonAction = {
   },
 };
 
-export function reactBurgeon(ctx, applier) {
+export function reactBurgeon(ctx, applier, action) {
   const { aura, globalCooldowns } = ctx.states;
 
   const bloomState = aura.bloom;
@@ -22,7 +22,7 @@ export function reactBurgeon(ctx, applier) {
 
   bloomState.cores = [];
 
-  ctx.runEffects('reaction', { ownerId: applier, reaction: burgeonReaction });
+  ctx.runEffects('reaction', { ownerId: applier, action, reaction: burgeonReaction });
 
   if (globalCooldowns.burgeon?.length === 2) return;
 

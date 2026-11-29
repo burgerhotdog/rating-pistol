@@ -13,7 +13,7 @@ const lunarCrystallizeAction = {
   },
 };
 
-export function reactLunarCrystallize(ctx, ownerId, gaugeUnits) {
+export function reactLunarCrystallize(ctx, ownerId, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
 
   if (!auraStore.lunarCrystallize) {
@@ -30,7 +30,7 @@ export function reactLunarCrystallize(ctx, ownerId, gaugeUnits) {
 
   const excess = consumeAura(auraStore, 'hydro', units);
   state.timesLeft--;
-  ctx.runEffects('reaction', { ownerId, reaction: lunarCrystallizeReaction });
+  ctx.runEffects('reaction', { ownerId, action, reaction: lunarCrystallizeReaction });
 
   if (state.timesLeft === 0) {
     state.timesLeft = 3;

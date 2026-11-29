@@ -70,6 +70,11 @@ function getAmpMultiplier(ctx, reaction, ownerId, isForward, action) {
   };
 }
 
+const vaporizeReaction = {
+  reaction: 'vaporize',
+  elements: ['pyro', 'hydro'],
+};
+
 export function reactVaporize(ctx, ownerId, isForward, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const unitModifier = isForward ? 2 : 0.5;
@@ -88,10 +93,7 @@ export function reactVaporize(ctx, ownerId, isForward, gaugeUnits, action) {
     excess = consumeAura(auraStore, 'hydro', units);
   }
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'vaporize',
-    elements: ['pyro', 'hydro'],
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: vaporizeReaction });
 
   return { excess: excess / unitModifier, mult };
 }

@@ -35009,16 +35009,10 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.1"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalSkill.1"
+              }
             },
             "action": [
               "elementalSkill.3",
@@ -35126,16 +35120,10 @@
         "ref": "togetherWeRise",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarConduct"
-              },
-              {
-                "effectStacks": {
-                  "HAS": "pactswornPathclearer"
-                }
-              }
-            ]
+            "radiance": "stellarConduct",
+            "effectStacks": {
+              "HAS": "pactswornPathclearer"
+            }
           },
           "stats": {
             "elementalMastery": 200
@@ -35168,20 +35156,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "normalAttack"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "togetherWeRise"
-                }
+            "action": {
+              "damage": {
+                "type": "normalAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "togetherWeRise"
+            }
           }
         },
         "remove": {
@@ -71950,7 +71932,7 @@
     "teamPreset": [
       10000120,
       10000116,
-      10000025,
+      10000125,
       10000124
     ]
   },

@@ -76,6 +76,11 @@ function getAmpMultiplier(ctx, reaction, ownerId, isForward, action) {
   };
 }
 
+const meltReaction = {
+  reaction: 'melt',
+  elements: ['pyro', 'cryo'],
+};
+
 export function reactMelt(ctx, ownerId, isForward, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const unitModifier = isForward ? 2 : 0.5;
@@ -97,10 +102,7 @@ export function reactMelt(ctx, ownerId, isForward, gaugeUnits, action) {
     );
   }
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'melt',
-    elements: ['pyro', 'cryo'],
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: meltReaction });
 
   return { excess: excess / unitModifier, mult };
 }

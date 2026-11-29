@@ -12,7 +12,7 @@ const shatteredReaction = {
   reaction: 'shattered',
 };
 
-export function reactShattered(ctx, ownerId) {
+export function reactShattered(ctx, ownerId, action) {
   const auraStore = ctx.states.aura;
 
   let wasHit;
@@ -31,7 +31,7 @@ export function reactShattered(ctx, ownerId) {
 
   delete auraStore.frozen;
 
-  ctx.runEffects('reaction', { ownerId, reaction: shatteredReaction });
+  ctx.runEffects('reaction', { ownerId, action, reaction: shatteredReaction });
   if (wasHit) {
     ctx.runEffects('hit', { action: shatteredAction });
   }

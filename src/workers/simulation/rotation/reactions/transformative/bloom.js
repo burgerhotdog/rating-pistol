@@ -13,7 +13,7 @@ const bloomReaction = {
   elements: ['dendro', 'hydro'],
 };
 
-export function reactBloom(ctx, applier, auraElement, gaugeUnits) {
+export function reactBloom(ctx, applier, auraElement, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const bloomState = auraStore.bloom ??= {
     reaction: 'bloom',
@@ -49,7 +49,7 @@ export function reactBloom(ctx, applier, auraElement, gaugeUnits) {
 
   const excess = consumeAura(auraStore, auraElement, gaugeUnits * unitsModifier) / unitsModifier;
 
-  ctx.runEffects('reaction', { ownerId: applier, reaction: bloomReaction });
+  ctx.runEffects('reaction', { ownerId: applier, action, reaction: bloomReaction });
 
   return excess;
 }

@@ -13,7 +13,7 @@ const superconductReaction = {
   elements: ['cryo', 'electro'],
 };
 
-export function reactSuperconduct(ctx, ownerId, auraKey, gaugeUnits) {
+export function reactSuperconduct(ctx, ownerId, auraKey, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
 
   let wasHit;
@@ -39,7 +39,7 @@ export function reactSuperconduct(ctx, ownerId, auraKey, gaugeUnits) {
 
   const excess = consumeAura(auraStore, auraKey, gaugeUnits);
 
-  ctx.runEffects('reaction', { ownerId, reaction: superconductReaction });
+  ctx.runEffects('reaction', { ownerId, action, reaction: superconductReaction });
 
   if (wasHit) {
     ctx.runEffects('hit', { action: superconductAction });

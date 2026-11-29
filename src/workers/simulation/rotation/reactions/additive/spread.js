@@ -72,14 +72,15 @@ function getFlat(ctx, ownerId, action) {
   };
 }
 
+const spreadReaction = {
+  reaction: 'spread',
+  elements: ['dendro'],
+};
+
 export function reactSpread(ctx, ownerId, action) {
   const flat = getFlat(ctx, ownerId, action);
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'spread',
-    elements: ['dendro'],
-    ownerId,
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: spreadReaction });
 
   return flat;
 }
