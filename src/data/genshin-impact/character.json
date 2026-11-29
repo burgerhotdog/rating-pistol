@@ -28450,41 +28450,19 @@
     "liyue": true,
     "effects": [
       {
+        "ref": "burst_dice",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 15000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "skillTriggerUlt",
-              "spec": {
-                "duration": 15000
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "rampingBuffFixed",
-              "spec": {
-                "duration": 15000
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "rampingBuff",
-              "spec": {
-                "duration": 15000
-              }
-            }
-          ]
+          "duration": 15000
         },
         "use": {
           "by": "$team",
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "normalAttack"
@@ -28499,15 +28477,15 @@
         }
       },
       {
-        "ref": "skillTriggerUlt",
-        "apply": {
-          "when": "command"
-        },
+        "ref": "burst_skillTriggerDice",
         "use": {
           "when": "hit",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
+            },
+            "effectStacks": {
+              "HAS": "burst_dice"
             }
           },
           "action": [
@@ -28521,6 +28499,7 @@
         "enable": {
           "uniqueElementCount": 1
         },
+        "ref": "a1",
         "buff": {
           "stats": {
             "hp%": 0.06
@@ -28531,6 +28510,7 @@
         "enable": {
           "uniqueElementCount": 2
         },
+        "ref": "a1",
         "buff": {
           "stats": {
             "hp%": 0.12
@@ -28541,6 +28521,7 @@
         "enable": {
           "uniqueElementCount": 3
         },
+        "ref": "a1",
         "buff": {
           "stats": {
             "hp%": 0.18
@@ -28551,6 +28532,7 @@
         "enable": {
           "uniqueElementCount": 4
         },
+        "ref": "a1",
         "buff": {
           "stats": {
             "hp%": 0.3
@@ -28558,10 +28540,16 @@
         }
       },
       {
-        "ref": "rampingBuffFixed",
+        "ref": "a4_base",
         "stores": "$team",
         "apply": {
-          "when": "command"
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 15000
         },
         "buff": {
           "filter": {
@@ -28573,10 +28561,18 @@
         }
       },
       {
-        "ref": "rampingBuff",
+        "ref": "a4_ramping",
         "stores": "$team",
         "apply": {
           "when": "command"
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          }
         },
         "buff": {
           "filter": {
@@ -28586,9 +28582,42 @@
             "dmgBonus%": 0.035
           }
         },
-        "maxStacks": 14,
-        "rampingInterval": 1000,
-        "rampingOffset": 1000
+        "maxStacks": 14
+      },
+      {
+        "ref": "a4_applyRamping",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 15000,
+          "offset": 1000
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "commands": {
+            "type": "apply",
+            "ref": "a4_ramping"
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "a4_ramping"
+          }
+        }
       }
     ],
     "skills": {

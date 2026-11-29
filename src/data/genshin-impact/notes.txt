@@ -237,10 +237,6 @@ Characters:
 Weapons:
     A Thousand Blazing Suns
         Duration doesnt freeze when nightsoul off field
-    A Thousand Floating Dreams
-        Dmg bonus is generic, not element specific
-    Alley Hunter
-        buff doesnt ramp slowly
     Amos' Bow
         in the air effect might not be accurate
     Aqua Simulacra
@@ -265,8 +261,6 @@ Weapons:
         No 100% energy effect
     Heretic's Molten Blade
         No effect
-    Jadefall's Splendor
-        dmg bonus for all elements
     Messenger
         Not guaranteed crit dmg
     Mistsplitter Reforged
@@ -293,8 +287,6 @@ Weapons:
         No effect
     Sword of Descension
         effect always hits
-    Symphonist of Scents
-        Doesn't apply buff to healed
     Talking Stick
         Effect disabled
     The Alley Flash

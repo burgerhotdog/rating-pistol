@@ -7907,9 +7907,7 @@
       },
       {
         "buff": {
-          "filter": {
-            "field": "offField"
-          },
+          "field": "offField",
           "stats": {
             "atk%": [
               0.12,
@@ -7919,16 +7917,28 @@
         }
       },
       {
-        "apply": {
-          "when": "start",
-          "field": "*",
-          "filter": {
-            "action": {
-              "HAS": "healing"
-            }
+        "stores": "$applier",
+        "apply": [
+          {
+            "when": "use",
+            "field": "*",
+            "filter": {
+              "action": {
+                "HAS": "healing"
+              }
+            },
+            "duration": 3000
           },
-          "duration": 3
-        },
+          {
+            "by": "$ally",
+            "when": "healed",
+            "field": "*",
+            "filter": {
+              "special": "symphonistOfScents"
+            },
+            "duration": 3000
+          }
+        ],
         "buff": {
           "stats": {
             "atk%": [
@@ -10320,24 +10330,7 @@
     },
     "effects": [
       {
-        "ref": "rampingBuff",
-        "apply": {
-          "when": "start",
-          "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "NOT": {
-                  "effectStacks": {
-                    "HAS": "rampingBuff"
-                  }
-                }
-              }
-            ]
-          }
-        },
+        "ref": "buff",
         "remove": {
           "when": "swapOff"
         },
@@ -10349,8 +10342,24 @@
             ]
           }
         },
-        "rampingInterval": 4000,
         "maxStacks": 4
+      },
+      {
+        "apply": {
+          "when": "swapOn",
+          "offset": 4000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 4000,
+          "commands": {
+            "type": "apply",
+            "ref": "buff"
+          }
+        }
       }
     ]
   },
@@ -10440,22 +10449,63 @@
     },
     "effects": [
       {
-        "apply": {
-          "when": "hit",
-          "field": "*",
-          "filter": {
-            "action": {
-              "OR": [
-                {
-                  "type": "elementalBurst"
-                },
-                {
-                  "HAS": "shield"
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "type": "elementalBurst"
+              }
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "restoreEnergy",
+                "spec": {
+                  "duration": 3000,
+                  "offset": 2500
                 }
-              ]
-            }
+              },
+              {
+                "type": "apply",
+                "ref": "buff",
+                "spec": {
+                  "duration": 3000
+                }
+              }
+            ]
           },
-          "duration": 3000
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "HAS": "shield"
+              }
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "restoreEnergy",
+                "spec": {
+                  "duration": 3000,
+                  "offset": 2500
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "buff",
+                "spec": {
+                  "duration": 3000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "restoreEnergy",
+        "apply": {
+          "when": "command"
         },
         "use": {
           "when": "interval",
@@ -10468,10 +10518,183 @@
               ]
             }
           }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "pyro"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
         },
         "buff": {
           "specs": {
-            "elementalDmgBonus%": {
+            "pyroDmgBonus%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": [
+                0.003,
+                0.011
+              ],
+              "maxValue": [
+                0.12,
+                0.44
+              ]
+            }
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "electro"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "electroDmgBonus%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": [
+                0.003,
+                0.011
+              ],
+              "maxValue": [
+                0.12,
+                0.44
+              ]
+            }
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "hydro"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "hydroDmgBonus%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": [
+                0.003,
+                0.011
+              ],
+              "maxValue": [
+                0.12,
+                0.44
+              ]
+            }
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "dendro"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "dendroDmgBonus%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": [
+                0.003,
+                0.011
+              ],
+              "maxValue": [
+                0.12,
+                0.44
+              ]
+            }
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "anemo"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "anemoDmgBonus%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": [
+                0.003,
+                0.011
+              ],
+              "maxValue": [
+                0.12,
+                0.44
+              ]
+            }
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "geo"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "geoDmgBonus%": {
+              "attr": "hp",
+              "step": 1000,
+              "value": [
+                0.003,
+                0.011
+              ],
+              "maxValue": [
+                0.12,
+                0.44
+              ]
+            }
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "cryo"
+          }
+        },
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "cryoDmgBonus%": {
               "attr": "hp",
               "step": 1000,
               "value": [
@@ -10628,9 +10851,7 @@
     "effects": [
       {
         "enable": {
-          "sameElementTeamMembers": {
-            ">=": 2
-          }
+          "sameElementTeamMembers": 2
         },
         "buff": {
           "stats": {
@@ -10643,43 +10864,40 @@
       },
       {
         "enable": {
-          "sameElementTeamMembers": {
-            ">=": 3
-          }
+          "sameElementTeamMembers": 3
         },
         "buff": {
           "stats": {
             "elementalMastery": [
-              32,
-              64
+              64,
+              128
             ]
           }
         }
       },
       {
         "enable": {
-          "sameElementTeamMembers": {
-            ">=": 4
-          }
+          "sameElementTeamMembers": 4
         },
         "buff": {
           "stats": {
             "elementalMastery": [
-              32,
-              64
+              96,
+              192
             ]
           }
         }
       },
       {
         "enable": {
-          "diffElementTeamMembers": {
-            ">=": 2
-          }
+          "owner": {
+            "element": "pyro"
+          },
+          "diffElementTeamMembers": 1
         },
         "buff": {
           "stats": {
-            "dmgBonus%": [
+            "pyroDmgBonus%": [
               0.1,
               0.2
             ]
@@ -10688,13 +10906,14 @@
       },
       {
         "enable": {
-          "diffElementTeamMembers": {
-            ">=": 3
-          }
+          "owner": {
+            "element": "electro"
+          },
+          "diffElementTeamMembers": 1
         },
         "buff": {
           "stats": {
-            "dmgBonus%": [
+            "electroDmgBonus%": [
               0.1,
               0.2
             ]
@@ -10703,15 +10922,304 @@
       },
       {
         "enable": {
-          "diffElementTeamMembers": {
-            ">=": 4
-          }
+          "owner": {
+            "element": "hydro"
+          },
+          "diffElementTeamMembers": 1
         },
         "buff": {
           "stats": {
-            "dmgBonus%": [
+            "hydroDmgBonus%": [
               0.1,
               0.2
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "dendro"
+          },
+          "diffElementTeamMembers": 1
+        },
+        "buff": {
+          "stats": {
+            "dendroDmgBonus%": [
+              0.1,
+              0.2
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "anemo"
+          },
+          "diffElementTeamMembers": 1
+        },
+        "buff": {
+          "stats": {
+            "anemoDmgBonus%": [
+              0.1,
+              0.2
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "geo"
+          },
+          "diffElementTeamMembers": 1
+        },
+        "buff": {
+          "stats": {
+            "geoDmgBonus%": [
+              0.1,
+              0.2
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "cryo"
+          },
+          "diffElementTeamMembers": 1
+        },
+        "buff": {
+          "stats": {
+            "cryoDmgBonus%": [
+              0.1,
+              0.2
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "pyro"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "pyroDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "electro"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "electroDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "hydro"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "hydroDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "dendro"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "dendroDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "anemo"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "anemoDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "geo"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "geoDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "cryo"
+          },
+          "diffElementTeamMembers": 2
+        },
+        "buff": {
+          "stats": {
+            "cryoDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "pyro"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "pyroDmgBonus%": [
+              0.3,
+              0.6
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "electro"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "electroDmgBonus%": [
+              0.3,
+              0.6
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "hydro"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "hydroDmgBonus%": [
+              0.3,
+              0.6
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "dendro"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "dendroDmgBonus%": [
+              0.3,
+              0.6
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "anemo"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "anemoDmgBonus%": [
+              0.3,
+              0.6
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "geo"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "geoDmgBonus%": [
+              0.3,
+              0.6
+            ]
+          }
+        }
+      },
+      {
+        "enable": {
+          "owner": {
+            "element": "cryo"
+          },
+          "diffElementTeamMembers": 3
+        },
+        "buff": {
+          "stats": {
+            "cryoDmgBonus%": [
+              0.3,
+              0.6
             ]
           }
         }
@@ -10721,8 +11229,8 @@
         "buff": {
           "stats": {
             "elementalMastery": [
-              0.4,
-              0.48
+              40,
+              48
             ]
           }
         },
@@ -12546,17 +13054,79 @@
     },
     "effects": [
       {
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
-          "filter": {
-            "field": "offField"
-          },
           "stats": {
             "dmgBonus%": [
-              0.2,
-              0.4
+              0.02,
+              0.04
             ]
           },
           "snapshot": false
+        },
+        "maxStacks": 10
+      },
+      {
+        "ref": "applyBuff",
+        "apply": [
+          {
+            "when": "swapOff",
+            "offset": 1000
+          },
+          {
+            "when": "enterCombat",
+            "offset": 1000
+          }
+        ],
+        "remove": {
+          "when": "swapOn"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "commands": {
+            "type": "apply",
+            "ref": "buff"
+          }
+        }
+      },
+      {
+        "ref": "grace",
+        "apply": {
+          "when": "swapOn",
+          "duration": 4000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "removeBuff"
+          }
+        }
+      },
+      {
+        "ref": "removeBuff",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "commands": {
+            "type": "remove",
+            "ref": "buff",
+            "spec": {
+              "stacks": 2
+            }
+          }
         }
       }
     ]

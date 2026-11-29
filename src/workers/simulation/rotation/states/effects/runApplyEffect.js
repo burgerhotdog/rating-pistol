@@ -24,9 +24,6 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
       ...(effect.maxExtensions && {
         extensionsLeft: effect.maxExtensions,
       }),
-      ...(effect.rampingInterval && {
-        rampingTimer: effect.rampingOffset ?? 0,
-      }),
       ...(effect.independentStacks && {
         independentStacks: [],
       }),
@@ -75,10 +72,6 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
 
     if (apply.offset && !apply.extend) {
       state.useCooldown ??= apply.offset;
-    }
-
-    if (effect.rampingInterval && !apply.extend) {
-      state.rampingTimer = effect.rampingOffset ?? 0;
     }
 
     if (effect.snapshotBuffs) {

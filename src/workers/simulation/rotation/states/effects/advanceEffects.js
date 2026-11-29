@@ -141,21 +141,6 @@ function advanceStateTimers(state, step) {
     }
   }
 
-  if ('rampingTimer' in state) {
-    const { rampingInterval, maxStacks } = effect;
-    state.rampingTimer -= step;
-
-    while (state.rampingTimer <= 0) {
-      if (state.stacks >= maxStacks) {
-        delete state.rampingTimer;
-        break;
-      }
-
-      state.stacks++;
-      state.rampingTimer += rampingInterval;
-    }
-  }
-
   if (state.absorbCooldown > 0) {
     state.absorbCooldown = Math.max(state.absorbCooldown - step, 0);
   }
