@@ -1,5 +1,4 @@
 import { getAttr, toMergedObj, resolveBuffSpecs } from '@/utils';
-import { getBuffMap } from '../../getStatMap';
 
 const LEVEL_MULT = 1446.85;
 const RXN_MULT = 1.25;
@@ -14,7 +13,7 @@ function flatFormula(statMap) {
 }
 
 function getFlat(ctx, ownerId, action) {
-  const { buffMap, buffSpecs } = getBuffMap(ctx, { memberId: ownerId, action });
+  const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId: ownerId, action });
 
   const statMapOwnerIdBuildMap = ctx.buildMaps[ownerId];
 
@@ -47,7 +46,7 @@ function getFlat(ctx, ownerId, action) {
     };
   }
 
-  const testBuffMap = getBuffMap(ctx, { memberId: ctx.specId, ignoreSpecs: true }).buffMap;
+  const testBuffMap = ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap;
 
   // Action is not from specId but has variable buffs from specId
   if (!isSpecIdAction) {

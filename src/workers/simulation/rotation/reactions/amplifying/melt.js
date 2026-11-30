@@ -1,5 +1,4 @@
 import { getAttr, toMergedObj, resolveBuffSpecs } from '@/utils';
-import { getBuffMap } from '../../getStatMap';
 import { consumeAura } from '../../states';
 
 function emBonus(statMap) {
@@ -18,7 +17,7 @@ function ampFormula(reaction, statMap) {
 function getAmpMultiplier(ctx, reaction, ownerId, isForward, action) {
   const reactionMultiplier = isForward ? 2 : 1.5;
 
-  const { buffMap, buffSpecs } = getBuffMap(ctx, { memberId: ownerId, action });
+  const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId: ownerId, action });
 
   const statMapOwnerIdBuildMap = ctx.buildMaps[ownerId];
 
@@ -51,7 +50,7 @@ function getAmpMultiplier(ctx, reaction, ownerId, isForward, action) {
     };
   }
 
-  const testBuffMap = getBuffMap(ctx, { memberId: ctx.specId, ignoreSpecs: true }).buffMap;
+  const testBuffMap = ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap;
 
   // Action is not from specId but has variable buffs from specId
   if (!isSpecIdAction) {

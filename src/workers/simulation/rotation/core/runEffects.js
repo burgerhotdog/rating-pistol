@@ -1,5 +1,5 @@
 import { GI } from '@/data';
-import { runRemoveEffect, runUseEffect, runApplyEffect } from './states';
+import { runRemoveEffect, runUseEffect, runApplyEffect } from '../states';
 
 function checkBy(ctx, effect, by, id, storeOwnerId) {
   if (by[0] === '$any') return true;

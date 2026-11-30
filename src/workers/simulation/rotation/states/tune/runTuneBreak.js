@@ -1,6 +1,5 @@
 import { toMergedObj } from '@/utils';
 import { runApplyEffect } from '../effects';
-import { getBuffMap } from '../../getStatMap';
 import { runTuneFormula } from '../../formula/tuneFormula';
 
 const tuneBreakAction = {
@@ -17,7 +16,7 @@ function recordTuneBreak(ctx) {
   const buildSnapshot = (action) => {
     const buffsOwner = action?.ownerId ?? ctx.states.onFieldId;
     const buildMap = ctx.buildMaps[buffsOwner];
-    const { buffMap } = getBuffMap(ctx, { memberId: buffsOwner, action, ignoreSpecs: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: buffsOwner, action, ignoreSpecs: true });
     const statMap = toMergedObj(buildMap, buffMap);
 
     const tuneAmp = action?.damage?.compressed?.mvs?.tuneAmp ?? 16;

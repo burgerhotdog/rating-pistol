@@ -1,5 +1,5 @@
 import { GI, WW, ZZZ } from '@/data';
-import { applyGauge, getVerdantDewMult } from './reactions';
+import { applyGauge, getVerdantDewMult } from '../../reactions';
 import {
   advanceStates,
   decayBuffUses,
@@ -18,8 +18,8 @@ import {
   calcStunMult,
   updateUnison,
   updateSourcewaterDroplets,
-} from './states'
-import { canSnapshot, buildSnapshot } from './snapshot';
+} from '../../states'
+import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './getModifiedAction';
 import { runRestoreEnergy } from './restoreEnergy';
 

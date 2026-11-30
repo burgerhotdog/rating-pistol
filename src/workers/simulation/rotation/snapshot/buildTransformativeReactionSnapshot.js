@@ -1,4 +1,3 @@
-import { getBuffMap } from '../getStatMap';
 import {
   transformativeReactionFormula,
   transformativeReactionUsedAttrs,
@@ -12,10 +11,10 @@ export function buildTransformativeReactionSnapshot(ctx, ownerId, rxnKey, reacti
     },
   };
 
-  const { buffMap, buffSpecs } = getBuffMap(ctx, { memberId: ownerId, action: mockAction });
+  const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId: ownerId, action: mockAction });
 
   const specSourceBuffMap = ctx.specId
-    ? getBuffMap(ctx, { memberId: ctx.specId, ignoreSpecs: true }).buffMap
+    ? ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap
     : null;
 
   const foamHealing = rxnKey === 'oceanHuedClam'

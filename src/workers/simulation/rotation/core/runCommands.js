@@ -1,5 +1,5 @@
-import { runRemoveEffect, runUseEffect, runApplyEffect } from './states';
-import { runRuleCommand } from './rules';
+import { runRemoveEffect, runUseEffect, runApplyEffect } from '../states';
+import { runRuleCommand } from '../rules';
 
 function runRemoveCommand(ctx, effect, spec) {
   const { memberEffects, globalEffects } = ctx.states;

@@ -1,10 +1,7 @@
 import { WW } from '@/data';
 import { getAttr, toMergedObj } from '@/utils';
 import { initStates, initPassives, handleUnisonResponse } from './states';
-import { createEventFilter } from './filter';
-import { runAction } from './runAction';
-import { runEffects } from './runEffects';
-import { runCommands } from './runCommands';
+import { runAction, runCommands, runEffects, getBuffMap, createEventFilter } from './core';
 import { resolveSnapshot } from './snapshot';
 import { hasRule } from './rules';
 import { runTuneBreak } from './states';
@@ -121,6 +118,7 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
   ctx.runAction = (action, options) => runAction(ctx, action, options);
   ctx.runEffects = (when, event) => runEffects(ctx, when, event);
   ctx.runCommands = (sourceId, commands, applier, state) => runCommands(ctx, sourceId, commands, applier, state);
+  ctx.getBuffMap = (options) => getBuffMap(ctx, options);
   initPassives(ctx);
 
   // Rotation loop

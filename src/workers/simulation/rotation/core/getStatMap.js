@@ -1,6 +1,6 @@
 import { GI, WW } from '@/data';
 import { getAttr, toMergedObj, resolveSpecs } from '@/utils';
-import { getBuffRuleMult } from './rules';
+import { getBuffRuleMult } from '../rules';
 
 export const getBuffMap = (ctx, options = {}) => {
   // snapshot: 'frozen' skips buffs flagged `snapshot: false`; 'live' includes only those

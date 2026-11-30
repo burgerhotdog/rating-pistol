@@ -1,9 +1,7 @@
 import { CHARACTER, GI } from '@/data';
 import { toMergedObj, getAttr } from '@/utils';
-import { getBuffMap } from '../getStatMap';
 import { buildTransformativeReactionSnapshot } from '../snapshot';
 import { applyUnisonBoon, countGeoConstructs, decayBuffUses, runApplyEffect, updateBondOfLife, updateHealth } from '../states';
-import { runRestoreEnergy } from '../restoreEnergy';
 import { runUseEffect } from '../states';
 
 const ruleHandlers = {
@@ -15,7 +13,7 @@ const ruleHandlers = {
         CHARACTER[GI][memberId].element === state.absorbElement
       );
 
-      runRestoreEnergy(ctx, {
+      ctx.runAction({
         restoreEnergy: {
           targets,
           flat: 15
@@ -87,7 +85,7 @@ const ruleHandlers = {
   },
 
   arlecchinoBalemoon(ctx) {
-    const { buffMap } = getBuffMap(ctx, { memberId: 10000096, resolveNow: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000096, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps['10000096'], buffMap);
     const bolValue = ctx.states.bondOfLife['10000096'];
     const hpValue = getAttr('hp', statMap);
@@ -104,7 +102,7 @@ const ruleHandlers = {
   },
 
   clorindeHealBol104(ctx) {
-    const { buffMap } = getBuffMap(ctx, { memberId: 10000098, resolveNow: true });
+    const { buffMap } = ctx.etBuffMap({ memberId: 10000098, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps[10000098], buffMap);
 
     const healRatio = 1.04 * (1 + getAttr('healingBonus%', statMap) + getAttr('healingReceived%', statMap));
@@ -118,7 +116,7 @@ const ruleHandlers = {
   },
 
   clorindeHealBol110(ctx) {
-    const { buffMap } = getBuffMap(ctx, { memberId: 10000098, resolveNow: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000098, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps[10000098], buffMap);
 
     const healRatio = 1.1 * (1 + getAttr('healingBonus%', statMap) + getAttr('healingReceived%', statMap));

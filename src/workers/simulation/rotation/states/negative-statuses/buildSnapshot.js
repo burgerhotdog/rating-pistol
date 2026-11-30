@@ -1,6 +1,5 @@
 import { WW } from '@/data';
 import { formatStr } from '@/utils';
-import { getBuffMap } from '../../getStatMap';
 import { getDmgAmpMult } from '../../formula/dmgAmp';
 import { getDefMult } from '../../formula/enemyDef';
 import { getResMult } from '../../formula/enemyRes';
@@ -43,7 +42,7 @@ export const buildSnapshot = (ctx, statusState, fixedMv) => {
   const { key, stacks, rage } = statusState;
   const status = STATUSES[key];
 
-  const { buffMap } = getBuffMap(ctx);
+  const { buffMap } = ctx.getBuffMap();
 
   const mv = fixedMv ?? status.mv[stacks - 1];
   const rageMv = rage ? status.mv[rage - 1] : 0;

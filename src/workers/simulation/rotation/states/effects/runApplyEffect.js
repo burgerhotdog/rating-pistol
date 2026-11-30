@@ -1,4 +1,3 @@
-import { getBuffMap } from '../../getStatMap';
 import { applyCooldown } from '../cooldowns';
 import { absorbElement } from './absorbElement';
 
@@ -76,7 +75,7 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
     if (Object.hasOwn(effect, 'snapshotBuffs')) {
       state.snapshotBuffs = effect.use.map((use) =>
         use.action.map((action) =>
-          getBuffMap(ctx, { memberId: effect.ownerId, action, snapshot: 'frozen' })
+          ctx.getBuffMap({ memberId: effect.ownerId, action, snapshot: 'frozen' })
         )
       );
     }

@@ -1,6 +1,5 @@
-import { getBuffMap } from './getStatMap';
-
 export function runRestoreEnergy(ctx, action) {
+  if (!ctx.saveSnapshots) return;
   if (!action.restoreEnergy) return;
 
   const { targets, flat = 0, erScaled = 0, critScaled } = action.restoreEnergy;
@@ -10,7 +9,7 @@ export function runRestoreEnergy(ctx, action) {
     ownerId: action.ownerId,
     flat,
     erScaled,
-    buffMap: getBuffMap(ctx, { memberId: action.ownerId, action, ignoreSpecs: true }).buffMap,
+    buffMap: ctx.getBuffMap({ memberId: action.ownerId, action, ignoreSpecs: true }).buffMap,
   };
 
   const addTo = (memberBonusEnergy) => {

@@ -1,4 +1,3 @@
-import { getBuffMap } from '../getStatMap';
 import { elevationReactionFormula, elevationReactionUsedAttrs } from '../formula';
 
 function handleLunarCharged(snapshot) {
@@ -59,8 +58,8 @@ export function buildElevationSnapshot(ctx, rxnKey, spec = {}) {
   const allMemberBuffs = {};
 
   for (const memberId of ctx.cache.memberIds) {
-    const { buffMap, buffSpecs } = getBuffMap(ctx, { memberId, action: mockAction });
-    const { buffMap: sourceBuffMap } = getBuffMap(ctx, { memberId, ignoreSpecs: true });
+    const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId, action: mockAction });
+    const { buffMap: sourceBuffMap } = ctx.getBuffMap({ memberId, ignoreSpecs: true });
 
     allMemberBuffs[memberId] = { buffMap, buffSpecs, sourceBuffMap };
   }

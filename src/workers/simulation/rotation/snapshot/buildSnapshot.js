@@ -1,6 +1,5 @@
 import { toMergedObj } from '@/utils';
 import { runFormula } from '../formula';
-import { getBuffMap } from '../getStatMap';
 
 export const canSnapshot = (action = {}) =>
   action.damage?.compressed ||
@@ -24,13 +23,13 @@ export const buildSnapshot = (ctx, action, part, options = {}) => {
   const { snapshotBuffs } = options;
   const snapshotOwnerId = action.ownerId;
 
-  let { buffMap, buffSpecs } = snapshotBuffs ?? getBuffMap(ctx, {
+  let { buffMap, buffSpecs } = snapshotBuffs ?? ctx.getBuffMap({
     memberId: snapshotOwnerId,
     action,
   });
 
   if (snapshotBuffs) {
-    const live = getBuffMap(ctx, {
+    const live = ctx.getBuffMap({
       memberId: snapshotOwnerId,
       action,
       snapshot: 'live',
@@ -40,7 +39,7 @@ export const buildSnapshot = (ctx, action, part, options = {}) => {
   }
 
   const specSourceBuffMap = ctx.specId
-    ? getBuffMap(ctx, { memberId: ctx.specId, ignoreSpecs: true }).buffMap
+    ? ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap
     : null;
 
   const stellarConductRxnMult = action.damage?.type === 'stellarConduct'
