@@ -29650,14 +29650,16 @@
               }
             }
           },
-          "cooldown": 100
-        },
-        "remove": {
-          "when": "maxStacks",
+          "cooldown": 100,
           "commands": [
             {
               "type": "apply",
               "ref": "skill_rushingIce",
+              "filter": {
+                "effectStacks": {
+                  "skill_coil": 4
+                }
+              },
               "spec": {
                 "duration": 10000
               }
@@ -29665,9 +29667,23 @@
             {
               "type": "apply",
               "ref": "a4_apply",
+              "filter": {
+                "effectStacks": {
+                  "skill_coil": 4
+                }
+              },
               "spec": {
                 "duration": 10000,
                 "offset": 1000
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "skill_coil",
+              "filter": {
+                "effectStacks": {
+                  "skill_coil": 4
+                }
               }
             }
           ]
@@ -37533,13 +37549,50 @@
         "use": {
           "when": "interval",
           "cooldown": 1500,
-          "commands": {
-            "type": "apply",
-            "ref": "nightStar",
-            "spec": {
-              "uses": 1
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "nightStar",
+              "spec": {
+                "uses": 1
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "shootingStars",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              },
+              "spec": {
+                "uses": 4,
+                "offset": 500
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "dawnStar",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              },
+              "spec": {
+                "duration": 3000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "nightStar",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              }
             }
-          }
+          ]
         },
         "expire": {
           "commands": {
@@ -37554,31 +37607,25 @@
           "by": "$team",
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "type": "elementalSkill"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "curtainOfSlumber"
-                }
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "type": "elementalSkill"
+            },
+            "effectStacks": {
+              "HAS": "curtainOfSlumber"
+            }
           },
           "cooldown": 300,
-          "stacks": 2
-        },
-        "remove": {
-          "when": "maxStacks",
+          "stacks": 2,
           "commands": [
             {
               "type": "apply",
               "ref": "shootingStars",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              },
               "spec": {
                 "uses": 4,
                 "offset": 500
@@ -37587,9 +37634,23 @@
             {
               "type": "apply",
               "ref": "dawnStar",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              },
               "spec": {
                 "duration": 3000,
                 "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "nightStar",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
               }
             }
           ]
@@ -37623,15 +37684,52 @@
           "when": "interval",
           "cooldown": 1500,
           "action": "elementalBurst.1",
-          "commands": {
-            "type": "apply",
-            "ref": "nightStar",
-            "filter": {
-              "effectStacks": {
-                "HAS": "curtainOfSlumber"
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "nightStar",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "curtainOfSlumber"
+                }
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "shootingStars",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              },
+              "spec": {
+                "uses": 4,
+                "offset": 500
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "dawnStar",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
+              },
+              "spec": {
+                "duration": 3000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "nightStar",
+              "filter": {
+                "effectStacks": {
+                  "nightStar": 4
+                }
               }
             }
-          }
+          ]
         }
       },
       {
@@ -52727,18 +52825,34 @@
                 "HAS": "a4_block"
               }
             }
-          }
-        },
-        "remove": {
-          "when": "maxStacks",
+          },
           "commands": [
             {
               "type": "remove",
-              "ref": "a4_5sGrace"
+              "ref": "a4_5sGrace",
+              "filter": {
+                "effectStacks": {
+                  "a4_4hitCount": 4
+                }
+              }
             },
             {
               "type": "apply",
-              "ref": "a4_block"
+              "ref": "a4_block",
+              "filter": {
+                "effectStacks": {
+                  "a4_4hitCount": 4
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "a4_4hitCount",
+              "filter": {
+                "effectStacks": {
+                  "a4_4hitCount": 4
+                }
+              }
             }
           ]
         },
@@ -54105,25 +54219,6 @@
         "apply": {
           "when": "command"
         },
-        "remove": {
-          "when": "maxStacks",
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "level2",
-              "spec": {
-                "duration": 8000
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "cleardewCologne",
-              "spec": {
-                "uses": 1
-              }
-            }
-          ]
-        },
         "maxStacks": 2
       },
       {
@@ -54162,10 +54257,45 @@
               ]
             },
             "cooldown": 2000,
-            "commands": {
-              "type": "apply",
-              "ref": "scents"
-            }
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "scents"
+              },
+              {
+                "type": "apply",
+                "ref": "level2",
+                "filter": {
+                  "effectStacks": {
+                    "scents": 2
+                  }
+                },
+                "spec": {
+                  "duration": 8000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "cleardewCologne",
+                "filter": {
+                  "effectStacks": {
+                    "scents": 2
+                  }
+                },
+                "spec": {
+                  "uses": 1
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "scents",
+                "filter": {
+                  "effectStacks": {
+                    "scents": 2
+                  }
+                }
+              }
+            ]
           },
           {
             "when": "interval",
@@ -54202,6 +54332,39 @@
               {
                 "type": "apply",
                 "ref": "scents"
+              },
+              {
+                "type": "apply",
+                "ref": "level2",
+                "filter": {
+                  "effectStacks": {
+                    "scents": 2
+                  }
+                },
+                "spec": {
+                  "duration": 8000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "cleardewCologne",
+                "filter": {
+                  "effectStacks": {
+                    "scents": 2
+                  }
+                },
+                "spec": {
+                  "uses": 1
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "scents",
+                "filter": {
+                  "effectStacks": {
+                    "scents": 2
+                  }
+                }
               },
               {
                 "type": "apply",
@@ -72112,6 +72275,27 @@
             },
             {
               "type": "apply",
+              "ref": "gravityInterference",
+              "filter": {
+                "effectStacks": {
+                  "gravityTotal": 6
+                }
+              },
+              "spec": {
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "gravityTotal",
+              "filter": {
+                "effectStacks": {
+                  "gravityTotal": 6
+                }
+              }
+            },
+            {
+              "type": "apply",
               "ref": "gravityCooldown",
               "spec": {
                 "duration": 1000
@@ -72183,6 +72367,27 @@
             {
               "type": "apply",
               "ref": "gravityTotal"
+            },
+            {
+              "type": "apply",
+              "ref": "gravityInterference",
+              "filter": {
+                "effectStacks": {
+                  "gravityTotal": 6
+                }
+              },
+              "spec": {
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "gravityTotal",
+              "filter": {
+                "effectStacks": {
+                  "gravityTotal": 6
+                }
+              }
             },
             {
               "type": "apply",
@@ -72260,6 +72465,27 @@
             },
             {
               "type": "apply",
+              "ref": "gravityInterference",
+              "filter": {
+                "effectStacks": {
+                  "gravityTotal": 6
+                }
+              },
+              "spec": {
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "gravityTotal",
+              "filter": {
+                "effectStacks": {
+                  "gravityTotal": 6
+                }
+              }
+            },
+            {
+              "type": "apply",
               "ref": "gravityCooldown",
               "spec": {
                 "duration": 1000
@@ -72299,16 +72525,6 @@
         "ref": "gravityTotal",
         "apply": {
           "when": "command"
-        },
-        "remove": {
-          "when": "maxStacks",
-          "commands": {
-            "type": "apply",
-            "ref": "gravityInterference",
-            "spec": {
-              "uses": 1
-            }
-          }
         },
         "maxStacks": 6
       },
@@ -73808,10 +74024,33 @@
               }
             ]
           },
-          "commands": {
-            "type": "apply",
-            "ref": "stackCounter"
-          }
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "stackCounter"
+            },
+            {
+              "type": "apply",
+              "ref": "aedon",
+              "filter": {
+                "effectStacks": {
+                  "stackCounter": 7
+                }
+              },
+              "spec": {
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "stackCounter",
+              "filter": {
+                "effectStacks": {
+                  "stackCounter": 7
+                }
+              }
+            }
+          ]
         }
       },
       {
@@ -74081,16 +74320,6 @@
         "ref": "stackCounter",
         "apply": {
           "when": "command"
-        },
-        "remove": {
-          "when": "maxStacks",
-          "commands": {
-            "type": "apply",
-            "ref": "aedon",
-            "spec": {
-              "uses": 1
-            }
-          }
         },
         "maxStacks": 7
       },
@@ -82201,18 +82430,34 @@
             "action": {
               "ref": "elementalSkill.6"
             }
-          }
-        },
-        "remove": {
-          "when": "maxStacks",
+          },
           "commands": [
             {
               "type": "remove",
-              "ref": "windborneSwordLevel"
+              "ref": "windborneSwordLevel",
+              "filter": {
+                "effectStacks": {
+                  "timesUsedLevel3": 3
+                }
+              }
             },
             {
               "type": "remove",
-              "ref": "armedForAction"
+              "ref": "armedForAction",
+              "filter": {
+                "effectStacks": {
+                  "timesUsedLevel3": 3
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "timesUsedLevel3",
+              "filter": {
+                "effectStacks": {
+                  "timesUsedLevel3": 3
+                }
+              }
             }
           ]
         },

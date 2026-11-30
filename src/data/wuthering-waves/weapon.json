@@ -1373,11 +1373,28 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 500
-        },
-        "remove": {
-          "when": "maxStacks",
-          "offset": 12000
+          "cooldown": 500,
+          "commands": {
+            "type": "apply",
+            "ref": "removeTimer",
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "searingFeather": 14
+                  },
+                  {
+                    "NOT": {
+                      "HAS": "removeTimer"
+                    }
+                  }
+                ]
+              }
+            },
+            "spec": {
+              "duration": 12000
+            }
+          }
         },
         "buff": {
           "stats": {
@@ -1404,8 +1421,41 @@
               "spec": {
                 "stacks": 5
               }
+            },
+            {
+              "type": "apply",
+              "ref": "removeTimer",
+              "filter": {
+                "effectStacks": {
+                  "AND": [
+                    {
+                      "searingFeather": 14
+                    },
+                    {
+                      "NOT": {
+                        "HAS": "removeTimer"
+                      }
+                    }
+                  ]
+                }
+              },
+              "spec": {
+                "duration": 12000
+              }
             }
           ]
+        }
+      },
+      {
+        "ref": "removeTimer",
+        "apply": {
+          "when": "command"
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "searingFeather"
+          }
         }
       }
     ]

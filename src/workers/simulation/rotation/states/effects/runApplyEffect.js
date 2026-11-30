@@ -1,7 +1,6 @@
 import { getBuffMap } from '../../getStatMap';
 import { applyCooldown } from '../cooldowns';
 import { absorbElement } from './absorbElement';
-import { runRemoveEffect } from './runRemoveEffect';
 
 export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
   const { memberEffects, globalEffects } = ctx.states;
@@ -102,27 +101,6 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
     // If state represents a geo construct
     if (effect.geoConstruct) {
       ctx.runEffects('createGeoConstruct', { ownerId: effect.ownerId });
-    }
-
-    // return state.stacks === maxStacks;
-
-    // If effect should be removed when reaching max stacks
-    if (state.stacks === maxStacks) {
-      if (effect.remove) {
-        for (const remove of effect.remove) {
-          if (remove.when !== 'maxStacks') continue;
-
-          const wasRemoved = runRemoveEffect(state, remove);
-
-          if (remove.commands) {
-            ctx.runCommands(remove.commands, effect.ownerId);
-          }
-
-          if (wasRemoved) {
-            break;
-          }
-        }
-      }
     }
   }
 

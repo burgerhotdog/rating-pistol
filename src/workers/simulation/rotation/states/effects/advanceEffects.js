@@ -49,8 +49,7 @@ function isExpired(state) {
 
   return Boolean(
     (effect.independentStacks && !state.independentStacks.length) ||
-    (effect.decay ? state.stacks <= 0 : state.timeLeft <= 0) ||
-    ('removeTimer' in state && state.removeTimer <= 0)
+    (effect.decay ? state.stacks <= 0 : state.timeLeft <= 0)
   );
 }
 
@@ -72,10 +71,6 @@ function getStateBoundary(state) {
       ? state.timeLeft + (Math.max(state.stacks, 1) - 1) * effect.decayDuration
       : state.timeLeft;
     boundary = Math.min(boundary, expireTime);
-  }
-
-  if (state.removeTimer > 0) {
-    boundary = Math.min(boundary, state.removeTimer);
   }
 
   if (state.absorbCooldown > 0) {
@@ -122,11 +117,6 @@ function advanceStateTimers(state, step) {
     }
   }
 
-  if ('removeTimer' in state) {
-    state.removeTimer -= step;
-    if (state.removeTimer <= 0) expiring = true;
-  }
-
   if ('useCooldown' in state) {
     state.useCooldown -= step;
     if (state.useCooldown <= 0) {
@@ -163,13 +153,13 @@ function fireIntervalUses(ctx, state, storeOwnerId) {
       spec.snapshotBuffs = state.snapshotBuffs[index];
     }
 
-    const removed = runUseEffect(ctx, state, use, spec);
+    runUseEffect(ctx, state, use, spec);
 
     if (use.commands) {
       ctx.runCommands(use.commands, effect.ownerId, storeOwnerId, state);
     }
 
-    if (removed) break;
+    break;
   }
 }
 

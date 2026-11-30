@@ -290,14 +290,27 @@
             }
           },
           "cooldown": 500,
-          "duration": 30000
-        },
-        "remove": {
-          "when": "maxStacks",
-          "commands": {
-            "type": "use",
-            "ref": "damageTick"
-          }
+          "duration": 30000,
+          "commands": [
+            {
+              "type": "use",
+              "ref": "damageTick",
+              "filter": {
+                "effectStacks": {
+                  "harmonic": 5
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "harmonic",
+              "filter": {
+                "effectStacks": {
+                  "harmonic": 5
+                }
+              }
+            }
+          ]
         },
         "maxStacks": 5
       },
@@ -2072,14 +2085,16 @@
               }
             }
           },
-          "cooldown": 500
-        },
-        "remove": {
-          "when": "maxStacks",
+          "cooldown": 500,
           "commands": [
             {
               "type": "apply",
               "ref": "songOfResistance",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 2
+                }
+              },
               "spec": {
                 "duration": 12000
               }
@@ -2087,8 +2102,22 @@
             {
               "type": "apply",
               "ref": "blockSigils",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 2
+                }
+              },
               "spec": {
                 "duration": 20000
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "sigil",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 2
+                }
               }
             }
           ]
@@ -5311,34 +5340,30 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "normalAttack",
-                      "chargedAttack"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "sigilCooldown"
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "sigilCooldown"
+              }
+            }
           },
-          "cooldown": 300
-        },
-        "remove": {
-          "when": "maxStacks",
+          "cooldown": 300,
           "commands": [
             {
               "type": "apply",
               "ref": "bannerHymn",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 4
+                }
+              },
               "spec": {
                 "duration": 12000
               }
@@ -5346,8 +5371,22 @@
             {
               "type": "apply",
               "ref": "sigilCooldown",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 4
+                }
+              },
               "spec": {
                 "duration": 20000
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "sigil",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 4
+                }
               }
             }
           ]
@@ -11779,8 +11818,9 @@
         }
       },
       {
+        "ref": "buff1",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "plungingAttack"
@@ -11788,14 +11828,23 @@
           },
           "duration": 15000
         },
-        "remove": {
+        "use": {
           "when": "hit",
           "filter": {
             "action": {
-              "type": "plungingAttack"
+              "damage": {
+                "type": "plungingAttack"
+              }
             }
           },
-          "offset": 100
+          "commands": {
+            "type": "apply",
+            "ref": "delayedRemove",
+            "spec": {
+              "uses": 1,
+              "offset": 100
+            }
+          }
         },
         "buff": {
           "filter": {
@@ -11814,8 +11863,9 @@
         }
       },
       {
+        "ref": "buff2",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": [
@@ -11826,14 +11876,23 @@
           },
           "duration": 15000
         },
-        "remove": {
+        "use": {
           "when": "hit",
           "filter": {
             "action": {
-              "type": "plungingAttack"
+              "damage": {
+                "type": "plungingAttack"
+              }
             }
           },
-          "offset": 100
+          "commands": {
+            "type": "apply",
+            "ref": "delayedRemove",
+            "spec": {
+              "uses": 1,
+              "offset": 100
+            }
+          }
         },
         "buff": {
           "filter": {
@@ -11849,6 +11908,25 @@
               0.8
             ]
           }
+        }
+      },
+      {
+        "ref": "delayedRemove",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "buff1"
+            },
+            {
+              "type": "remove",
+              "ref": "buff2"
+            }
+          ]
         }
       }
     ]
@@ -13153,10 +13231,16 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 7000
-        },
-        "remove": {
-          "when": "maxStacks"
+          "cooldown": 7000,
+          "commands": {
+            "type": "remove",
+            "ref": "buffStatus",
+            "filter": {
+              "effectStacks": {
+                "buffStatus": 3
+              }
+            }
+          }
         },
         "maxStacks": 3
       },
@@ -14293,37 +14377,44 @@
           "when": "hit",
           "field": "*",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
+            "action": {
+              "damage": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              }
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "thusLiedTheViper"
+              }
+            }
+          },
+          "cooldown": 30,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "thusLiedTheViper",
+              "filter": {
+                "effectStacks": {
+                  "hymnOfThePure": 3
                 }
               },
-              {
+              "spec": {
+                "duration": 12000
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "hymnOfThePure",
+              "filter": {
                 "effectStacks": {
-                  "NOT": {
-                    "HAS": "thusLiedTheViper"
-                  }
+                  "hymnOfThePure": 3
                 }
               }
-            ]
-          },
-          "cooldown": 30
-        },
-        "remove": {
-          "when": "maxStacks",
-          "commands": {
-            "type": "apply",
-            "ref": "thusLiedTheViper",
-            "spec": {
-              "duration": 12000
             }
-          }
+          ]
         },
         "maxStacks": 3
       },
@@ -14464,34 +14555,30 @@
           "when": "hit",
           "field": "*",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "blockSigils"
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "blockSigils"
+              }
+            }
           },
-          "cooldown": 200
-        },
-        "remove": {
-          "when": "maxStacks",
+          "cooldown": 200,
           "commands": [
             {
               "type": "apply",
               "ref": "farewellSong",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 4
+                }
+              },
               "spec": {
                 "duration": 12000
               }
@@ -14499,8 +14586,22 @@
             {
               "type": "apply",
               "ref": "blockSigils",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 4
+                }
+              },
               "spec": {
                 "duration": 20000
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "sigil",
+              "filter": {
+                "effectStacks": {
+                  "sigil": 4
+                }
               }
             }
           ]
