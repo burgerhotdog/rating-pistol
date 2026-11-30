@@ -60,5 +60,6 @@ export function elevationReactionUsedAttrs(rxnKey, rxnElement) {
     `${rxnElement}ResIgnore%`,
     'elementalResIgnore%',
     `${rxnKey}ExtraStrikeChance%`,
+    'elevation%',
   ]);
 }

@@ -47398,13 +47398,13 @@
     "arkhe": true,
     "effects": [
       {
-        "ref": "arkheAlignment",
+        "ref": "normal_arkheAlignment",
         "apply": {
           "when": "command"
         }
       },
       {
-        "ref": "arkheGuard",
+        "ref": "normal_arkheGuard",
         "apply": {
           "when": "command"
         },
@@ -47418,85 +47418,74 @@
         }
       },
       {
-        "ref": "chargedAttackAlignmentChange",
+        "ref": "normal_changeAlignment",
         "use": [
           {
-            "when": "hit",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.4"
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "effectStacks": {
+                "AND": [
+                  {
+                    "NOT": {
+                      "HAS": "normal_arkheGuard"
+                    }
+                  },
+                  {
+                    "NOT": {
+                      "HAS": "normal_arkheAlignment"
+                    }
                   }
-                },
-                {
-                  "effectStacks": {
-                    "AND": [
-                      {
-                        "NOT": {
-                          "HAS": "arkheGuard"
-                        }
-                      },
-                      {
-                        "NOT": {
-                          "HAS": "arkheAlignment"
-                        }
-                      }
-                    ]
-                  }
-                }
-              ]
+                ]
+              }
             },
             "commands": [
               {
                 "type": "apply",
-                "ref": "arkheGuard"
+                "ref": "normal_arkheGuard"
               },
               {
                 "type": "apply",
-                "ref": "arkheAlignment"
+                "ref": "normal_arkheAlignment"
               }
             ]
           },
           {
-            "when": "hit",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.4"
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "effectStacks": {
+                "AND": [
+                  {
+                    "NOT": {
+                      "HAS": "normal_arkheGuard"
+                    }
+                  },
+                  {
+                    "HAS": "normal_arkheAlignment"
                   }
-                },
-                {
-                  "effectStacks": {
-                    "AND": [
-                      {
-                        "NOT": {
-                          "HAS": "arkheGuard"
-                        }
-                      },
-                      {
-                        "HAS": "arkheAlignment"
-                      }
-                    ]
-                  }
-                }
-              ]
+                ]
+              }
             },
             "commands": [
               {
                 "type": "apply",
-                "ref": "arkheGuard"
+                "ref": "normal_arkheGuard"
               },
               {
                 "type": "remove",
-                "ref": "arkheAlignment"
+                "ref": "normal_arkheAlignment"
               }
             ]
           }
         ]
       },
       {
+        "ref": "spiritbreathThorn/surgingBlade",
         "use": {
           "when": "hit",
           "filter": {
@@ -47509,45 +47498,40 @@
         }
       },
       {
+        "ref": "skill_summonDamage",
         "use": {
-          "when": "hit",
+          "when": "use",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "arkheAlignment"
-                  }
-                }
+            "action": {
+              "ref": "elementalSkill.0"
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "normal_arkheAlignment"
               }
-            ]
+            }
           },
           "action": "elementalSkill.1"
         }
       },
       {
-        "ref": "pet1",
+        "ref": "skill_petOctopus",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
           "duration": 30000,
-          "offset": 1450
+          "offset": 2900
         },
         "use": {
           "when": "interval",
           "filter": {
             "effectStacks": {
               "NOT": {
-                "HAS": "arkheAlignment"
+                "HAS": "normal_arkheAlignment"
               }
             }
           },
@@ -47556,23 +47540,23 @@
         }
       },
       {
-        "ref": "pet2",
+        "ref": "skill_petSeahorse",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
           "duration": 30000,
-          "offset": 595
+          "offset": 1190
         },
         "use": {
           "when": "interval",
           "filter": {
             "effectStacks": {
               "NOT": {
-                "HAS": "arkheAlignment"
+                "HAS": "normal_arkheAlignment"
               }
             }
           },
@@ -47581,23 +47565,23 @@
         }
       },
       {
-        "ref": "pet3",
+        "ref": "skill_petCrab",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
           "duration": 30000,
-          "offset": 2400
+          "offset": 4800
         },
         "use": {
           "when": "interval",
           "filter": {
             "effectStacks": {
               "NOT": {
-                "HAS": "arkheAlignment"
+                "HAS": "normal_arkheAlignment"
               }
             }
           },
@@ -47606,21 +47590,22 @@
         }
       },
       {
-        "ref": "pet4",
+        "ref": "skill_petSinger",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 30000
+          "duration": 30000,
+          "offset": 2000
         },
         "use": {
           "when": "interval",
           "filter": {
             "effectStacks": {
-              "HAS": "arkheAlignment"
+              "HAS": "normal_arkheAlignment"
             }
           },
           "cooldown": 2000,
@@ -47628,51 +47613,44 @@
         }
       },
       {
-        "ref": "skillBuff1",
-        "buff": {
-          "filter": {
-            "special": "furina1"
+        "ref": "skill_petBuff",
+        "buff": [
+          {
+            "filter": {
+              "special": "furina1"
+            },
+            "stats": {
+              "damageMv%": 0.1
+            }
           },
-          "stats": {
-            "damageMv%": 0.1
+          {
+            "filter": {
+              "special": "furina2"
+            },
+            "stats": {
+              "damageMv%": 0.2
+            }
+          },
+          {
+            "filter": {
+              "special": "furina3"
+            },
+            "stats": {
+              "damageMv%": 0.3
+            }
+          },
+          {
+            "filter": {
+              "special": "furina4"
+            },
+            "stats": {
+              "damageMv%": 0.4
+            }
           }
-        }
+        ]
       },
       {
-        "ref": "skillBuff2",
-        "buff": {
-          "filter": {
-            "special": "furina2"
-          },
-          "stats": {
-            "damageMv%": 0.2
-          }
-        }
-      },
-      {
-        "ref": "skillBuff3",
-        "buff": {
-          "filter": {
-            "special": "furina3"
-          },
-          "stats": {
-            "damageMv%": 0.3
-          }
-        }
-      },
-      {
-        "ref": "skillBuff4",
-        "buff": {
-          "filter": {
-            "special": "furina4"
-          },
-          "stats": {
-            "damageMv%": 0.4
-          }
-        }
-      },
-      {
-        "ref": "burstOnline",
+        "ref": "burst_foam",
         "apply": {
           "when": "hit",
           "filter": {
@@ -47680,58 +47658,49 @@
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 18000,
-          "commands": [
-            {
-              "type": "remove",
-              "ref": "fanfare"
-            },
-            {
-              "type": "remove",
-              "ref": "fanfareOverflow"
-            },
-            {
-              "type": "apply",
-              "ref": "trackFanfare",
-              "spec": {
-                "duration": 18000
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "start150fanfare",
-              "spec": {
-                "uses": 1
-              }
-            }
-          ]
+          "duration": 18000
         },
         "expire": {
           "commands": [
             {
               "type": "remove",
-              "ref": "fanfare"
+              "ref": "burst_fanfare"
             },
             {
               "type": "remove",
-              "ref": "fanfareOverflow"
+              "ref": "c2_fanfareOverflow"
             }
           ]
         }
       },
       {
-        "ref": "trackFanfare",
+        "ref": "burst_trackFanfare",
         "stores": "global",
         "apply": {
-          "when": "command"
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 18000
         },
-        "rule": "trackFanfare"
+        "rule": "furina_trackFanfare"
       },
       {
-        "ref": "fanfare",
+        "ref": "burst_fanfare",
         "stores": "$team",
         "apply": {
           "when": "command"
+        },
+        "remove": {
+          "by": 10000089,
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          }
         },
         "buff": {
           "statRefs": {
@@ -47742,6 +47711,7 @@
         "maxStacks": 300
       },
       {
+        "ref": "a1",
         "apply": {
           "by": "$team",
           "when": "healed",
@@ -47770,6 +47740,7 @@
         }
       },
       {
+        "ref": "a4",
         "buff": {
           "filter": {
             "action": {
@@ -47794,7 +47765,7 @@
         "rank": 1,
         "modify": {
           "type": "effect",
-          "ref": "fanfare",
+          "ref": "burst_fanfare",
           "spec": {
             "maxStacks": 100
           }
@@ -47802,15 +47773,16 @@
       },
       {
         "rank": 1,
-        "ref": "start150fanfare",
-        "apply": {
-          "when": "command"
-        },
         "use": {
-          "when": "interval",
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
           "commands": {
             "type": "apply",
-            "ref": "fanfare",
+            "ref": "burst_fanfare",
             "spec": {
               "stacks": 150
             }
@@ -47820,13 +47792,22 @@
       {
         "rank": 2,
         "stores": "global",
-        "rule": "trackFanfareC2"
+        "rule": "furina_c2"
       },
       {
         "rank": 2,
-        "ref": "fanfareOverflow",
+        "ref": "c2_fanfareOverflow",
         "apply": {
           "when": "command"
+        },
+        "remove": {
+          "by": 10000089,
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          }
         },
         "buff": {
           "stats": {
