@@ -1,11 +1,5 @@
 import { consumeAura, updateShielded } from '../../states';
 
-const mockAction = {
-  shield: {
-    duration: 15000,
-  },
-};
-
 export function reactCrystallize(ctx, ownerId, auraElement, gaugeUnits, action) {
   const auraState = ctx.states.aura;
   const units = gaugeUnits / 2;
@@ -29,7 +23,7 @@ export function reactCrystallize(ctx, ownerId, auraElement, gaugeUnits, action) 
       elements: ['geo', auraElement],
     }});
 
-    updateShielded(ctx, mockAction);
+    updateShielded(ctx, 15000);
   }
 
   return excess * 2;

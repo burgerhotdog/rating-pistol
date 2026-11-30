@@ -7,7 +7,7 @@ export const initStates = (gameId, memberIds) => {
   return {
     runtime: 0,
     onFieldId: null,
-    shielded: null,
+    shielded: 0,
     rules: {},
     globalCooldowns: {},
     applyCooldowns: {},

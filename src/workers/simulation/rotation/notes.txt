@@ -8,3 +8,4 @@ to improve:
     elevation rxns use all chars
     guoba swirl
     Iansan movement rule
+    multiple shields

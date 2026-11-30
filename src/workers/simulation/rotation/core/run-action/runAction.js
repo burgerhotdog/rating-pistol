@@ -3,10 +3,7 @@ import { applyGauge, getVerdantDewMult } from '../../reactions';
 import {
   advanceStates,
   decayBuffUses,
-  updateHealth,
-  updateShielded,
   updateBondOfLife,
-  getTargetId,
   tryNightsoulBurst,
   updateNightsoulPoints,
   consumeNegativeStatuses,
@@ -14,64 +11,16 @@ import {
   replaceNegativeStatuses,
   applyOffTuneBuildup,
   inflictTuneShifting,
-  convertHealingToValue,
   calcStunMult,
   updateUnison,
   updateSourcewaterDroplets,
 } from '../../states'
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './getModifiedAction';
-import { runRestoreEnergy } from './restoreEnergy';
-
-function handleHealing(ctx, action, healingSnapshot) {
-  if (!action.healing) return;
-
-  const foamState = ctx.states.rules.oceanHuedClam;
-  const isFoamOwner = foamState?.ownerId === action.ownerId;
-
-  for (const target of action.healing.targets) {
-    const targetId = getTargetId(ctx, target);
-
-    const { healing, value } = convertHealingToValue(ctx, healingSnapshot, targetId);
-
-    if (isFoamOwner && healing > 0) {
-      foamState.value = Math.min(foamState.value + healing, 30000);
-    }
-
-    if (ctx.cache.gameId === GI) {
-      if (targetId === 10000096) continue;
-
-      if (targetId === 10000098 && ctx.hasRule('clorindeNightVigil')) {
-        updateBondOfLife(ctx, { ownerId: targetId, bondOfLife: value * 0.8 });
-        continue;
-      }
-
-      const overflow = updateBondOfLife(ctx, { ownerId: targetId, bondOfLife: -value });
-      if (overflow) {
-        updateHealth(ctx, action, targetId, { value: overflow });
-      }
-    } else {
-      updateHealth(ctx, action, targetId, { value });
-    }
-
-    ctx.runEffects('healed', { ownerId: targetId, action });
-  }
-}
-
-function handleShield(ctx, action) {
-  if (!action.shield) return;
-
-  updateShielded(ctx, action.shield);
-}
-
-function handleHealth(ctx, action) {
-  if (!action.health) return;
-
-  for (const target of action.health.targets) {
-    const targetId = getTargetId(ctx, target);
-    updateHealth(ctx, action, targetId, action.health);
-  }
-}
+import { handleHealing } from './healing';
+import { handleShield } from './shield';
+import { handleRestoreEnergy } from './restoreEnergy';
+import { handleHealth } from './health';
 
 export function runAction(ctx, action, options = {}) {
   const { noDuration } = options;
@@ -126,9 +75,7 @@ export function runAction(ctx, action, options = {}) {
     decayBuffUses(ctx, modifiedAction);
   }
 
-  if (ctx.saveSnapshots) {
-    runRestoreEnergy(ctx, modifiedAction);
-  }
+  handleRestoreEnergy(ctx, modifiedAction);
 
   if (gameId === GI) {
     updateSourcewaterDroplets(ctx, modifiedAction);

@@ -1,6 +1,6 @@
-export function runRestoreEnergy(ctx, action) {
+export function handleRestoreEnergy(ctx, action) {
   if (!ctx.saveSnapshots) return;
-  if (!action.restoreEnergy) return;
+  if (!Object.hasOwn(action, 'restoreEnergy')) return;
 
   const { targets, flat = 0, erScaled = 0, critScaled } = action.restoreEnergy;
 
