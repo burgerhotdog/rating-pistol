@@ -1,7 +1,6 @@
 import { getBuffMap } from '../../getStatMap';
-import { auraCheck } from '../aura';
 import { applyCooldown } from '../cooldowns';
-import { runRemoveEffect } from './runRemoveEffect';
+import { absorbElement } from './absorbElement';
 
 export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
   const { memberEffects, globalEffects } = ctx.states;
@@ -23,9 +22,6 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
       }),
       ...(effect.maxExtensions && {
         extensionsLeft: effect.maxExtensions,
-      }),
-      ...(effect.rampingInterval && {
-        rampingTimer: effect.rampingOffset ?? 0,
       }),
       ...(effect.independentStacks && {
         independentStacks: [],
@@ -77,11 +73,7 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
       state.useCooldown ??= apply.offset;
     }
 
-    if (effect.rampingInterval && !apply.extend) {
-      state.rampingTimer = effect.rampingOffset ?? 0;
-    }
-
-    if (effect.snapshotBuffs) {
+    if (Object.hasOwn(effect, 'snapshotBuffs')) {
       state.snapshotBuffs = effect.use.map((use) =>
         use.action.map((action) =>
           getBuffMap(ctx, { memberId: effect.ownerId, action, snapshot: 'frozen' })
@@ -89,40 +81,8 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
       );
     }
 
-    if (effect.absorbElement) {
-      const auraElement = auraCheck(ctx, effect.ownerId);
-
-      if (auraElement) {
-        state.absorbElement = auraElement;
-        state.absorbCooldown = null;
-
-        if (
-          effect.ownerId === 10000043 &&
-          effect.ref === 'burst_dotAbsorption' &&
-          ctx.hasRule('sucrose_c6')
-        ) {
-          let key;
-          switch (auraElement) {
-            case 'pyro':
-              key = '10000043.10000043:effect12';
-              break;
-            case 'hydro':
-              key = '10000043.10000043:effect13';
-              break;
-            case 'electro':
-              key = '10000043.10000043:effect14';
-              break;
-            case 'cryo':
-              key = '10000043.10000043:effect15';
-              break;
-          }
-
-          ctx.runCommands([{ type: 'apply', key }], 10000043, 10000043);
-        }
-      } else {
-        state.absorbElement = null;
-        state.absorbCooldown = 300;
-      }
+    if (Object.hasOwn(effect, 'absorbElement')) {
+      absorbElement(ctx, state);
     }
 
     // If same effect was already applied by another member
@@ -141,27 +101,6 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
     // If state represents a geo construct
     if (effect.geoConstruct) {
       ctx.runEffects('createGeoConstruct', { ownerId: effect.ownerId });
-    }
-
-    // return state.stacks === maxStacks;
-
-    // If effect should be removed when reaching max stacks
-    if (state.stacks === maxStacks) {
-      if (effect.remove) {
-        for (const remove of effect.remove) {
-          if (remove.when !== 'maxStacks') continue;
-
-          const wasRemoved = runRemoveEffect(state, remove);
-
-          if (remove.commands) {
-            ctx.runCommands(remove.commands, effect.ownerId);
-          }
-
-          if (wasRemoved) {
-            break;
-          }
-        }
-      }
     }
   }
 

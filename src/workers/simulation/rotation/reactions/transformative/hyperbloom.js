@@ -13,7 +13,7 @@ const hyperbloomReaction = {
   elements: ['dendro', 'electro'],
 };
 
-export function reactHyperbloom(ctx, applier) {
+export function reactHyperbloom(ctx, applier, action) {
   const { aura, globalCooldowns } = ctx.states;
 
   const bloomState = aura.bloom;
@@ -22,7 +22,7 @@ export function reactHyperbloom(ctx, applier) {
 
   bloomState.cores = [];
 
-  ctx.runEffects('reaction', { ownerId: applier, reaction: hyperbloomReaction });
+  ctx.runEffects('reaction', { ownerId: applier, action, reaction: hyperbloomReaction });
 
   if (globalCooldowns.hyperbloom?.length === 2) return;
 

@@ -772,18 +772,9 @@
     },
     "effects": [
       {
+        "ref": "buff",
         "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "type": "resonanceSkill"
-            }
-          },
-          "cooldown": 12000
-        },
-        "remove": {
-          "when": "maxStacks",
-          "offset": 6000
+          "when": "command"
         },
         "buff": {
           "stats": {
@@ -793,8 +784,30 @@
             ]
           }
         },
-        "maxStacks": 4,
-        "rampingInterval": 2000
+        "maxStacks": 4
+      },
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 12000,
+          "uses": 4
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 2000,
+          "commands": {
+            "type": "apply",
+            "ref": "buff",
+            "spec": {
+              "duration": 6000
+            }
+          }
+        }
       }
     ]
   },
@@ -1360,11 +1373,28 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 500
-        },
-        "remove": {
-          "when": "maxStacks",
-          "offset": 12000
+          "cooldown": 500,
+          "commands": {
+            "type": "apply",
+            "ref": "removeTimer",
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "searingFeather": 14
+                  },
+                  {
+                    "NOT": {
+                      "HAS": "removeTimer"
+                    }
+                  }
+                ]
+              }
+            },
+            "spec": {
+              "duration": 12000
+            }
+          }
         },
         "buff": {
           "stats": {
@@ -1391,8 +1421,41 @@
               "spec": {
                 "stacks": 5
               }
+            },
+            {
+              "type": "apply",
+              "ref": "removeTimer",
+              "filter": {
+                "effectStacks": {
+                  "AND": [
+                    {
+                      "searingFeather": 14
+                    },
+                    {
+                      "NOT": {
+                        "HAS": "removeTimer"
+                      }
+                    }
+                  ]
+                }
+              },
+              "spec": {
+                "duration": 12000
+              }
             }
           ]
+        }
+      },
+      {
+        "ref": "removeTimer",
+        "apply": {
+          "when": "command"
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "searingFeather"
+          }
         }
       }
     ]

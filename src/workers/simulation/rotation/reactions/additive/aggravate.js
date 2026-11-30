@@ -72,14 +72,15 @@ function getFlat(ctx, ownerId, action) {
   };
 }
 
+const aggravateReaction = {
+  reaction: 'aggravate',
+  elements: ['dendro', 'electro'],
+};
+
 export function reactAggravate(ctx, ownerId, action) {
   const flat = getFlat(ctx, ownerId, action);
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'aggravate',
-    elements: ['dendro', 'electro'],
-    ownerId,
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: aggravateReaction });
 
   return flat;
 }

@@ -5,7 +5,7 @@ const frozenReaction = {
   elements: ['cryo', 'hydro'],
 };
 
-export function reactFrozen(ctx, ownerId, auraElement, gaugeUnits) {
+export function reactFrozen(ctx, ownerId, auraElement, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const auraGauge = auraStore[auraElement].gauge;
   const frozenGauge = 2 * Math.min(auraGauge, gaugeUnits);
@@ -19,7 +19,7 @@ export function reactFrozen(ctx, ownerId, auraElement, gaugeUnits) {
 
   const excess = consumeAura(auraStore, auraElement, gaugeUnits);
 
-  ctx.runEffects('reaction', { ownerId, reaction: frozenReaction });
+  ctx.runEffects('reaction', { ownerId, action, reaction: frozenReaction });
 
   return excess;
 }

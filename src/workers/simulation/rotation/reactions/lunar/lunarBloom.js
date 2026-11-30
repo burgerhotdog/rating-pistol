@@ -1,17 +1,18 @@
 import { GI } from '@/data';
 
-export function reactLunarBloom(ctx, ownerId) {
+const lunarBloomReaction = {
+  reaction: 'lunarBloom',
+  elements: ['dendro', 'hydro'],
+};
+
+export function reactLunarBloom(ctx, ownerId, action) {
   const state = ctx.states.aura.lunarBloom ??= {
     reaction: 'lunarBloom',
     verdantDew: 0,
     moonridgeDew: 0,
   };
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'lunarBloom',
-    elements: ['dendro', 'hydro'],
-    ownerId,
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: lunarBloomReaction });
 
   state.verdantDew = Math.min(state.verdantDew + 1, 3);
 

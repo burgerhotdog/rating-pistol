@@ -37,14 +37,13 @@ export function applyPyro(ctx, gauge, applier, action) {
   const { aura } = ctx.states;
   let availableUnits = gauge;
   let scaleMult;
-  let scaleFlat;
 
   if (aura.bloom) {
-    reactBurgeon(ctx, applier);
+    reactBurgeon(ctx, applier, action);
   }
 
   if (aura.electro && availableUnits) {
-    availableUnits = reactOverloaded(ctx, applier, 'electro', availableUnits);
+    availableUnits = reactOverloaded(ctx, applier, 'electro', availableUnits, action);
   }
 
   if (aura.hydro && availableUnits && !aura.frozen) {
@@ -61,7 +60,7 @@ export function applyPyro(ctx, gauge, applier, action) {
 
   if (aura.dendro && availableUnits) {
     if (!aura.burning) {
-      availableUnits = reactBurning(ctx, applier, 'pyro', availableUnits);
+      availableUnits = reactBurning(ctx, applier, 'pyro', availableUnits, action);
     } else {
       availableUnits = refreshBurning(ctx, applier, 'pyro', availableUnits);
     }
@@ -71,13 +70,12 @@ export function applyPyro(ctx, gauge, applier, action) {
     applyAura(ctx, 'pyro', availableUnits);
   }
 
-  return { scaleMult, scaleFlat };
+  return { scaleMult };
 }
 
 function applyElectro(ctx, gauge, applier, action) {
   const { aura } = ctx.states;
   let availableUnits = gauge;
-  let scaleMult;
   let scaleFlat;
 
   if (aura.stellarConduct) {
@@ -85,7 +83,7 @@ function applyElectro(ctx, gauge, applier, action) {
   }
 
   if (aura.bloom) {
-    reactHyperbloom(ctx, applier);
+    reactHyperbloom(ctx, applier, action);
   }
 
   if (aura.quicken) {
@@ -93,22 +91,22 @@ function applyElectro(ctx, gauge, applier, action) {
   }
 
   if ((aura.pyro || aura.burning) && availableUnits) {
-    availableUnits = reactOverloaded(ctx, applier, 'pyro', availableUnits);
+    availableUnits = reactOverloaded(ctx, applier, 'pyro', availableUnits, action);
   }
 
   if (aura.hydro && availableUnits && !aura.frozen) {
     if (ctx.cache.lunarCharged) {
-      reactLunarCharged(ctx, applier);
+      reactLunarCharged(ctx, applier, action);
     } else {
-      reactElectroCharged(ctx, applier);
+      reactElectroCharged(ctx, applier, action);
     }
   }
 
   if (aura.cryo && availableUnits) {
     if (ctx.cache.stellarConduct) {
-      availableUnits = reactStellarConduct(ctx, applier, 'cryo', availableUnits);
+      availableUnits = reactStellarConduct(ctx, applier, 'cryo', availableUnits, action);
     } else {
-      availableUnits = reactSuperconduct(ctx, applier, 'cryo', availableUnits);
+      availableUnits = reactSuperconduct(ctx, applier, 'cryo', availableUnits, action);
     }
 
     if (aura.frozen && availableUnits) {
@@ -117,21 +115,20 @@ function applyElectro(ctx, gauge, applier, action) {
   }
 
   if (aura.dendro && availableUnits) {
-    availableUnits = reactQuicken(ctx, applier, 'dendro', availableUnits);
+    availableUnits = reactQuicken(ctx, applier, 'dendro', availableUnits, action);
   }
 
   if (availableUnits === gauge) {
     applyAura(ctx, 'electro', availableUnits);
   }
 
-  return { scaleMult, scaleFlat };
+  return { scaleFlat };
 }
 
 function applyHydro(ctx, gauge, applier, action) {
   const { aura } = ctx.states;
   let availableUnits = gauge;
   let scaleMult;
-  let scaleFlat;
 
   if ((aura.pyro || aura.burning) && availableUnits) {
     const { excess, mult } = reactVaporize(ctx, applier, true, availableUnits, action);
@@ -141,22 +138,22 @@ function applyHydro(ctx, gauge, applier, action) {
   }
 
   if (aura.cryo && availableUnits) {
-    availableUnits = reactFrozen(ctx, applier, 'cryo', availableUnits);
+    availableUnits = reactFrozen(ctx, applier, 'cryo', availableUnits, action);
   }
 
   if (aura.dendro && availableUnits) {
     if (ctx.cache.lunarBloom) {
-      reactLunarBloom(ctx, applier);
+      reactLunarBloom(ctx, applier, action);
     }
 
-    availableUnits = reactBloom(ctx, applier, 'dendro', availableUnits);
+    availableUnits = reactBloom(ctx, applier, 'dendro', availableUnits, action);
   }
 
   if (aura.electro && availableUnits) {
     if (ctx.cache.lunarCharged) {
-      reactLunarCharged(ctx, applier);
+      reactLunarCharged(ctx, applier, action);
     } else {
-      reactElectroCharged(ctx, applier);
+      reactElectroCharged(ctx, applier, action);
     }
   }
 
@@ -164,13 +161,12 @@ function applyHydro(ctx, gauge, applier, action) {
     applyAura(ctx, 'hydro', availableUnits);
   }
 
-  return { scaleMult, scaleFlat };
+  return { scaleMult };
 }
 
 function applyDendro(ctx, gauge, applier, action) {
   const { aura } = ctx.states;
   let availableUnits = gauge;
-  let scaleMult;
   let scaleFlat;
 
   if (aura.quicken) {
@@ -179,29 +175,29 @@ function applyDendro(ctx, gauge, applier, action) {
 
   if (aura.pyro && availableUnits) {
     if (!aura.burning) {
-      availableUnits = reactBurning(ctx, applier, 'dendro', availableUnits);
+      availableUnits = reactBurning(ctx, applier, 'dendro', availableUnits, action);
     } else {
       availableUnits = refreshBurning(ctx, applier, 'dendro', availableUnits);
     }
   }
 
   if (aura.electro && availableUnits) {
-    availableUnits = reactQuicken(ctx, applier, 'electro', availableUnits);
+    availableUnits = reactQuicken(ctx, applier, 'electro', availableUnits, action);
   }
 
   if (aura.hydro && availableUnits) {
     if (ctx.cache.lunarBloom) {
-      reactLunarBloom(ctx, applier);
+      reactLunarBloom(ctx, applier, action);
     }
 
-    availableUnits = reactBloom(ctx, applier, 'hydro', availableUnits);
+    availableUnits = reactBloom(ctx, applier, 'hydro', availableUnits, action);
   }
 
   if (availableUnits === gauge) {
     applyAura(ctx, 'dendro', availableUnits);
   }
 
-  return { scaleMult, scaleFlat };
+  return { scaleFlat };
 }
 
 function applyAnemo(ctx, gauge, applier, action) {
@@ -209,30 +205,30 @@ function applyAnemo(ctx, gauge, applier, action) {
   let availableUnits = gauge;
 
   if (aura.electro && availableUnits) {
-    availableUnits = reactSwirl(ctx, applier, 'electro', availableUnits);
+    availableUnits = reactSwirl(ctx, applier, 'electro', availableUnits, action);
   }
 
   if ((aura.pyro || aura.burning) && availableUnits) {
-    availableUnits = reactSwirl(ctx, applier, 'pyro', availableUnits);
+    availableUnits = reactSwirl(ctx, applier, 'pyro', availableUnits, action);
   }
 
   if (aura.hydro && availableUnits) {
-    availableUnits = reactSwirl(ctx, applier, 'hydro', availableUnits);
+    availableUnits = reactSwirl(ctx, applier, 'hydro', availableUnits, action);
 
     if (aura.frozen && availableUnits) {
       if (ctx.cache.stellarSwirl) {
-        availableUnits = reactStellarSwirl(ctx, applier, 'frozen', availableUnits);
+        availableUnits = reactStellarSwirl(ctx, applier, 'frozen', availableUnits, action);
       } else {
-        availableUnits = reactSwirl(ctx, applier, 'frozen', availableUnits);
+        availableUnits = reactSwirl(ctx, applier, 'frozen', availableUnits, action);
       }
     }
   }
 
   if (aura.cryo && availableUnits) {
     if (ctx.cache.stellarSwirl) {
-      availableUnits = reactStellarSwirl(ctx, applier, 'cryo', availableUnits);
+      availableUnits = reactStellarSwirl(ctx, applier, 'cryo', availableUnits, action);
     } else {
-      availableUnits = reactSwirl(ctx, applier, 'cryo', availableUnits);
+      availableUnits = reactSwirl(ctx, applier, 'cryo', availableUnits, action);
     }
 
     if (aura.frozen && availableUnits) {
@@ -246,23 +242,23 @@ function applyGeo(ctx, gauge, applier, action) {
   let availableUnits = gauge;
 
   if (aura.electro && availableUnits) {
-    availableUnits = reactCrystallize(ctx, applier, 'electro', availableUnits);
+    availableUnits = reactCrystallize(ctx, applier, 'electro', availableUnits, action);
   }
 
   if ((aura.pyro || aura.burning) && availableUnits) {
-    availableUnits = reactCrystallize(ctx, applier, 'pyro', availableUnits);
+    availableUnits = reactCrystallize(ctx, applier, 'pyro', availableUnits, action);
   }
 
   if (aura.hydro && availableUnits) {
     if (ctx.cache.lunarCrystallize) {
-      availableUnits = reactLunarCrystallize(ctx, applier, availableUnits);
+      availableUnits = reactLunarCrystallize(ctx, applier, availableUnits, action);
     } else {
-      availableUnits = reactCrystallize(ctx, applier, 'hydro', availableUnits);
+      availableUnits = reactCrystallize(ctx, applier, 'hydro', availableUnits, action);
     }
   }
 
   if (aura.cryo && availableUnits) {
-    reactCrystallize(ctx, applier, 'cryo', availableUnits);
+    reactCrystallize(ctx, applier, 'cryo', availableUnits, action);
   }
 }
 
@@ -270,7 +266,6 @@ export function applyCryo(ctx, gauge, applier, action) {
   const { aura } = ctx.states;
   let availableUnits = gauge;
   let scaleMult;
-  let scaleFlat;
 
   if (aura.stellarConduct) {
     aura.stellarConduct.hits++;
@@ -278,9 +273,9 @@ export function applyCryo(ctx, gauge, applier, action) {
 
   if (aura.electro && availableUnits) {
     if (ctx.cache.stellarConduct) {
-      availableUnits = reactStellarConduct(ctx, applier, 'electro', availableUnits);
+      availableUnits = reactStellarConduct(ctx, applier, 'electro', availableUnits, action);
     } else {
-      availableUnits = reactSuperconduct(ctx, applier, 'electro', availableUnits);
+      availableUnits = reactSuperconduct(ctx, applier, 'electro', availableUnits, action);
     }
   }
 
@@ -291,14 +286,14 @@ export function applyCryo(ctx, gauge, applier, action) {
   }
 
   if (aura.hydro && availableUnits) {
-    availableUnits = reactFrozen(ctx, applier, 'hydro', availableUnits);
+    availableUnits = reactFrozen(ctx, applier, 'hydro', availableUnits, action);
   }
 
   if (availableUnits === gauge) {
     applyAura(ctx, 'cryo', availableUnits);
   }
 
-  return { scaleMult, scaleFlat };
+  return { scaleMult };
 }
 
 const isBluntAttack = (action) => {
@@ -341,7 +336,7 @@ export function applyGauge(ctx, action) {
   const auraStore = ctx.states.aura;
 
   if (auraStore.frozen && isBluntAttack(action)) {
-    reactShattered(ctx, ownerId);
+    reactShattered(ctx, ownerId, action);
   }
 
   if (directRxnTypes.has(type) || element === 'physical' || !gauge) return;

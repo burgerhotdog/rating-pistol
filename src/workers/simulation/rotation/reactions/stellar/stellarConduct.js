@@ -1,6 +1,11 @@
 import { consumeAura } from '../../states';
 
-export function reactStellarConduct(ctx, ownerId, auraKey, gaugeUnits) {
+const stellarConductReaction = {
+  reaction: 'stellarConduct',
+  elements: ['cryo', 'electro'],
+};
+
+export function reactStellarConduct(ctx, ownerId, auraKey, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
 
   const state = auraStore.stellarConduct ??= {
@@ -15,11 +20,7 @@ export function reactStellarConduct(ctx, ownerId, auraKey, gaugeUnits) {
 
   const excess = consumeAura(auraStore, auraKey, gaugeUnits);
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
-    reaction: 'stellarConduct',
-    elements: ['cryo', 'electro'],
-    ownerId,
-  }});
+  ctx.runEffects('reaction', { ownerId, action, reaction: stellarConductReaction });
 
   return excess;
 }

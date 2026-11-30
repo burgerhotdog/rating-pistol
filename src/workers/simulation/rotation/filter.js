@@ -76,6 +76,9 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
       return false;
     }
 
+    case 'symphonistOfScents':
+      return event?.action?.ownerId === effOwnerId;
+
     case 'cinderCityPyro1':
       return rxnElems.includes('pyro') && rxnElems.includes(ownerElem);
     case 'cinderCityPyro2':

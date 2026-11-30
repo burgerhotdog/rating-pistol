@@ -1,5 +1,5 @@
 import { runUseEffect } from './runUseEffect';
-import { auraCheck } from '../aura';
+import { absorbElement } from './absorbElement';
 
 const intervalCache = new WeakMap();
 
@@ -49,8 +49,7 @@ function isExpired(state) {
 
   return Boolean(
     (effect.independentStacks && !state.independentStacks.length) ||
-    (effect.decay ? state.stacks <= 0 : state.timeLeft <= 0) ||
-    ('removeTimer' in state && state.removeTimer <= 0)
+    (effect.decay ? state.stacks <= 0 : state.timeLeft <= 0)
   );
 }
 
@@ -72,10 +71,6 @@ function getStateBoundary(state) {
       ? state.timeLeft + (Math.max(state.stacks, 1) - 1) * effect.decayDuration
       : state.timeLeft;
     boundary = Math.min(boundary, expireTime);
-  }
-
-  if (state.removeTimer > 0) {
-    boundary = Math.min(boundary, state.removeTimer);
   }
 
   if (state.absorbCooldown > 0) {
@@ -122,11 +117,6 @@ function advanceStateTimers(state, step) {
     }
   }
 
-  if ('removeTimer' in state) {
-    state.removeTimer -= step;
-    if (state.removeTimer <= 0) expiring = true;
-  }
-
   if ('useCooldown' in state) {
     state.useCooldown -= step;
     if (state.useCooldown <= 0) {
@@ -138,21 +128,6 @@ function advanceStateTimers(state, step) {
     state.buffCooldown -= step;
     if (state.buffCooldown <= 0) {
       delete state.buffCooldown;
-    }
-  }
-
-  if ('rampingTimer' in state) {
-    const { rampingInterval, maxStacks } = effect;
-    state.rampingTimer -= step;
-
-    while (state.rampingTimer <= 0) {
-      if (state.stacks >= maxStacks) {
-        delete state.rampingTimer;
-        break;
-      }
-
-      state.stacks++;
-      state.rampingTimer += rampingInterval;
     }
   }
 
@@ -178,13 +153,13 @@ function fireIntervalUses(ctx, state, storeOwnerId) {
       spec.snapshotBuffs = state.snapshotBuffs[index];
     }
 
-    const removed = runUseEffect(ctx, state, use, spec);
+    runUseEffect(ctx, state, use, spec);
 
     if (use.commands) {
       ctx.runCommands(use.commands, effect.ownerId, storeOwnerId, state);
     }
 
-    if (removed) break;
+    break;
   }
 }
 
@@ -225,40 +200,7 @@ export function fireEffectExpiries(ctx) {
 function fireAuraCheck(ctx, state) {
   if (state.absorbCooldown !== 0) return; // null/undefined/>0 are all skipped
 
-  const { effect } = state;
-  const auraElement = auraCheck(ctx, effect.ownerId);
-
-  if (auraElement) {
-    state.absorbElement = auraElement;
-    state.absorbCooldown = null;
-
-    if (
-      effect.ownerId === 10000043 &&
-      effect.ref === 'burst_dotAbsorption' &&
-      ctx.hasRule('sucrose_c6')
-    ) {
-      let key;
-      switch (auraElement) {
-        case 'pyro':
-          key = '10000043.10000043:effect12';
-          break;
-        case 'hydro':
-          key = '10000043.10000043:effect13';
-          break;
-        case 'electro':
-          key = '10000043.10000043:effect14';
-          break;
-        case 'cryo':
-          key = '10000043.10000043:effect15';
-          break;
-      }
-
-      ctx.runCommands([{ type: 'apply', key }], 10000043, 10000043);
-    }
-  } else {
-    state.absorbElement = null;
-    state.absorbCooldown = 300;
-  }
+  absorbElement(ctx, state);
 }
 
 export function fireAuraChecks(ctx) {

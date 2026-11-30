@@ -1,7 +1,7 @@
 import { buildTransformativeReactionSnapshot } from '../../snapshot';
 import { consumeAura, decayBuffUses } from '../../states';
 
-export function reactSwirl(ctx, ownerId, auraKey, gaugeUnits) {
+export function reactSwirl(ctx, ownerId, auraKey, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const auraElement = auraKey === 'frozen' ? 'cryo': auraKey;
 
@@ -37,10 +37,9 @@ export function reactSwirl(ctx, ownerId, auraKey, gaugeUnits) {
     excess = consumeAura(auraStore, auraKey, units);
   }
 
-  ctx.runEffects('reaction', { ownerId, reaction: {
+  ctx.runEffects('reaction', { ownerId, action, reaction: {
     reaction: 'swirl',
     elements: [auraElement, 'anemo'],
-    ownerId,
   }});
 
   if (wasHit) {

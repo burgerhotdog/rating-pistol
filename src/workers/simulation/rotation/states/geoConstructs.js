@@ -3,7 +3,7 @@ function isSpecialConstruct(effect) {
     effect.ownerId === 100000056 &&
     effect.ref === 'burst_stoneWall'
   ) return true;
-  
+
   if ( // Kachina Turbo Twirly
     effect.ownerId === 10000100 &&
     effect.ref === 'skill_turboTwirly'
