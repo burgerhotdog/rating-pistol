@@ -1,5 +1,5 @@
 import { toMergedObj } from '@/utils';
-import { runApplyEffect } from '../effects';
+import { runApplyEffect } from '../../states/effects';
 import { runTuneFormula } from '../../formula/tuneFormula';
 
 const tuneBreakAction = {

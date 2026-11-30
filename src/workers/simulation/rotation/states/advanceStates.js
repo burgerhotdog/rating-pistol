@@ -6,7 +6,7 @@ import {
   advanceNegativeStatusTimers,
   fireNegativeStatusTicks,
 } from './negative-statuses';
-import { getTuneBoundary, advanceTuneTimers } from './tune';
+import { getTuneBoundary, advanceTuneTimers } from '../mechanics/tune-break';
 import {
   getEffectBoundary,
   advanceEffectTimers,
@@ -17,7 +17,7 @@ import {
 import { advanceCooldowns } from './cooldowns';
 import { advanceShielded } from './shielded';
 import { advanceDaze } from './daze';
-import { advanceUnison } from './unison';
+import { advanceUnison } from '../mechanics/unison';
 import { advanceSourcewaterDroplets } from './sourcewaterDroplets';
 
 const getBoundary = (ctx) => {

@@ -14,8 +14,6 @@ export * from './nightsoul';
 
 // WW
 export * from './negative-statuses';
-export * from './unison';
-export * from './tune';
 
 // ZZZ
 export * from './daze';

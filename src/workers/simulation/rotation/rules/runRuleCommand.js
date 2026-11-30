@@ -1,7 +1,8 @@
 import { CHARACTER, GI } from '@/data';
 import { toMergedObj, getAttr } from '@/utils';
 import { buildTransformativeReactionSnapshot } from '../snapshot';
-import { applyUnisonBoon, countGeoConstructs, decayBuffUses, runApplyEffect, updateBondOfLife, updateHealth } from '../states';
+import { applyUnisonBoon } from '../mechanics/unison';
+import { countGeoConstructs, decayBuffUses, runApplyEffect, updateBondOfLife, updateHealth } from '../states';
 import { runUseEffect } from '../states';
 
 const ruleHandlers = {

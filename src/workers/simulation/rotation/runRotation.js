@@ -1,10 +1,11 @@
 import { WW } from '@/data';
 import { getAttr, toMergedObj } from '@/utils';
-import { initStates, initPassives, handleUnisonResponse } from './states';
+import { initStates, initPassives } from './states';
 import { runAction, runCommands, runEffects, getBuffMap, createEventFilter } from './core';
 import { resolveSnapshot } from './snapshot';
 import { hasRule } from './rules';
-import { runTuneBreak } from './states';
+import { runTuneBreak } from './mechanics/tune-break';
+import { handleUnisonResponse } from './mechanics/unison';
 
 const initBuildMaps = (cache, equipMaps) => {
   const buildMaps = {};

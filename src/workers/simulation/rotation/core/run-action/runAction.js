@@ -9,12 +9,11 @@ import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
   replaceNegativeStatuses,
-  applyOffTuneBuildup,
-  inflictTuneShifting,
   calcStunMult,
-  updateUnison,
   updateSourcewaterDroplets,
 } from '../../states'
+import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
+import { updateUnison } from '../../mechanics/unison';
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './modifyAction';
 import { handleHealing } from './healing';
