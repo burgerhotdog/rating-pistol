@@ -31,10 +31,10 @@ export function handleHealing(ctx, action, healingSnapshot) {
 
       const overflow = updateBondOfLife(ctx, { ownerId: targetId, bondOfLife: -value });
       if (overflow) {
-        updateHealth(ctx, action, targetId, { value: overflow });
+        updateHealth(ctx, targetId, { value: overflow }, action);
       }
     } else {
-      updateHealth(ctx, action, targetId, { value });
+      updateHealth(ctx, targetId, { value }, action);
     }
 
     ctx.runEffects('healed', { ownerId: targetId, action });

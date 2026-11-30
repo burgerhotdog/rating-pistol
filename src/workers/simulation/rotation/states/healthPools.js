@@ -23,11 +23,11 @@ export function getTargetId(ctx, target) {
   return target;
 }
 
-export function updateHealth(ctx, action, ownerId, spec) {
+export function updateHealth(ctx, targetId, spec, action) {
   const healthStore = ctx.states.memberHealth;
   const { value, min = 0, max = 1 } = spec;
 
-  const prev = healthStore[ownerId];
+  const prev = healthStore[targetId];
 
   if (value > 0 && prev >= max) return;
   if (value < 0 && prev <= min) return;
@@ -36,8 +36,7 @@ export function updateHealth(ctx, action, ownerId, spec) {
   const diff = next - prev;
   if (diff === 0) return;
 
-  healthStore[ownerId] = next;
-  ctx.runEffects('healthUpdate', { ownerId, action });
+  healthStore[targetId] = next;
 
   if (ctx.hasRule('trackFanfare')) {
     const isC2 = ctx.hasRule('trackFanfareC2');
@@ -74,6 +73,11 @@ export function updateHealth(ctx, action, ownerId, spec) {
       }], 10000089, action.ownerId);
     }
   }
+
+  ctx.runEffects('healthUpdate', {
+    ownerId: targetId,
+    action,
+  });
 }
 
 export function convertHealingToValue(ctx, healingSnapshot, targetId) {

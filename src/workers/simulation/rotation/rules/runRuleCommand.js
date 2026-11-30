@@ -95,7 +95,7 @@ const ruleHandlers = {
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000096, bondOfLife: -healRatio });
     if (overflow) {
-      updateHealth(ctx, { ownerId: 10000096 }, 10000096, { value: overflow });
+      updateHealth(ctx, 10000096, { value: overflow }, { ownerId: 10000096 });
     }
 
     ctx.runEffects('healed', { ownerId: 10000096 });
@@ -109,7 +109,7 @@ const ruleHandlers = {
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000098, bondOfLife: -healRatio });
     if (overflow) {
-      updateHealth(ctx, { ownerId: 10000098 }, 10000098, { value: overflow });
+      updateHealth(ctx, 10000098, { value: overflow }, { ownerId: 10000098 });
     }
 
     ctx.runEffects('healed', { ownerId: 10000098 });
@@ -123,7 +123,7 @@ const ruleHandlers = {
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000098, bondOfLife: -healRatio });
     if (overflow) {
-      updateHealth(ctx, { ownerId: 10000098 }, 10000098, { value: overflow });
+      updateHealth(ctx, 10000098, { value: overflow }, { ownerId: 10000098 });
     }
 
     ctx.runEffects('healed', { ownerId: 10000098 });

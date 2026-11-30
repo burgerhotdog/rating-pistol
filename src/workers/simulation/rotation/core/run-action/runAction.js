@@ -16,18 +16,18 @@ import {
   updateSourcewaterDroplets,
 } from '../../states'
 import { canSnapshot, buildSnapshot } from '../../snapshot';
-import { getModifiedAction } from './getModifiedAction';
+import { getModifiedAction } from './modifyAction';
 import { handleHealing } from './healing';
 import { handleShield } from './shield';
 import { handleRestoreEnergy } from './restoreEnergy';
 import { handleHealth } from './health';
 
-export function runAction(ctx, action, options = {}) {
+export function runAction(ctx, rawAction, options = {}) {
   const { noDuration } = options;
   const { gameId } = ctx.cache;
-  const modifiedAction = getModifiedAction(ctx, action);
-  const runEffectsWhen = (when) => ctx.runEffects(when, { action: modifiedAction });
-  const { duration = 0, hitOffsets = [0] } = modifiedAction;
+  const action = getModifiedAction(ctx, rawAction);
+  const runEffectsWhen = (when) => ctx.runEffects(when, { action });
+  const { duration = 0, hitOffsets = [0] } = action;
   let actionRuntime = 0;
 
   function advanceTimeTo(timestamp) {
@@ -46,48 +46,48 @@ export function runAction(ctx, action, options = {}) {
 
   runEffectsWhen('use');
   if (gameId === WW) {
-    updateUnison(ctx, modifiedAction);
+    updateUnison(ctx, action);
   }
 
-  const verdantDewMult = getVerdantDewMult(ctx, modifiedAction);
+  const verdantDewMult = getVerdantDewMult(ctx, action);
 
   let damageSnapshot;
   let healingSnapshot;
   let shieldSnapshot;
-  if (canSnapshot(modifiedAction)) {
-    if (modifiedAction.damage && ctx.saveSnapshots) {
-      damageSnapshot = buildSnapshot(ctx, modifiedAction, 'damage', options);
+  if (canSnapshot(action)) {
+    if (action.damage && ctx.saveSnapshots) {
+      damageSnapshot = buildSnapshot(ctx, action, 'damage', options);
     }
 
     // Built even when snapshots aren't saved; the live heal is converted from it below
-    if (modifiedAction.healing) {
-      healingSnapshot = buildSnapshot(ctx, modifiedAction, 'healing', options);
+    if (action.healing) {
+      healingSnapshot = buildSnapshot(ctx, action, 'healing', options);
     }
 
-    if (modifiedAction.shield && ctx.saveSnapshots) {
-      shieldSnapshot = buildSnapshot(ctx, modifiedAction, 'shield', options);
+    if (action.shield && ctx.saveSnapshots) {
+      shieldSnapshot = buildSnapshot(ctx, action, 'shield', options);
     }
 
-    if (gameId === WW && modifiedAction.damage) {
-      applyOffTuneBuildup(ctx, modifiedAction);
+    if (gameId === WW && action.damage) {
+      applyOffTuneBuildup(ctx, action);
     }
 
-    decayBuffUses(ctx, modifiedAction);
+    decayBuffUses(ctx, action);
   }
 
-  handleRestoreEnergy(ctx, modifiedAction);
+  handleRestoreEnergy(ctx, action);
 
   if (gameId === GI) {
-    updateSourcewaterDroplets(ctx, modifiedAction);
-    updateBondOfLife(ctx, modifiedAction);
-    updateNightsoulPoints(ctx, modifiedAction);
+    updateSourcewaterDroplets(ctx, action);
+    updateBondOfLife(ctx, action);
+    updateNightsoulPoints(ctx, action);
   }
 
   if (gameId === WW) {
-    consumeNegativeStatuses(ctx, modifiedAction);
-    inflictNegativeStatuses(ctx, modifiedAction);
-    replaceNegativeStatuses(ctx, modifiedAction);
-    inflictTuneShifting(ctx, modifiedAction);
+    consumeNegativeStatuses(ctx, action);
+    inflictNegativeStatuses(ctx, action);
+    replaceNegativeStatuses(ctx, action);
+    inflictTuneShifting(ctx, action);
   }
 
   runEffectsWhen('inflict');
@@ -98,12 +98,12 @@ export function runAction(ctx, action, options = {}) {
     let rxnScaleMult = 1;
     let rxnScaleFlat = 0;
     if (gameId === GI) {
-      const { scaleMult, scaleFlat } = applyGauge(ctx, modifiedAction) ?? {};
+      const { scaleMult, scaleFlat } = applyGauge(ctx, action) ?? {};
       rxnScaleMult = scaleMult;
       rxnScaleFlat = scaleFlat;
     }
     if (gameId === ZZZ) {
-      rxnScaleMult = calcStunMult(ctx, modifiedAction);
+      rxnScaleMult = calcStunMult(ctx, action);
     }
 
     if (damageSnapshot && ctx.saveSnapshots) {
@@ -122,9 +122,9 @@ export function runAction(ctx, action, options = {}) {
     // Healing/shield are a single occurrence regardless of hit count, so only
     // handle them once, on the first hit, instead of once per hit
     if (hitIndex === 0) {
-      handleHealth(ctx, modifiedAction);
-      handleHealing(ctx, modifiedAction, healingSnapshot);
-      handleShield(ctx, modifiedAction);
+      handleHealth(ctx, action);
+      handleHealing(ctx, action, healingSnapshot);
+      handleShield(ctx, action);
 
       if (ctx.saveSnapshots) {
         if (healingSnapshot) ctx.snapshots.push(healingSnapshot);
@@ -133,7 +133,7 @@ export function runAction(ctx, action, options = {}) {
     }
 
     if (gameId === GI) {
-      tryNightsoulBurst(ctx, modifiedAction);
+      tryNightsoulBurst(ctx, action);
     }
 
     runEffectsWhen('hit');
