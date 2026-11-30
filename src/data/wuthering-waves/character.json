@@ -17687,7 +17687,7 @@
         }
       },
       {
-        "stores": "$team",
+        "stores": "global",
         "apply": {
           "when": "hit",
           "filter": {
@@ -17700,11 +17700,7 @@
           },
           "duration": 25000
         },
-        "buff": {
-          "stats": {
-            "offTuneBuildupRate%": 0.5
-          }
-        }
+        "rule": "mornye_offTuneBuildupRate"
       },
       {
         "stores": "global",

@@ -30,6 +30,10 @@ const handlers = {
   zaniOutro(ctx) {
     return ctx.states.negativeStatuses.spectroFrazzle?.stacks ?? 0;
   },
+
+  haloOfStarryRadiance_offTuneBuildupRate(ctx) {
+    return ctx.hasRule('mornye_offTuneBuildupRate') ? 1.25 : 1;
+  },
 };
 
 export function getBuffRuleMult(ctx, rule) {

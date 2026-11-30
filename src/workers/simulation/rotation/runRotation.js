@@ -1,4 +1,4 @@
-import { GI, WW } from '@/data';
+import { WW } from '@/data';
 import { getAttr, toMergedObj } from '@/utils';
 import { initStates, initPassives, handleUnisonResponse } from './states';
 import { createEventFilter } from './filter';
@@ -9,21 +9,17 @@ import { resolveSnapshot } from './snapshot';
 import { hasRule } from './rules';
 
 const initBuildMaps = (cache, equipMaps) => {
-  const { gameId, memberIds } = cache;
   const buildMaps = {};
 
-  for (const memberId of memberIds) {
-    const sources = [
-      cache.member[memberId].baseMap,
-      cache.member[memberId].staticMap,
+  for (const memberId of cache.memberIds) {
+    const { baseMap, staticMap } = cache.member[memberId];
+
+    buildMaps[memberId] = toMergedObj(
+      baseMap,
+      staticMap,
       equipMaps[memberId] ?? {},
-    ];
-
-    if (gameId === GI) {
-      sources.push(cache.teamResonance.stats);
-    }
-
-    buildMaps[memberId] = toMergedObj(...sources);
+      cache.teamResonance?.stats ?? {},
+    );
   }
 
   return buildMaps;
@@ -41,7 +37,7 @@ const initAttrMaps = (buildMaps) => {
         ? stat[4].toLowerCase() + stat.slice(5)
         : stat;
 
-      if (!(attr in attrMap)) {
+      if (!Object.hasOwn(attrMap, attr)) {
         attrMap[attr] = getAttr(attr, buildMap);
       }
     }

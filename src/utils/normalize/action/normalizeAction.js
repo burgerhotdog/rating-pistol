@@ -1,35 +1,9 @@
-import { GI, WW, ZZZ, CHARACTER } from '@/data';
+import { CHARACTER, GI, WW } from '@/data';
 import { toArray, lerp } from '@/utils';
 import { normalizeActionBuff } from './buff';
 import { normalizeGauge } from './gauge';
 import { normalizeIcd } from './icd';
-
-const DEFAULT_DURATIONS = {
-  [GI]: {
-    'normalAttack': 750,
-    'chargedAttack': 1000,
-    'plungingAttack': 1000,
-    'elementalSkill': 1000,
-    'elementalBurst': 1500,
-  },
-  [WW]: {
-    'basicAttack': 500,
-    'heavyAttack': 1500,
-    'mid-airAttack': 1000,
-    'dodgeCounter': 1500,
-    'resonanceSkill': 1000,
-    'introSkill': 1000,
-  },
-  [ZZZ]: {
-    'basicAttack': 750,
-    'dodgeCounter': 1000,
-    'dashAttack': 1000,
-    'assistAttack': 1000,
-    'specialAttack': 1000,
-    'exSpecialAttack': 1000,
-    'chainAttack': 2000,
-  },
-};
+import { normalizeDuration } from './duration';
 
 export const getCompressed = (multipliers, attr, { index, weaponRank }) => {
   const resolveScaling = (scaling) => {
@@ -85,10 +59,7 @@ export function normalizeAction(gameId, rawAction, spec) {
     return action;
   }
 
-  if (action.type === 'elementalBurst' && CHARACTER[GI][ownerId]?.quality === 5) {
-    action.duration ??= 2000;
-  }
-  action.duration ??= DEFAULT_DURATIONS[gameId][action.type] ?? 0;
+  normalizeDuration(gameId, action);
 
   if (action.restoreEnergy) {
     const restoreEnergy = action.restoreEnergy = { ...action.restoreEnergy };
