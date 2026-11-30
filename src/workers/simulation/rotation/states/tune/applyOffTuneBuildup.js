@@ -1,17 +1,24 @@
+function getOffTuneBuildupRate(ctx) {
+  let rate = 1;
+
+  if (ctx.hasRule('mornye_offTuneBuildupRate')) {
+    rate += 0.5;
+  }
+
+  return rate;
+}
+
 export function applyOffTuneBuildup(ctx, action) {
+  if (!Object.hasOwn(action, 'damage')) return;
+
   const { tune } = ctx.states;
-  if (
-    !action.damage ||
-    tune.isMistune ||
-    tune.offTuneCooldown
-  ) return;
+  if (tune.isMistune || tune.offTuneCooldown) return;
 
-  const offTuneBuildupRate = ctx.hasRule('mornye_offTuneBuildupRate') ? 1.5 : 1;
-  const hitCount = action.damage.compressed.hitCount;
+  const { hitCount } = action.damage.compressed;
+  const buildupPerHit = 10 * getOffTuneBuildupRate(ctx);
 
-  tune.offTune += 10 * offTuneBuildupRate * hitCount;
-  if (tune.offTune < 300) return;
-
-  tune.offTune = 300;
-  tune.isMistune = true;
+  tune.offTune = Math.min(300, tune.offTune + hitCount * buildupPerHit);
+  if (tune.offTune === 300) {
+    tune.isMistune = true;
+  }
 }
