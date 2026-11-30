@@ -12,7 +12,6 @@ import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
   replaceNegativeStatuses,
-  runTuneBreak,
   applyOffTuneBuildup,
   inflictTuneShifting,
   convertHealingToValue,
@@ -91,12 +90,6 @@ export function runAction(ctx, action, options = {}) {
     advanceStates(ctx, elapsed);
     actionRuntime += elapsed;
   };
-
-  if (modifiedAction.key === 'system:tuneBreak') {
-    runTuneBreak(ctx, modifiedAction);
-    runEffectsWhen('tuneBreak');
-    return;
-  }
 
   // Action timeline
   runEffectsWhen('start');

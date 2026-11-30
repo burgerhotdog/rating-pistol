@@ -1,3 +1,14 @@
+function getBaseBuildup(action) {
+  switch (action.damage.type) {
+    case 'basicAttack': return 5;
+    case 'heavyAttack': return 10;
+    case 'resonanceSkill': return 30;
+    case 'resonanceLiberation': return 90;
+    case 'introSkill': return 20;
+    default: return 0;
+  }
+}
+
 function getOffTuneBuildupRate(ctx) {
   let rate = 1;
 
@@ -10,15 +21,13 @@ function getOffTuneBuildupRate(ctx) {
 
 export function applyOffTuneBuildup(ctx, action) {
   if (!Object.hasOwn(action, 'damage')) return;
+  if (action.ownerId !== ctx.states.onFieldId) return;
+  if (action.category === 'echoSkill') return;
 
   const { tune } = ctx.states;
-  if (tune.isMistune || tune.offTuneCooldown) return;
+  if (tune.offTune === 300 || tune.offTuneCooldown) return;
 
-  const { hitCount } = action.damage.compressed;
-  const buildupPerHit = 10 * getOffTuneBuildupRate(ctx);
+  const buildup = getBaseBuildup(action) * getOffTuneBuildupRate(ctx);
 
-  tune.offTune = Math.min(300, tune.offTune + hitCount * buildupPerHit);
-  if (tune.offTune === 300) {
-    tune.isMistune = true;
-  }
+  tune.offTune = Math.min(300, tune.offTune + buildup);
 }

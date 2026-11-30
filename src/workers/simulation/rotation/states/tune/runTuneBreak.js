@@ -13,18 +13,7 @@ const tuneBreakAction = {
   attr: 'tuneAmp',
 };
 
-const calcTuneBreaksPerRotation = (ctx) => {
-  const [offTuneAtFirstBreak, offTuneAfterFullRotation] = ctx.offTuneBuildup;
-  if (offTuneAtFirstBreak === 300) {
-    return 1;
-  }
-
-  return 1 / Math.ceil(300 / offTuneAfterFullRotation);
-};
-
 function recordTuneBreak(ctx) {
-  const timesPerRotation = calcTuneBreaksPerRotation(ctx);
-
   const buildSnapshot = (action) => {
     const buffsOwner = action?.ownerId ?? ctx.states.onFieldId;
     const buildMap = ctx.buildMaps[buffsOwner];
@@ -38,7 +27,7 @@ function recordTuneBreak(ctx) {
     return {
       ...(action ?? tuneBreakAction),
       ...(action && action.damage && { damageType: action.damage.type }),
-      damage: damage * timesPerRotation,
+      damage: damage,
       onFieldId: ctx.states.onFieldId,
       runtime: ctx.states.runtime,
     };
@@ -68,7 +57,7 @@ function recordTuneBreak(ctx) {
 
         if (
           apply?.when !== 'tuneResponse' ||
-          !checkBy(ctx, effect, apply.by, responseOwnerId) ||
+          !apply.by.some((id) => id === responseOwnerId) ||
           applyCooldowns[effectKey]
         ) continue;
 
@@ -82,26 +71,23 @@ function recordTuneBreak(ctx) {
   }
 }
 
-function checkBy(ctx, effect, by, id) {
-  return by.some((option) => {
-    return option === id;
-  });
-}
-
 export function runTuneBreak(ctx) {
-  const { tune } = ctx.states;
+  const { onFieldId, tune } = ctx.states;
 
-  // Record offTune on first loop
-  // Record snapshots on second loop
-  if (!ctx.saveSnapshots) ctx.offTuneBuildup.push(tune.offTune);
-  else recordTuneBreak(ctx);
+  if (ctx.saveSnapshots) {
+    recordTuneBreak(ctx);
+  }
 
-  // Early exit if not inflicting tune interfered
-  if (!tune.isMistune || !tune.shifting) return;
+  ctx.runEffects('tuneBreak', {
+    ownerId: onFieldId,
+    action: { key: 'system:tuneBreak' },
+  });
 
   tune.offTune = 0;
   tune.offTuneCooldown = 6000;
-  delete tune.isMistune;
+
+  // Early exit if not inflicting tune interfered
+  if (!tune.shifting) return;
 
   tune.interfered = tune.shifting;
   switch (tune.shifting) {

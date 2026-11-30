@@ -1,7 +1,6 @@
 import { WW } from '@/data';
 import {
   insertMainEchoAction,
-  insertTuneBreakAction,
 } from './game-specific/wuthering-waves';
 
 function adjustTimings(rotation, actual, estimate) {
@@ -47,10 +46,6 @@ export const getConvertedRotation = (gameId, member, rawRotation, actionDefs, me
   if (gameId === WW) {
     if (member.mainEcho && isMainRotation) {
       insertMainEchoAction(rotation, member.mainEcho, actionDefs);
-    }
-
-    if (member.id === memberIds[0] && isMainRotation) {
-      insertTuneBreakAction(rotation, durationEstimate, member.id);
     }
   }
 

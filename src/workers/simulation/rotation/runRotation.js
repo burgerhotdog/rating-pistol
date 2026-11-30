@@ -7,6 +7,7 @@ import { runEffects } from './runEffects';
 import { runCommands } from './runCommands';
 import { resolveSnapshot } from './snapshot';
 import { hasRule } from './rules';
+import { runTuneBreak } from './states';
 
 const initBuildMaps = (cache, equipMaps) => {
   const buildMaps = {};
@@ -86,6 +87,14 @@ function runCycle(ctx, order, appearances, init = false) {
 
     for (const action of getRotation(memberId)) {
       ctx.runAction(action);
+
+      if (
+        ctx.cache.gameId === WW &&
+        action.type !== 'outroSkill' &&
+        ctx.states.tune.offTune === 300
+      ) {
+        runTuneBreak(ctx);
+      }
     }
 
     appearances[memberId]++;
@@ -103,9 +112,6 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
     saveSnapshots: false,
     bonusEnergy: Object.fromEntries(memberIds.map((id) => [id, { flat: 0, erScaled: 0, critScaled: [] }])),
     buildMaps: initBuildMaps(cache, equipMaps),
-    ...(gameId === WW && {
-      offTuneBuildup: [],
-    }),
     logFilter,
   };
 
@@ -124,9 +130,6 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
   // First pass to initialize states
   ctx.runEffects('enterCombat');
   runCycle(ctx, memberOrder, appearances, true);
-  if (gameId === WW) {
-    ctx.offTuneBuildup.push(ctx.states.tune.offTune);
-  }
 
   // Second pass to record snapshots
   ctx.saveSnapshots = true;
