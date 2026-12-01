@@ -1,7 +1,7 @@
 import { GI } from '@/data';
+import { updateBondOfLife } from '../../mechanics/bond-of-life';
 import {
   updateHealth,
-  updateBondOfLife,
   getTargetId,
   convertHealingToValue,
 } from '../../states'

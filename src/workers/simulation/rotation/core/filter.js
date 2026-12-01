@@ -1,6 +1,6 @@
 import { CHARACTER, GI, WW } from '@/data';
 import { evaluateFilter } from '@/utils';
-import { countGeoConstructs } from '../states';
+import { countGeoConstructs } from '../mechanics/geo-constructs';
 
 function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
   const gameId = ctx.cache.gameId

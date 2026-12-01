@@ -1,5 +1,5 @@
 import { runUseEffect } from './runUseEffect';
-import { absorbElement } from './absorbElement';
+import { absorbElement } from '../../mechanics/reactions';
 
 const intervalCache = new WeakMap();
 

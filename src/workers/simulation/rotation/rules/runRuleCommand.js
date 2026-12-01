@@ -1,9 +1,10 @@
 import { CHARACTER, GI } from '@/data';
 import { toMergedObj, getAttr } from '@/utils';
 import { buildTransformativeReactionSnapshot } from '../snapshot';
+import { decayBuffUses, runApplyEffect, runUseEffect, updateHealth } from '../states';
+import { updateBondOfLife } from '../mechanics/bond-of-life';
+import { countGeoConstructs } from '../mechanics/geo-constructs';
 import { applyUnisonBoon } from '../mechanics/unison';
-import { countGeoConstructs, decayBuffUses, runApplyEffect, updateBondOfLife, updateHealth } from '../states';
-import { runUseEffect } from '../states';
 
 const ruleHandlers = {
   venti_restoreEnergy(ctx, _, __, state) {

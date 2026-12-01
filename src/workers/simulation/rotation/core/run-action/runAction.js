@@ -1,17 +1,18 @@
 import { GI, WW, ZZZ } from '@/data';
-import { applyGauge, getVerdantDewMult } from '../../reactions';
+import { applyGauge, getVerdantDewMult } from '../../mechanics/reactions';
 import {
   advanceStates,
   decayBuffUses,
-  updateBondOfLife,
-  tryNightsoulBurst,
-  updateNightsoulPoints,
+} from '../../states'
+import { calcStunMult } from '../../mechanics/daze';
+import { updateSourcewaterDroplets } from '../../mechanics/sourcewater-droplets';
+import { updateBondOfLife } from '../../mechanics/bond-of-life';
+import { tryNightsoulBurst, updateNightsoulPoints } from '../../mechanics/nightsoul';
+import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
   replaceNegativeStatuses,
-  calcStunMult,
-  updateSourcewaterDroplets,
-} from '../../states'
+} from '../../mechanics/negative-status';
 import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
 import { canSnapshot, buildSnapshot } from '../../snapshot';

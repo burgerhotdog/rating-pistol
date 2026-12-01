@@ -1,5 +1,5 @@
 import { applyCooldown } from '../cooldowns';
-import { absorbElement } from './absorbElement';
+import { absorbElement } from '../../mechanics/reactions';
 
 export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
   const { memberEffects, globalEffects } = ctx.states;
