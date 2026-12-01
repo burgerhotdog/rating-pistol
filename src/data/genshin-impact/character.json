@@ -73926,155 +73926,41 @@
     "moonsign": true,
     "effects": [
       {
-        "ref": "orioleSong",
+        "ref": "burst_nightingalesSong",
+        "stores": "global",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
           "duration": 20000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "nightingalesSongUseTracker",
-              "spec": {
-                "duration": 20000,
-                "uses": 21
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "nightingalesSong1",
-              "spec": {
-                "duration": 20000,
-                "uses": 21
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "nightingalesSong2",
-              "spec": {
-                "duration": 20000,
-                "uses": 21
-              }
-            }
-          ]
-        }
-      },
-      {
-        "ref": "nightingalesSongUseTracker",
-        "apply": {
-          "when": "command"
-        },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "AND": [
-                    {
-                      "HAS": "ownerId"
-                    },
-                    {
-                      "damage": {
-                        "AND": [
-                          {
-                            "element": "geo"
-                          },
-                          {
-                            "type": [
-                              "normalAttack",
-                              "chargedAttack",
-                              "plungingAttack",
-                              "elementalSkill",
-                              "elementalBurst",
-                              "lunarCrystallize"
-                            ]
-                          }
-                        ]
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "stackCounter"
-            },
-            {
-              "type": "apply",
-              "ref": "aedon",
-              "filter": {
-                "effectStacks": {
-                  "stackCounter": 7
-                }
-              },
-              "spec": {
-                "uses": 1
-              }
-            },
-            {
-              "type": "remove",
-              "ref": "stackCounter",
-              "filter": {
-                "effectStacks": {
-                  "stackCounter": 7
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "ref": "nightingalesSong1",
-        "stores": "global",
-        "apply": {
-          "when": "command"
+          "uses": 21
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "AND": [
-                    {
-                      "HAS": "ownerId"
-                    },
-                    {
-                      "damage": {
-                        "AND": [
-                          {
-                            "element": "geo"
-                          },
-                          {
-                            "type": [
-                              "normalAttack",
-                              "chargedAttack",
-                              "plungingAttack",
-                              "elementalSkill",
-                              "elementalBurst",
-                              "lunarCrystallize"
-                            ]
-                          }
-                        ]
-                      }
-                    }
-                  ]
+            "field": "onField",
+            "action": {
+              "AND": [
+                {
+                  "HAS": "ownerId"
+                },
+                {
+                  "damage": {
+                    "type": [
+                      "normalAttack",
+                      "chargedAttack",
+                      "plungingAttack",
+                      "elementalSkill",
+                      "elementalBurst",
+                      "lunarCrystallize"
+                    ],
+                    "element": "geo"
+                  }
                 }
-              }
-            ]
+              ]
+            }
           },
           "specRefs": {
             "damageFlat": {
@@ -74091,54 +73977,141 @@
         }
       },
       {
-        "ref": "nightingalesSong2",
-        "stores": "global",
-        "apply": {
-          "when": "command"
-        },
-        "buff": {
-          "filter": {
-            "AND": [
+        "ref": "burst_existingConstructs",
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "special": "illuga_constructs3"
+            },
+            "commands": [
               {
-                "field": "onField"
+                "type": "apply",
+                "ref": "burst_nightingalesSong",
+                "spec": {
+                  "uses": 15,
+                  "extend": true
+                }
               },
               {
-                "action": {
-                  "AND": [
-                    {
-                      "HAS": "ownerId"
-                    },
-                    {
-                      "damage": {
-                        "AND": [
-                          {
-                            "element": "geo"
-                          },
-                          {
-                            "type": [
-                              "normalAttack",
-                              "chargedAttack",
-                              "plungingAttack",
-                              "elementalSkill",
-                              "elementalBurst",
-                              "lunarCrystallize"
-                            ]
-                          }
-                        ]
-                      }
-                    }
-                  ]
+                "type": "apply",
+                "ref": "a4",
+                "spec": {
+                  "uses": 15,
+                  "extend": true
+                }
+              }
+            ]
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "special": "illuga_constructs2"
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "burst_nightingalesSong",
+                "spec": {
+                  "uses": 10,
+                  "extend": true
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "a4",
+                "spec": {
+                  "uses": 10,
+                  "extend": true
+                }
+              }
+            ]
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "special": "illuga_constructs1"
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "burst_nightingalesSong",
+                "spec": {
+                  "uses": 5,
+                  "extend": true
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "a4",
+                "spec": {
+                  "uses": 5,
+                  "extend": true
                 }
               }
             ]
           }
+        ]
+      },
+      {
+        "ref": "burst_watchCreateConstruct",
+        "apply": [
+          {
+            "when": "use",
+            "filter": {
+              "special": "illuga_constructs2"
+            },
+            "duration": 20000,
+            "uses": 1
+          },
+          {
+            "when": "use",
+            "filter": {
+              "special": "illuga_constructs1"
+            },
+            "duration": 20000,
+            "uses": 2
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              }
+            },
+            "duration": 20000,
+            "uses": 3
+          }
+        ],
+        "use": {
+          "by": "$any",
+          "when": "createGeoConstruct",
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "burst_nightingalesSong",
+              "spec": {
+                "uses": 5,
+                "extend": true
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "a4",
+              "spec": {
+                "uses": 5,
+                "extend": true
+              }
+            }
+          ]
         }
       },
       {
-        "ref": "lightkeepersOath",
-        "stores": "$team",
+        "rank": -6,
+        "ref": "a1_lightkeepersOath",
+        "stores": "$ally",
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -74165,18 +74138,28 @@
         }
       },
       {
+        "rank": -6,
         "enable": {
           "ascendantGleam": true
         },
-        "modify": {
-          "type": "effect",
-          "ref": "lightkeepersOath",
-          "spec": {
-            "buff": {
-              "stats": {
-                "elementalMastery": 50
-              }
+        "ref": "a1_gleam",
+        "stores": "$ally",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1",
+                "elementalBurst.0"
+              ]
             }
+          },
+          "duration": 20000
+        },
+        "buff": {
+          "stats": {
+            "elementalMastery": 50
           }
         }
       },
@@ -74192,23 +74175,52 @@
             }
           }
         },
-        "modify": {
-          "type": "effect",
-          "ref": "nightingalesSong2",
-          "spec": {
-            "buff": {
-              "specs": {
-                "damageFlat": {
-                  "attr": "elementalMastery",
-                  "step": 1,
-                  "value": 0.07
+        "ref": "a4",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 20000,
+          "uses": 21
+        },
+        "buff": {
+          "filter": {
+            "field": "onField",
+            "action": {
+              "AND": [
+                {
+                  "HAS": "ownerId"
                 },
-                "lunarCrystallizeFlat": {
-                  "attr": "elementalMastery",
-                  "step": 1,
-                  "value": 0.48
+                {
+                  "damage": {
+                    "type": [
+                      "normalAttack",
+                      "chargedAttack",
+                      "plungingAttack",
+                      "elementalSkill",
+                      "elementalBurst",
+                      "lunarCrystallize"
+                    ],
+                    "element": "geo"
+                  }
                 }
-              }
+              ]
+            }
+          },
+          "specs": {
+            "damageFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.07
+            },
+            "lunarCrystallizeFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.48
             }
           }
         }
@@ -74225,23 +74237,52 @@
             }
           }
         },
-        "modify": {
-          "type": "effect",
-          "ref": "nightingalesSong2",
-          "spec": {
-            "buff": {
-              "specs": {
-                "damageFlat": {
-                  "attr": "elementalMastery",
-                  "step": 1,
-                  "value": 0.14
+        "ref": "a4",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 20000,
+          "uses": 21
+        },
+        "buff": {
+          "filter": {
+            "field": "onField",
+            "action": {
+              "AND": [
+                {
+                  "HAS": "ownerId"
                 },
-                "lunarCrystallizeFlat": {
-                  "attr": "elementalMastery",
-                  "step": 1,
-                  "value": 0.96
+                {
+                  "damage": {
+                    "type": [
+                      "normalAttack",
+                      "chargedAttack",
+                      "plungingAttack",
+                      "elementalSkill",
+                      "elementalBurst",
+                      "lunarCrystallize"
+                    ],
+                    "element": "geo"
+                  }
                 }
-              }
+              ]
+            }
+          },
+          "specs": {
+            "damageFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.14
+            },
+            "lunarCrystallizeFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.96
             }
           }
         }
@@ -74254,27 +74295,56 @@
                 "hydro",
                 "geo"
               ],
-              "==": 3
+              ">=": 3
             }
           }
         },
-        "modify": {
-          "type": "effect",
-          "ref": "nightingalesSong2",
-          "spec": {
-            "buff": {
-              "specs": {
-                "damageFlat": {
-                  "attr": "elementalMastery",
-                  "step": 1,
-                  "value": 0.24
+        "ref": "a4",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 20000,
+          "uses": 21
+        },
+        "buff": {
+          "filter": {
+            "field": "onField",
+            "action": {
+              "AND": [
+                {
+                  "HAS": "ownerId"
                 },
-                "lunarCrystallizeFlat": {
-                  "attr": "elementalMastery",
-                  "step": 1,
-                  "value": 1.6
+                {
+                  "damage": {
+                    "type": [
+                      "normalAttack",
+                      "chargedAttack",
+                      "plungingAttack",
+                      "elementalSkill",
+                      "elementalBurst",
+                      "lunarCrystallize"
+                    ],
+                    "element": "geo"
+                  }
                 }
-              }
+              ]
+            }
+          },
+          "specs": {
+            "damageFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 0.24
+            },
+            "lunarCrystallizeFlat": {
+              "attr": "elementalMastery",
+              "step": 1,
+              "value": 1.6
             }
           }
         }
@@ -74298,7 +74368,70 @@
       },
       {
         "rank": 2,
-        "ref": "stackCounter",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 20000,
+          "uses": 21
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "field": "onField",
+            "action": {
+              "AND": [
+                {
+                  "HAS": "ownerId"
+                },
+                {
+                  "damage": {
+                    "type": [
+                      "normalAttack",
+                      "chargedAttack",
+                      "plungingAttack",
+                      "elementalSkill",
+                      "elementalBurst",
+                      "lunarCrystallize"
+                    ],
+                    "element": "geo"
+                  }
+                }
+              ]
+            }
+          },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "c2_stackCounter"
+            },
+            {
+              "type": "use",
+              "ref": "c2_aedon",
+              "filter": {
+                "effectStacks": {
+                  "c2_stackCounter": 7
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "c2_stackCounter",
+              "filter": {
+                "effectStacks": {
+                  "c2_stackCounter": 7
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_stackCounter",
         "apply": {
           "when": "command"
         },
@@ -74306,12 +74439,9 @@
       },
       {
         "rank": 2,
-        "ref": "aedon",
-        "apply": {
-          "when": "command"
-        },
+        "ref": "c2_aedon",
         "use": {
-          "when": "interval",
+          "when": "command",
           "action": {
             "damage": {
               "type": "elementalBurst",
@@ -74333,16 +74463,10 @@
         "stores": "$team",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "effectStacks": {
-                  "HAS": "orioleSong"
-                }
-              }
-            ]
+            "field": "onField",
+            "effectStacks": {
+              "HAS": "burst_nightingalesSong"
+            }
           },
           "stats": {
             "def": 200
@@ -74351,16 +74475,32 @@
       },
       {
         "rank": 6,
-        "modify": {
-          "type": "effect",
-          "ref": "lightkeepersOath",
-          "spec": {
-            "buff": {
-              "stats": {
-                "critRate%": 0.05,
-                "critDmg%": 0.2
+        "ref": "a1_lightkeepersOath",
+        "stores": "$ally",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1",
+                "elementalBurst.0"
+              ]
+            }
+          },
+          "duration": 20000
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "element": "geo"
               }
             }
+          },
+          "stats": {
+            "critRate%": 0.1,
+            "critDmg%": 0.3
           }
         }
       },
@@ -74369,15 +74509,24 @@
         "enable": {
           "ascendantGleam": true
         },
-        "modify": {
-          "type": "effect",
-          "ref": "lightkeepersOath",
-          "spec": {
-            "buff": {
-              "stats": {
-                "elementalMastery": 30
-              }
+        "ref": "a1_gleam",
+        "stores": "$ally",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1",
+                "elementalBurst.0"
+              ]
             }
+          },
+          "duration": 20000
+        },
+        "buff": {
+          "stats": {
+            "elementalMastery": 80
           }
         }
       }

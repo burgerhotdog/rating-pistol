@@ -24,6 +24,8 @@ export function reactLunarCrystallize(ctx, ownerId, gaugeUnits, action) {
     };
 
     ctx.runEffects('createGeoConstruct');
+    ctx.runEffects('createGeoConstruct');
+    ctx.runEffects('createGeoConstruct');
   }
 
   const state = auraStore.lunarCrystallize;

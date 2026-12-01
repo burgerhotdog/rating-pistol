@@ -11,6 +11,15 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
   const nsState = ctx.states.nightsoul?.[effOwnerId];
 
   switch (special) {
+    case 'illuga_constructs1':
+    case 'illuga_constructs2':
+    case 'illuga_constructs3': {
+      return (
+        event.action?.ref === 'elementalBurst.0' &&
+        countGeoConstructs(ctx) === Number(special.at(-1))
+      );
+    }
+
     case 'furina1':
     case 'furina2':
     case 'furina3':
