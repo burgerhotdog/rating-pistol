@@ -303,6 +303,8 @@ Weapons:
         Permanent buff, not interval application
         Might not apply to rotation time calculation
 
+    Favonius weapons don't need crit
+
     Weapon series with inactive effects
         Sacrificial
         Blackcliff

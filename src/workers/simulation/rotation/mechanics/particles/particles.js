@@ -34,7 +34,7 @@ function collectParticles(ctx, particles) {
 
   for (const memberId of ctx.cache.memberIds) {
     if (ctx.saveSnapshots) {
-      ctx.bonusEnergy[memberId].erScaled += value * getEnergyMult(memberId);
+      ctx.bonusEnergy[memberId].particles += value * getEnergyMult(memberId);
     }
 
     ctx.runEffects('collectParticles', { ownerId: memberId });

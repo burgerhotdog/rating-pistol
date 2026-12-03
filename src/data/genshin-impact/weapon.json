@@ -267,12 +267,14 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -3660,12 +3662,14 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -6473,12 +6477,14 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -8609,12 +8615,14 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -12938,12 +12946,14 @@
               "HAS": "damage"
             }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }

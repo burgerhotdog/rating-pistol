@@ -78,11 +78,6 @@ export function normalizeAction(gameId, rawAction, spec) {
       const [r1, r5] = restoreEnergy.flat;
       restoreEnergy.flat = lerp(r1, r5, (spec.weaponRank - 1) / 4);
     }
-
-    if (restoreEnergy.erScaled && Array.isArray(restoreEnergy.erScaled)) {
-      const [r1, r5] = restoreEnergy.erScaled;
-      restoreEnergy.erScaled = lerp(r1, r5, (spec.weaponRank - 1) / 4);
-    }
   }
 
   if (action.damage) {

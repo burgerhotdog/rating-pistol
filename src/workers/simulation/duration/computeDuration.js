@@ -23,32 +23,15 @@ function createStatMapLookup(cache, getEquipMap) {
   return (memberId) => memo[memberId] ??= getStatMap(cache, memberId, getEquipMap(memberId));
 }
 
-// Crit scaled entries are weighted by the crit rate of the member who triggered them
-function resolveBonusEnergy(memberBonusEnergy, statMapOf) {
-  if (!memberBonusEnergy) return { flat: 0, erScaled: 0 };
-
-  let { flat, erScaled } = memberBonusEnergy;
-
-  for (const entry of memberBonusEnergy.critScaled ?? []) {
-    const ownerStatMap = statMapOf(entry.ownerId);
-    const critRate = clamp((ownerStatMap['critRate%'] ?? 0) + (entry.buffMap['critRate%'] ?? 0), 0, 1);
-    const mult = 1 - ((1 - critRate) ** 2);
-    flat += entry.flat * mult;
-    erScaled += entry.erScaled * mult;
-  }
-
-  return { flat, erScaled };
-}
-
 function getRequiredEr(cache, memberId, statMapOf, bonusEnergy = {}) {
   const { gameId } = cache;
   const { energy, energyMin = 1, energyMax = Infinity } = CHARACTER[gameId][memberId];
 
   const er = getEnergyLevel(gameId, statMapOf(memberId));
 
-  const { flat, erScaled } = resolveBonusEnergy(bonusEnergy[memberId], statMapOf);
+  const { particles = 0, flat = 0 } = bonusEnergy[memberId] ?? {};
 
-  const requiredEr = energy * er / (energy - flat - erScaled * er);
+  const requiredEr = energy * er / (energy - flat - particles * er);
 
   return clamp(requiredEr, energyMin, energyMax);
 }
@@ -120,10 +103,10 @@ function resolveDuration(cache, equipMaps, requiredErMap, bonusEnergy, specId, s
     const testEr = getEnergyLevel(gameId, statMapOf(id));
     const requiredEr = requiredErMap[id];
 
-    const { flat, erScaled } = resolveBonusEnergy(bonusEnergy[id], statMapOf);
+    const { particles, flat } = bonusEnergy[id];
 
     const energyPerEr = energy / requiredEr;
-    const generated = (energyPerEr + erScaled) * testEr + flat;
+    const generated = (energyPerEr + particles) * testEr + flat;
 
     const missingEnergy = Math.max(0, energy - generated);
     const addedTime = missingEnergy * 150;

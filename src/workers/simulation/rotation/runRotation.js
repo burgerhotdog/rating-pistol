@@ -108,7 +108,7 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
     states: initStates(gameId, memberIds),
     snapshots: [],
     saveSnapshots: false,
-    bonusEnergy: Object.fromEntries(memberIds.map((id) => [id, { flat: 0, erScaled: 0, critScaled: [] }])),
+    bonusEnergy: Object.fromEntries(memberIds.map((id) => [id, { particles: 0, flat: 0 }])),
     buildMaps: initBuildMaps(cache, equipMaps),
     logFilter,
   };
