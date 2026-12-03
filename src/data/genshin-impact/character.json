@@ -2348,21 +2348,188 @@
     "energy": 60,
     "effects": [
       {
+        "ref": "skill_particles",
         "apply": {
-          "when": "start",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "uses": 1,
+          "offset": 800
+        },
+        "use": {
+          "when": "interval",
+          "action": {
+            "restoreEnergy": {
+              "particles": 2.67
+            }
+          }
+        }
+      },
+      {
+        "rank": -6,
+        "ref": "burst_icicles",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
-          "duration": 8000
+          "duration": 8000,
+          "offset": 500
         },
         "use": {
           "when": "interval",
-          "cooldown": 400,
+          "cooldown": 500,
           "action": "elementalBurst.1"
         },
         "snapshotBuffs": true
+      },
+      {
+        "ref": "a1",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "action": {
+            "healing": {
+              "multipliers": [
+                {
+                  "mv": 0.15
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "a4",
+        "apply": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "states": {
+                "aura": {
+                  "HAS": "frozen"
+                }
+              }
+            },
+            "uses": 1,
+            "offset": 1000
+          },
+          {
+            "when": "reaction",
+            "filter": {
+              "reaction": {
+                "reaction": "frozen"
+              },
+              "action": {
+                "ref": "elementalSkill.0"
+              }
+            },
+            "uses": 1,
+            "offset": 1000
+          }
+        ],
+        "use": {
+          "when": "interval",
+          "action": {
+            "restoreEnergy": {
+              "particles": 1
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
+              }
+            },
+            "states": {
+              "aura": {
+                "HAS": "cryo"
+              }
+            }
+          },
+          "stats": {
+            "critRate%": 0.15
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "use": {
+          "when": "healthUpdate",
+          "filter": {
+            "health": {
+              "<": 0.2
+            }
+          },
+          "cooldown": 60000,
+          "action": {
+            "shield": {
+              "duration": 20000,
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": 0.3
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "rank": 6,
+        "ref": "burst_icicles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 8000,
+          "offset": 375
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 375,
+          "action": "elementalBurst.1"
+        },
+        "snapshotBuffs": true
+      },
+      {
+        "rank": 6,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "action": {
+            "restoreEnergy": {
+              "flat": 15
+            }
+          }
+        }
       }
     ],
     "skills": {
@@ -8833,7 +9000,7 @@
     "hexerei": true,
     "effects": [
       {
-        "ref": "oz",
+        "ref": "skill_oz",
         "apply": {
           "when": "use",
           "filter": {
@@ -8855,15 +9022,38 @@
         "snapshotBuffs": true
       },
       {
+        "ref": "skill_ozParticles",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "uses": 1,
+          "offset": 800
+        },
+        "use": {
+          "when": "interval",
+          "action": {
+            "restoreEnergy": {
+              "particles": 0.67
+            }
+          }
+        }
+      },
+      {
         "ref": "a4",
         "use": {
+          "by": "$team",
           "when": "reaction",
           "filter": {
+            "field": "onField",
             "reaction": {
               "elements": "electro"
             },
             "effectStacks": {
-              "HAS": "oz"
+              "HAS": "skill_oz"
             }
           },
           "cooldown": 500,
@@ -8877,6 +9067,28 @@
                 }
               ]
             }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "a4_particles",
+            "spec": {
+              "uses": 1,
+              "offset": 400
+            }
+          }
+        }
+      },
+      {
+        "ref": "a4_particles",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "action": {
+            "restoreEnergy": {
+              "particles": 0.67
+            }
           }
         }
       },
@@ -8884,6 +9096,7 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchesEveRite_1",
         "stores": "$team",
         "apply": {
           "by": "$team",
@@ -8893,7 +9106,7 @@
               "reaction": "overloaded"
             },
             "effectStacks": {
-              "HAS": "oz"
+              "HAS": "skill_oz"
             }
           },
           "duration": 10000
@@ -8959,26 +9172,21 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchesEveRite_2",
         "stores": "$team",
         "apply": {
           "by": "$team",
           "when": "reaction",
           "filter": {
-            "AND": [
-              {
-                "reaction": {
-                  "reaction": [
-                    "electroCharged",
-                    "lunarCharged"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "oz"
-                }
-              }
-            ]
+            "reaction": {
+              "reaction": [
+                "electroCharged",
+                "lunarCharged"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "skill_oz"
+            }
           },
           "duration": 10000
         },
@@ -9121,7 +9329,7 @@
         "rank": 6,
         "modify": {
           "type": "effect",
-          "ref": "oz",
+          "ref": "skill_oz",
           "spec": {
             "apply": {
               "duration": 2000
@@ -9143,7 +9351,7 @@
               },
               {
                 "effectStacks": {
-                  "HAS": "oz"
+                  "HAS": "skill_oz"
                 }
               }
             ]

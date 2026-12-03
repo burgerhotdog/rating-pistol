@@ -905,7 +905,7 @@
           }
         },
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalSkill"
@@ -914,11 +914,8 @@
           "cooldown": 10000,
           "duration": 10000,
           "commands": {
-            "type": "apply",
-            "ref": "drainEnergy",
-            "spec": {
-              "uses": 1
-            }
+            "type": "use",
+            "ref": "drainEnergy"
           }
         },
         "buff": {
@@ -932,12 +929,16 @@
       },
       {
         "bonus": 4,
-        "ref": "drainEnergy",
-        "apply": {
-          "when": "command"
+        "enable": {
+          "owner": {
+            "energy": {
+              ">=": 15
+            }
+          }
         },
+        "ref": "drainEnergy",
         "use": {
-          "when": "interval",
+          "when": "command",
           "action": {
             "restoreEnergy": {
               "flat": -15

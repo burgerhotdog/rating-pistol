@@ -104,7 +104,7 @@ const ruleHandlers = {
   },
 
   clorindeHealBol104(ctx) {
-    const { buffMap } = ctx.etBuffMap({ memberId: 10000098, resolveNow: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000098, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps[10000098], buffMap);
 
     const healRatio = 1.04 * (1 + getAttr('healingBonus%', statMap) + getAttr('healingReceived%', statMap));

@@ -30,8 +30,8 @@
           "cooldown": 5000,
           "action": {
             "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 1.4
+              "particles": 1,
+              "element": "electro"
             }
           }
         }

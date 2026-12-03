@@ -81,7 +81,7 @@ Characters:
         No A1, A4
         No C1, C2, C4
     Kaeya
-        No constellations
+        No C2 ext on kill
     Kinich
         No constellations
     Kokomi
@@ -246,7 +246,7 @@ Weapons:
     Eye of Perception
         Effect always hits
     Ferrous Shadow
-        No effect
+        Always filtered when hp < 90%
     Fillet Blade
         Effect always hits
     Finale of the Deep
@@ -266,11 +266,9 @@ Weapons:
     Oathsworn Eye
         ER might not work in calcs
     Otherworldly Story
-        Effect disabled
+        Doesn't scale on number of particles
     Prospectors Drill
         Might double count healing performed on self
-    Sacrificial Jade
-        No 5s buffer
     Sapwood Blade
         Leaf buff applied to $first instantly
     Skyward Atlas
@@ -296,7 +294,7 @@ Weapons:
     The Viridescent Hunt
         Effect always hits
     Traveler's Handy Sword
-        No effect
+        Doesn't scale on number of particles
     Wandering Evenstar
         buff is constant instead of snapshotting
     Wolf's Gravestone

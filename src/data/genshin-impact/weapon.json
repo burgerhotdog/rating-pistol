@@ -95,7 +95,27 @@
       "baseAtk": 448,
       "def%": 0.293
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "particlesUpdate",
+          "field": "onField",
+          "action": {
+            "healing": {
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.01,
+                    0.02
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "11304": {
     "name": "Dark Iron Sword",
@@ -241,17 +261,11 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 6000,
           "action": {
@@ -3470,7 +3484,23 @@
       "baseAtk": 401,
       "hp%": 0.352
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "filter": {
+            "health": {
+              "<": 0.9
+            }
+          },
+          "stats": {
+            "chargedAttackDmgBonus%": [
+              0.3,
+              0.5
+            ]
+          }
+        }
+      }
+    ]
   },
   "12302": {
     "name": "Bloodtainted Greatsword",
@@ -3624,17 +3654,11 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 6000,
           "action": {
@@ -6259,7 +6283,6 @@
     ]
   },
   "13403": {
-    "disabled": true,
     "name": "Crescent Pike",
     "version": 1.0,
     "id": 13403,
@@ -6271,7 +6294,36 @@
       "baseAtk": 565,
       "physicalDmgBonus%": 0.345
     },
-    "effects": []
+    "effects": [
+      {
+        "apply": {
+          "when": "particlesUpdate",
+          "duration": 5000
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
+              }
+            }
+          },
+          "specs": {
+            "damageFlat": {
+              "attr": "atk",
+              "step": 1,
+              "value": [
+                0.2,
+                0.4
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "13404": {
     "name": "Blackcliff Pole",
@@ -6415,17 +6467,11 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 6000,
           "action": {
@@ -8453,7 +8499,28 @@
     "stats": {
       "baseAtk": 401,
       "energyRecharge%": 0.39
-    }
+    },
+    "effects": [
+      {
+        "use": {
+          "when": "particlesUpdate",
+          "field": "onField",
+          "action": {
+            "healing": {
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.01,
+                    0.02
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "14304": {
     "name": "Emerald Orb",
@@ -8536,17 +8603,11 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 6000,
           "action": {
@@ -9375,19 +9436,11 @@
     },
     "effects": [
       {
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
-          "filter": {
-            "OR": [
-              {
-                "field": "offField"
-              },
-              {
-                "effectStacks": {
-                  "HAS": "onFieldTimer"
-                }
-              }
-            ]
-          },
           "stats": {
             "hp%": [
               0.32,
@@ -9401,10 +9454,39 @@
         }
       },
       {
-        "ref": "onFieldTimer",
+        "apply": [
+          {
+            "when": "swapOff",
+            "duration": 5000
+          },
+          {
+            "when": "enterCombat",
+            "duration": 5000
+          }
+        ],
+        "remove": {
+          "when": "swapOn"
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "buff"
+          }
+        }
+      },
+      {
         "apply": {
           "when": "swapOn",
           "duration": 10000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "buff"
+          }
         }
       }
     ]
@@ -12850,17 +12932,11 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 6000,
           "action": {
@@ -13720,7 +13796,6 @@
     ]
   },
   "15426": {
-    "disabled": true,
     "name": "Cloudforged",
     "version": 4.7,
     "id": 15426,
@@ -13731,7 +13806,32 @@
       "baseAtk": 510,
       "elementalMastery": 165
     },
-    "effects": []
+    "effects": [
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "restoreEnergy": {
+                "flat": {
+                  "<": 0
+                }
+              }
+            }
+          },
+          "duration": 18000
+        },
+        "buff": {
+          "stats": {
+            "elementalMastery": [
+              40,
+              80
+            ]
+          }
+        },
+        "maxStacks": 2
+      }
+    ]
   },
   "15427": {
     "name": "Range Gauge",
