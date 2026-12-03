@@ -9,6 +9,12 @@ export function getParticlesBoundary(ctx) {
   return ctx.states.particles[0]?.timeLeft ?? Infinity;
 }
 
+export function advanceParticles(ctx, elapsed) {
+  for (const particles of ctx.states.particles) {
+    particles.timeLeft -= elapsed;
+  }
+}
+
 function collectParticles(ctx, particles) {
   const { element, value } = particles;
   const { onFieldId } = ctx.states;
@@ -35,13 +41,8 @@ function collectParticles(ctx, particles) {
   }
 }
 
-export function advanceParticles(ctx, elapsed) {
+export function fireParticles(ctx) {
   const particlesStore = ctx.states.particles;
-  if (particlesStore.length === 0) return;
-
-  for (const particles of particlesStore) {
-    particles.timeLeft -= elapsed;
-  }
 
   while (particlesStore[0]?.timeLeft <= 0) {
     const particles = particlesStore.shift();

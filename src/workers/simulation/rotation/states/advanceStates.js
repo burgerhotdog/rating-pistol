@@ -2,6 +2,7 @@ import { GI, WW, ZZZ } from '@/data';
 import {
   getParticlesBoundary,
   advanceParticles,
+  fireParticles,
 } from '../mechanics/particles';
 import {
   getAuraBoundary,
@@ -23,6 +24,8 @@ import {
 } from '../mechanics/tune-break';
 import {
   advanceUnison,
+  getUnisonBoundary,
+  fireUnison,
 } from '../mechanics/unison';
 import {
   advanceDaze,
@@ -54,6 +57,7 @@ const getBoundary = (ctx) => {
       boundary,
       getNegativeStatusBoundary(ctx),
       getTuneBoundary(ctx),
+      getUnisonBoundary(ctx),
     );
   }
 
@@ -91,12 +95,14 @@ const fireDue = (ctx) => {
   const { gameId } = ctx.cache;
 
   if (gameId === GI) {
+    fireParticles(ctx);
     fireAuraTicks(ctx);
     fireAuraChecks(ctx);
   }
 
   if (gameId === WW) {
     fireNegativeStatusTicks(ctx);
+    fireUnison(ctx);
   }
 
   fireEffectUses(ctx);

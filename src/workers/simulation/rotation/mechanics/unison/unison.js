@@ -41,6 +41,25 @@ export function handleUnisonResponse(ctx, prevId, nextId) {
   }
 }
 
+export function getUnisonBoundary(ctx) {
+  const store = ctx.states.unison;
+  let boundary = Infinity;
+
+  for (const member in store) {
+    const state = store[member];
+
+    if (state.timeLeft > 0) {
+      boundary = Math.min(boundary, state.timeLeft);
+    }
+
+    for (const key in state.boon) {
+      boundary = Math.min(boundary, state.boon[key]);
+    }
+  }
+
+  return boundary;
+}
+
 export function advanceUnison(ctx, elapsed) {
   if (!elapsed) return;
 
@@ -53,7 +72,7 @@ export function advanceUnison(ctx, elapsed) {
       state.timeLeft = Math.max(state.timeLeft - elapsed, 0);
 
       if (state.timeLeft === 0) {
-        ctx.runEffects('unisonUpdate', { ownerId: Number(member) });
+        state.expiring = true;
       }
     }
 
@@ -64,5 +83,17 @@ export function advanceUnison(ctx, elapsed) {
         delete state.boon[key];
       }
     }
+  }
+}
+
+export function fireUnison(ctx) {
+  const store = ctx.states.unison;
+
+  for (const member in store) {
+    const state = store[member];
+    if (!state.expiring) continue;
+
+    delete state.expiring;
+    ctx.runEffects('unisonUpdate', { ownerId: Number(member) });
   }
 }
