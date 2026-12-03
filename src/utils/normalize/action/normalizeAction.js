@@ -4,6 +4,7 @@ import { normalizeActionBuff } from './buff';
 import { normalizeGauge } from './gauge';
 import { normalizeIcd } from './icd';
 import { normalizeDuration } from './duration';
+import { normalizeParticles } from './particles';
 
 export const getCompressed = (multipliers, attr, { index, weaponRank }) => {
   const resolveScaling = (scaling) => {
@@ -60,6 +61,7 @@ export function normalizeAction(gameId, rawAction, spec) {
   }
 
   normalizeDuration(gameId, action);
+  normalizeParticles(action);
 
   if (action.restoreEnergy) {
     const restoreEnergy = action.restoreEnergy = { ...action.restoreEnergy };

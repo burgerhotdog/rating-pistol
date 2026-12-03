@@ -98,7 +98,7 @@
     "effects": [
       {
         "use": {
-          "when": "particlesUpdate",
+          "when": "collectParticles",
           "field": "onField",
           "action": {
             "healing": {
@@ -6297,7 +6297,7 @@
     "effects": [
       {
         "apply": {
-          "when": "particlesUpdate",
+          "when": "collectParticles",
           "duration": 5000
         },
         "buff": {
@@ -8503,7 +8503,7 @@
     "effects": [
       {
         "use": {
-          "when": "particlesUpdate",
+          "when": "collectParticles",
           "field": "onField",
           "action": {
             "healing": {

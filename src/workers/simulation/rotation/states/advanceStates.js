@@ -1,5 +1,9 @@
 import { GI, WW, ZZZ } from '@/data';
 import {
+  getParticlesBoundary,
+  advanceParticles,
+} from '../mechanics/particles';
+import {
   getAuraBoundary,
   advanceAuraTimers,
   fireAuraTicks,
@@ -38,7 +42,11 @@ const getBoundary = (ctx) => {
   let boundary = getEffectBoundary(ctx);
 
   if (gameId === GI) {
-    boundary = Math.min(boundary, getAuraBoundary(ctx));
+    boundary = Math.min(
+      boundary,
+      getParticlesBoundary(ctx),
+      getAuraBoundary(ctx),
+    );
   }
 
   if (gameId === WW) {
@@ -58,6 +66,7 @@ const advanceTimers = (ctx, step) => {
   const { gameId } = ctx.cache;
 
   if (gameId === GI) {
+    advanceParticles(ctx, step);
     advanceAuraTimers(ctx, step);
     advanceIcds(ctx, step);
     advanceSourcewaterDroplets(ctx, step);

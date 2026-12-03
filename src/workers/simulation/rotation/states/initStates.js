@@ -15,6 +15,7 @@ export const initStates = (gameId, memberIds) => {
     memberEffects: initPerMember(),
     memberHealth: initPerMember(() => 1),
     ...(gameId === GI && {
+      particles: [],
       aura: {},
       icd: initPerMember(),
       sourcewaterDroplets: {

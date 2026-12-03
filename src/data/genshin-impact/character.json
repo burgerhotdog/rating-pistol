@@ -2349,22 +2349,15 @@
     "effects": [
       {
         "ref": "skill_particles",
-        "apply": {
+        "use": {
           "when": "hit",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "uses": 1,
-          "offset": 800
-        },
-        "use": {
-          "when": "interval",
           "action": {
-            "restoreEnergy": {
-              "particles": 2.67
-            }
+            "particles": 2.67
           }
         }
       },
@@ -2410,42 +2403,23 @@
       },
       {
         "ref": "a4",
-        "apply": [
-          {
-            "when": "hit",
-            "filter": {
-              "action": {
-                "ref": "elementalSkill.0"
-              },
-              "states": {
-                "aura": {
-                  "HAS": "frozen"
-                }
-              }
-            },
-            "uses": 1,
-            "offset": 1000
-          },
-          {
-            "when": "reaction",
-            "filter": {
-              "reaction": {
-                "reaction": "frozen"
-              },
-              "action": {
-                "ref": "elementalSkill.0"
-              }
-            },
-            "uses": 1,
-            "offset": 1000
-          }
-        ],
         "use": {
-          "when": "interval",
-          "action": {
-            "restoreEnergy": {
-              "particles": 1
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            },
+            "states": {
+              "aura": {
+                "HAS": [
+                  "frozen",
+                  "hydro"
+                ]
+              }
             }
+          },
+          "action": {
+            "particles": 1
           }
         }
       },
@@ -9023,22 +8997,15 @@
       },
       {
         "ref": "skill_ozParticles",
-        "apply": {
+        "use": {
           "when": "hit",
           "filter": {
             "action": {
               "ref": "elementalSkill.1"
             }
           },
-          "uses": 1,
-          "offset": 800
-        },
-        "use": {
-          "when": "interval",
           "action": {
-            "restoreEnergy": {
-              "particles": 0.67
-            }
+            "particles": 0.67
           }
         }
       },
@@ -9058,6 +9025,7 @@
           },
           "cooldown": 500,
           "action": {
+            "particles": 0.67,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -9066,28 +9034,6 @@
                   "mv": 0.8
                 }
               ]
-            }
-          },
-          "commands": {
-            "type": "apply",
-            "ref": "a4_particles",
-            "spec": {
-              "uses": 1,
-              "offset": 400
-            }
-          }
-        }
-      },
-      {
-        "ref": "a4_particles",
-        "apply": {
-          "when": "command"
-        },
-        "use": {
-          "when": "interval",
-          "action": {
-            "restoreEnergy": {
-              "particles": 0.67
             }
           }
         }
@@ -16277,9 +16223,7 @@
           },
           "cooldown": 5000,
           "action": {
-            "restoreEnergy": {
-              "erScaled": 6
-            }
+            "particles": 1
           }
         }
       },

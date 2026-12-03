@@ -1,0 +1,50 @@
+import { CHARACTER, GI } from '@/data';
+
+export function generateParticles(ctx, action) {
+  if (!Object.hasOwn(action, 'particles')) return;
+  ctx.states.particles.push({ ...action.particles, timeLeft: 1000 });
+}
+
+export function getParticlesBoundary(ctx) {
+  return ctx.states.particles[0]?.timeLeft ?? Infinity;
+}
+
+function collectParticles(ctx, particles) {
+  const { element, value } = particles;
+  const { onFieldId } = ctx.states;
+  const teamSize = ctx.cache.memberIds.length;
+
+  function getEnergyMult(memberId) {
+    const memberElem = CHARACTER[GI][memberId].element;
+    const elemMult = element === 'clear' ? 2 : memberElem === element ? 3 : 1;
+
+    if (memberId === onFieldId) return elemMult;
+    switch (teamSize) {
+      case 2: return elemMult * 0.8;
+      case 3: return elemMult * 0.7;
+      case 4: return elemMult * 0.6;
+    }
+  }
+
+  for (const memberId of ctx.cache.memberIds) {
+    if (ctx.saveSnapshots) {
+      ctx.bonusEnergy[memberId].erScaled += value * getEnergyMult(memberId);
+    }
+
+    ctx.runEffects('collectParticles', { ownerId: memberId });
+  }
+}
+
+export function advanceParticles(ctx, elapsed) {
+  const particlesStore = ctx.states.particles;
+  if (particlesStore.length === 0) return;
+
+  for (const particles of particlesStore) {
+    particles.timeLeft -= elapsed;
+  }
+
+  while (particlesStore[0]?.timeLeft <= 0) {
+    const particles = particlesStore.shift();
+    collectParticles(ctx, particles);
+  }
+}

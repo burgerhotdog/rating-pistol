@@ -62,8 +62,8 @@ function getStateBoundary(state) {
   }
 
   if (effect.independentStacks) {
-    const lastTime = state.independentStacks.at(-1);
-    if (lastTime > 0) boundary = Math.min(boundary, lastTime);
+    const nextTime = state.independentStacks[0];
+    if (nextTime > 0) boundary = Math.min(boundary, nextTime);
   }
 
   if (state.timeLeft > 0) {

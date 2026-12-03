@@ -1,10 +1,7 @@
 import { GI, WW, ZZZ } from '@/data';
+import { advanceStates, decayBuffUses } from '../../states';
+import { generateParticles } from '../../mechanics/particles';
 import { applyGauge, getVerdantDewMult } from '../../mechanics/reactions';
-import {
-  advanceStates,
-  decayBuffUses,
-} from '../../states'
-import { calcStunMult } from '../../mechanics/daze';
 import { updateSourcewaterDroplets } from '../../mechanics/sourcewater-droplets';
 import { updateBondOfLife } from '../../mechanics/bond-of-life';
 import { tryNightsoulBurst, updateNightsoulPoints } from '../../mechanics/nightsoul';
@@ -15,6 +12,7 @@ import {
 } from '../../mechanics/negative-status';
 import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
+import { calcStunMult } from '../../mechanics/daze';
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './modifyAction';
 import { handleHealing } from './healing';
@@ -78,6 +76,7 @@ export function runAction(ctx, rawAction, options = {}) {
   handleRestoreEnergy(ctx, action);
 
   if (gameId === GI) {
+    generateParticles(ctx, action);
     updateSourcewaterDroplets(ctx, action);
     updateBondOfLife(ctx, action);
     updateNightsoulPoints(ctx, action);

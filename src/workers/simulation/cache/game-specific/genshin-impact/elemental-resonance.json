@@ -29,9 +29,9 @@
           },
           "cooldown": 5000,
           "action": {
-            "restoreEnergy": {
-              "particles": 1,
-              "element": "electro"
+            "particles": {
+              "element": "electro",
+              "value": 1
             }
           }
         }

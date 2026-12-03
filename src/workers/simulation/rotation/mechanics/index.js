@@ -1,3 +1,4 @@
+export * from './particles';
 export * from './reactions';
 export * from './geo-constructs';
 export * from './sourcewater-droplets';
