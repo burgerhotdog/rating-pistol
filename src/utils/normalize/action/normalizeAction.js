@@ -75,8 +75,12 @@ export function normalizeAction(gameId, rawAction, spec) {
     }
 
     if (restoreEnergy.flat && Array.isArray(restoreEnergy.flat)) {
-      const [r1, r5] = restoreEnergy.flat;
-      restoreEnergy.flat = lerp(r1, r5, (spec.weaponRank - 1) / 4);
+      if (restoreEnergy.flat.length === 2) {
+        const [r1, r5] = restoreEnergy.flat;
+        restoreEnergy.flat = lerp(r1, r5, (spec.weaponRank - 1) / 4);
+      } else {
+        restoreEnergy.flat = restoreEnergy.flat[spec.mvIndex];
+      }
     }
   }
 

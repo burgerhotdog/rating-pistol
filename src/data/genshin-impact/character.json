@@ -71639,6 +71639,25 @@
             "name": "Elemental Skill: Transmutation: Confirmation of Purity",
             "type": "elementalSkill",
             "particles": 4,
+            "restoreEnergy": {
+              "flat": [
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30,
+                33,
+                36,
+                39,
+                42,
+                45,
+                48
+              ]
+            },
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -71668,6 +71687,25 @@
             "name": "Elemental Skill: Transmutation: Denial of Darkness",
             "type": "elementalSkill",
             "particles": 4,
+            "restoreEnergy": {
+              "flat": [
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30,
+                33,
+                36,
+                39,
+                42,
+                45,
+                48
+              ]
+            },
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -71727,32 +71765,6 @@
                     1.3736,
                     1.4544,
                     1.5352
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Flat Energy",
-            "buff": {
-              "multipliers": [
-                {
-                  "flat": [
-                    6,
-                    9,
-                    12,
-                    15,
-                    18,
-                    21,
-                    24,
-                    27,
-                    30,
-                    33,
-                    36,
-                    39,
-                    42,
-                    45,
-                    48
                   ]
                 }
               ]

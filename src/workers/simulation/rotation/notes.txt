@@ -10,3 +10,4 @@ to improve:
     Iansan movement rule
     multiple shields
     particles for all characters beyond E
+    stale mvIndex for indexed restoreEnergy.flat
