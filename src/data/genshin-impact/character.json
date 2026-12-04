@@ -9286,21 +9286,13 @@
           "by": "$team",
           "when": "use",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "type": "normalAttack"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "skill_oz"
-                }
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "type": "normalAttack"
+            },
+            "effectStacks": {
+              "HAS": "skill_oz"
+            }
           },
           "action": {
             "damage": {
@@ -26652,6 +26644,26 @@
             "action": "elementalSkill.3"
           }
         ]
+      },
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4"
+              ]
+            }
+          },
+          "cooldown": 2500,
+          "action": {
+            "particles": 1
+          }
+        }
       },
       {
         "ref": "tenkoThunderbolt",
@@ -67722,6 +67734,7 @@
         }
       },
       {
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -68350,7 +68363,7 @@
         }
       },
       {
-        "ref": "benediction",
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -68947,6 +68960,7 @@
         }
       },
       {
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -70213,6 +70227,7 @@
         }
       },
       {
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -72812,6 +72827,7 @@
         "rule": "moonridgeDew"
       },
       {
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -73465,6 +73481,7 @@
         }
       },
       {
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -77582,7 +77599,7 @@
         }
       },
       {
-        "ref": "benediction",
+        "ref": "moonsignBenediction",
         "stores": "global",
         "buff": {
           "specs": {
@@ -79301,6 +79318,7 @@
     "energyMax": 1.4,
     "effects": [
       {
+        "ref": "normal_sweepingFire1",
         "apply": {
           "when": "start",
           "filter": {
@@ -79308,47 +79326,70 @@
               "ref": "normalAttack.3"
             }
           },
-          "duration": 4000,
-          "commands": {
-            "type": "apply",
-            "ref": "condensedBeam",
-            "spec": {
-              "uses": 3,
-              "offset": 1500
-            }
-          }
+          "uses": 3,
+          "offset": 300
         },
         "use": {
           "when": "interval",
-          "cooldown": 500,
+          "cooldown": 1400,
           "action": "normalAttack.4"
         }
       },
       {
-        "ref": "condensedBeam",
+        "ref": "normal_sweepingFire2",
         "apply": {
-          "when": "command"
+          "when": "start",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.3"
+            }
+          },
+          "uses": 3,
+          "offset": 650
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1400,
+          "action": "normalAttack.4"
+        }
+      },
+      {
+        "ref": "normal_sweepingFire3",
+        "apply": {
+          "when": "start",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.3"
+            }
+          },
+          "uses": 3,
+          "offset": 1000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1400,
+          "action": "normalAttack.4"
+        }
+      },
+      {
+        "ref": "normal_condensedBeam",
+        "apply": {
+          "when": "start",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.3"
+            }
+          },
+          "uses": 3,
+          "offset": 1350
         },
         "use": [
           {
             "when": "interval",
             "filter": {
-              "NOT": {
-                "radiance": [
-                  "stellarConduct",
-                  "stellarSwirl"
-                ]
-              }
-            },
-            "cooldown": 1000,
-            "action": "normalAttack.5"
-          },
-          {
-            "when": "interval",
-            "filter": {
               "radiance": "stellarConduct"
             },
-            "cooldown": 1000,
+            "cooldown": 1400,
             "action": "normalAttack.6"
           },
           {
@@ -79356,50 +79397,26 @@
             "filter": {
               "radiance": "stellarSwirl"
             },
-            "cooldown": 1000,
+            "cooldown": 1400,
             "action": "normalAttack.7"
+          },
+          {
+            "when": "interval",
+            "cooldown": 1400,
+            "action": "normalAttack.5"
           }
         ]
       },
       {
+        "ref": "skill_prismShots",
         "use": [
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": [
-                      "stellarConduct",
-                      "stellarSwirl"
-                    ]
-                  }
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                }
-              ]
-            },
-            "action": [
-              "elementalSkill.1",
-              "elementalSkill.1"
-            ]
-          },
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalSkill.0"
+              }
             },
             "action": [
               "elementalSkill.1",
@@ -79409,105 +79426,96 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarSwirl"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                }
-              ]
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalSkill.0"
+              }
             },
             "action": [
               "elementalSkill.1",
               "elementalSkill.3"
             ]
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              }
+            },
+            "action": [
+              "elementalSkill.1",
+              "elementalSkill.1"
+            ]
           }
         ]
       },
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.5",
+                "normalAttack.6",
+                "normalAttack.7",
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3"
+              ]
+            }
+          },
+          "cooldown": 2500,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
+        "ref": "burst_convectiveInhibitionRay",
         "use": [
           {
             "when": "end",
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": [
-                      "stellarConduct",
-                      "stellarSwirl"
-                    ]
-                  }
-                },
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                }
-              ]
-            },
-            "action": "elementalBurst.1"
-          },
-          {
-            "when": "end",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalBurst.0"
+              }
             },
             "action": "elementalBurst.2"
           },
           {
             "when": "end",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarSwirl"
-                },
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                }
-              ]
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalBurst.0"
+              }
             },
             "action": "elementalBurst.3"
+          },
+          {
+            "when": "end",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              }
+            },
+            "action": "elementalBurst.1"
           }
         ]
       },
       {
-        "ref": "decodingPower",
+        "ref": "a1_skillBuff",
         "apply": {
           "when": "end",
           "filter": {
             "action": {
               "ref": "normalAttack.3"
             }
-          }
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "ref": "elementalSkill.0"
-            }
           },
-          "commands": {
-            "type": "apply",
-            "ref": "refinedTactics",
-            "spec": {
-              "stacks": 10
-            }
-          }
+          "uses": 1
         },
         "buff": {
           "filter": {
@@ -79524,22 +79532,25 @@
         }
       },
       {
-        "ref": "refinedTactics",
+        "ref": "a1_refinedTactics",
         "apply": {
-          "when": "command"
-        },
-        "remove": {
           "when": "end",
           "filter": {
             "action": {
-              "ref": "elementalBurst.2"
+              "ref": "elementalSkill.0"
             }
-          }
+          },
+          "duration": 60000,
+          "uses": 1,
+          "stacks": 10
         },
         "buff": {
           "filter": {
             "action": {
-              "ref": "elementalBurst.2"
+              "ref": [
+                "elementalBurst.2",
+                "elementalBurst.3"
+              ]
             }
           },
           "stats": {
@@ -79549,6 +79560,7 @@
         "maxStacks": 10
       },
       {
+        "ref": "a4",
         "buff": {
           "specs": {
             "elementalMastery": {
@@ -79561,6 +79573,7 @@
         }
       },
       {
+        "ref": "stellarJubilee",
         "stores": "global",
         "buff": {
           "specs": {
@@ -79663,7 +79676,7 @@
           {
             "name": "Charged Attack",
             "type": "chargedAttack",
-            "duration": 4000
+            "duration": 4200
           },
           {
             "name": "Sweeping Fire",
@@ -80485,7 +80498,7 @@
         }
       },
       {
-        "ref": "benediction",
+        "ref": "stellarJubilee",
         "stores": "global",
         "buff": {
           "specs": {
@@ -83610,6 +83623,23 @@
     "energy": 70,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1"
+              ]
+            }
+          },
+          "action": {
+            "particles": 5
+          }
+        }
+      },
+      {
         "ref": "huntersMark",
         "apply": {
           "when": "hit",
@@ -84239,6 +84269,24 @@
     },
     "energy": 60,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1"
+              ]
+            }
+          },
+          "cooldown": 12000,
+          "action": {
+            "particles": 5
+          }
+        }
+      },
       {
         "ref": "skill_danceDoublePlume",
         "apply": {
