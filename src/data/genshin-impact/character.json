@@ -2419,7 +2419,7 @@
             }
           },
           "action": {
-            "particles": 1
+            "particles": 2
           }
         }
       },
@@ -6866,6 +6866,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -8405,6 +8406,25 @@
     "energyMax": 1,
     "liyue": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3"
+              ]
+            }
+          },
+          "cooldown": 1500,
+          "action": {
+            "particles": 0.5
+          }
+        }
+      },
       {
         "use": {
           "when": "hit",
@@ -17319,6 +17339,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -18639,9 +18660,38 @@
     "liyue": true,
     "effects": [
       {
+        "ref": "skill_particles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 9000
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
+              }
+            }
+          },
+          "cooldown": 5000,
+          "action": {
+            "particles": 2.5
+          }
+        }
+      },
+      {
         "ref": "paramitaPapilio",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
@@ -22481,7 +22531,8 @@
       },
       {
         "use": {
-          "when": "interval",
+          "by": "$team",
+          "when": "collectParticles",
           "cooldown": 3000,
           "commands": {
             "type": "apply",
@@ -29012,6 +29063,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -36814,6 +36866,21 @@
             "action": "elementalSkill.2"
           }
         ]
+      },
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            }
+          },
+          "cooldown": 7000,
+          "action": {
+            "particles": 3
+          }
+        }
       },
       {
         "ref": "shrineOfMaya",

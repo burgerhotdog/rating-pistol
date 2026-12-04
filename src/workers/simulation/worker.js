@@ -1,5 +1,5 @@
 import { linearRegression } from 'simple-statistics';
-import { CHARACTER } from '@/data';
+import { CHARACTER, GI } from '@/data';
 import { estimateDps } from '@/utils';
 import { buildCache } from './cache';
 import { getRotationOrder } from './rotation-order';
@@ -9,6 +9,7 @@ import { runEquipTests, runTrials } from './equip-tests';
 import { runLabTests } from './lab-tests';
 import { rankTests } from './rank-tests';
 import { memberTests } from './member-tests';
+import { getParticleErRequirements } from './penalty/getParticleErRequirements';
 
 async function resolveEquipMaps(cache, allowBlank = false) {
   const equipMaps = {};
@@ -94,6 +95,20 @@ self.onmessage = async ({ data }) => {
     time: userRotationTime,
     dps: userDps,
   } = getRotationOrder(rawCache, equipMaps);
+
+  if (rawCache.gameId === GI) {
+    const requirements = getParticleErRequirements(rawCache, bonusEnergy);
+    console.log('Estimated ER for one burst per rotation (recorded energy only):');
+    console.table(Object.fromEntries(Object.entries(requirements).map(([id, er]) => [
+      CHARACTER[GI][id].name,
+      {
+        'Required ER (%)': (er * 100).toFixed(1) + '%',
+        'Particle energy at 100% ER': bonusEnergy[id].particles,
+        'Flat energy': bonusEnergy[id].flat,
+      },
+    ])));
+  }
+
   self.postMessage({
     rotationOrder,
     userSnapshots,
