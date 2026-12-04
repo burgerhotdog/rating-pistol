@@ -11,6 +11,8 @@ Characters:
         No constellations
     Barbara
         No A4
+    Beidou
+        No extra particles from parry
     Columbina
         Moonridge Dew has no 18s cooldown
         No constellations

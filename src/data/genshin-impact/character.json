@@ -4583,6 +4583,7 @@
           },
           {
             "name": "Elemental Skill: Explosion",
+            "particles": 4,
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -6265,6 +6266,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -10091,6 +10093,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2.25,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -10119,6 +10122,7 @@
           {
             "name": "Elemental Skill: Hold: Level 1",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -10166,6 +10170,7 @@
           {
             "name": "Elemental Skill: Hold: Level 2",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -13308,6 +13313,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -14306,6 +14312,7 @@
           },
           {
             "name": "Transient Blossom",
+            "particles": 0.67,
             "damage": {
               "type": "elementalSkill",
               "attr": "def",
@@ -26244,6 +26251,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -30219,6 +30227,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -32755,6 +32764,29 @@
     },
     "energy": 60,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "action": {
+            "particles": 2.5
+          }
+        }
+      },
       {
         "ref": "floralRing",
         "apply": {
@@ -35632,6 +35664,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "icd": {
@@ -35664,6 +35697,7 @@
           {
             "name": "Elemental Skill: Mortuary Rite",
             "type": "elementalSkill",
+            "particles": 1.33,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -36381,6 +36415,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -36410,6 +36445,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -40061,6 +40097,21 @@
     "energy": 70,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 1500,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "mirrors",
         "apply": [
           {
@@ -42939,7 +42990,8 @@
         "actions": [
           {
             "name": "Elemental Skill",
-            "type": "elementalSkill"
+            "type": "elementalSkill",
+            "particles": 3.5
           },
           {
             "name": "Gossamer Sprite",
@@ -47320,6 +47372,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -47349,6 +47402,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -48562,6 +48616,25 @@
     "energy": 60,
     "arkhe": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.2",
+                "elementalSkill.3"
+              ]
+            }
+          },
+          "cooldown": 10000,
+          "action": {
+            "particles": 4
+          }
+        }
+      },
       {
         "ref": "skill_healing",
         "apply": {
@@ -51369,6 +51442,7 @@
           },
           {
             "name": "Tamoto",
+            "particles": 1.2,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -52718,6 +52792,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "icd": {
@@ -53565,6 +53640,27 @@
     "energy": 60,
     "arkhe": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.5",
+                "elementalSkill.6",
+                "elementalSkill.7"
+              ]
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "ref": "nightVigil",
         "apply": {
@@ -57442,6 +57538,43 @@
     "nightsoul": 80,
     "effects": [
       {
+        "ref": "skill_particles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "uses": 1
+        },
+        "remove": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "nightsoul": {
+              "blessing": false
+            }
+          }
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.5",
+                "elementalSkill.6",
+                "elementalSkill.7",
+                "elementalSkill.8",
+                "elementalSkill.10"
+              ]
+            }
+          },
+          "action": {
+            "particles": 5
+          }
+        }
+      },
+      {
         "ref": "blessing",
         "apply": {
           "when": "use",
@@ -61288,6 +61421,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 5,
             "nightsoul": {
               "blessing": true,
               "value": 24
@@ -70019,6 +70153,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -73120,6 +73255,7 @@
           },
           {
             "name": "Gravity Ripple: Continuous",
+            "particles": 1.33,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -83690,23 +83826,6 @@
     "energy": 70,
     "effects": [
       {
-        "ref": "skill_particles",
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "elementalSkill.0",
-                "elementalSkill.1"
-              ]
-            }
-          },
-          "action": {
-            "particles": 5
-          }
-        }
-      },
-      {
         "ref": "huntersMark",
         "apply": {
           "when": "hit",
@@ -84145,6 +84264,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -84173,6 +84293,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
