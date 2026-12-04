@@ -3094,6 +3094,7 @@
           {
             "name": "Elemental Skill 1",
             "type": "elementalSkill",
+            "particles": 1.33,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -3122,6 +3123,7 @@
           {
             "name": "Elemental Skill 2",
             "type": "elementalSkill",
+            "particles": 1.33,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -3150,6 +3152,7 @@
           {
             "name": "Elemental Skill 3",
             "type": "elementalSkill",
+            "particles": 1.33,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -14888,6 +14891,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 1.6,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -14960,6 +14964,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -22160,6 +22165,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 1.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -22188,6 +22194,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 2.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -33693,6 +33700,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -41212,6 +41220,7 @@
           },
           {
             "name": "Field",
+            "particles": 1,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -54460,6 +54469,24 @@
     "arkhe": true,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2"
+              ]
+            }
+          },
+          "cooldown": 2500,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "lumidouceCase",
         "apply": {
           "when": "hit",
@@ -65063,6 +65090,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "icd": {
@@ -67697,6 +67725,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -71609,6 +71638,7 @@
           {
             "name": "Elemental Skill: Transmutation: Confirmation of Purity",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -71637,6 +71667,7 @@
           {
             "name": "Elemental Skill: Transmutation: Denial of Darkness",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Skill",
@@ -73227,6 +73258,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 1.33,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -73255,7 +73287,6 @@
           },
           {
             "name": "Gravity Ripple: Continuous",
-            "particles": 1.33,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,

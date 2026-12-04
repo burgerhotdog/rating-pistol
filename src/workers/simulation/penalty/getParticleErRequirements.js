@@ -6,11 +6,16 @@ export function getParticleErRequirements(cache, bonusEnergy) {
     if (!energy) continue;
 
     const { particles, flat } = bonusEnergy[memberId];
-    const remaining = Math.max(energy - flat, 0);
+    const remaining = Math.max(0, energy - flat);
 
-    requirements[memberId] = remaining === 0
-      ? 1
-      : particles > 0 ? Math.max(1, remaining / particles) : Infinity;
+    if (remaining === 0) {
+      requirements[memberId] = 1;
+      continue;
+    }
+
+    requirements[memberId] = particles > 0
+      ? Math.max(1, remaining / particles)
+      : Infinity;
   }
 
   return requirements;

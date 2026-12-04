@@ -9,4 +9,4 @@ to improve:
     guoba swirl
     Iansan movement rule
     multiple shields
-    particles for all characters beyond C
+    particles for all characters beyond E
