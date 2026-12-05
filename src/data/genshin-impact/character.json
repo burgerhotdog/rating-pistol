@@ -3905,7 +3905,6 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
-            "particles": 3,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -3934,7 +3933,6 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
-            "particles": 4,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -5239,6 +5237,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -5267,6 +5266,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -5783,6 +5783,7 @@
           },
           {
             "name": "Guoba",
+            "particles": 1,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -7052,6 +7053,25 @@
     "energyMin": 1.2,
     "liyue": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "yakshasMask"
+              }
+            }
+          },
+          "action": {
+            "particles": 3
+          }
+        }
+      },
       {
         "ref": "yakshasMask",
         "apply": {
@@ -10454,6 +10474,24 @@
     },
     "energy": 60,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.7",
+                "elementalSkill.8"
+              ]
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "ref": "riptide",
         "apply": {
@@ -17899,6 +17937,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -20660,6 +20699,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -20799,6 +20839,26 @@
     },
     "energy": 60,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "normalAttack"
+              }
+            },
+            "effectStacks": {
+              "HAS": "niwabiFireDance"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "ref": "niwabiFireDance",
         "apply": {
@@ -21554,6 +21614,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -31553,6 +31614,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 2,
               "attr": "def",
@@ -31582,6 +31644,7 @@
           {
             "name": "Elemental Skill: Charge Level 1",
             "type": "elementalSkill",
+            "particles": 2.5,
             "damage": {
               "gauge": 2,
               "attr": "def",
@@ -31611,6 +31674,7 @@
           {
             "name": "Elemental Skill: Charge Level 2",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 4,
               "attr": "def",
@@ -34455,6 +34519,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -38658,6 +38723,32 @@
     "energyMax": 1.3,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
+              }
+            },
+            "effectStacks": {
+              "HAS": [
+                "windfavoredNA",
+                "windfavoredCA"
+              ]
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "windfavoredNA",
         "apply": {
           "when": "end",
@@ -39614,6 +39705,21 @@
     "energy": 80,
     "liyue": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 1500,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "ref": "skill_yuegui",
         "apply": {
@@ -45754,6 +45860,27 @@
     "arkhe": true,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "type": "normalAttack"
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "chillingPenalty"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "chillingPenalty",
         "apply": {
           "when": "use",
@@ -51033,6 +51160,7 @@
           {
             "name": "Plunging Attack: Driftcloud Wave: Level 1",
             "type": "plungingAttack",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -51061,6 +51189,7 @@
           {
             "name": "Plunging Attack: Driftcloud Wave: Level 2",
             "type": "plungingAttack",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -51089,6 +51218,7 @@
           {
             "name": "Plunging Attack: Driftcloud Wave: Level 3",
             "type": "plungingAttack",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -57739,6 +57869,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "nightsoul": {
               "blessing": true,
               "value": 45
@@ -62575,6 +62706,29 @@
     "energyMax": 1.3,
     "effects": [
       {
+        "ref": "skill_particles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "uses": 4
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "skill_dreamdrifter",
         "apply": {
           "when": "use",
@@ -64901,6 +65055,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2.5,
             "nightsoul": {
               "value": 20
             },
@@ -64934,6 +65089,7 @@
           {
             "name": "Fiery Passion: Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2.5,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -73012,6 +73168,21 @@
     "moonsign": true,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 4000,
+          "action": {
+            "particles": 1.33
+          }
+        }
+      },
+      {
         "use": [
           {
             "when": "hit",
@@ -73742,7 +73913,6 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
-            "particles": 1.33,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -73987,6 +74157,24 @@
     "liyue": true,
     "moonsign": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "HAS": "damage"
+            },
+            "effectStacks": {
+              "HAS": "lunarPhaseShift"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "ref": "lunarPhaseShift",
         "apply": {
@@ -76681,6 +76869,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 6,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -82506,6 +82695,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -83206,6 +83396,7 @@
           },
           {
             "name": "Horn of Spring's Call",
+            "particles": 1,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -83403,6 +83594,31 @@
     },
     "energy": 60,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4",
+                "elementalSkill.5",
+                "elementalSkill.6",
+                "elementalBurst.0"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "armedForAction"
+            }
+          },
+          "cooldown": 2500,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "ref": "armedForAction",
         "apply": {
