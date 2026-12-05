@@ -91,10 +91,13 @@ Characters:
     Kirara
         No urgent neko parcel mode
     Klee
+        Particles attached to skill cast not bounce
         No constellations
     Lauma
         Pale hymn stacks share duration with converted stacks
         No C6
+    Lan Yan
+        Particles tied to cast
     Linnea
         Passive 2 always buffs linnea
         No constellations

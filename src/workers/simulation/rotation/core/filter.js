@@ -11,6 +11,15 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
   const nsState = ctx.states.nightsoul?.[effOwnerId];
 
   switch (special) {
+    case 'linnea_a4': {
+      if (fieldId === onFieldId) {
+        return Object.hasOwn(CHARACTER[GI][onFieldId], 'moonsign');
+      } else {
+        if (fieldId !== 10000130) return false;
+        return !Object.hasOwn(CHARACTER[GI][onFieldId], 'moonsign');
+      }
+    }
+
     case 'illuga_constructs1':
     case 'illuga_constructs2':
     case 'illuga_constructs3': {

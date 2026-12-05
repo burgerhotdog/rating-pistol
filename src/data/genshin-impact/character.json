@@ -483,6 +483,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4.5,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -1005,6 +1006,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2.67,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -1585,6 +1587,7 @@
           },
           {
             "name": "Hold DMG (0 Stacks)",
+            "particles": 5,
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -1613,6 +1616,7 @@
           },
           {
             "name": "Hold DMG (1 Stacks)",
+            "particles": 5,
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -1641,6 +1645,7 @@
           },
           {
             "name": "Hold DMG (2 Stacks)",
+            "particles": 5,
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -1669,6 +1674,7 @@
           },
           {
             "name": "Hold DMG (3 Stacks)",
+            "particles": 5,
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -2348,20 +2354,6 @@
     "energy": 60,
     "effects": [
       {
-        "ref": "skill_particles",
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": "elementalSkill.0"
-            }
-          },
-          "action": {
-            "particles": 2.67
-          }
-        }
-      },
-      {
         "rank": -6,
         "ref": "burst_icicles",
         "apply": {
@@ -2727,6 +2719,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2.67,
             "damage": {
               "multipliers": [
                 {
@@ -8252,10 +8245,11 @@
         "actions": [
           {
             "name": "Elemental Skill",
-            "type": "elementalSkill"
+            "type": "elementalSkill",
+            "particles": 4
           },
           {
-            "name": "Elemental Skill: Bounce",
+            "name": "Bounce",
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -8284,7 +8278,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Mine",
+            "name": "Mine",
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -9021,20 +9015,6 @@
         "snapshotBuffs": true
       },
       {
-        "ref": "skill_ozParticles",
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": "elementalSkill.1"
-            }
-          },
-          "action": {
-            "particles": 0.67
-          }
-        }
-      },
-      {
         "ref": "a4",
         "use": {
           "by": "$team",
@@ -9581,6 +9561,7 @@
           },
           {
             "name": "Freikugel",
+            "particles": 0.67,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -13875,6 +13856,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -13902,6 +13884,7 @@
           },
           {
             "name": "Explosion",
+            "particles": 2,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -16611,6 +16594,7 @@
           {
             "name": "Elemental Skill: Teleport",
             "type": "elementalSkill",
+            "particles": 2.5,
             "damage": {
               "gauge": 2,
               "icd": "Elemental Skill",
@@ -16639,6 +16623,7 @@
           },
           {
             "name": "Detonate",
+            "particles": 2.5,
             "damage": {
               "type": "elementalSkill",
               "gauge": 2,
@@ -19865,6 +19850,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -19893,6 +19879,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -25213,6 +25200,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -25739,6 +25727,7 @@
           },
           {
             "name": "Tengu Juurai: Ambush",
+            "particles": 3,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -29571,6 +29560,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 3,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -29714,6 +29704,7 @@
           },
           {
             "name": "Flipclaw Strike",
+            "particles": 3,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -31639,6 +31630,24 @@
     "energy": 60,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2"
+              ]
+            }
+          },
+          "cooldown": 200,
+          "action": {
+            "particles": 0.45
+          }
+        }
+      },
+      {
         "ref": "grassRing",
         "apply": {
           "when": "end",
@@ -31774,18 +31783,7 @@
             ]
           },
           "cooldown": 5000,
-          "action": {
-            "damage": {
-              "type": "elementalSkill",
-              "gauge": 1,
-              "attr": "hp",
-              "multipliers": [
-                {
-                  "mv": 0.097
-                }
-              ]
-            }
-          }
+          "action": "elementalSkill.2"
         }
       }
     ],
@@ -32082,6 +32080,19 @@
                 }
               ]
             }
+          },
+          {
+            "name": "Thundergrass Mark (C4)",
+            "damage": {
+              "type": "elementalSkill",
+              "gauge": 1,
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": 0.097
+                }
+              ]
+            }
           }
         ]
       },
@@ -32159,6 +32170,25 @@
     },
     "energy": 80,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3"
+              ]
+            }
+          },
+          "cooldown": 2500,
+          "action": {
+            "particles": 1.5
+          }
+        }
+      },
       {
         "ref": "takimeguriKanka",
         "apply": {
@@ -37810,6 +37840,21 @@
     "energy": 40,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "particles": 1.33
+          }
+        }
+      },
+      {
         "ref": "curtainOfSlumber",
         "apply": {
           "when": "hit",
@@ -38849,6 +38894,21 @@
     "energyMin": 1.8,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 5500,
+          "action": {
+            "particles": 2
+          }
+        }
+      },
+      {
         "ref": "manifestGale",
         "apply": {
           "when": "hit",
@@ -39016,7 +39076,7 @@
           },
           "action": {
             "restoreEnergy": {
-              "flat": 2
+              "flat": 4
             }
           }
         }
@@ -42536,6 +42596,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 2,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -43705,6 +43766,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -44398,6 +44460,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -44557,6 +44620,36 @@
     "energy": 60,
     "arkhe": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "HAS": "burst_subnauticalHunter"
+              }
+            },
+            "action": {
+              "particles": 1
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              }
+            },
+            "action": {
+              "particles": 2
+            }
+          }
+        ]
+      },
       {
         "ref": "skill_persTimer",
         "apply": {
@@ -44719,7 +44812,7 @@
         "buff": {
           "filter": {
             "action": {
-              "ref": "elementalSkill.0"
+              "ref": "elementalSkill.1"
             }
           },
           "stats": {
@@ -45355,6 +45448,7 @@
           },
           {
             "name": "Shattering Pressure: Level 4 (Physical)",
+            "particles": 1,
             "damage": {
               "type": "elementalSkill",
               "element": "physical",
@@ -47792,6 +47886,25 @@
         }
       },
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4"
+              ]
+            }
+          },
+          "cooldown": 2500,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "skill_summonDamage",
         "use": {
           "when": "use",
@@ -50012,6 +50125,21 @@
     "energy": 60,
     "liyue": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "particles": 2
+          }
+        }
+      },
       {
         "ref": "burst_heal",
         "use": {
@@ -55166,6 +55294,24 @@
     "nightsoul": 60,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2"
+              ]
+            }
+          },
+          "cooldown": 200,
+          "action": {
+            "particles": 0.67
+          }
+        }
+      },
+      {
         "ref": "skill_turboTwirly",
         "apply": {
           "when": "use",
@@ -55684,6 +55830,29 @@
     "energy": 70,
     "nightsoul": 20,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            }
+          },
+          "action": {
+            "particles": 5
+          }
+        }
+      },
       {
         "ref": "blessing",
         "apply": {
@@ -62057,7 +62226,8 @@
           },
           {
             "name": "Elemental Skill: Throw Feathermoon Rings",
-            "type": "elementalSkill"
+            "type": "elementalSkill",
+            "particles": 3
           },
           {
             "name": "Feathermoon Ring (Anemo)",
@@ -63956,6 +64126,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4,
             "nightsoul": {
               "blessing": true,
               "value": 54
@@ -65291,6 +65462,37 @@
     "energy": 60,
     "nightsoul": 80,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "uses": 1
+        },
+        "remove": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "nightsoul": {
+              "blessing": false
+            }
+          }
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "action": {
+            "particles": 4.33
+          }
+        }
+      },
       {
         "ref": "skill_startBlessing",
         "apply": {
@@ -68243,6 +68445,7 @@
           },
           {
             "name": "Birgitta Discharge",
+            "particles": 0.67,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -68341,6 +68544,21 @@
     "energy": 60,
     "moonsign": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.4"
+            }
+          },
+          "cooldown": 3300,
+          "action": {
+            "particles": 1.33
+          }
+        }
+      },
       {
         "ref": "skill_frostgroveSanctuary",
         "apply": {
@@ -69103,6 +69321,27 @@
     "energy": 80,
     "moonsign": true,
     "effects": [
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4",
+                "elementalSkill.5"
+              ]
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
       {
         "enable": {
           "ascendantGleam": true
@@ -72263,6 +72502,7 @@
           },
           {
             "name": "Unfilled Treasure Flask",
+            "particles": 4,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -72291,6 +72531,7 @@
           },
           {
             "name": "Filled Treasure Flask",
+            "particles": 4,
             "damage": {
               "type": "elementalSkill",
               "gauge": 1,
@@ -75140,6 +75381,7 @@
           {
             "name": "Elemental Skill",
             "type": "elementalSkill",
+            "particles": 4.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -75187,6 +75429,7 @@
           {
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
+            "particles": 4.5,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -76839,6 +77082,30 @@
     "hexerei": true,
     "effects": [
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4",
+                "elementalSkill.5",
+                "elementalSkill.6",
+                "elementalSkill.7",
+                "elementalSkill.8"
+              ]
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
+      },
+      {
         "ref": "masterstroke",
         "apply": [
           {
@@ -77614,7 +77881,7 @@
     "vision": "moonWheel",
     "effects": [
       {
-        "ref": "superPowerForm",
+        "ref": "skill_superPowerForm",
         "apply": {
           "when": "hit",
           "filter": {
@@ -77625,20 +77892,14 @@
                 }
               },
               {
-                "AND": [
-                  {
-                    "action": {
-                      "ref": "elementalBurst.0"
-                    }
-                  },
-                  {
-                    "effectStacks": {
-                      "NOT": {
-                        "HAS": "standardPowerForm"
-                      }
-                    }
+                "action": {
+                  "ref": "elementalBurst.0"
+                },
+                "effectStacks": {
+                  "NOT": {
+                    "HAS": "skill_standardPowerForm"
                   }
-                ]
+                }
               }
             ]
           },
@@ -77646,14 +77907,14 @@
           "commands": [
             {
               "type": "apply",
-              "ref": "superPowerForm2",
+              "ref": "skill_superPowerForm2",
               "spec": {
                 "duration": 25000
               }
             },
             {
               "type": "remove",
-              "ref": "standardPowerForm"
+              "ref": "skill_standardPowerForm"
             }
           ]
         },
@@ -77664,7 +77925,7 @@
         }
       },
       {
-        "ref": "superPowerForm2",
+        "ref": "skill_superPowerForm2",
         "apply": {
           "when": "command"
         },
@@ -77693,7 +77954,7 @@
         }
       },
       {
-        "ref": "standardPowerForm",
+        "ref": "skill_standardPowerForm",
         "apply": {
           "when": "hit",
           "filter": {
@@ -77704,18 +77965,12 @@
                 }
               },
               {
-                "AND": [
-                  {
-                    "action": {
-                      "ref": "elementalBurst.0"
-                    }
-                  },
-                  {
-                    "effectStacks": {
-                      "HAS": "standardPowerForm"
-                    }
-                  }
-                ]
+                "action": {
+                  "ref": "elementalBurst.0"
+                },
+                "effectStacks": {
+                  "HAS": "skill_standardPowerForm"
+                }
               }
             ]
           },
@@ -77723,11 +77978,11 @@
           "commands": [
             {
               "type": "remove",
-              "ref": "superPowerForm"
+              "ref": "skill_superPowerForm"
             },
             {
               "type": "remove",
-              "ref": "superPowerForm2"
+              "ref": "skill_superPowerForm2"
             }
           ]
         },
@@ -77738,7 +77993,7 @@
         }
       },
       {
-        "ref": "eb_healing",
+        "ref": "burst_healing",
         "apply": {
           "when": "use",
           "filter": {
@@ -77756,14 +78011,19 @@
         }
       },
       {
+        "enable": {
+          "NOT": {
+            "ascendantGleam": true
+          }
+        },
         "ref": "a1",
         "stores": "global",
         "buff": {
           "filter": {
             "effectStacks": {
               "HAS": [
-                "superPowerForm",
-                "standardPowerForm"
+                "skill_superPowerForm",
+                "skill_standardPowerForm"
               ]
             }
           },
@@ -77776,65 +78036,29 @@
         "enable": {
           "ascendantGleam": true
         },
-        "ref": "a1_gleam",
+        "ref": "a1",
         "stores": "global",
         "buff": {
           "filter": {
             "effectStacks": {
               "HAS": [
-                "superPowerForm",
-                "standardPowerForm"
+                "skill_superPowerForm",
+                "skill_standardPowerForm"
               ]
             }
           },
           "stats": {
-            "geoResReduction%": 0.15
+            "geoResReduction%": 0.3
           }
         }
       },
       {
-        "ref": "a4_1",
-        "stores": "$applier",
-        "apply": {
-          "by": "$team",
-          "when": "swapOn",
-          "filter": {
-            "character": {
-              "HAS": "moonsign"
-            }
-          }
-        },
-        "remove": {
-          "when": "swapOff"
-        },
+        "ref": "a4",
+        "stores": "$team",
         "buff": {
-          "specs": {
-            "elementalMastery": {
-              "attr": "def",
-              "step": 1,
-              "value": 0.05
-            }
-          }
-        }
-      },
-      {
-        "ref": "a4_2",
-        "apply": {
-          "by": "$team",
-          "when": "swapOn",
           "filter": {
-            "character": {
-              "NOT": {
-                "HAS": "moonsign"
-              }
-            }
-          }
-        },
-        "remove": {
-          "by": "$team",
-          "when": "swapOff"
-        },
-        "buff": {
+            "special": "linnea_a4"
+          },
           "specs": {
             "elementalMastery": {
               "attr": "def",

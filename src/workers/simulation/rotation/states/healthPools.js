@@ -46,13 +46,13 @@ export function updateHealth(ctx, targetId, spec, action) {
     if (!isC2) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect12',
+        key: '10000089.10000089:effect13',
         spec: { stacks },
       }], 10000089, action.ownerId);
       return;
     }
 
-    const currentStacks = ctx.states.memberEffects[10000089]['10000089.10000089:effect12']?.stacks ?? 0;
+    const currentStacks = ctx.states.memberEffects[10000089]['10000089.10000089:effect13']?.stacks ?? 0;
     const roomLeft = 400 - currentStacks;
     const toFanfare = Math.min(stacks, roomLeft);
     const toOverflow = stacks - toFanfare;
@@ -60,7 +60,7 @@ export function updateHealth(ctx, targetId, spec, action) {
     if (toFanfare > 0) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect12',
+        key: '10000089.10000089:effect13',
         spec: { stacks: toFanfare },
       }], 10000089, action.ownerId);
     }
@@ -68,7 +68,7 @@ export function updateHealth(ctx, targetId, spec, action) {
     if (toOverflow > 0) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect18',
+        key: '10000089.10000089:effect19',
         spec: { stacks: toOverflow },
       }], 10000089, action.ownerId);
     }
