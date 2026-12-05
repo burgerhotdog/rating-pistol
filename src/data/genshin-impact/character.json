@@ -77881,6 +77881,78 @@
     "vision": "moonWheel",
     "effects": [
       {
+        "ref": "skill_lumiSuper",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 25000,
+          "offset": 2000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 2000,
+          "action": "elementalSkill.2"
+        }
+      },
+      {
+        "ref": "skill_lumiSuperHammer",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 25000
+        },
+        "use": {
+          "when": "interval",
+          "filter": {
+            "states": {
+              "aura": {
+                "HAS": "lunarCrystallize"
+              }
+            }
+          },
+          "cooldown": 5000,
+          "action": "elementalSkill.3"
+        }
+      },
+      {
+        "ref": "skill_lumiStandard",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "duration": 25000,
+          "offset": 5000
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 5000,
+          "action": "elementalSkill.2"
+        }
+      },
+      {
+        "ref": "skill_lumiStandardCrush",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "action": "elementalSkill.4"
+        }
+      },
+      {
         "ref": "skill_superPowerForm",
         "apply": {
           "when": "hit",

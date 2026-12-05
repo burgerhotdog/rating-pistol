@@ -99,7 +99,6 @@ Characters:
     Lan Yan
         Particles tied to cast
     Linnea
-        Passive 2 always buffs linnea
         No constellations
     Lohen
         No level increase
