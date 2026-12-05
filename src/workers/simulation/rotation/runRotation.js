@@ -80,7 +80,7 @@ function runCycle(ctx, order, appearances, init = false) {
 
   for (const memberId of order) {
     if (memberId !== ctx.states.onFieldId) {
-      updateOnFieldId(ctx, ctx.states.onFieldId, memberId)
+      updateOnFieldId(ctx, ctx.states.onFieldId, memberId);
     }
 
     for (const action of getRotation(memberId)) {
@@ -99,7 +99,7 @@ function runCycle(ctx, order, appearances, init = false) {
   }
 }
 
-export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
+export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
   const { gameId, memberIds } = cache;
 
   const ctx = {
@@ -110,7 +110,7 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
     saveSnapshots: false,
     bonusEnergy: Object.fromEntries(memberIds.map((id) => [id, { particles: 0, flat: 0 }])),
     buildMaps: initBuildMaps(cache, equipMaps),
-    logFilter,
+    ignoreEnergy,
   };
 
   ctx.attrMaps = initAttrMaps(ctx.buildMaps);

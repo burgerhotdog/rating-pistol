@@ -1,4 +1,17 @@
-import { GI, WW, ZZZ } from '@/data';
+import { CHARACTER, GI, WW, ZZZ } from '@/data';
+
+function initEnergyStates(gameId, memberIds) {
+  const energyStates = {};
+
+  for (const memberId of memberIds) {
+    const { energy } = CHARACTER[gameId][memberId];
+    if (!energy) continue;
+
+    energyStates[memberId] = energy;
+  }
+
+  return energyStates;
+}
 
 export const initStates = (gameId, memberIds) => {
   const initPerMember = (init = () => ({})) =>
@@ -14,6 +27,7 @@ export const initStates = (gameId, memberIds) => {
     globalEffects: {},
     memberEffects: initPerMember(),
     memberHealth: initPerMember(() => 1),
+    energy: initEnergyStates(gameId, memberIds),
     ...(gameId === GI && {
       particles: [],
       aura: {},

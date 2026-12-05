@@ -24,7 +24,6 @@ function testOrder(cache, equipMaps, order) {
     rotationOrder: order,
     snapshots,
     bonusEnergy,
-    time,
     dps,
   };
 }

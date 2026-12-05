@@ -4,13 +4,8 @@ import DistributionChart from './DistributionChart';
 import TimelineChart from './TimelineChart';
 
 const Overview = ({ results }) => {
-  const timelineReady =
-    results.memberIds &&
-    results.userSnapshots &&
-    results.userRotationTime;
-
-  const distributionReady =
-    results.userSnapshots;
+  const timelineReady = results.memberIds && results.userSnapshots;
+  const distributionReady = results.userSnapshots;
 
   return (
     <Stack spacing={1} sx={{ flex: 1 }}>
@@ -32,7 +27,6 @@ const Overview = ({ results }) => {
             <TimelineChart
               memberIds={results.memberIds}
               userSnapshots={results.userSnapshots}
-              userRotationTime={results.userRotationTime}
             />
           )}
         </Card>

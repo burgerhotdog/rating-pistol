@@ -498,6 +498,7 @@
           {
             "name": "Glacial Gaze",
             "type": "resonanceLiberation",
+            "energyCost": 100,
             "damage": {
               "multipliers": [
                 {
@@ -1344,6 +1345,7 @@
           {
             "name": "Momentary Union",
             "type": "resonanceLiberation",
+            "energyCost": 175,
             "healing": {
               "targets": "$team",
               "attr": "hp",
@@ -2210,6 +2212,7 @@
           {
             "name": "Strive: Lion's Vigor",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -2605,7 +2608,7 @@
           "when": "start",
           "filter": {
             "action": {
-              "ref": "resonanceLiberation.1"
+              "ref": "resonanceLiberation.0"
             }
           },
           "duration": 30000,
@@ -2615,19 +2618,13 @@
           "by": "$team",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "field": "onField"
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 1000,
-          "action": "resonanceLiberation.0"
+          "action": "resonanceLiberation.1"
         }
       },
       {
@@ -2966,6 +2963,11 @@
         "name": "Living Canvas",
         "actions": [
           {
+            "name": "Living Canvas",
+            "type": "resonanceLiberation",
+            "energyCost": 125
+          },
+          {
             "name": "Inklit Spirit",
             "type": "coordinatedAttack",
             "damage": {
@@ -2996,10 +2998,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "Living Canvas",
-            "type": "resonanceLiberation"
           }
         ]
       },
@@ -3167,7 +3165,7 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "forteCircuit.1",
-        "resonanceLiberation.1",
+        "resonanceLiberation.0",
         "forteCircuit.2",
         "outroSkill.0"
       ],
@@ -3939,6 +3937,7 @@
           {
             "name": "Fortune's Favor",
             "type": "resonanceLiberation",
+            "energyCost": 100,
             "damage": {
               "multipliers": [
                 {
@@ -4997,6 +4996,7 @@
           {
             "name": "Era of New Wave",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "resonanceSkill",
               "multipliers": [
@@ -6656,6 +6656,7 @@
           {
             "name": "Foreclaiming: Blade Liberation Base",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -8880,7 +8881,8 @@
         "actions": [
           {
             "name": "Song of Thoroughfare",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "energyCost": 175
           },
           {
             "name": "Plume Step",
@@ -9917,6 +9919,7 @@
           {
             "name": "Blazing Flames",
             "type": "resonanceLiberation",
+            "energyCost": 150,
             "damage": {
               "multipliers": [
                 {
@@ -10660,7 +10663,8 @@
         "actions": [
           {
             "name": "Cosmos Rave",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "energyCost": 125
           },
           {
             "name": "Frolicking 1",
@@ -11716,6 +11720,7 @@
           {
             "name": "Violent Finale",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -12630,6 +12635,7 @@
           {
             "name": "Radiance of Fealty",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -13880,6 +13886,7 @@
           {
             "name": "To the Horizon",
             "type": "resonanceLiberation",
+            "energyCost": 175,
             "damage": {
               "multipliers": [
                 {
@@ -15474,6 +15481,7 @@
           {
             "name": "Fire-Kissed Glory",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -16791,6 +16799,7 @@
           {
             "name": "Hellfire Absolution",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "echoSkill",
               "multipliers": [
@@ -18482,6 +18491,7 @@
           {
             "name": "Critical Protocol",
             "type": "resonanceLiberation",
+            "energyCost": 175,
             "damage": {
               "attr": "def",
               "multipliers": [
@@ -20133,6 +20143,7 @@
           {
             "name": "Heavenfall Edict: Overdrive",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -21929,6 +21940,7 @@
             "name": "Final Act",
             "tagged": "Stagecraft Form",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "inflict": {
               "status": {
                 "$mode": 2
@@ -23251,6 +23263,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "heavyAttack",
               "multipliers": [
@@ -24377,6 +24390,7 @@
           {
             "name": "Phantom Etching",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -25432,6 +25446,7 @@
           {
             "name": "Thundering Wrath",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -26256,6 +26271,7 @@
           {
             "name": "Blazing Might",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "attr": "def",
               "multipliers": [
@@ -27385,6 +27401,7 @@
           {
             "name": "Purge of Light",
             "type": "resonanceLiberation",
+            "energyCost": 150,
             "damage": {
               "multipliers": [
                 {
@@ -28472,6 +28489,7 @@
           {
             "name": "Cogitation Model",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -29587,6 +29605,7 @@
           {
             "name": "Sword of Eternal Oath",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "heavyAttack",
               "multipliers": [
@@ -30599,6 +30618,7 @@
           {
             "name": "Flashing Thunder Spell",
             "type": "resonanceLiberation",
+            "energyCost": 150,
             "damage": {
               "multipliers": [
                 {
@@ -30908,7 +30928,7 @@
           "when": "start",
           "filter": {
             "action": {
-              "ref": "resonanceLiberation.4"
+              "ref": "resonanceLiberation.0"
             }
           },
           "duration": 30000
@@ -32243,6 +32263,11 @@
         "name": "Party 'til Dawn!",
         "actions": [
           {
+            "name": "Party 'til Dawn!",
+            "type": "resonanceLiberation",
+            "energyCost": 125
+          },
+          {
             "name": "Mk. 31 HMG",
             "damage": {
               "type": "basicAttack",
@@ -32397,10 +32422,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "Party 'til Dawn!",
-            "type": "resonanceLiberation"
           }
         ]
       },
@@ -33003,27 +33024,27 @@
         "normalAttack.11",
         "resonanceSkill.1",
         "forteCircuit.1",
-        "resonanceLiberation.4",
-        "resonanceLiberation.0",
-        "resonanceLiberation.0",
-        "resonanceLiberation.0",
-        "resonanceLiberation.0",
         "resonanceLiberation.0",
         "resonanceLiberation.1",
         "resonanceLiberation.1",
         "resonanceLiberation.1",
         "resonanceLiberation.1",
         "resonanceLiberation.1",
-        "resonanceLiberation.2",
-        "resonanceLiberation.2",
-        "resonanceLiberation.2",
-        "resonanceLiberation.2",
         "resonanceLiberation.2",
         "resonanceLiberation.2",
         "resonanceLiberation.2",
         "resonanceLiberation.2",
         "resonanceLiberation.2",
         "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.3",
+        "resonanceLiberation.4",
         "outroSkill.0"
       ],
       "duration": 7890
@@ -33893,6 +33914,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -36652,6 +36674,7 @@
           {
             "name": "Resonance Liberation: Pillars Across Heaven",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "resonanceSkill",
               "multipliers": [
@@ -39074,6 +39097,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "unison": 5000,
             "damage": {
               "multipliers": [
@@ -40185,6 +40209,7 @@
           {
             "name": "Wind Spirals",
             "type": "resonanceLiberation",
+            "energyCost": 100,
             "damage": {
               "multipliers": [
                 {
@@ -40967,6 +40992,7 @@
           {
             "name": "Flower in the Mist",
             "type": "resonanceLiberation",
+            "energyCost": 150,
             "damage": {
               "multipliers": [
                 {
@@ -41693,6 +41719,11 @@
         "name": "Emerald Storm: Prelude",
         "actions": [
           {
+            "name": "Emerald Storm - Prelude",
+            "type": "resonanceLiberation",
+            "energyCost": 125
+          },
+          {
             "name": "Lance Of Qingloong 1",
             "tagged": "Qingloong Mode",
             "type": "heavyAttack",
@@ -41793,10 +41824,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "Emerald Storm - Prelude",
-            "type": "resonanceLiberation"
           }
         ]
       },
@@ -41806,6 +41833,7 @@
           {
             "name": "Emerald Storm - Finale",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "heavyAttack",
               "multipliers": [
@@ -41920,12 +41948,12 @@
         "introSkill.0",
         "forteCircuit.0",
         "resonanceSkill.0",
-        "resonanceLiberation.0",
         "resonanceLiberation.1",
         "resonanceLiberation.2",
-        "resonanceLiberation.0",
+        "resonanceLiberation.3",
         "resonanceLiberation.1",
         "resonanceLiberation.2",
+        "resonanceLiberation.3",
         "resonanceSkill.0",
         "outroSkill.0"
       ],
@@ -41960,7 +41988,7 @@
           "when": "hit",
           "filter": {
             "action": {
-              "ref": "resonanceLiberation.2"
+              "ref": "resonanceLiberation.0"
             }
           },
           "duration": 3120
@@ -41968,7 +41996,7 @@
         "use": {
           "when": "interval",
           "cooldown": 250,
-          "action": "resonanceLiberation.0"
+          "action": "resonanceLiberation.1"
         }
       },
       {
@@ -41976,7 +42004,7 @@
           "when": "hit",
           "filter": {
             "action": {
-              "ref": "resonanceLiberation.2"
+              "ref": "resonanceLiberation.0"
             }
           },
           "uses": 1,
@@ -41984,7 +42012,7 @@
         },
         "use": {
           "when": "interval",
-          "action": "resonanceLiberation.1"
+          "action": "resonanceLiberation.2"
         }
       },
       {
@@ -42013,8 +42041,8 @@
           "filter": {
             "action": {
               "ref": [
-                "resonanceLiberation.0",
-                "resonanceLiberation.1"
+                "resonanceLiberation.1",
+                "resonanceLiberation.2"
               ]
             }
           },
@@ -42083,8 +42111,8 @@
           "filter": {
             "action": {
               "ref": [
-                "resonanceLiberation.0",
-                "resonanceLiberation.1"
+                "resonanceLiberation.1",
+                "resonanceLiberation.2"
               ]
             }
           },
@@ -42472,6 +42500,11 @@
         "name": "Purification Force Field",
         "actions": [
           {
+            "name": "Purification Force Field",
+            "type": "resonanceLiberation",
+            "energyCost": 150
+          },
+          {
             "name": "Purification Force Field: Continuous",
             "damage": {
               "type": "resonanceLiberation",
@@ -42532,10 +42565,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "Purification Force Field",
-            "type": "resonanceLiberation"
           }
         ]
       },
@@ -43084,7 +43113,7 @@
       "rotation": [
         "introSkill.0",
         "resonanceSkill.1",
-        "resonanceLiberation.2",
+        "resonanceLiberation.0",
         "forteCircuit.6",
         "forteCircuit.1",
         "forteCircuit.1",
@@ -43778,6 +43807,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 150,
             "damage": {
               "multipliers": [
                 {
@@ -44699,6 +44729,7 @@
           {
             "name": "Improvised Symphonic Poem",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -45809,7 +45840,8 @@
         "actions": [
           {
             "name": "A Knight's Heartfelt Prayers",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "energyCost": 125
           },
           {
             "name": "Blade of Howling Squall",
@@ -47677,6 +47709,7 @@
           {
             "name": "Beneath Lunar Tides",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -48957,6 +48990,7 @@
           {
             "name": "Sundering Strike",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "echoSkill",
               "multipliers": [
@@ -50587,6 +50621,7 @@
           {
             "name": "Where Trust Leads Me!",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "echoSkill",
               "multipliers": [
@@ -51817,6 +51852,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "inflict": {
               "shifting": "tuneStrain"
             },
@@ -52856,6 +52892,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "inflict": {
               "status": {
                 "spectroFrazzle": 6
@@ -53763,6 +53800,7 @@
           {
             "name": "Arboreal Flourish",
             "type": "resonanceLiberation",
+            "energyCost": 175,
             "damage": {
               "multipliers": [
                 {
@@ -54996,6 +55034,7 @@
           {
             "name": "Squeakie Express",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -55965,7 +56004,8 @@
         "actions": [
           {
             "name": "End Loop",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "energyCost": 175
           },
           {
             "name": "End Loop: Healing",
@@ -56931,6 +56971,7 @@
             "name": "Dawn of Enlightenment",
             "tagged": "Absolution",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -56964,6 +57005,7 @@
             "name": "Dawn of Enlightenment",
             "tagged": "Confession",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "inflict": {
               "status": {
                 "spectroFrazzle": 8
@@ -57974,6 +58016,7 @@
           {
             "name": "Rekindle",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -59303,6 +59346,7 @@
           {
             "name": "Moment of Nihility",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -60924,6 +60968,7 @@
           {
             "name": "Prismatic Overblast",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -62314,6 +62359,7 @@
           {
             "name": "Rewritten in Winter's Margins",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "basicAttack",
               "multipliers": [
@@ -64626,7 +64672,8 @@
         "actions": [
           {
             "name": "Netrunner",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "energyCost": 125
           },
           {
             "name": "Spoofing Program: Ping",
@@ -64988,6 +65035,7 @@
       "hp%": 0.12,
       "healingBonus%": 0.12
     },
+    "energy": 175,
     "effects": [
       {
         "ref": "ult_slumberland",
@@ -65670,7 +65718,8 @@
         "actions": [
           {
             "name": "Resonance Liberation",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "energyCost": 175
           },
           {
             "name": "Slumberland Healing",
@@ -66728,6 +66777,7 @@
           {
             "name": "Unmovable",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "attr": "def",
               "multipliers": [
@@ -67722,6 +67772,7 @@
           {
             "name": "Crimson Bloom: Continuous",
             "type": "resonanceLiberation",
+            "energyCost": 100,
             "damage": {
               "multipliers": [
                 {
@@ -68683,6 +68734,7 @@
           {
             "name": "Fervor Efflorescent",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -69279,6 +69331,7 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "multipliers": [
                 {
@@ -70294,6 +70347,7 @@
           {
             "name": "Commedia Improvviso!",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "damage": {
               "type": "heavyAttack",
               "multipliers": [
@@ -70982,6 +71036,7 @@
             "name": "Flowing Suffocation",
             "type": "resonanceLiberation",
             "extraType": "echoSkill",
+            "energyCost": 125,
             "damage": {
               "type": "basicAttack",
               "multipliers": [
@@ -73890,6 +73945,7 @@
           {
             "name": "Hush of a Thousand Voices",
             "type": "resonanceLiberation",
+            "energyCost": 125,
             "inflict": {
               "status": {
                 "havocBane": 6

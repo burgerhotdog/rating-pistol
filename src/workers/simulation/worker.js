@@ -92,7 +92,6 @@ self.onmessage = async ({ data }) => {
     rotationOrder,
     snapshots: userSnapshots,
     bonusEnergy,
-    time: userRotationTime,
     dps: userDps,
   } = getRotationOrder(rawCache, equipMaps);
 
@@ -112,7 +111,6 @@ self.onmessage = async ({ data }) => {
   self.postMessage({
     rotationOrder,
     userSnapshots,
-    userRotationTime,
     userDps,
   });
 

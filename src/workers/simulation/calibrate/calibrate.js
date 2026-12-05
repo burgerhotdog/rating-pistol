@@ -70,7 +70,7 @@ export function calibrate(cache, equipMaps, specId) {
 
   const preMergedMap = getPreMergedMap(cache, specId);
 
-  const { snapshots: resolveSnapshots, bonusEnergy } = runRotation(cache, equipMaps, specId, true);
+  const { snapshots: resolveSnapshots, bonusEnergy } = runRotation(cache, equipMaps, specId);
   const durationGetter = createEquipDurationGetter(cache, equipMaps, specId, bonusEnergy);
   const runEquipMap = createRunEquipMap(preMergedMap, resolveSnapshots, durationGetter, { damage: 1 });
 

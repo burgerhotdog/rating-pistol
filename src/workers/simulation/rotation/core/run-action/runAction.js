@@ -19,6 +19,7 @@ import { handleHealing } from './healing';
 import { handleShield } from './shield';
 import { handleRestoreEnergy } from './restoreEnergy';
 import { handleHealth } from './health';
+import { notEnoughEnergy } from './energyCost';
 
 export function runAction(ctx, rawAction, options = {}) {
   const { noDuration } = options;
@@ -37,6 +38,10 @@ export function runAction(ctx, rawAction, options = {}) {
     advanceStates(ctx, elapsed);
     actionRuntime += elapsed;
   };
+
+  if (!ctx.ignoreEnergy) {
+    if (notEnoughEnergy(ctx, action)) return;
+  }
 
   // Action timeline
   runEffectsWhen('start');

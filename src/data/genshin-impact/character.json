@@ -517,7 +517,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "Cutting",
@@ -1041,6 +1042,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "restoreEnergy": {
               "flat": 20
             },
@@ -1710,6 +1712,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "multipliers": [
                 {
@@ -2273,6 +2276,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "healing": {
               "targets": "$team",
               "attr": "hp",
@@ -2752,7 +2756,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Elemental Burst: Icicle",
@@ -3180,6 +3185,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "gauge": 2,
               "icd": {
@@ -3967,6 +3973,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -4651,7 +4658,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 40
           },
           {
             "name": "Elemental Burst: Wave",
@@ -5300,7 +5308,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "DoT",
@@ -5819,6 +5828,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -6407,6 +6417,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 4,
               "multipliers": [
@@ -6983,7 +6994,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "Rain Sword",
@@ -7501,6 +7513,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "duration": 1000
           },
           {
@@ -7931,7 +7944,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 40
           },
           {
             "name": "Gem",
@@ -8388,7 +8402,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Elemental Burst: Spark Attack",
@@ -9003,6 +9018,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "gauge": 4,
               "multipliers": [
@@ -9671,6 +9687,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -10329,6 +10346,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -11187,6 +11205,7 @@
           {
             "name": "Elemental Burst (Ranged)",
             "type": "elementalBurst",
+            "energyCost": 60,
             "restoreEnergy": {
               "flat": 20
             },
@@ -11835,6 +11854,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -12893,6 +12913,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -13497,6 +13518,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -14030,7 +14052,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Ice Shard",
@@ -14445,6 +14468,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "multipliers": [
                 {
@@ -15193,6 +15217,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -16056,6 +16081,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -16773,6 +16799,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -17482,7 +17509,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "DoT",
@@ -18135,6 +18163,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "element": "physical",
               "multipliers": [
@@ -18659,6 +18688,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -19247,6 +19277,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "duration": 1500
           },
           {
@@ -20028,6 +20059,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -20734,6 +20766,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -21240,6 +21273,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "icd": "Elemental Burst",
@@ -21735,6 +21769,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -22407,6 +22442,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -23029,6 +23065,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 90,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -24000,6 +24037,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -24637,6 +24675,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 2,
               "attr": "hp",
@@ -25423,6 +25462,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "attr": "def",
@@ -25980,6 +26020,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -26444,6 +26485,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "duration": 1200
           },
           {
@@ -27963,6 +28005,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 90,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -28769,6 +28812,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -29311,6 +29355,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 2,
               "attr": "hp",
@@ -29948,6 +29993,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -30548,6 +30594,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 40,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -31052,6 +31099,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -31754,6 +31802,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -32315,7 +32364,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Single Instance",
@@ -32905,7 +32955,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "Bloomwater Blade",
@@ -33541,6 +33592,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -34007,7 +34059,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "Connector",
@@ -34553,7 +34606,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 40
           },
           {
             "name": "Tanglevine Shaft",
@@ -35321,6 +35375,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -36018,7 +36073,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "Pactsworn Pathclearer: Normal Attack 1",
@@ -36784,6 +36840,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -37865,7 +37922,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 50
           },
           {
             "name": "Pyro: DMG Bonus 1",
@@ -38652,7 +38710,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 40
           },
           {
             "name": "Starlight Slug",
@@ -39050,6 +39109,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -39606,6 +39666,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -40287,6 +40348,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -41070,7 +41132,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 70
           },
           {
             "name": "Single-Instance",
@@ -41622,7 +41685,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 70
           },
           {
             "name": "Flame-Mane's Fist",
@@ -42308,6 +42372,7 @@
           {
             "name": "Cast Healing",
             "type": "elementalBurst",
+            "energyCost": 70,
             "healing": {
               "targets": "$team",
               "attr": "hp",
@@ -42895,6 +42960,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -43412,7 +43478,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 80
           },
           {
             "name": "Seamless Shield",
@@ -44091,6 +44158,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -44784,7 +44852,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Collision",
@@ -45773,6 +45842,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -46515,6 +46585,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -47298,6 +47369,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -47894,6 +47966,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -48908,6 +48981,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "attr": "hp",
@@ -49688,6 +49762,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -50305,6 +50380,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -50782,6 +50858,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -51253,6 +51330,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -51985,6 +52063,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 50,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -52628,6 +52707,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "icd": {
@@ -53346,6 +53426,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -54014,7 +54095,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Dusk Bolt DMG Increase",
@@ -54810,6 +54892,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "bondOfLife": [
               0.66,
               0.72,
@@ -55536,7 +55619,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 50
           },
           {
             "name": "Lumidouce Case: Level 3",
@@ -56083,6 +56167,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "attr": "def",
@@ -56576,6 +56661,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -57141,6 +57227,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -57937,6 +58024,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -59867,6 +59955,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -60622,6 +60711,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -62078,6 +62168,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "nightsoul": {
               "value": 24
             },
@@ -62639,6 +62730,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "icd": "Elemental Burst",
@@ -63546,6 +63638,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -64533,6 +64626,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "nightsoul": {
               "value": 15
             },
@@ -65126,6 +65220,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "nightsoul": {
               "value": 40
             },
@@ -65726,6 +65821,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -66469,6 +66565,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -68348,6 +68445,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -68867,6 +68965,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -69614,7 +69713,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Bloom, Hyperbloom, and Burgeon DMG Increase",
@@ -70244,6 +70344,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 80,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -70861,7 +70962,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 50
           },
           {
             "name": "Water Ball",
@@ -71481,6 +71583,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -72405,6 +72508,7 @@
           {
             "name": "Elemental Burst: Principle of Purity: As the Light Shifts",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst A",
@@ -72982,6 +73086,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -74065,6 +74170,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "attr": "hp",
@@ -74886,6 +74992,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "attr": "def",
               "multipliers": [
@@ -75902,6 +76009,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -77395,6 +77503,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -78202,6 +78311,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -78784,6 +78894,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "healing": {
               "targets": "$team",
               "attr": "def",
@@ -79396,6 +79507,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -80148,6 +80260,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -80872,6 +80985,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",
@@ -81873,6 +81987,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "multipliers": [
@@ -82770,6 +82885,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -83505,6 +83621,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 2,
               "attr": "hp",
@@ -84498,6 +84615,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "multipliers": [
@@ -85102,7 +85220,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 70
           },
           {
             "name": "Fulgurite Hunting Field",
@@ -86322,6 +86441,7 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 60,
             "damage": {
               "gauge": 1,
               "icd": "Elemental Burst",

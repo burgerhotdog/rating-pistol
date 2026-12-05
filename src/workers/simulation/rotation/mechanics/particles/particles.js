@@ -1,4 +1,5 @@
 import { CHARACTER, GI } from '@/data';
+import { toMergedObj, getAttr } from '@/utils';
 
 export function generateParticles(ctx, action) {
   if (!Object.hasOwn(action, 'particles')) return;
@@ -33,8 +34,19 @@ function collectParticles(ctx, particles) {
   }
 
   for (const memberId of ctx.cache.memberIds) {
-    if (ctx.saveSnapshots) {
-      ctx.bonusEnergy[memberId].particles += value * getEnergyMult(memberId);
+    const limit = CHARACTER[GI][memberId].energy;
+    if (limit) {
+      const particlesEnergyValue = value * getEnergyMult(memberId);
+      const { buffMap } = ctx.getBuffMap({ memberId, resolveNow: true });
+      const statMap = toMergedObj(ctx.buildMaps[memberId], buffMap);
+      const energyRate = getAttr('energyRecharge%', statMap);
+
+      const prev = ctx.states.energy[memberId];
+      ctx.states.energy[memberId] = Math.min(limit, prev + particlesEnergyValue * energyRate);
+
+      if (ctx.saveSnapshots) {
+        ctx.bonusEnergy[memberId].particles += particlesEnergyValue;
+      }
     }
 
     ctx.runEffects('collectParticles', { ownerId: memberId });
