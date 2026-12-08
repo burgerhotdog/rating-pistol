@@ -48,26 +48,24 @@ export function runTeamRotation(gameArg, charArgs, options = {}) {
   }
 
   const cache = buildCache({ gameId, charId: team[0].id, team });
-  const { snapshots, bonusEnergy } = runRotation(cache, equipMaps);
+  const { snapshots } = runRotation(cache, equipMaps);
 
   return {
     gameId,
     order,
     cache,
     snapshots,
-    bonusEnergy,
     totals: getTotals(snapshots),
   };
 }
 
-export function summarizeRun({ gameId, order, snapshots, bonusEnergy, totals }) {
+export function summarizeRun({ gameId, order, snapshots, totals }) {
   const nameOf = (id) => CHARACTER[gameId][id]?.name ?? String(id);
 
   return {
     gameId,
     order: order.map((id) => ({ id, name: nameOf(id) })),
     totals,
-    bonusEnergy,
     snapshots: snapshots.map((snapshot) => ({
       runtime: snapshot.runtime,
       owner: nameOf(snapshot.ownerId),

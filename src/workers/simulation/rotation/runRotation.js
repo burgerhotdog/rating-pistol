@@ -108,7 +108,7 @@ export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
     states: initStates(gameId, memberIds),
     snapshots: [],
     saveSnapshots: false,
-    bonusEnergy: Object.fromEntries(memberIds.map((id) => [id, { particles: 0, flat: 0 }])),
+    energyRecord: Object.fromEntries(memberIds.map((id) => [id, []])),
     buildMaps: initBuildMaps(cache, equipMaps),
     ignoreEnergy,
   };
@@ -125,14 +125,13 @@ export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
   // Rotation loop
   const memberOrder = cache.rotationOrder ?? memberIds.toReversed();
   const appearances = Object.fromEntries(memberIds.map((id) => [id, 0]));
-
-  // First pass to initialize states
   ctx.runEffects('enterCombat');
   runCycle(ctx, memberOrder, appearances, true);
-
-  // Second pass to record snapshots
   ctx.saveSnapshots = true;
   runCycle(ctx, memberOrder, appearances);
+
+  const durationSeconds = ctx.states.runtime / 1000;
+  if (durationSeconds <= 0) throw new Error('Rotation cannot advance simulation time');
 
   // Resolve snapshots
   for (const snapshot of ctx.snapshots) {
@@ -142,7 +141,8 @@ export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
   if (!specId) {
     return {
       snapshots: ctx.snapshots.map(({ unresolved: _, ...snapshot }) => snapshot),
-      bonusEnergy: ctx.bonusEnergy,
+      energyRecord: ctx.energyRecord,
+      durationSeconds,
     };
   }
 
@@ -164,6 +164,7 @@ export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
 
       return resolved;
     }),
-    bonusEnergy: ctx.bonusEnergy,
+    energyRecord: ctx.energyRecord,
+    durationSeconds,
   };
 };

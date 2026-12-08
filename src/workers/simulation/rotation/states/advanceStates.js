@@ -111,7 +111,6 @@ const fireDue = (ctx) => {
 
 export const advanceStates = (ctx, elapsed) => {
   if (!elapsed) return;
-  const { states, saveSnapshots } = ctx;
 
   // Interval effects that are already off cooldown fire before time passes
   fireDue(ctx);
@@ -123,10 +122,7 @@ export const advanceStates = (ctx, elapsed) => {
 
     advanceTimers(ctx, step);
     remaining -= step;
-
-    if (saveSnapshots) {
-      states.runtime += step;
-    }
+    if (ctx.saveSnapshots) ctx.states.runtime += step;
 
     fireDue(ctx);
   }

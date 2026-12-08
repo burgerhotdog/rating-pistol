@@ -33,7 +33,7 @@ function recordTuneBreak(ctx) {
   };
 
   // Tune break
-  ctx.snapshots.push(buildSnapshot());
+  if (ctx.saveSnapshots) ctx.snapshots.push(buildSnapshot());
 
   // Tune response
   const { shifting } = ctx.states.tune;
@@ -43,8 +43,10 @@ function recordTuneBreak(ctx) {
     const { [`${shifting}Response`]: tuneResponse } = ctx.cache.member[responseOwnerId];
     if (!tuneResponse) continue;
 
-    const snapshot = buildSnapshot(tuneResponse);
-    ctx.snapshots.push(snapshot);
+    if (ctx.saveSnapshots) {
+      const snapshot = buildSnapshot(tuneResponse);
+      ctx.snapshots.push(snapshot);
+    }
 
     const { applyCooldowns } = ctx.states;
     for (const memberId in ctx.cache.member) {
@@ -73,9 +75,7 @@ function recordTuneBreak(ctx) {
 export function runTuneBreak(ctx) {
   const { onFieldId, tune } = ctx.states;
 
-  if (ctx.saveSnapshots) {
-    recordTuneBreak(ctx);
-  }
+  recordTuneBreak(ctx);
 
   ctx.runEffects('tuneBreak', {
     ownerId: onFieldId,

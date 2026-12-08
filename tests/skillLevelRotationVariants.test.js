@@ -7,7 +7,11 @@ import { benchmarkSkillLevels } from '@/workers/simulation/skill-level-tests';
 import { rankTests } from '@/workers/simulation/rank-tests';
 
 vi.mock('@/workers/simulation/rotation', () => ({
-  runRotation: vi.fn(() => ({ snapshots: [{ damage: 100 }], bonusEnergy: {} })),
+  runRotation: vi.fn(() => ({
+    snapshots: [{ damage: 100 }],
+    energyRecord: {},
+    durationSeconds: 20,
+  })),
 }));
 
 function makeMember(gameId, id, skillId, actionRef) {

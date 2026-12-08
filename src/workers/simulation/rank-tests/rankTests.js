@@ -1,9 +1,9 @@
 import { CHARACTER } from '@/data';
 import { toMergedObj, getTotals, getMvIndex, resolveBuffValue } from '@/utils';
 import { runRotation } from '../rotation';
-import { computeDuration } from '../duration';
 import { getEffectDefs } from '../cache/effects';
 import { getSkillLevelRotations, updateSkillLevelAction } from '../skillLevelActions';
+import { getEquipEnergyReqs, getPenaltyMult } from '../penalty';
 
 function modifySkillLevel(testCache, skillId) {
   const { gameId, charId } = testCache;
@@ -108,9 +108,10 @@ export function rankTests(cache, equipMaps, charId) {
 
   for (let i = 0; i <= 6; i++) {
     const testCache = getTestCache(cache, charId, i);
-    const { snapshots, bonusEnergy } = runRotation(testCache, equipMaps);
-    const time = computeDuration(testCache, equipMaps, bonusEnergy);
-    const dps = getTotals(snapshots).damage / time * 1000;
+    const { snapshots, energyRecord, durationSeconds } = runRotation(testCache, equipMaps, undefined, true);
+    const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, energyRecord, equipMaps);
+    const penaltyMult = getPenaltyMult(cache.gameId, equipEnergyReqs, equipMaps);
+    const dps = getTotals(snapshots).damage * penaltyMult / durationSeconds;
 
     rankResults.push(dps);
   }

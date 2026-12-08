@@ -1,17 +1,12 @@
 import { useState } from 'react';
-import { Swords, Boxes, Astroid, Users } from 'lucide-react';
+import { Swords, Boxes, Astroid } from 'lucide-react';
 import {
-  Alert,
   Box,
   Card,
   CardHeader,
-  FormControl,
   FormControlLabel,
   IconButton,
-  InputLabel,
   Menu,
-  MenuItem,
-  Select,
   Skeleton,
   Stack,
   Tab,
@@ -19,22 +14,18 @@ import {
 } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { Switch, Tabs } from '@/components/Colored';
-import { useAccent, useData } from '@/hooks';
+import { useAccent } from '@/hooks';
 import WeaponsDialog from './WeaponsDialog';
 import SetsDialog from './SetsDialog';
 import RankChart from './RankChart';
-import MemberChart from './MemberChart';
 
 const Lab = ({ results }) => {
   const accent = useAccent();
-  const charDatas = useData('character');
   const [tab, setTab] = useState(0);
 
   const [normalize, setNormalize] = useState(true);
   const [hideLimited, setHideLimited] = useState(true);
   const [anchorEl, setAnchorEl] = useState(null);
-
-  const [memberIndex, setMemberIndex] = useState(0);
 
   const menuOpen = Boolean(anchorEl);
 
@@ -52,11 +43,6 @@ const Lab = ({ results }) => {
     results.userMember &&
     results.userDps &&
     results.rankResults;
-
-  const memberChartReady =
-    results.userMember &&
-    results.userDps &&
-    results.memberResults;
 
   return (
     <Card component={Stack} sx={{ flex: 1 }}>
@@ -97,22 +83,6 @@ const Lab = ({ results }) => {
                     />
                   }
                 />
-                {results.memberIds && (
-                  <FormControl fullWidth size="small" sx={{ mt: 1 }}>
-                    <InputLabel>Member</InputLabel>
-                    <Select
-                      label="Member"
-                      value={memberIndex}
-                      onChange={(event) => setMemberIndex(event.target.value)}
-                    >
-                      {results.memberIds.map((id, index) => (
-                        <MenuItem key={index} value={index}>
-                          {charDatas[id]?.name ?? ''}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                )}
               </Stack>
             </Menu>
           </>
@@ -130,7 +100,6 @@ const Lab = ({ results }) => {
           <Tab value={0} title="Weapons" icon={<Swords size={24} />} />
           <Tab value={1} title="Sets" icon={<Boxes size={24} />} />
           <Tab value={2} title="Ranks" icon={<Astroid size={24} />} />
-          <Tab value={3} title="Members" icon={<Users size={24} />} />
         </Tabs>
 
         <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', px: 2 }}>
@@ -153,14 +122,6 @@ const Lab = ({ results }) => {
               userMember={results.userMember}
               userDps={results.userDps}
               rankResults={results.rankResults}
-            />
-          ) : tab === 3 && results.memberTestError ? (
-            <Alert severity="error">{results.memberTestError}</Alert>
-          ) : tab === 3 && memberChartReady ? (
-            <MemberChart
-              userDps={results.userDps}
-              memberId={results.memberIds[memberIndex]}
-              memberResult={results.memberResults[memberIndex]}
             />
           ) : (
             <Skeleton variant="rectangular" />

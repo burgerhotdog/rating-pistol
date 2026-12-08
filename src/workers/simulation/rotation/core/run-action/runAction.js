@@ -19,7 +19,6 @@ import { handleHealing } from './healing';
 import { handleShield } from './shield';
 import { handleRestoreEnergy } from './restoreEnergy';
 import { handleHealth } from './health';
-import { notEnoughEnergy } from './energyCost';
 
 export function runAction(ctx, rawAction, options = {}) {
   const { noDuration } = options;
@@ -39,8 +38,24 @@ export function runAction(ctx, rawAction, options = {}) {
     actionRuntime += elapsed;
   };
 
-  if (!ctx.ignoreEnergy) {
-    if (notEnoughEnergy(ctx, action)) return;
+  if (Object.hasOwn(action, 'energyCost')) {
+    const { energy: energyStore } = ctx.states;
+
+    const currentEnergy = energyStore[action.ownerId];
+
+    if (!ctx.ignoreEnergy) {
+      if (currentEnergy < action.energyCost) return;
+    }
+
+    energyStore[action.ownerId] = Math.max(0, currentEnergy - action.energyCost);
+
+    if (ctx.saveSnapshots) {
+      ctx.energyRecord[action.ownerId].push({
+        runtime: ctx.states.runtime,
+        type: 'cost',
+        value: action.energyCost,
+      });
+    }
   }
 
   // Action timeline
@@ -110,7 +125,7 @@ export function runAction(ctx, rawAction, options = {}) {
       rxnScaleMult = calcStunMult(ctx, action);
     }
 
-    if (damageSnapshot && ctx.saveSnapshots) {
+    if (damageSnapshot) {
       ctx.snapshots.push({
         ...damageSnapshot,
         runtime: damageSnapshot.runtime + actionRuntime - hitOffsets[0],
@@ -130,10 +145,8 @@ export function runAction(ctx, rawAction, options = {}) {
       handleHealing(ctx, action, healingSnapshot);
       handleShield(ctx, action);
 
-      if (ctx.saveSnapshots) {
-        if (healingSnapshot) ctx.snapshots.push(healingSnapshot);
-        if (shieldSnapshot) ctx.snapshots.push(shieldSnapshot);
-      }
+      if (healingSnapshot && ctx.saveSnapshots) ctx.snapshots.push(healingSnapshot);
+      if (shieldSnapshot) ctx.snapshots.push(shieldSnapshot);
     }
 
     if (gameId === GI) {

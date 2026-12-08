@@ -1,8 +1,9 @@
 import { getTotals } from '@/utils';
 import { runRotation } from '../rotation';
 import { getTestOrders, withRotationOrder } from '../rotation-order';
+import { getEquipEnergyReqs, getPenaltyMult } from '../penalty';
 
-export function runVariantDps(cache, equipMaps, charId, memberOverride, durationGetter) {
+export function runVariantDps(cache, equipMaps, charId, memberOverride) {
   const variantCache = {
     ...cache,
     member: {
@@ -14,18 +15,19 @@ export function runVariantDps(cache, equipMaps, charId, memberOverride, duration
     },
   };
 
-  const { snapshots, bonusEnergy } = runRotation(variantCache, equipMaps);
-  const time = durationGetter(variantCache, bonusEnergy, equipMaps);
+  const { snapshots, energyRecord, durationSeconds } = runRotation(variantCache, equipMaps, undefined, true);
+  const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, energyRecord, equipMaps);
+  const penaltyMult = getPenaltyMult(cache.gameId, equipEnergyReqs, equipMaps);
   const totals = getTotals(snapshots);
-  return totals.damage / time * 1000;
+  return totals.damage * penaltyMult / durationSeconds;
 }
 
-export function runBestVariantDps(cache, equipMaps, charId, memberOverride, durationGetter) {
+export function runBestVariantDps(cache, equipMaps, charId, memberOverride) {
   let bestDps = -Infinity;
 
   for (const order of getTestOrders(cache.gameId, cache.memberIds)) {
     const orderCache = withRotationOrder(cache, order);
-    const dps = runVariantDps(orderCache, equipMaps, charId, memberOverride, durationGetter);
+    const dps = runVariantDps(orderCache, equipMaps, charId, memberOverride);
 
     if (dps > bestDps) {
       bestDps = dps;

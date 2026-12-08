@@ -26,7 +26,6 @@ function testNormStats(
   critMainstatOptions,
   energyMainstatOptions,
   energyOtherStat,
-  durationGetter,
   weapData,
   memberOverrides,
 ) {
@@ -171,10 +170,10 @@ function testNormStats(
     [charId]: normEquipMap,
   };
 
-  return runBestVariantDps(cache, normEquipMaps, charId, normOverrides, durationGetter);
+  return runBestVariantDps(cache, normEquipMaps, charId, normOverrides);
 }
 
-export function createTestNormStats(cache, equipMaps, charId, durationGetter) {
+export function createTestNormStats(cache, equipMaps, charId) {
   const { gameId, member } = cache;
   const { weaponId, equipList } = member[charId];
   const { energyAttr } = MISC[gameId];
@@ -215,7 +214,6 @@ export function createTestNormStats(cache, equipMaps, charId, durationGetter) {
     critMainstatOptions,
     energyMainstatOptions,
     energyOtherStat,
-    durationGetter,
     weapData,
     memberOverrides,
   );

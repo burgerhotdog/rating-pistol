@@ -13,7 +13,6 @@ function testWeapon(
   cache,
   equipMaps,
   charId,
-  durationGetter,
   nonWeapNonBaseEffs,
   nonWeapBaseEffs,
   nonWeapStaticMap,
@@ -63,12 +62,12 @@ function testWeapon(
   return {
     weaponId: testWeapId,
     weaponRank: testWeapRank,
-    dps: runBestVariantDps(cache, equipMaps, charId, memberOverrides, durationGetter),
+    dps: runBestVariantDps(cache, equipMaps, charId, memberOverrides),
     ...(normStatsDps && { normalized: normStatsDps }),
   };
 }
 
-export function runWeaponTests(cache, equipMaps, charId, durationGetter) {
+export function runWeaponTests(cache, equipMaps, charId) {
   const { gameId } = cache;
   const { type: charType } = CHARACTER[gameId][charId];
   const mCache = cache.member[charId];
@@ -93,7 +92,7 @@ export function runWeaponTests(cache, equipMaps, charId, durationGetter) {
     .filter((effect) => effect.sourceId !== mCache.weaponId)
     .reduce((acc, effect) => toMergedObj(acc, ...effect.buff.map(({ stats }) => stats)), {});
 
-  const testNormStats = createTestNormStats(cache, equipMaps, charId, durationGetter);
+  const testNormStats = createTestNormStats(cache, equipMaps, charId);
 
   const results = [];
 
@@ -104,7 +103,6 @@ export function runWeaponTests(cache, equipMaps, charId, durationGetter) {
       cache,
       equipMaps,
       charId,
-      durationGetter,
       nonWeapNonBaseEffs,
       nonWeapBaseEffs,
       nonWeapStaticMap,

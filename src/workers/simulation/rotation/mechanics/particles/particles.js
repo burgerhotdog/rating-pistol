@@ -17,9 +17,9 @@ export function advanceParticles(ctx, elapsed) {
 }
 
 function collectParticles(ctx, particles) {
-  const { element, value } = particles;
-  const { onFieldId } = ctx.states;
   const teamSize = ctx.cache.memberIds.length;
+  const { onFieldId, runtime, energy: energyStore } = ctx.states;
+  const { element, value } = particles;
 
   function getEnergyMult(memberId) {
     const memberElem = CHARACTER[GI][memberId].element;
@@ -34,23 +34,30 @@ function collectParticles(ctx, particles) {
   }
 
   for (const memberId of ctx.cache.memberIds) {
-    const limit = CHARACTER[GI][memberId].energy;
-    if (limit) {
-      const particlesEnergyValue = value * getEnergyMult(memberId);
-      const { buffMap } = ctx.getBuffMap({ memberId, resolveNow: true });
-      const statMap = toMergedObj(ctx.buildMaps[memberId], buffMap);
-      const energyRate = getAttr('energyRecharge%', statMap);
+    if (!Object.hasOwn(CHARACTER[GI][memberId], 'energy')) continue;
 
-      const prev = ctx.states.energy[memberId];
-      ctx.states.energy[memberId] = Math.min(limit, prev + particlesEnergyValue * energyRate);
+    const maxEnergy = CHARACTER[GI][memberId].energy;
+    const prev = energyStore[memberId];
 
-      if (ctx.saveSnapshots) {
-        ctx.bonusEnergy[memberId].particles += particlesEnergyValue;
-      }
+    const energyValue = value * getEnergyMult(memberId);
+
+    const { buffMap } = ctx.getBuffMap({ memberId, resolveNow: true });
+    const statMap = toMergedObj(ctx.buildMaps[memberId], buffMap);
+    const energyRate = getAttr('energyRecharge%', statMap);
+
+    energyStore[memberId] = Math.min(maxEnergy, prev + energyValue * energyRate);
+
+    if (ctx.saveSnapshots) {
+      ctx.energyRecord[memberId].push({
+        runtime,
+        type: 'mv',
+        value: energyValue,
+        energyRate,
+      });
     }
-
-    ctx.runEffects('collectParticles', { ownerId: memberId });
   }
+
+  ctx.runEffects('collectParticles', { ownerId: onFieldId });
 }
 
 export function fireParticles(ctx) {

@@ -10,18 +10,16 @@ const ruleHandlers = {
   venti_restoreEnergy(ctx, _, __, state) {
     if (!state.absorbElement) return;
 
-    if (ctx.saveSnapshots) {
-      const targets = ctx.cache.memberIds.filter((memberId) =>
-        CHARACTER[GI][memberId].element === state.absorbElement
-      );
+    const targets = ctx.cache.memberIds.filter((memberId) =>
+      CHARACTER[GI][memberId].element === state.absorbElement
+    );
 
-      ctx.runAction({
-        restoreEnergy: {
-          targets,
-          flat: 15
-        },
-      });
-    }
+    ctx.runAction({
+      restoreEnergy: {
+        targets,
+        flat: 15
+      },
+    });
   },
 
   zhongli_steleResonance(ctx, effect, _, state) {
@@ -78,6 +76,7 @@ const ruleHandlers = {
       const snapshot = buildTransformativeReactionSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical');
       ctx.snapshots.push(snapshot);
     }
+
     decayBuffUses(ctx, {
       damage: {
         element: 'physical',

@@ -3,20 +3,26 @@ import { CHARACTER } from '@/data';
 export function handleRestoreEnergy(ctx, action) {
   if (!Object.hasOwn(action, 'restoreEnergy')) return;
 
+  const { gameId } = ctx.cache;
+  const { onFieldId, runtime, energy: energyStore } = ctx.states;
   const { targets, flat = 0 } = action.restoreEnergy;
 
   for (const target of targets) {
-    const targetId = target === '$onField' ? ctx.states.onFieldId : target;
+    const targetId = target === '$onField' ? onFieldId : target;
 
-    const limit = CHARACTER[ctx.cache.gameId][targetId].energy;
-    if (!limit) continue;
+    if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) continue;
 
-    const prev = ctx.states.energy[targetId];
-    ctx.states.energy[targetId] = Math.max(0, Math.min(limit, prev + flat));
+    const maxEnergy = CHARACTER[gameId][targetId].energy;
+    const prev = energyStore[targetId];
+
+    energyStore[targetId] = Math.max(0, Math.min(maxEnergy, prev + flat));
 
     if (ctx.saveSnapshots) {
-      const memberBonusEnergy = ctx.bonusEnergy[targetId];
-      memberBonusEnergy.flat += flat;
+      ctx.energyRecord[targetId].push({
+        runtime,
+        type: 'flat',
+        value: flat,
+      });
     }
   }
 }

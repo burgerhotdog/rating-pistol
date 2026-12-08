@@ -3,9 +3,7 @@ import { buildSnapshot } from './buildSnapshot';
 const getAeroMaxTimer = (ctx) => ctx.hasRule('mandateOfDivinity') ? 1500 : 3000;
 
 function tickSnapshot(ctx, state) {
-  if (ctx.saveSnapshots) {
-    ctx.snapshots.push(buildSnapshot(ctx, state));
-  }
+  if (ctx.saveSnapshots) ctx.snapshots.push(buildSnapshot(ctx, state));
 }
 
 function fireFusionBurst(ctx, state) {

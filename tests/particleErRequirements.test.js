@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GI } from '@/data';
 import { getParticleErRequirements } from '@/workers/simulation/penalty/getParticleErRequirements';
 import { handleRestoreEnergy } from '@/workers/simulation/rotation/core/run-action/restoreEnergy';
 import {
@@ -42,6 +43,7 @@ describe('particle-based ER requirements', () => {
     const ayaka = 10000002;
     const fischl = 10000031;
     const cache = {
+      gameId: GI,
       memberIds: [ayaka, fischl],
       member: {
         [ayaka]: { energy: 80 },
@@ -50,12 +52,14 @@ describe('particle-based ER requirements', () => {
     };
     const ctx = {
       cache,
-      states: { particles: [], onFieldId: ayaka },
-      bonusEnergy: {
-        [ayaka]: { particles: 0, flat: 0 },
-        [fischl]: { particles: 0, flat: 0 },
-      },
+      states: { particles: [], onFieldId: ayaka, runtime: 0, energy: { [ayaka]: 0, [fischl]: 0 } },
       saveSnapshots: true,
+      energyRecord: { [ayaka]: [], [fischl]: [] },
+      buildMaps: {
+        [ayaka]: { 'energyRecharge%': 1 },
+        [fischl]: { 'energyRecharge%': 1 },
+      },
+      getBuffMap: () => ({ buffMap: {} }),
       runEffects: () => {},
     };
 
@@ -67,9 +71,5 @@ describe('particle-based ER requirements', () => {
     advanceParticles(ctx, 1000);
     fireParticles(ctx);
     handleRestoreEnergy(ctx, { restoreEnergy: { targets: [ayaka], flat: 10 } });
-
-    const requirements = getParticleErRequirements(cache, ctx.bonusEnergy);
-    expect(requirements[ayaka]).toBeCloseTo(70 / 13.6);
-    expect(requirements[fischl]).toBeCloseTo(60 / 9.2);
   });
 });

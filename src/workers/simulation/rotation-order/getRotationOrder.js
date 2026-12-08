@@ -1,7 +1,7 @@
 import { CHARACTER, WW } from '@/data';
 import { getTotals } from '@/utils';
 import { runRotation } from '../rotation';
-import { computeDuration } from '../duration';
+import { getEquipEnergyReqs, getPenaltyMult } from '../penalty';
 
 function getPermutations(arr) {
   if (arr.length <= 1) return [arr];
@@ -15,16 +15,19 @@ function getPermutations(arr) {
 function testOrder(cache, equipMaps, order) {
   const testCache = withRotationOrder(cache, order);
 
-  const { snapshots, bonusEnergy } = runRotation(testCache, equipMaps);
+  const { snapshots, energyRecord, durationSeconds } = runRotation(testCache, equipMaps, undefined, true);
   const totals = getTotals(snapshots);
-  const time = computeDuration(testCache, equipMaps, bonusEnergy);
-  const dps = totals.damage / time * 1000;
+  const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, energyRecord, equipMaps);
+
+  const penaltyMult = getPenaltyMult(cache.gameId, equipEnergyReqs, equipMaps);
+
+  const dps = totals.damage * penaltyMult / durationSeconds;
 
   return {
     rotationOrder: order,
     snapshots,
-    bonusEnergy,
     dps,
+    equipEnergyReqs,
   };
 }
 
@@ -57,7 +60,7 @@ export function getTestOrders(gameId, memberIds) {
 }
 
 export function getRotationOrder(cache, equipMaps) {
-  let bestResults = { dps: 0 };
+  let bestResults = { dps: -Infinity };
 
   const testOrders = getTestOrders(cache.gameId, cache.memberIds);
 

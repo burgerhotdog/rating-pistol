@@ -1,24 +1,13 @@
-import { GI } from '@/data';
-import { getEnergyLevel, toMergedObj } from '@/utils';
-import { runRotation } from '../rotation';
-import { getRequiredErMap, createEquipDurationGetter } from '../duration';
 import { createRunEquipMap } from './runEquipMap';
 import { getCeil } from './getCeil';
 import { detectSustain } from './detectSustain';
 
-function getRates({ totals, time }) {
+function getRates({ totals, penaltyMult, durationSeconds }) {
   return {
-    damage: totals.damage / time * 1000,
-    healing: totals.healing / time * 1000,
-    shield: totals.shield / time * 1000,
+    damage: totals.damage * penaltyMult / durationSeconds,
+    healing: totals.healing * penaltyMult / durationSeconds,
+    shield: totals.shield * penaltyMult / durationSeconds,
   };
-}
-
-function getPreMergedMap(cache, specId) {
-  const { baseMap, staticMap } = cache.member[specId];
-  const statMap = toMergedObj(baseMap, staticMap);
-  if (cache.gameId !== GI) return statMap;
-  return toMergedObj(statMap, cache.teamResonance.stats);
 }
 
 function getSustainWeight(baseRates, dpsCeilResults, sustainCeilResults, sustainParts) {
@@ -45,7 +34,7 @@ function getSustainWeight(baseRates, dpsCeilResults, sustainCeilResults, sustain
   const breakEven = damageLoss / sustainGain;
 
   let damageWeight = 1;
-  let sustainWeight = breakEven;
+  let sustainWeight;
 
   if (damageLossPercent <= pivotLoss) {
     const progress = damageLossPercent / pivotLoss;
@@ -65,25 +54,18 @@ function getSustainWeight(baseRates, dpsCeilResults, sustainCeilResults, sustain
   };
 }
 
-export function calibrate(cache, equipMaps, specId) {
+export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
   const { gameId } = cache;
 
-  const preMergedMap = getPreMergedMap(cache, specId);
-
-  const { snapshots: resolveSnapshots, bonusEnergy } = runRotation(cache, equipMaps, specId);
-  const durationGetter = createEquipDurationGetter(cache, equipMaps, specId, bonusEnergy);
-  const runEquipMap = createRunEquipMap(preMergedMap, resolveSnapshots, durationGetter, { damage: 1 });
+  const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, { damage: 1 });
 
   const baseResults = runEquipMap();
   const baseRates = getRates(baseResults);
 
-  const requiredErMap = getRequiredErMap(cache, equipMaps);
-  const requiredEr = requiredErMap[specId] ?? 0;
-  const preMergedEr = getEnergyLevel(gameId, preMergedMap);
-  const requiredEquipEr = Math.max(requiredEr - preMergedEr, 0);
+  const requiredEquipEr = equipEnergyReqs[specId];
 
   const optimize = (calibration) => {
-    const runEquipMap = createRunEquipMap(preMergedMap, resolveSnapshots, durationGetter, calibration);
+    const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, calibration);
     return getCeil(gameId, runEquipMap, specId, requiredEquipEr);
   };
 

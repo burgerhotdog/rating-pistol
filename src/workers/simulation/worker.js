@@ -1,5 +1,5 @@
 import { linearRegression } from 'simple-statistics';
-import { CHARACTER, GI } from '@/data';
+import { CHARACTER } from '@/data';
 import { estimateDps } from '@/utils';
 import { buildCache } from './cache';
 import { getRotationOrder } from './rotation-order';
@@ -8,8 +8,6 @@ import { benchmarkSkillLevels } from './skill-level-tests';
 import { runEquipTests, runTrials } from './equip-tests';
 import { runLabTests } from './lab-tests';
 import { rankTests } from './rank-tests';
-import { memberTests } from './member-tests';
-import { getParticleErRequirements } from './penalty/getParticleErRequirements';
 
 async function resolveEquipMaps(cache, allowBlank = false) {
   const equipMaps = {};
@@ -91,22 +89,9 @@ self.onmessage = async ({ data }) => {
   const {
     rotationOrder,
     snapshots: userSnapshots,
-    bonusEnergy,
     dps: userDps,
+    equipEnergyReqs,
   } = getRotationOrder(rawCache, equipMaps);
-
-  if (rawCache.gameId === GI) {
-    const requirements = getParticleErRequirements(rawCache, bonusEnergy);
-    console.log('Estimated ER for one burst per rotation (recorded energy only):');
-    console.table(Object.fromEntries(Object.entries(requirements).map(([id, er]) => [
-      CHARACTER[GI][id].name,
-      {
-        'Required ER (%)': (er * 100).toFixed(1) + '%',
-        'Particle energy at 100% ER': bonusEnergy[id].particles,
-        'Flat energy': bonusEnergy[id].flat,
-      },
-    ])));
-  }
 
   self.postMessage({
     rotationOrder,
@@ -123,7 +108,7 @@ self.onmessage = async ({ data }) => {
     }),
   };
 
-  const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId);
+  const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
   self.postMessage({ scoreCeiling, dpsCeiling });
 
   const { benchmarkLevels, benchmarkLevelsSource } = benchmarkSkillLevels(cache, equipMaps, charId, userDps);
@@ -153,20 +138,11 @@ self.onmessage = async ({ data }) => {
   } = findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit);
   self.postMessage({ fit, benchmarkDay, benchmarkScore, benchmarkDps });
 
-  const { weaponResults, setResults } = runLabTests(cache, equipMaps, bonusEnergy);
+  const { weaponResults, setResults } = runLabTests(cache, equipMaps);
   self.postMessage({ weaponResults, setResults });
 
   const rankResults = rankTests(cache, equipMaps, charId);
   self.postMessage({ rankResults });
-
-  try {
-    const memberResults = await memberTests(data.team, cache, equipMaps, charId, data.builds, userDps);
-    self.postMessage({ memberResults });
-  } catch (error) {
-    console.error('Member tests failed:', error);
-    self.postMessage({ status: 'error', memberTestError: error.message });
-    return;
-  }
 
   self.postMessage({ status: 'done' });
 };
