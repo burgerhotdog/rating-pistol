@@ -1,11 +1,12 @@
-import { CHARACTER } from '@/data';
+import { CHARACTER, WW } from '@/data';
+import { toMergedObj, getEnergyLevel } from '@/utils';
 
 export function handleRestoreEnergy(ctx, action) {
   if (!Object.hasOwn(action, 'restoreEnergy')) return;
 
   const { gameId } = ctx.cache;
   const { onFieldId, runtime, energy: energyStore } = ctx.states;
-  const { targets, flat = 0 } = action.restoreEnergy;
+  const { targets, mv, flat } = action.restoreEnergy;
 
   for (const target of targets) {
     const targetId = target === '$onField' ? onFieldId : target;
@@ -13,16 +14,60 @@ export function handleRestoreEnergy(ctx, action) {
     if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) continue;
 
     const maxEnergy = CHARACTER[gameId][targetId].energy;
-    const prev = energyStore[targetId];
 
-    energyStore[targetId] = Math.max(0, Math.min(maxEnergy, prev + flat));
+    if (flat) {
+      const prev = energyStore[targetId];
+      energyStore[targetId] = Math.max(0, Math.min(maxEnergy, prev + flat));
 
-    if (ctx.saveSnapshots) {
-      ctx.energyRecord[targetId].push({
-        runtime,
-        type: 'flat',
-        value: flat,
-      });
+      if (ctx.saveSnapshots) {
+        ctx.energyRecord[targetId].push({
+          runtime,
+          type: 'flat',
+          value: flat,
+        });
+      }
+    }
+
+    if (mv) {
+      const prev = energyStore[targetId];
+
+      const { buffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
+      const statMap = toMergedObj(ctx.buildMaps[targetId], buffMap);
+      const energyRate = getEnergyLevel(gameId, statMap);
+
+      energyStore[targetId] = Math.min(maxEnergy, prev + mv * energyRate);
+
+      if (ctx.saveSnapshots) {
+        ctx.energyRecord[targetId].push({
+          runtime,
+          type: 'mv',
+          value: mv,
+          energyRate,
+        });
+      }
+
+      if (gameId === WW) {
+        for (const memberId of ctx.cache.memberIds) {
+          if (memberId === targetId) continue;
+          if (!Object.hasOwn(CHARACTER[WW][memberId], 'energy')) continue;
+          const offFieldMaxEnergy = CHARACTER[gameId][memberId].energy;
+
+          const { buffMap } = ctx.getBuffMap({ memberId, resolveNow: true });
+          const statMap = toMergedObj(ctx.buildMaps[memberId], buffMap);
+          const energyRate = getEnergyLevel(gameId, statMap);
+
+          energyStore[memberId] = Math.min(offFieldMaxEnergy, energyStore[memberId] + 0.5 * mv * energyRate);
+
+          if (ctx.saveSnapshots) {
+            ctx.energyRecord[memberId].push({
+              runtime,
+              type: 'mv',
+              value: 0.5 * mv,
+              energyRate,
+            });
+          }
+        }
+      }
     }
   }
 }

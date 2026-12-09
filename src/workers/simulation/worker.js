@@ -96,7 +96,7 @@ self.onmessage = async ({ data }) => {
   console.table(Object.fromEntries(
     rawCache.memberIds.map((id) => [
       CHARACTER[rawCache.gameId][id].name,
-      { equipEnergyRequirement: equipEnergyReqs[id] },
+      { equipEnergyRequirement: (equipEnergyReqs[id] * 100).toFixed(1) },
     ]),
   ));
 

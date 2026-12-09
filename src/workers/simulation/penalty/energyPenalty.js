@@ -39,21 +39,6 @@ export function getEquipEnergyReqs(gameId, energyRecord, equipMaps) {
   return equipEnergyReqs;
 }
 
-export function getPenaltyMult(gameId, equipEnergyReqs, equipMaps) {
-  let penaltyMult = 1;
-
-  for (const idStr in equipEnergyReqs) {
-    const equipEnergyReq = equipEnergyReqs[idStr];
-    const equipEnergyRate = getEnergyLevel(gameId, equipMaps[idStr]);
-
-    if (equipEnergyRate >= equipEnergyReq) continue;
-
-    penaltyMult *= (equipEnergyRate + 1) / (equipEnergyReq + 1);
-  }
-
-  return penaltyMult;
-}
-
 export function createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, fullRotation = runRotation(cache, equipMaps, specId)) {
   const { gameId, memberIds } = cache;
   const { baseMap, staticMap } = cache.member[specId];

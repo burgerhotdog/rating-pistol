@@ -23811,8 +23811,21 @@
     "energyMin": 1.3,
     "effects": [
       {
+        "ref": "liberation_deathbladeGear",
         "apply": {
-          "when": "start",
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 11000
+        }
+      },
+      {
+        "ref": "inherent1",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.0"
@@ -23827,15 +23840,33 @@
         }
       },
       {
-        "rank": 2,
-        "apply": {
-          "when": "start",
+        "rank": 1,
+        "use": {
+          "when": "hit",
           "filter": {
             "action": {
               "ref": [
-                "introSkill.0",
-                "resonanceLiberation.1"
+                "resonanceSkill.0",
+                "resonanceSkill.1",
+                "resonanceSkill.2"
               ]
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "restoreEnergy": {
+              "flat": 10
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
             }
           },
           "duration": 15000
@@ -23850,16 +23881,8 @@
         "rank": 3,
         "buff": {
           "filter": {
-            "action": {
-              "ref": [
-                "resonanceLiberation.1",
-                "resonanceLiberation.2",
-                "resonanceLiberation.3",
-                "resonanceLiberation.4",
-                "resonanceLiberation.5",
-                "resonanceLiberation.6",
-                "resonanceLiberation.7"
-              ]
+            "effectStacks": {
+              "HAS": "liberation_deathbladeGear"
             }
           },
           "stats": {
@@ -23871,10 +23894,10 @@
         "rank": 4,
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -23890,10 +23913,9 @@
         "buff": {
           "filter": {
             "action": {
-              "ref": [
-                "introSkill.0",
-                "resonanceLiberation.1"
-              ]
+              "damage": {
+                "type": "introSkill"
+              }
             }
           },
           "stats": {
@@ -23904,25 +23926,17 @@
       {
         "rank": 6,
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.1"
             }
           },
-          "action": {
-            "type": "coordinatedAttack",
-            "damage": {
-              "type": "resonanceLiberation",
-              "multipliers": [
-                {
-                  "mv": 1
-                }
-              ]
-            }
-          }
-        },
-        "times": 2
+          "action": [
+            "forteCircuit.2",
+            "forteCircuit.2"
+          ]
+        }
       }
     ],
     "skills": {
@@ -23932,6 +23946,9 @@
           {
             "name": "Basic Attack 1",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.14
+            },
             "damage": {
               "multipliers": [
                 {
@@ -23965,6 +23982,9 @@
           {
             "name": "Basic Attack 2",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.25
+            },
             "damage": {
               "multipliers": [
                 {
@@ -23997,6 +24017,9 @@
           {
             "name": "Basic Attack 3",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.6
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24054,6 +24077,9 @@
           {
             "name": "Basic Attack 4",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 3.31
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24111,6 +24137,9 @@
           {
             "name": "Heavy Attack",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 2.6
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24144,6 +24173,9 @@
           {
             "name": "Mid-air Attack",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 0.51
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24176,6 +24208,9 @@
           {
             "name": "Dodge Counter",
             "type": "dodgeCounter",
+            "restoreEnergy": {
+              "mv": 3.56
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24236,8 +24271,11 @@
         "name": "Extermination Order",
         "actions": [
           {
-            "name": "Extermination Order 1",
+            "name": "Resonance Skill: Extermination Order 1",
             "type": "resonanceSkill",
+            "restoreEnergy": {
+              "mv": 3.14
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24293,8 +24331,11 @@
             }
           },
           {
-            "name": "Extermination Order 2",
+            "name": "Resonance Skill: Extermination Order 2",
             "type": "resonanceSkill",
+            "restoreEnergy": {
+              "mv": 4.73
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24350,8 +24391,11 @@
             }
           },
           {
-            "name": "Extermination Order 3",
+            "name": "Resonance Skill: Extermination Order 3",
             "type": "resonanceSkill",
+            "restoreEnergy": {
+              "mv": 7.9
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24388,7 +24432,7 @@
         "name": "Phantom Etching",
         "actions": [
           {
-            "name": "Phantom Etching",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
             "damage": {
@@ -24421,9 +24465,11 @@
             }
           },
           {
-            "name": "Hounds Roar 1",
-            "tagged": "Deathblade Gear",
+            "name": "Basic Attack: Hounds Roar 1",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 0.62
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24454,9 +24500,11 @@
             }
           },
           {
-            "name": "Hounds Roar 2",
-            "tagged": "Deathblade Gear",
+            "name": "Basic Attack: Hounds Roar 2",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.24
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24513,9 +24561,11 @@
             }
           },
           {
-            "name": "Hounds Roar 3",
-            "tagged": "Deathblade Gear",
+            "name": "Basic Attack: Hounds Roar 3",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.5
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24546,9 +24596,11 @@
             }
           },
           {
-            "name": "Hounds Roar 4",
-            "tagged": "Deathblade Gear",
+            "name": "Basic Attack: Hounds Roar 4",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.98
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24580,9 +24632,11 @@
             }
           },
           {
-            "name": "Hounds Roar 5",
-            "tagged": "Deathblade Gear",
+            "name": "Basic Attack: Hounds Roar 5",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.06
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24614,9 +24668,11 @@
             }
           },
           {
-            "name": "Heavy Attack",
-            "tagged": "Deathblade Gear",
+            "name": "Heavy Attack (Enhanced)",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 3.2
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24648,9 +24704,11 @@
             }
           },
           {
-            "name": "Dodge Counter",
-            "tagged": "Deathblade Gear",
+            "name": "Dodge Counter (Enhanced)",
             "type": "dodgeCounter",
+            "restoreEnergy": {
+              "mv": 2.22
+            },
             "damage": {
               "type": "resonanceLiberation",
               "multipliers": [
@@ -24683,8 +24741,11 @@
             }
           },
           {
-            "name": "\"Necessary Means\"",
+            "name": "Intro Skill: \"Necessary Means\"",
             "type": "introSkill",
+            "restoreEnergy": {
+              "mv": 10
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24721,8 +24782,11 @@
         "name": "Hunting Mission",
         "actions": [
           {
-            "name": "\"Mercy\"",
+            "name": "Heavy Attack: \"Mercy\"",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 6
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24778,9 +24842,11 @@
             }
           },
           {
-            "name": "\"Death Messenger\"",
-            "tagged": "Deathblade Gear",
+            "name": "Heavy Attack: \"Death Messenger\"",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 12.5
+            },
             "damage": {
               "type": "resonanceLiberation",
               "multipliers": [
@@ -24835,6 +24901,18 @@
                 }
               ]
             }
+          },
+          {
+            "name": "Phantom (S6)",
+            "type": "coordinatedAttack",
+            "damage": {
+              "type": "resonanceLiberation",
+              "multipliers": [
+                {
+                  "mv": 1
+                }
+              ]
+            }
           }
         ]
       },
@@ -24842,8 +24920,11 @@
         "name": "Wanted Outlaw",
         "actions": [
           {
-            "name": "Wanted Outlaw",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "restoreEnergy": {
+              "mv": 10
+            },
             "damage": {
               "multipliers": [
                 {
@@ -24905,7 +24986,7 @@
         "name": "Shadowy Raid",
         "actions": [
           {
-            "name": "Shadowy Raid",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -25108,6 +25189,9 @@
           {
             "name": "Basic Attack 1",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 0.6
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25140,6 +25224,9 @@
           {
             "name": "Basic Attack 2",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.5
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25173,6 +25260,9 @@
           {
             "name": "Basic Attack 3",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 2.45
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25206,6 +25296,9 @@
           {
             "name": "Basic Attack 4",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.5
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25238,6 +25331,9 @@
           {
             "name": "Heavy Attack",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 1.8
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25271,6 +25367,9 @@
           {
             "name": "Mid-air Attack",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 0.51
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25303,6 +25402,9 @@
           {
             "name": "Dodge Counter",
             "type": "dodgeCounter",
+            "restoreEnergy": {
+              "mv": 3.99
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25339,8 +25441,11 @@
         "name": "Magnetic Roar",
         "actions": [
           {
-            "name": "Magnetic Roar",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "restoreEnergy": {
+              "mv": 15
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25372,8 +25477,11 @@
             }
           },
           {
-            "name": "Lightning Execution",
+            "name": "Resonance Skill: Lightning Execution",
             "type": "resonanceSkill",
+            "restoreEnergy": {
+              "mv": 15
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25406,8 +25514,6 @@
           },
           {
             "name": "Electromagnetic Blast",
-            "tagged": "Sinner's Mark",
-            "type": "coordinatedAttack",
             "damage": {
               "type": "resonanceSkill",
               "multipliers": [
@@ -25444,7 +25550,7 @@
         "name": "Thundering Wrath",
         "actions": [
           {
-            "name": "Thundering Wrath",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
             "damage": {
@@ -25483,8 +25589,11 @@
         "name": "Chameleon Cipher",
         "actions": [
           {
-            "name": "Chameleon Cipher",
+            "name": "Heavy Attack: Chameleon Cipher",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 10
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25517,7 +25626,6 @@
           },
           {
             "name": "Judgment Strike",
-            "tagged": "Punishment Mark",
             "type": "coordinatedAttack",
             "damage": {
               "type": "resonanceSkill",
@@ -25555,8 +25663,11 @@
         "name": "Raging Storm",
         "actions": [
           {
-            "name": "Raging Storm",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "restoreEnergy": {
+              "mv": 2
+            },
             "damage": {
               "multipliers": [
                 {
@@ -25593,7 +25704,7 @@
         "name": "Strategist",
         "actions": [
           {
-            "name": "Strategist",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -53378,6 +53489,9 @@
           {
             "name": "Basic Attack 1",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 0.95
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53410,6 +53524,9 @@
           {
             "name": "Basic Attack 2",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.28
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53442,6 +53559,9 @@
           {
             "name": "Basic Attack 3",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.28
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53475,6 +53595,9 @@
           {
             "name": "Basic Attack 4",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.69
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53507,6 +53630,9 @@
           {
             "name": "Basic Attack 5",
             "type": "basicAttack",
+            "restoreEnergy": {
+              "mv": 1.8
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53539,6 +53665,9 @@
           {
             "name": "Heavy Attack",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 2.5
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53571,6 +53700,9 @@
           {
             "name": "Mid-air Attack 1",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 1.41
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53603,6 +53735,9 @@
           {
             "name": "Mid-air Attack 2",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 1.33
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53635,6 +53770,9 @@
           {
             "name": "Mid-air Attack 3",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 1.89
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53668,6 +53806,9 @@
           {
             "name": "Mid-air Heavy Attack",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 0.51
+            },
             "damage": {
               "type": "heavyAttack",
               "multipliers": [
@@ -53701,6 +53842,9 @@
           {
             "name": "Dodge Counter",
             "type": "dodgeCounter",
+            "restoreEnergy": {
+              "mv": 3.25
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53736,8 +53880,11 @@
         "name": "Botany Experiment",
         "actions": [
           {
-            "name": "Botany Experiment",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "restoreEnergy": {
+              "mv": 15
+            },
             "damage": {
               "multipliers": [
                 {
@@ -53798,7 +53945,7 @@
         "name": "Arboreal Flourish",
         "actions": [
           {
-            "name": "Arboreal Flourish",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 175,
             "damage": {
@@ -53970,9 +54117,11 @@
         "name": "Starflower Blooms",
         "actions": [
           {
-            "name": "Heavy Attack",
-            "tagged": "Starflower Blooms",
+            "name": "Heavy Attack: Starflower Blooms",
             "type": "heavyAttack",
+            "restoreEnergy": {
+              "mv": 2.91
+            },
             "damage": {
               "multipliers": [
                 {
@@ -54078,9 +54227,11 @@
             }
           },
           {
-            "name": "Mid-air Attack 1",
-            "tagged": "Starflower Blooms",
+            "name": "Mid-air Attack: Starflower Blooms 1",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 1.41
+            },
             "damage": {
               "multipliers": [
                 {
@@ -54162,9 +54313,11 @@
             }
           },
           {
-            "name": "Mid-air Attack 2",
-            "tagged": "Starflower Blooms",
+            "name": "Mid-air Attack: Starflower Blooms 2",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 1.33
+            },
             "damage": {
               "multipliers": [
                 {
@@ -54246,9 +54399,11 @@
             }
           },
           {
-            "name": "Mid-air Attack 3",
-            "tagged": "Starflower Blooms",
+            "name": "Mid-air Attack: Starflower Blooms 3",
             "type": "mid-airAttack",
+            "restoreEnergy": {
+              "mv": 1.89
+            },
             "damage": {
               "multipliers": [
                 {
@@ -54336,8 +54491,11 @@
         "name": "Verdant Growth",
         "actions": [
           {
-            "name": "Verdant Growth",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "restoreEnergy": {
+              "mv": 10
+            },
             "damage": {
               "multipliers": [
                 {

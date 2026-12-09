@@ -115,7 +115,7 @@ const SkillSelectDialog = ({ gameId, charId, open, onClose, onSelect }) => {
 
                   <AccordionDetails sx={{ pt: 0 }}>
                     <Stack spacing={0.5}>
-                      {actions.map(({ ref, name, tagged = [], type = '' }) => (
+                      {actions.map(({ ref, name, type = '' }) => (
                         <ListItemButton
                           key={ref}
                           onClick={() => handleSelect(ref)}
@@ -142,20 +142,6 @@ const SkillSelectDialog = ({ gameId, charId, open, onClose, onSelect }) => {
                           >
                             {name}
                           </Typography>
-
-                          {toArray(tagged).map((tag) => (
-                            <Chip
-                              key={tag}
-                              label={tag}
-                              sx={{
-                                height: 20,
-                                fontSize: '0.65rem',
-                                flexShrink: 0,
-                                mr: 0.5,
-                                '& .MuiChip-label': { px: '5px' },
-                              }}
-                            />
-                          ))}
                         </ListItemButton>
                       ))}
                     </Stack>
@@ -186,7 +172,7 @@ function SortableRotationItem({ id, actionRef, charId, member, gameId, onRemove 
 
   const [category, actionIndex] = actionRef.split('.');
   const index = Number(actionIndex);
-  const { name, tagged, type = '' } = allActions[category].actions[index];
+  const { name, type = '' } = allActions[category].actions[index];
 
   return (
     <Box
@@ -235,22 +221,6 @@ function SortableRotationItem({ id, actionRef, charId, member, gameId, onRemove 
       <Typography variant="body2" noWrap sx={{ flex: 1, minWidth: 0 }}>
         {name}
       </Typography>
-
-      {/* Tags chips */}
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, flexShrink: 0 }}>
-        {toArray(tagged).map((tag) => (
-          <Chip
-            key={tag}
-            label={tag}
-            sx={{
-              height: 20,
-              fontSize: '0.65rem',
-              flexShrink: 0,
-              '& .MuiChip-label': { px: '5px' },
-            }}
-          />
-        ))}
-      </Box>
 
       {/* Delete — hover only */}
       <IconButton className="rotation-delete" onClick={onRemove} sx={{ flexShrink: 0 }}>

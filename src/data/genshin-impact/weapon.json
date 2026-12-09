@@ -12458,16 +12458,10 @@
         "stores": "$team",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "character": {
-                  "tagged": "hexerei"
-                }
-              },
-              {
-                "field": "offField"
-              }
-            ]
+            "character": {
+              "HAS": "hexerei"
+            },
+            "field": "offField"
           },
           "specs": {
             "dmgBonus%": {
