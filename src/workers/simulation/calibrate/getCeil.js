@@ -297,60 +297,50 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
       true,
     );
 
-  // Pass 1: rank combos by bare score and flag infeasible ER
-  const rankedCombos = [];
-
-  for (const combo of getMainstatCombos(optionsPerSlot)) {
+  const combos = getMainstatCombos(optionsPerSlot).map((combo) => {
     const equipMap = makeEquipMap(combo);
-    const score = runEquipMap(equipMap).score;
-    const { feasible } = getErPlans(gameId, equipMap, requiredEquipEr, combo);
-
-    rankedCombos.push({
+    return {
       combo,
-      score,
-      flagged: !feasible,
-      hasEr: requiredEquipEr > 0 && combo.includes(MISC[gameId].energyAttr),
-    });
-  }
+      equipMap,
+      score: runEquipMap(equipMap).score,
+      hasEr: combo.includes(MISC[gameId].energyAttr),
+    };
+  });
+  const targets = requiredEquipEr > 0 ? [requiredEquipEr, 0] : [0];
+  let best = null;
+  let fullRequirementFeasible = requiredEquipEr <= 0;
 
-  rankedCombos.sort((a, b) => (a.flagged - b.flagged) || (b.score - a.score));
+  for (const target of targets) {
+    const feasibleCombos = combos
+      .filter(({ combo, equipMap }) => getErPlans(gameId, equipMap, target, combo).feasible)
+      .sort((a, b) => b.score - a.score);
 
-  // Shortlist: 10 best unflagged ER-mainstat combos, then the 10 best of the rest
-  const erCombos = rankedCombos.filter((c) => !c.flagged && c.hasEr);
-  const others = rankedCombos.filter((c) => c.flagged || !c.hasEr);
-  const shortlist = [...erCombos.slice(0, 5), ...others.slice(0, 5)];
+    if (target > 0 && feasibleCombos.length > 0) fullRequirementFeasible = true;
 
-  // Pass 2: full substat fill, trying each ER slot allocation
-  let best = null; // { result, met }
+    const erCombos = feasibleCombos.filter(({ hasEr }) => hasEr);
+    const others = feasibleCombos.filter(({ hasEr }) => !hasEr);
+    const shortlist = [...erCombos.slice(0, 5), ...others.slice(0, 5)];
 
-  for (const { combo, flagged } of shortlist) {
-    const bareEquipMap = makeEquipMap(combo);
-    const { plans } = getErPlans(gameId, bareEquipMap, requiredEquipEr, combo);
-    const met = !flagged;
+    for (const { combo, equipMap } of shortlist) {
+      const { plans } = getErPlans(gameId, equipMap, target, combo);
 
-    for (const { rolls, slots } of plans) {
-      const result = gameId === WW
-        ? greedyFillSubstatsWW(bareEquipMap, runEquipMap, skippable.substats, rolls)
-        : greedyFillSubstats(
-            gameId, bareEquipMap, runEquipMap, skippable.substats, combo, rolls, slots,
-          );
+      for (const { rolls, slots } of plans) {
+        const result = gameId === WW
+          ? greedyFillSubstatsWW(equipMap, runEquipMap, skippable.substats, rolls)
+          : greedyFillSubstats(
+              gameId, equipMap, runEquipMap, skippable.substats, combo, rolls, slots,
+            );
 
-      // met results always beat unmet ones; otherwise higher score wins
-      if (
-        !best ||
-        (met && !best.met) ||
-        (met === best.met && result.score > best.result.score)
-      ) {
-        best = { result, met };
+        if (!best || result.score > best.score) best = result;
       }
     }
   }
 
-  if (requiredEquipEr > 0 && !best?.met) {
+  if (!fullRequirementFeasible) {
     console.log(
-      `getCeil: could not reach required ER (${requiredEquipEr}) for ${currId}; returning best effort`,
+      `getCeil: could not reach required ER (${requiredEquipEr}) for ${currId}; using unconstrained ER`,
     );
   }
 
-  return best?.result ?? { fullScore: 0, score: 0 };
+  return best ?? { fullScore: 0, score: 0 };
 }

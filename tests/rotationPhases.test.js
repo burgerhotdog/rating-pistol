@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { GI } from '@/data';
-import { getTotals, initMember } from '@/utils';
+import { initMember } from '@/utils';
 import { buildCache } from '@/workers/simulation/cache';
 import { createRunEquipMap } from '@/workers/simulation/calibrate/runEquipMap';
 import { createEvaluateEquipMap } from '@/workers/simulation/equip-tests/evaluateEquipMap';
-import { getEquipEnergyReqs, getPenaltyMult } from '@/workers/simulation/penalty';
+import { getEquipEnergyReqs, createGetPenaltyMult } from '@/workers/simulation/penalty';
 import { runRotation } from '@/workers/simulation/rotation';
 import { getRotationOrder } from '@/workers/simulation/rotation-order';
 
@@ -47,16 +47,16 @@ describe('rotation phases', () => {
     expect(result.snapshots).toHaveLength(1);
     expect(result.snapshots[0].runtime).toBe(0);
     expect(result.energyRecord[id]).toEqual([
-      { runtime: 0, cost: 30 },
-      { runtime: 0, flat: 10 },
-      { runtime: 1000, particleValue: 6, energyRate: expect.any(Number) },
+      { runtime: 0, type: 'cost', value: 30 },
+      { runtime: 0, type: 'flat', value: 10 },
+      { runtime: 1000, type: 'mv', value: 6, energyRate: expect.any(Number) },
     ]);
     expect(getEquipEnergyReqs(GI, result.energyRecord, equipMaps)[id]).toBeCloseTo(20 / 6 - 1);
   });
 
   it('completes recorded cycles longer than two minutes', () => {
     const { cache, id, equipMaps } = createCache(121000);
-    const result = runRotation(cache, equipMaps, id, true);
+    const result = runRotation(cache, equipMaps, id);
 
     expect(result.durationSeconds).toBe(121);
     expect(result.snapshots({})).toHaveLength(1);
@@ -65,26 +65,42 @@ describe('rotation phases', () => {
 
   it('uses the recorded duration consistently across scoring paths', () => {
     const { cache, id, equipMaps } = createCache();
-    const result = runRotation(cache, equipMaps, undefined, true);
+    const action = { ...cache.member[id].rotation[0], duration: 1000 };
+    delete action.energyCost;
+    delete action.restoreEnergy;
+    delete action.particles;
+    cache.member[id].rotation.unshift(action);
+
+    const result = runRotation(cache, equipMaps, id);
     const requirements = getEquipEnergyReqs(GI, result.energyRecord, equipMaps);
-    const penalty = getPenaltyMult(GI, requirements, equipMaps);
-    const expectedDps = getTotals(result.snapshots).damage * penalty / 2;
+    const expectedDps = createGetPenaltyMult(cache, equipMaps, id, requirements, result)({}).damage;
     const calibration = createRunEquipMap(cache, equipMaps, id, requirements, { damage: 1 });
     const evaluate = createEvaluateEquipMap(cache, equipMaps, id);
 
     expect(expectedDps).toBeGreaterThan(0);
-    expect(getRotationOrder(cache, equipMaps).dps).toBeCloseTo(expectedDps);
+    const order = getRotationOrder(cache, equipMaps);
+    expect(order.snapshots).toEqual(runRotation(cache, equipMaps).snapshots);
+    expect(order.dps).toBeCloseTo(expectedDps);
     expect(calibration(equipMaps[id]).dps).toBeCloseTo(expectedDps);
     expect(evaluate(equipMaps[id]).dps).toBeCloseTo(expectedDps);
+  });
+
+  it('reports an error when skipping the ult leaves no timed actions', () => {
+    const { cache, id, equipMaps } = createCache();
+    const result = runRotation(cache, equipMaps, id);
+    const requirements = getEquipEnergyReqs(GI, result.energyRecord, equipMaps);
+
+    expect(() => createGetPenaltyMult(cache, equipMaps, id, requirements, result))
+      .toThrow('Rotation cannot advance simulation time');
   });
 
   it('handles zero-valued cost and flat-energy records', () => {
     const records = {
       1: [
-        { runtime: 0, cost: 0 },
-        { runtime: 0, flat: 0 },
-        { runtime: 0, cost: 30 },
-        { runtime: 1000, particleValue: 6, energyRate: 1 },
+        { runtime: 0, type: 'cost', value: 0 },
+        { runtime: 0, type: 'flat', value: 0 },
+        { runtime: 0, type: 'cost', value: 30 },
+        { runtime: 1000, type: 'mv', value: 6, energyRate: 1 },
       ],
     };
 

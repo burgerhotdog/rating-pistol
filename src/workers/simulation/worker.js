@@ -93,6 +93,13 @@ self.onmessage = async ({ data }) => {
     equipEnergyReqs,
   } = getRotationOrder(rawCache, equipMaps);
 
+  console.table(Object.fromEntries(
+    rawCache.memberIds.map((id) => [
+      CHARACTER[rawCache.gameId][id].name,
+      { equipEnergyRequirement: equipEnergyReqs[id] },
+    ]),
+  ));
+
   self.postMessage({
     rotationOrder,
     userSnapshots,

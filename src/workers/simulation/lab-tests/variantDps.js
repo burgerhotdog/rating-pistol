@@ -1,7 +1,6 @@
-import { getTotals } from '@/utils';
 import { runRotation } from '../rotation';
 import { getTestOrders, withRotationOrder } from '../rotation-order';
-import { getEquipEnergyReqs, getPenaltyMult } from '../penalty';
+import { getEquipEnergyReqs, createGetPenaltyMult } from '../penalty';
 
 export function runVariantDps(cache, equipMaps, charId, memberOverride) {
   const variantCache = {
@@ -15,11 +14,10 @@ export function runVariantDps(cache, equipMaps, charId, memberOverride) {
     },
   };
 
-  const { snapshots, energyRecord, durationSeconds } = runRotation(variantCache, equipMaps, undefined, true);
-  const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, energyRecord, equipMaps);
-  const penaltyMult = getPenaltyMult(cache.gameId, equipEnergyReqs, equipMaps);
-  const totals = getTotals(snapshots);
-  return totals.damage * penaltyMult / durationSeconds;
+  const fullRotation = runRotation(variantCache, equipMaps, charId);
+  const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, fullRotation.energyRecord, equipMaps);
+  const getAdjustedRates = createGetPenaltyMult(variantCache, equipMaps, charId, equipEnergyReqs, fullRotation);
+  return getAdjustedRates(equipMaps[charId]).damage;
 }
 
 export function runBestVariantDps(cache, equipMaps, charId, memberOverride) {

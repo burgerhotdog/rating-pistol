@@ -7,9 +7,9 @@ import { benchmarkSkillLevels } from '@/workers/simulation/skill-level-tests';
 import { rankTests } from '@/workers/simulation/rank-tests';
 
 vi.mock('@/workers/simulation/rotation', () => ({
-  runRotation: vi.fn(() => ({
-    snapshots: [{ damage: 100 }],
-    energyRecord: {},
+  runRotation: vi.fn((cache) => ({
+    snapshots: () => [{ damage: 100 }],
+    energyRecord: Object.fromEntries(cache.memberIds.map((id) => [id, []])),
     durationSeconds: 20,
   })),
 }));
@@ -37,7 +37,9 @@ function expectUpdatedRotations(actual, original, expected, actionRef) {
 }
 
 describe('skill-level updates across rotation variants', () => {
-  beforeEach(() => vi.mocked(runRotation).mockClear());
+  beforeEach(() => {
+    vi.mocked(runRotation).mockClear();
+  });
 
   it('updates all variants for a skill-level benchmark without changing the source cache', () => {
     const member = makeMember(WW, 1311, 'normalAttack', 'normalAttack.2');

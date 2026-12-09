@@ -1,14 +1,10 @@
 import { createRunEquipMap } from './runEquipMap';
 import { getCeil } from './getCeil';
 import { detectSustain } from './detectSustain';
+import { createGetPenaltyMult } from '../penalty';
+import { runRotation } from '../rotation';
 
-function getRates({ totals, penaltyMult, durationSeconds }) {
-  return {
-    damage: totals.damage * penaltyMult / durationSeconds,
-    healing: totals.healing * penaltyMult / durationSeconds,
-    shield: totals.shield * penaltyMult / durationSeconds,
-  };
-}
+const getRates = ({ rates }) => rates;
 
 function getSustainWeight(baseRates, dpsCeilResults, sustainCeilResults, sustainParts) {
   const dpsCeilRates = getRates(dpsCeilResults);
@@ -57,7 +53,10 @@ function getSustainWeight(baseRates, dpsCeilResults, sustainCeilResults, sustain
 export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
   const { gameId } = cache;
 
-  const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, { damage: 1 });
+  const fullRotation = runRotation(cache, equipMaps, specId);
+  const getAdjustedRates = createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, fullRotation);
+  const simulation = { fullRotation, getAdjustedRates };
+  const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, { damage: 1 }, simulation);
 
   const baseResults = runEquipMap();
   const baseRates = getRates(baseResults);
@@ -65,7 +64,7 @@ export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
   const requiredEquipEr = equipEnergyReqs[specId];
 
   const optimize = (calibration) => {
-    const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, calibration);
+    const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, calibration, simulation);
     return getCeil(gameId, runEquipMap, specId, requiredEquipEr);
   };
 

@@ -99,7 +99,7 @@ function runCycle(ctx, order, appearances, init = false) {
   }
 }
 
-export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
+export const runRotation = (cache, equipMaps, specId, disableUlt = undefined) => {
   const { gameId, memberIds } = cache;
 
   const ctx = {
@@ -110,7 +110,7 @@ export const runRotation = (cache, equipMaps, specId, ignoreEnergy = false) => {
     saveSnapshots: false,
     energyRecord: Object.fromEntries(memberIds.map((id) => [id, []])),
     buildMaps: initBuildMaps(cache, equipMaps),
-    ignoreEnergy,
+    disableUlt,
   };
 
   ctx.attrMaps = initAttrMaps(ctx.buildMaps);

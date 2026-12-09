@@ -39,14 +39,11 @@ export function runAction(ctx, rawAction, options = {}) {
   };
 
   if (Object.hasOwn(action, 'energyCost')) {
+    if (ctx.disableUlt === action.ownerId) return;
+
     const { energy: energyStore } = ctx.states;
 
     const currentEnergy = energyStore[action.ownerId];
-
-    if (!ctx.ignoreEnergy) {
-      if (currentEnergy < action.energyCost) return;
-    }
-
     energyStore[action.ownerId] = Math.max(0, currentEnergy - action.energyCost);
 
     if (ctx.saveSnapshots) {
