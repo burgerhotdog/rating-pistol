@@ -24467,6 +24467,7 @@
           {
             "name": "Basic Attack: Hounds Roar 1",
             "type": "basicAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 0.62
             },
@@ -24502,6 +24503,7 @@
           {
             "name": "Basic Attack: Hounds Roar 2",
             "type": "basicAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 1.24
             },
@@ -24563,6 +24565,7 @@
           {
             "name": "Basic Attack: Hounds Roar 3",
             "type": "basicAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 1.5
             },
@@ -24598,6 +24601,7 @@
           {
             "name": "Basic Attack: Hounds Roar 4",
             "type": "basicAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 1.98
             },
@@ -24634,6 +24638,7 @@
           {
             "name": "Basic Attack: Hounds Roar 5",
             "type": "basicAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 1.06
             },
@@ -24670,6 +24675,7 @@
           {
             "name": "Heavy Attack (Enhanced)",
             "type": "heavyAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 3.2
             },
@@ -24706,6 +24712,7 @@
           {
             "name": "Dodge Counter (Enhanced)",
             "type": "dodgeCounter",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 2.22
             },
@@ -24844,6 +24851,7 @@
           {
             "name": "Heavy Attack: \"Death Messenger\"",
             "type": "heavyAttack",
+            "needsState": "liberation_deathbladeGear",
             "restoreEnergy": {
               "mv": 12.5
             },

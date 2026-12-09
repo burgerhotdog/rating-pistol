@@ -19,6 +19,7 @@ import { handleHealing } from './healing';
 import { handleShield } from './shield';
 import { handleRestoreEnergy } from './restoreEnergy';
 import { handleHealth } from './health';
+import { failsNeedsState } from './needsState';
 
 export function runAction(ctx, rawAction, options = {}) {
   const { noDuration } = options;
@@ -53,6 +54,11 @@ export function runAction(ctx, rawAction, options = {}) {
         value: action.energyCost,
       });
     }
+  }
+
+  if (failsNeedsState(ctx, action)) {
+    advanceTimeTo(duration);
+    return;
   }
 
   // Action timeline
