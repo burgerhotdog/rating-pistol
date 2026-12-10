@@ -813,7 +813,6 @@
       "healingBonus%": 0.12
     },
     "energy": 175,
-    "concertoReq": true,
     "effects": [
       {
         "ref": "ultCoord",
@@ -8715,7 +8714,6 @@
       "healingBonus%": 0.12
     },
     "energy": 175,
-    "concertoReq": true,
     "effects": [
       {
         "ref": "enrichment",
@@ -18882,7 +18880,6 @@
       "tuneBreakBoost": 10
     },
     "energy": 175,
-    "concertoReq": true,
     "effects": [
       {
         "buff": {
@@ -25968,6 +25965,7 @@
           {
             "name": "Resonance Skill: Extermination Order 1",
             "type": "resonanceSkill",
+            "concerto": 4,
             "restoreEnergy": {
               "mv": 3.14
             },
@@ -26029,6 +26027,7 @@
           {
             "name": "Resonance Skill: Extermination Order 2",
             "type": "resonanceSkill",
+            "concerto": 4,
             "restoreEnergy": {
               "mv": 4.73
             },
@@ -26090,6 +26089,7 @@
           {
             "name": "Resonance Skill: Extermination Order 3",
             "type": "resonanceSkill",
+            "concerto": 4,
             "restoreEnergy": {
               "mv": 7.9
             },
@@ -26133,6 +26133,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 16.8,
               "multipliers": [
@@ -26463,6 +26464,7 @@
           {
             "name": "Intro Skill: \"Necessary Means\"",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -26505,6 +26507,7 @@
           {
             "name": "Heavy Attack: \"Mercy\"",
             "type": "heavyAttack",
+            "concerto": 6,
             "restoreEnergy": {
               "mv": 6
             },
@@ -26566,8 +26569,9 @@
           {
             "name": "Heavy Attack: \"Death Messenger\"",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
-              "mv": 12.5
+              "mv": 5
             },
             "needsState": "liberation_deathbladeGear",
             "damage": {
@@ -26646,6 +26650,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -26735,6 +26740,9 @@
       "mainEcho": 6000088,
       "rotation": [
         "resonanceLiberation.8",
+        "resonanceSkill.0",
+        "resonanceSkill.1",
+        "resonanceSkill.2",
         "resonanceLiberation.0",
         "forteCircuit.1",
         "resonanceLiberation.1",
@@ -26748,8 +26756,7 @@
         "resonanceLiberation.1",
         "resonanceLiberation.2",
         "resonanceLiberation.1",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 13400
     },
@@ -26867,7 +26874,7 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -26882,7 +26889,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -26890,7 +26897,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -27181,6 +27188,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 15
             },
@@ -27218,6 +27226,7 @@
           {
             "name": "Resonance Skill: Lightning Execution",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 15
             },
@@ -27294,6 +27303,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 3.6001,
               "multipliers": [
@@ -27409,6 +27419,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 2
             },
@@ -27464,13 +27475,14 @@
       "rotation": [
         "introSkill.0",
         "normalAttack.3",
+        "normalAttack.0",
         "resonanceSkill.0",
+        "normalAttack.0",
         "normalAttack.4",
         "resonanceSkill.1",
         "resonanceLiberation.0",
         "normalAttack.0",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 6460
     },
@@ -56956,7 +56968,6 @@
       "healingBonus%": 0.12
     },
     "energy": 175,
-    "concertoReq": true,
     "effects": [
       {
         "apply": {
@@ -59438,17 +59449,21 @@
       "healingBonus%": 0.12
     },
     "energy": 175,
-    "concertoReq": true,
     "effects": [
       {
-        "use": {
-          "when": "start",
+        "ref": "skill_dimStarButterflies",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceSkill.0"
             }
           },
-          "offset": 1000,
+          "uses": 1,
+          "offset": 1000
+        },
+        "use": {
+          "when": "interval",
           "action": [
             "resonanceSkill.1",
             "resonanceSkill.1",
@@ -59459,14 +59474,27 @@
         }
       },
       {
+        "ref": "liberation_healing",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
             }
           },
-          "duration": 30000
+          "duration": 30000,
+          "offset": 3000
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "introSkill.1"
+              ]
+            }
+          }
         },
         "use": {
           "when": "interval",
@@ -59475,9 +59503,10 @@
         }
       },
       {
-        "ref": "stellarealm",
+        "ref": "liberation_buff",
+        "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -59485,85 +59514,160 @@
           },
           "duration": 30000
         },
-        "buff": {
-          "stats": {
-            "energyRegen%": 0.1
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "introSkill.1"
+              ]
+            }
           }
+        },
+        "buff": [
+          {
+            "filter": {
+              "effectStacks": {
+                "HAS": "liberation_supernal"
+              }
+            },
+            "specs": {
+              "critRate%": {
+                "attr": "energyRegen%",
+                "step": 0.002,
+                "value": 0.0001,
+                "maxValue": 0.125
+              },
+              "critDmg%": {
+                "attr": "energyRegen%",
+                "step": 0.001,
+                "value": 0.0001,
+                "maxValue": 0.25
+              }
+            }
+          },
+          {
+            "filter": {
+              "effectStacks": {
+                "HAS": "liberation_inner"
+              }
+            },
+            "specs": {
+              "critRate%": {
+                "attr": "energyRegen%",
+                "step": 0.002,
+                "value": 0.0001,
+                "maxValue": 0.125
+              }
+            }
+          }
+        ],
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "liberation_inner"
+            },
+            {
+              "type": "remove",
+              "ref": "liberation_supernal"
+            }
+          ]
         }
       },
       {
-        "ref": "evolved",
+        "ref": "liberation_applyInner",
         "apply": {
-          "by": "$team",
-          "when": "start",
+          "when": "use",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "stellarealm"
-                }
-              },
-              {
-                "action": {
-                  "type": "introSkill"
-                }
-              }
-            ]
-          }
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 30000,
+          "uses": 1
         },
         "remove": {
-          "when": "start",
+          "when": "use",
           "filter": {
-            "effectStacks": {
-              "NOT": {
-                "HAS": "stellarealm"
-              }
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "introSkill.1"
+              ]
             }
           }
         },
-        "maxStacks": 2
-      },
-      {
-        "ref": "innerStellarealm",
-        "stores": "$team",
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "HAS": "evolved"
-            }
-          },
-          "specs": {
-            "critRate%": {
-              "attr": "energyRegen%",
-              "step": 0.002,
-              "value": 0.0001,
-              "maxValue": 0.125
-            }
-          }
-        }
-      },
-      {
-        "stores": "$team",
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "evolved": 2
-            }
-          },
-          "specs": {
-            "critDmg%": {
-              "attr": "energyRegen%",
-              "step": 0.001,
-              "value": 0.0001,
-              "maxValue": 0.25
-            }
-          }
-        }
-      },
-      {
         "use": {
+          "by": "$team",
+          "when": "use",
           "filter": {
-            "when": "start",
+            "action": {
+              "type": "introSkill"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "liberation_inner",
+            "spec": {
+              "uses": 1
+            }
+          }
+        }
+      },
+      {
+        "ref": "liberation_inner",
+        "apply": {
+          "by": "command"
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "introSkill.1"
+              ]
+            }
+          }
+        },
+        "use": {
+          "by": "$team",
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "liberation_supernal"
+          }
+        }
+      },
+      {
+        "ref": "liberation_supernal",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "introSkill.1"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "forte_collapsedCore",
+        "apply": {
+          "when": "use",
+          "filter": {
             "action": {
               "ref": [
                 "forteCircuit.0",
@@ -59571,8 +59675,13 @@
               ]
             }
           },
-          "offset": 1000,
+          "uses": 1,
+          "offset": 1000
+        },
+        "use": {
+          "when": "interval",
           "action": [
+            "forteCircuit.2",
             "forteCircuit.2",
             "forteCircuit.2",
             "forteCircuit.2",
@@ -59581,22 +59690,20 @@
         }
       },
       {
-        "use": {
-          "when": "start",
+        "ref": "inherent2",
+        "buff": {
           "filter": {
-            "action": {
-              "ref": "introSkill.1"
+            "effectStacks": {
+              "HAS": "liberation_buff"
             }
           },
-          "commands": [
-            {
-              "type": "remove",
-              "ref": "stellarealm"
-            }
-          ]
+          "stats": {
+            "energyRegen%": 0.1
+          }
         }
       },
       {
+        "ref": "intro_buff",
         "buff": {
           "filter": {
             "action": {
@@ -59609,9 +59716,10 @@
         }
       },
       {
+        "ref": "outro_buff",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "outroSkill"
@@ -59900,6 +60008,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 20,
             "healing": {
               "targets": "$team",
               "attr": "hp",
@@ -59998,7 +60107,8 @@
           {
             "name": "End Loop",
             "type": "resonanceLiberation",
-            "energyCost": 175
+            "energyCost": 175,
+            "concerto": 20
           },
           {
             "name": "End Loop: Healing",
@@ -60062,6 +60172,7 @@
           {
             "name": "Heavy Attack: Illation",
             "type": "heavyAttack",
+            "concerto": 6,
             "restoreEnergy": {
               "mv": 2
             },
@@ -60099,6 +60210,7 @@
           {
             "name": "Mid-air Attack: Transmutation",
             "type": "mid-airAttack",
+            "concerto": 6,
             "restoreEnergy": {
               "mv": 1.55
             },
@@ -60267,6 +60379,7 @@
           {
             "name": "Discernment",
             "type": "introSkill",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 10.02
             },
@@ -60381,8 +60494,7 @@
         "normalAttack.3",
         "forteCircuit.0",
         "resonanceSkill.0",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ]
     },
     "teamPreset": [

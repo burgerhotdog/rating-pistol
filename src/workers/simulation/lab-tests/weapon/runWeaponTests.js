@@ -21,7 +21,7 @@ function testWeapon(
 ) {
   const { gameId, member } = cache;
   const { weaponId: userWeapId, weaponRank: userWeapRank, equipMap: userEquipMap } = member[charId];
-  const { type: charType, concertoReq } = CHARACTER[gameId][charId];
+  const { type: charType } = CHARACTER[gameId][charId];
   const { id: testWeapId, type: weapType } = weapData;
  
   const baseMap = buildBaseMap(gameId, charId, testWeapId);
@@ -52,9 +52,6 @@ function testWeapon(
     statMap: toMergedObj(baseMap, userEquipMap),
     staticMap: toMergedObj(nonWeapStaticMap, weapStaticMap),
     effects: overrideEffects,
-    ...(concertoReq && {
-      concertoPenalty: Boolean(!weapData.concerto),
-    }),
   };
 
   const normStatsDps = testNormStats(weapData, memberOverrides);

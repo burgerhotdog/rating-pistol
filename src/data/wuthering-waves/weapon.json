@@ -217,12 +217,29 @@
     "icon": "wuthering-waves/weapon/21010024.webp",
     "quality": 4,
     "type": "broadblade",
-    "concerto": true,
     "stats": {
       "baseAtk": 337,
       "energyRegen%": 0.518
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
+            ]
+          }
+        }
+      }
+    ]
   },
   "21010026": {
     "name": "Ages of Harvest",
@@ -737,8 +754,23 @@
       "baseAtk": 300,
       "atk%": 0.303
     },
-    "concerto": true,
     "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
+            }
+          },
+          "action": {
+            "concerto": [
+              4,
+              8
+            ]
+          }
+        }
+      },
       {
         "use": {
           "when": "start",
@@ -818,7 +850,6 @@
     "icon": "wuthering-waves/weapon/21010066.webp",
     "quality": 5,
     "type": "broadblade",
-    "concerto": true,
     "stats": {
       "baseAtk": 412,
       "energyRegen%": 0.77
@@ -830,6 +861,23 @@
             "def%": [
               0.16,
               0.32
+            ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
             ]
           }
         }
@@ -1559,12 +1607,29 @@
     "icon": "wuthering-waves/weapon/21020024.webp",
     "quality": 4,
     "type": "sword",
-    "concerto": true,
     "stats": {
       "baseAtk": 337,
       "energyRegen%": 0.518
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
+            ]
+          }
+        }
+      }
+    ]
   },
   "21020026": {
     "name": "Red Spring",
@@ -3008,12 +3073,29 @@
     "icon": "wuthering-waves/weapon/21030024.webp",
     "quality": 4,
     "type": "pistols",
-    "concerto": true,
     "stats": {
       "baseAtk": 337,
       "energyRegen%": 0.518
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
+            ]
+          }
+        }
+      }
+    ]
   },
   "21030026": {
     "name": "Woodland Aria",
@@ -3654,7 +3736,6 @@
     "icon": "wuthering-waves/weapon/21030076.webp",
     "quality": 5,
     "type": "pistols",
-    "concerto": true,
     "stats": {
       "baseAtk": 412,
       "energyRegen%": 0.7704
@@ -3666,6 +3747,23 @@
             "hp%": [
               0.12,
               0.24
+            ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceLiberation"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
             ]
           }
         }
@@ -4158,12 +4256,29 @@
     "icon": "wuthering-waves/weapon/21040024.webp",
     "quality": 4,
     "type": "gauntlets",
-    "concerto": true,
     "stats": {
       "baseAtk": 337,
       "energyRegen%": 0.518
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
+            ]
+          }
+        }
+      }
+    ]
   },
   "21040026": {
     "name": "Tragicomedy",
@@ -5206,12 +5321,29 @@
     "icon": "wuthering-waves/weapon/21050024.webp",
     "quality": 4,
     "type": "rectifier",
-    "concerto": true,
     "stats": {
       "baseAtk": 337,
       "energyRegen%": 0.518
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
+            ]
+          }
+        }
+      }
+    ]
   },
   "21050026": {
     "name": "Rime-Draped Sprouts",
@@ -5382,7 +5514,6 @@
     "icon": "wuthering-waves/weapon/21050036.webp",
     "quality": 5,
     "type": "rectifier",
-    "concerto": true,
     "stats": {
       "baseAtk": 412,
       "energyRegen%": 0.77
@@ -5394,6 +5525,23 @@
             "hp%": [
               0.12,
               0.24
+            ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceLiberation"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
             ]
           }
         }
@@ -6153,7 +6301,6 @@
     "icon": "wuthering-waves/weapon/21050096.webp",
     "quality": 5,
     "type": "rectifier",
-    "concerto": true,
     "stats": {
       "baseAtk": 412,
       "energyRegen%": 0.7704
@@ -6165,6 +6312,23 @@
             "hp%": [
               0.12,
               0.24
+            ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceLiberation"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
             ]
           }
         }

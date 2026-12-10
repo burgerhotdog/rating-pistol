@@ -63,6 +63,11 @@ export function normalizeAction(gameId, rawAction, spec) {
   normalizeDuration(gameId, action);
   normalizeParticles(action);
 
+  if (action.concerto && Array.isArray(action.concerto)) {
+    const [r1, r5] = action.concerto;
+    action.concerto = lerp(r1, r5, (spec.weaponRank - 1) / 4);
+  }
+
   if (action.restoreEnergy) {
     const restoreEnergy = action.restoreEnergy = { ...action.restoreEnergy };
 

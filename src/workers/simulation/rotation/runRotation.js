@@ -6,6 +6,7 @@ import { resolveSnapshot } from './snapshot';
 import { hasRule } from './rules';
 import { runTuneBreak } from './mechanics/tune-break';
 import { handleUnisonResponse } from './mechanics/unison';
+import { tryOutro } from './mechanics/concerto';
 
 const initBuildMaps = (cache, equipMaps) => {
   const buildMaps = {};
@@ -64,6 +65,8 @@ function updateOnFieldId(ctx, prev, next) {
 }
 
 function runCycle(ctx, order, appearances, init = false) {
+  const { gameId } = ctx.cache;
+
   function getRotation(memberId) {
     const mCache = ctx.cache.member[memberId];
 
@@ -87,7 +90,7 @@ function runCycle(ctx, order, appearances, init = false) {
       ctx.runAction(action);
 
       if (
-        ctx.cache.gameId === WW &&
+        gameId === WW &&
         action.type !== 'outroSkill' &&
         ctx.states.tune.offTune === 36
       ) {
@@ -95,11 +98,20 @@ function runCycle(ctx, order, appearances, init = false) {
       }
     }
 
+    if (gameId === WW) {
+      if (ctx.logsEnabled && !init) {
+        const concerto = ctx.states.concerto[memberId];
+        console.log('Outro check', { memberId, concerto, canOutro: concerto === 100 });
+      }
+
+      tryOutro(ctx, memberId);
+    }
+
     appearances[memberId]++;
   }
 }
 
-export const runRotation = (cache, equipMaps, specId, disableUlt = undefined) => {
+export const runRotation = (cache, equipMaps, specId, disableUlt = undefined, logsEnabled = false) => {
   const { gameId, memberIds } = cache;
 
   const ctx = {
@@ -111,6 +123,7 @@ export const runRotation = (cache, equipMaps, specId, disableUlt = undefined) =>
     energyRecord: Object.fromEntries(memberIds.map((id) => [id, []])),
     buildMaps: initBuildMaps(cache, equipMaps),
     disableUlt,
+    logsEnabled,
   };
 
   ctx.attrMaps = initAttrMaps(ctx.buildMaps);

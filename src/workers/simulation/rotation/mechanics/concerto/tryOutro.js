@@ -1,11 +1,10 @@
-function hasEnoughConcerto(ctx, memberId) {
-  return ctx.states.concerto[memberId] === 100;
-}
-
 export function tryOutro(ctx, memberId) {
-  if (!hasEnoughConcerto(ctx, memberId)) return;
+  const canOutro = ctx.states.concerto[memberId] === 100;
 
   ctx.states.concerto[memberId] = 0;
 
-  return true;
+  if (canOutro) {
+    const action = ctx.cache.member[memberId].actions['outroSkill.0'];
+    ctx.runAction(action);
+  }
 }

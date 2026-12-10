@@ -1,4 +1,4 @@
-import { CHARACTER, WEAPON, GI, WW } from '@/data';
+import { CHARACTER, GI, WW } from '@/data';
 import {
   buildEquipMap,
   buildBaseMap,
@@ -90,12 +90,6 @@ function buildCacheMember(cache, member) {
 
   if (charData.energy && usesUlt) {
     mCache.energy = charData.energy;
-  }
-
-  if (gameId === WW) {
-    if (charData.concertoReq) {
-      mCache.concertoPenalty = !WEAPON[WW][member.weaponId]?.concerto;
-    }
   }
 
   return mCache;
