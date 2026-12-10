@@ -58,88 +58,114 @@ function segment(s) {
     : ['flat', Number(value), Number(times ?? 1)];
 }
 
-function multipliers(raw) {
-  const out = raw[0].split('+').map((s) => {
-    const [key, val, n] = segment(s);
-
+function parseMultipliers(rawArr) {
+  const multipliers = rawArr[0].split('+').map((rawHit) => {
+    const [key, value, times] = segment(rawHit);
     return {
-      [key]: [val],
-      ...(n > 1 ? { times: n } : {}),
+      [key]: [value],
+      ...(times > 1 && { times }),
     };
   });
 
-  for (const line of raw.slice(1)) {
-    line.split('+').forEach((s, i) => {
-      const [key, val] = segment(s);
-      out[i][key].push(val);
-    });
+  for (const raw of rawArr.slice(1)) {
+    for (const [i, rawHit] of raw.split('+').entries()) {
+      const [key, value] = segment(rawHit);
+      multipliers[i][key].push(value);
+    }
   }
 
-  return out;
+  return multipliers;
 }
 
-function skills(data) {
-  const ids = {
-    1: 'normalAttack',
-    2: 'resonanceSkill',
-    3: 'resonanceLiberation',
-    6: 'introSkill',
-    7: 'forteCircuit',
-  };
+const categories = [
+  {
+    key: 1,
+    category: 'normalAttack',
+  },
+  {
+    key: 2,
+    category: 'resonanceSkill',
+  },
+  {
+    key: 3,
+    category: 'resonanceLiberation',
+  },
+  {
+    key: 7,
+    category: 'forteCircuit',
+  },
+  {
+    key: 6,
+    category: 'introSkill',
+  },
+];
 
+function parseAttr(format) {
+  if (format.includes('HP')) return 'hp';
+  if (format.includes('ATK')) return 'atk';
+  if (format.includes('DEF')) return 'def';
+  if (format.includes('Energy Regen')) return 'energyRegen%';
+  if (format.includes('Tune AMP')) return 'tuneAmp';
+}
+
+function createDamageDataLookup(damage) {
+  const lookup = {};
+
+  for (const { rate_lv, energy } of Object.values(damage)) {
+    const termKey = String(rate_lv[0] / 10000);
+
+    lookup[termKey] = {
+      energy: energy / 100,
+    };
+  }
+
+  return lookup;
+}
+
+function parseEnergy(damageDataLookup, raw) {
+  let energySum = 0;
+
+  for (const rawHit of raw.split('+')) {
+    const [_, value, times] = segment(rawHit);
+    const { energy = 0 } = damageDataLookup[String(value)] ?? {};
+
+    energySum += energy * times;
+  }
+
+  return energySum;
+}
+
+function parseSkills(data) {
   const result = {};
 
-  for (const group of ['1', '2', '3', '7', '6']) {
+  for (const { key, category } of categories) {
+    const { damage, level, name } = data.skill_trees[key].skill;
+    const damageDataLookup = createDamageDataLookup(damage);
     const actions = [];
 
-    const name = data.skill_trees[group].skill.name;
+    for (const { format, name, param } of Object.values(level)) {
+      if (!param[0][0].includes('%')) continue;
 
-    for (const v of Object.values(data.skill_trees[group].skill.level)) {
-      if (!v.param[0][0].includes('%')) continue;
-
-      const fmt = v.format;
-      let attr;
-
-      if (fmt == null) {
-        attr = null;
-      } else if (fmt.includes('HP')) {
-        attr = 'hp';
-      } else if (fmt.includes('ATK')) {
-        attr = 'atk';
-      } else if (fmt.includes('DEF')) {
-        attr = 'def';
-      } else if (fmt.includes('Tune AMP')) {
-        attr = 'tuneAmp';
-      } else {
-        throw new Error(`Unknown skill format: ${fmt}`);
-      }
+      const attr = parseAttr(format);
+      const energyMv = parseEnergy(damageDataLookup, param[0][0]);
 
       actions.push({
-        name: v.name,
-        type: group === '1' ? 'basicAttack' : ids[group],
+        name,
+        type: key === 1 ? 'basicAttack' : category,
+        ...(energyMv && { restoreEnergy: { mv: energyMv } }),
         damage: {
-          ...(attr ? { attr } : {}),
-          multipliers: multipliers(v.param[0]),
+          ...(attr && { attr }),
+          multipliers: parseMultipliers(param[0]),
         },
       });
     }
 
-    result[ids[group]] = {
-      name,
-      actions,
-    };
+    result[category] = { name, actions };
   }
 
-  const name = data.skill_trees[8].skill.name;
-
   result.outroSkill = {
-    name,
-    actions: [
-      {
-        name: 'Outro Skill',
-        type: 'outroSkill',
-      },
-    ],
+    name: data.skill_trees[8].skill.name,
+    actions: [{ name: 'Outro Skill', type: 'outroSkill' }],
   };
 
   return result;
@@ -182,7 +208,7 @@ export function wwCharacter(id, data) {
     type: types[Number(data.weapon) - 1],
     stats: s,
     effects: [],
-    skills: skills(data),
+    skills: parseSkills(data),
     memberPreset: {},
   };
 }
