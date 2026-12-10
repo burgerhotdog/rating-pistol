@@ -40,7 +40,10 @@ export function runAction(ctx, rawAction, options = {}) {
   };
 
   if (Object.hasOwn(action, 'energyCost')) {
-    if (ctx.disableUlt === action.ownerId) return;
+    if (ctx.disableUlt === action.ownerId) {
+      advanceTimeTo(duration);
+      return;
+    }
 
     const { energy: energyStore } = ctx.states;
 
