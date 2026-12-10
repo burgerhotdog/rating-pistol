@@ -111,15 +111,37 @@ function parseAttr(format) {
 function createDamageDataLookup(damage) {
   const lookup = {};
 
-  for (const { rate_lv, energy } of Object.values(damage)) {
+  for (const { rate_lv, element_power = 0, energy = 0, weakness_lvl = 0 } of Object.values(damage)) {
     const termKey = String(rate_lv[0] / 10000);
+    const existing = lookup[termKey];
 
     lookup[termKey] = {
-      energy: energy / 100,
+      concerto: element_power
+        ? element_power / 100
+        : existing?.concerto ?? 0,
+      energy: energy
+        ? energy / 100
+        : existing?.energy ?? 0,
+      offTuneBuildup: weakness_lvl
+        ? weakness_lvl / 10000
+        : existing?.offTuneBuildup ?? 0,
     };
   }
 
   return lookup;
+}
+
+function parseConcerto(damageDataLookup, raw) {
+  let concertoSum = 0;
+
+  for (const rawHit of raw.split('+')) {
+    const [_, value, times] = segment(rawHit);
+    const { concerto = 0 } = damageDataLookup[String(value)] ?? {};
+
+    concertoSum += concerto * times;
+  }
+
+  return Math.round(concertoSum * 100) / 100;
 }
 
 function parseEnergy(damageDataLookup, raw) {
@@ -132,7 +154,20 @@ function parseEnergy(damageDataLookup, raw) {
     energySum += energy * times;
   }
 
-  return energySum;
+  return Math.round(energySum * 100) / 100;
+}
+
+function parseOffTuneBuildup(damageDataLookup, raw) {
+  let buildupSum = 0;
+
+  for (const rawHit of raw.split('+')) {
+    const [_, value, times] = segment(rawHit);
+    const { offTuneBuildup = 0 } = damageDataLookup[String(value)] ?? {};
+
+    buildupSum += offTuneBuildup * times;
+  }
+
+  return Math.round(buildupSum * 10000) / 10000;
 }
 
 function parseSkills(data) {
@@ -147,13 +182,17 @@ function parseSkills(data) {
       if (!param[0][0].includes('%')) continue;
 
       const attr = parseAttr(format);
+      const concertoSum = parseConcerto(damageDataLookup, param[0][0]);
       const energyMv = parseEnergy(damageDataLookup, param[0][0]);
+      const offTuneBuildup = parseOffTuneBuildup(damageDataLookup, param[0][0]);
 
       actions.push({
         name,
         type: key === 1 ? 'basicAttack' : category,
+        ...(concertoSum && { concerto: concertoSum }),
         ...(energyMv && { restoreEnergy: { mv: energyMv } }),
         damage: {
+          ...(offTuneBuildup && { offTuneBuildup }),
           ...(attr && { attr }),
           multipliers: parseMultipliers(param[0]),
         },

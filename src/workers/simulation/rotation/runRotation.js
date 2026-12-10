@@ -89,7 +89,7 @@ function runCycle(ctx, order, appearances, init = false) {
       if (
         ctx.cache.gameId === WW &&
         action.type !== 'outroSkill' &&
-        ctx.states.tune.offTune === 300
+        ctx.states.tune.offTune === 36
       ) {
         runTuneBreak(ctx);
       }

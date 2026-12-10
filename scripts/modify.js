@@ -34,11 +34,20 @@ const categories = [
 function createDamageDataLookup(damage) {
   const lookup = {};
 
-  for (const { rate_lv, energy } of Object.values(damage)) {
+  for (const { rate_lv, element_power = 0, energy = 0, weakness_lvl = 0 } of Object.values(damage)) {
     const termKey = String(rate_lv[0] / 10000);
+    const existing = lookup[termKey];
 
     lookup[termKey] = {
-      energy: energy / 100,
+      concerto: element_power
+        ? element_power / 100
+        : existing?.concerto ?? 0,
+      energy: energy
+        ? energy / 100
+        : existing?.energy ?? 0,
+      offTuneBuildup: weakness_lvl
+        ? weakness_lvl / 10000
+        : existing?.offTuneBuildup ?? 0,
     };
   }
 
@@ -61,25 +70,37 @@ function editSkills(name, skills, scraped) {
       if (!multipliers) continue;
       if (!Array.isArray(multipliers[0].mv)) continue;
 
+      let concertoSum = 0;
       let energySum = 0;
+      let offTuneBuildupSum = 0;
       for (const { mv, times = 1 } of multipliers) {
-        const { energy = 0 } = damageDataLookup[String(mv[0])] ?? {};
+        const { concerto = 0, energy = 0, offTuneBuildup = 0 } = damageDataLookup[String(mv[0])] ?? {};
+        concertoSum += concerto * times;
         energySum += energy * times;
+        offTuneBuildupSum += offTuneBuildup * times;
       }
 
-      if (!energySum) continue;
-
-      const { restoreEnergy, ...rest } = action;
-      if (restoreEnergy) console.log(`${name} action restoreEnergy dispute, category:${category}, action:${action.name}`);
+      const { restoreEnergy, concerto, ...rest } = action;
 
       actions[j] = {
         name: action.name,
         type: action.type,
-        restoreEnergy: {
-          mv: energySum,
-          ...restoreEnergy,
-        },
+        ...(concertoSum && { concerto: Math.round(concertoSum * 100) / 100 }),
+        ...((restoreEnergy || energySum) && {
+          restoreEnergy: {
+            ...restoreEnergy,
+            mv: Math.round(energySum * 100) / 100,
+          },
+        }),
         ...rest,
+      };
+
+      const { type, offTuneBuildup, ...restDamage } = actions[j].damage;
+
+      actions[j].damage = {
+        ...(type && { type }),
+        ...(offTuneBuildupSum && { offTuneBuildup: Math.round(offTuneBuildupSum * 10000) / 10000 }),
+        ...restDamage,
       };
     }
   }
