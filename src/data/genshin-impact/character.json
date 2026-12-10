@@ -7033,6 +7033,7 @@
         "15020": 4
       },
       "rotation": [
+        "elementalSkill.0",
         "elementalBurst.0",
         "elementalSkill.0"
       ]
@@ -78337,7 +78338,7 @@
         "elementalSkill.6",
         "elementalSkill.1",
         "elementalSkill.6",
-        "elementalBurst.0",
+        "elementalSkill.8",
         "elementalSkill.1",
         "elementalSkill.6",
         "elementalSkill.1",

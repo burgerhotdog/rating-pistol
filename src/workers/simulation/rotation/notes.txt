@@ -2,15 +2,11 @@ to improve:
     healthUpdate
     attackSpd
     bloom doing self dmg
-    change er from duration to no ult
-    2 min window instead of 1 rot
     geo constructs dont destroy each other at 3
     elevation rxns use all chars
     guoba swirl
     Iansan movement rule
     multiple shields
-    particles for all characters beyond E
     stale mvIndex for indexed restoreEnergy.flat
-    automatically handle concerto/intro/outro
     rotation ability cooldowns
     fill out needsState
