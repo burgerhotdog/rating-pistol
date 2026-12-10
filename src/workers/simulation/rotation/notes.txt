@@ -11,3 +11,6 @@ to improve:
     multiple shields
     particles for all characters beyond E
     stale mvIndex for indexed restoreEnergy.flat
+    automatically handle concerto/intro/outro
+    rotation ability cooldowns
+    fill out needsState
