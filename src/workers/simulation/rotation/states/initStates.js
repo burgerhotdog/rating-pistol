@@ -43,6 +43,7 @@ export const initStates = (gameId, memberIds) => {
       })),
     }),
     ...(gameId === WW && {
+      concerto: initPerMember(() => 0),
       negativeStatuses: {},
       tune: {
         offTune: 0,

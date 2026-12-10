@@ -5,6 +5,7 @@ import { applyGauge, getVerdantDewMult } from '../../mechanics/reactions';
 import { updateSourcewaterDroplets } from '../../mechanics/sourcewater-droplets';
 import { updateBondOfLife } from '../../mechanics/bond-of-life';
 import { tryNightsoulBurst, updateNightsoulPoints } from '../../mechanics/nightsoul';
+import { handleConcerto } from '../../mechanics/concerto';
 import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
@@ -109,6 +110,7 @@ export function runAction(ctx, rawAction, options = {}) {
   }
 
   if (gameId === WW) {
+    handleConcerto(ctx, action);
     consumeNegativeStatuses(ctx, action);
     inflictNegativeStatuses(ctx, action);
     replaceNegativeStatuses(ctx, action);

@@ -1791,8 +1791,9 @@
     "energy": 125,
     "effects": [
       {
+        "ref": "liberation_lionsVigor",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -1807,10 +1808,13 @@
         }
       },
       {
+        "ref": "inherent1",
         "buff": {
           "filter": {
             "action": {
-              "ref": "introSkill.0"
+              "damage": {
+                "type": "introSkill"
+              }
             }
           },
           "stats": {
@@ -1819,8 +1823,9 @@
         }
       },
       {
+        "ref": "inherent2",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -2407,7 +2412,7 @@
         "name": "Unification of Spirits",
         "actions": [
           {
-            "name": "Glorious Plunge",
+            "name": "Heavy Attack: Glorious Plunge",
             "type": "heavyAttack",
             "concerto": 2.6,
             "restoreEnergy": {
@@ -2444,13 +2449,12 @@
             }
           },
           {
-            "name": "Feral Gyrate 1",
+            "name": "Basic Attack: Feral Gyrate 1",
             "type": "basicAttack",
             "concerto": 5.83,
             "restoreEnergy": {
               "mv": 5.83
             },
-            "tagged": "Striding Lion",
             "damage": {
               "offTuneBuildup": 0.936,
               "multipliers": [
@@ -2507,13 +2511,12 @@
             }
           },
           {
-            "name": "Feral Gyrate 2",
+            "name": "Basic Attack: Feral Gyrate 2",
             "type": "basicAttack",
             "concerto": 3.78,
             "restoreEnergy": {
               "mv": 3.78
             },
-            "tagged": "Striding Lion",
             "damage": {
               "offTuneBuildup": 0.6162,
               "multipliers": [
@@ -2546,13 +2549,12 @@
             }
           },
           {
-            "name": "Mountain Roamer",
+            "name": "Resonance Skill: Mountain Roamer",
             "type": "resonanceSkill",
             "concerto": 3.32,
             "restoreEnergy": {
               "mv": 3.32
             },
-            "tagged": "Striding Lion",
             "damage": {
               "offTuneBuildup": 0.536,
               "multipliers": [
@@ -2585,13 +2587,12 @@
             }
           },
           {
-            "name": "Stormy Kicks",
+            "name": "Basic Attack: Stormy Kicks",
             "type": "basicAttack",
             "concerto": 9.62,
             "restoreEnergy": {
               "mv": 9.62
             },
-            "tagged": "Striding Lion",
             "damage": {
               "offTuneBuildup": 1.544,
               "multipliers": [
@@ -2648,13 +2649,12 @@
             }
           },
           {
-            "name": "Tail Strike",
+            "name": "Mid-air Attack: Tail Strike",
             "type": "mid-airAttack",
             "concerto": 2.92,
             "restoreEnergy": {
               "mv": 1.46
             },
-            "tagged": "Striding Lion",
             "damage": {
               "offTuneBuildup": 1.408,
               "multipliers": [
@@ -2796,8 +2796,9 @@
     "energy": 125,
     "effects": [
       {
+        "ref": "liberation_inklitSpirits",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -2820,8 +2821,9 @@
         }
       },
       {
+        "ref": "forte_zenithBuff",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.2"
@@ -2836,8 +2838,9 @@
         }
       },
       {
+        "ref": "inherent1",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -2856,7 +2859,7 @@
         "maxStacks": 3
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -2869,9 +2872,15 @@
         "use": {
           "by": "$ally",
           "when": "swapOn",
+          "action": {
+            "restoreEnergy": {
+              "targets": "$onField",
+              "flat": 15
+            }
+          },
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -2879,7 +2888,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -4531,8 +4540,29 @@
     "energy": 125,
     "effects": [
       {
+        "ref": "liberation_twilightTango",
         "apply": {
-          "when": "start",
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 10000
+        },
+        "remove": {
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.2"
+            }
+          }
+        }
+      },
+      {
+        "ref": "inherent2",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -4553,8 +4583,9 @@
         }
       },
       {
+        "ref": "forte_finalBow",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.0"
@@ -5353,9 +5384,10 @@
         "name": "Era of New Wave",
         "actions": [
           {
-            "name": "Era of New Wave",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 3.36,
@@ -5388,12 +5420,13 @@
             }
           },
           {
-            "name": "Death Knell",
+            "name": "Resonance Liberation: Death Knell",
             "type": "resonanceLiberation",
+            "needsState": "liberation_twilightTango",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 5
             },
-            "tagged": "Twilight Tango",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.96,
@@ -5451,9 +5484,10 @@
             }
           },
           {
-            "name": "Fatal Finale",
+            "name": "Resonance Liberation: Fatal Finale",
             "type": "resonanceLiberation",
-            "tagged": "Twilight Tango",
+            "needsState": "liberation_twilightTango",
+            "concerto": 10,
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 5.04,
