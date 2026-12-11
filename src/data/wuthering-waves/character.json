@@ -17,8 +17,65 @@
     "energy": 100,
     "effects": [
       {
+        "ref": "skill_icePrism",
         "apply": {
-          "when": "start",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "duration": 5000,
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "action": "forteCircuit.2"
+        },
+        "expire": {
+          "commands": {
+            "type": "use",
+            "ref": "s5_icePrism"
+          }
+        }
+      },
+      {
+        "ref": "liberation_glacier",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 5000,
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "action": "forteCircuit.1"
+        },
+        "expire": {
+          "commands": {
+            "type": "use",
+            "ref": "s5_glacier"
+          }
+        }
+      },
+      {
+        "ref": "inherent1",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "type": "introSkill"
@@ -29,7 +86,9 @@
         "buff": {
           "filter": {
             "action": {
-              "type": "resonanceSkill"
+              "damage": {
+                "type": "resonanceSkill"
+              }
             }
           },
           "stats": {
@@ -38,8 +97,9 @@
         }
       },
       {
+        "ref": "inherent2",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "normalAttack.4"
@@ -63,7 +123,35 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "intro_iceThorn",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "duration": 8000,
+          "uses": 1
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "action": "forteCircuit.3"
+        },
+        "expire": {
+          "commands": {
+            "type": "use",
+            "ref": "s5_iceThorn"
+          }
+        }
+      },
+      {
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -78,7 +166,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -86,7 +174,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -103,7 +191,7 @@
       {
         "rank": 1,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "normalAttack.4"
@@ -128,8 +216,24 @@
       },
       {
         "rank": 4,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "action": {
+            "restoreEnergy": {
+              "flat": 10
+            }
+          }
+        }
+      },
+      {
+        "rank": 4,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -167,16 +271,51 @@
         }
       },
       {
+        "rank": 5,
+        "ref": "s5_icePrism",
+        "use": {
+          "when": "command",
+          "action": "forteCircuit.2"
+        }
+      },
+      {
+        "rank": 5,
+        "ref": "s5_glacier",
+        "use": {
+          "when": "command",
+          "action": "forteCircuit.1"
+        }
+      },
+      {
+        "rank": 5,
+        "ref": "s5_iceThorn",
+        "use": {
+          "when": "command",
+          "action": "forteCircuit.3"
+        }
+      },
+      {
+        "rank": 5,
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "action": {
+            "concerto": 15
+          }
+        }
+      },
+      {
         "rank": 6,
         "stores": "$team",
         "apply": {
-          "when": "end",
+          "when": "hit",
           "filter": {
             "action": {
-              "ref": [
-                "forteCircuit.1",
-                "forteCircuit.2"
-              ]
+              "ref": "forteCircuit.1"
             }
           },
           "duration": 20000
@@ -185,8 +324,25 @@
           "stats": {
             "atk%": 0.1
           }
+        }
+      },
+      {
+        "rank": 6,
+        "stores": "$team",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.2"
+            }
+          },
+          "duration": 20000
         },
-        "maxStacks": 2
+        "buff": {
+          "stats": {
+            "atk%": 0.1
+          }
+        }
       }
     ],
     "skills": {
@@ -498,8 +654,9 @@
         "name": "Eternal Frost",
         "actions": [
           {
-            "name": "Eternal Frost",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 10
             },
@@ -539,9 +696,10 @@
         "name": "Glacial Gaze",
         "actions": [
           {
-            "name": "Glacial Gaze",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 100,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 6.144,
               "multipliers": [
@@ -578,7 +736,7 @@
         "name": "Clarity of Mind",
         "actions": [
           {
-            "name": "Detonate",
+            "name": "Heavy Attack: Detonate",
             "type": "heavyAttack",
             "concerto": 15,
             "restoreEnergy": {
@@ -617,6 +775,7 @@
           },
           {
             "name": "Glacier Burst",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 7
             },
@@ -652,6 +811,7 @@
           },
           {
             "name": "Ice Prism Burst",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 7
             },
@@ -726,8 +886,9 @@
         "name": "Freezing Thorns",
         "actions": [
           {
-            "name": "Freezing Thorns",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -767,7 +928,7 @@
         "name": "Silversnow",
         "actions": [
           {
-            "name": "Silversnow",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -783,11 +944,7 @@
         "introSkill.0",
         "resonanceLiberation.0",
         "resonanceSkill.0",
-        "forteCircuit.0",
-        "forteCircuit.3",
-        "forteCircuit.1",
-        "forteCircuit.2",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 2840
     },
@@ -815,15 +972,16 @@
     "energy": 175,
     "effects": [
       {
-        "ref": "ultCoord",
+        "ref": "liberation_remnantEntities",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
             }
           },
-          "uses": 4
+          "uses": 4,
+          "offset": 2500
         },
         "use": {
           "when": "interval",
@@ -832,21 +990,75 @@
         }
       },
       {
+        "ref": "forte_concentration",
         "apply": {
-          "when": "start",
-          "filter": [
-            {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "basicAttack"
+              }
+            }
+          },
+          "uses": 1
+        },
+        "use": [
+          {
+            "when": "use",
+            "filter": {
               "action": {
                 "type": "heavyAttack"
               }
             },
-            {
+            "action": {
+              "concerto": 4,
+              "restoreEnergy": {
+                "flat": 2.5
+              }
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "forte_concentrationHeal",
+              "spec": {
+                "uses": 1,
+                "offset": 2000,
+                "extend": true
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
               "action": {
                 "ref": "resonanceSkill.0"
               }
-            }
-          ],
-          "uses": 4
+            },
+            "action": {
+              "concerto": 8
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "forte_concentrationHeal",
+                "spec": {
+                  "uses": 1,
+                  "offset": 2000,
+                  "extend": true
+                }
+              },
+              {
+                "type": "use",
+                "ref": "s1"
+              }
+            ]
+          }
+        ],
+        "maxStacks": 4
+      },
+      {
+        "ref": "forte_concentrationHeal",
+        "apply": {
+          "when": "command"
         },
         "use": {
           "when": "interval",
@@ -855,55 +1067,43 @@
         }
       },
       {
-        "ref": "concentration",
+        "ref": "inherent1_euphonia",
         "apply": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "type": "basicAttack"
-            }
-          }
-        },
-        "maxStacks": 4
-      },
-      {
-        "ref": "euphonia",
-        "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceSkill.0"
             }
           },
-          "duration": 15000
+          "duration": 15000,
+          "uses": 1
+        },
+        "use": {
+          "by": "$first",
+          "when": "swapOn",
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "inherent1_buff",
+              "spec": {
+                "duration": 20000
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "s6",
+              "spec": {
+                "duration": 20000
+              }
+            }
+          ]
         }
       },
       {
-        "stores": "$first",
+        "ref": "inherent1_buff",
+        "stores": "$applier",
         "apply": {
-          "by": "$first",
-          "when": "end",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": "introSkill"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "euphonia"
-                }
-              }
-            ]
-          },
-          "duration": 20000,
-          "commands": [
-            {
-              "type": "remove",
-              "ref": "euphonia"
-            }
-          ]
+          "when": "command"
         },
         "buff": {
           "stats": {
@@ -912,15 +1112,19 @@
         }
       },
       {
+        "ref": "inherent2",
         "use": {
           "when": "hit",
           "filter": {
             "action": {
-              "type": "heavyAttack"
+              "damage": {
+                "type": "heavyAttack"
+              }
             }
           },
           "action": {
             "healing": {
+              "targets": "$lowest",
               "attr": "hp",
               "multipliers": [
                 {
@@ -932,7 +1136,7 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -948,7 +1152,7 @@
           "commands": [
             {
               "type": "apply",
-              "ref": "outroHeal",
+              "ref": "outro_heal",
               "spec": {
                 "duration": 30000,
                 "offset": 3000
@@ -956,7 +1160,7 @@
             },
             {
               "type": "apply",
-              "ref": "outroBuff",
+              "ref": "outro_buff",
               "spec": {
                 "duration": 36000
               }
@@ -965,7 +1169,7 @@
         }
       },
       {
-        "ref": "outroHeal",
+        "ref": "outro_heal",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -987,7 +1191,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -999,12 +1203,27 @@
         }
       },
       {
+        "rank": 1,
+        "ref": "s1",
+        "use": {
+          "when": "command",
+          "action": {
+            "restoreEnergy": {
+              "flat": 2.5
+            }
+          }
+        }
+      },
+      {
         "rank": 2,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceSkill.0"
+            },
+            "effectStacks": {
+              "forte_concentration": 4
             }
           },
           "duration": 12000
@@ -1019,7 +1238,7 @@
       {
         "rank": 3,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "introSkill.0"
@@ -1037,7 +1256,7 @@
         "rank": 4,
         "modify": {
           "type": "effect",
-          "ref": "ultCoord",
+          "ref": "liberation_remnantEntities",
           "spec": {
             "apply": {
               "uses": 2
@@ -1061,15 +1280,10 @@
       },
       {
         "rank": 6,
+        "ref": "s6",
         "stores": "$team",
         "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "resonanceSkill.0"
-            }
-          },
-          "duration": 35000
+          "when": "command"
         },
         "buff": {
           "stats": {
@@ -1348,8 +1562,9 @@
         "name": "Emergency Plan",
         "actions": [
           {
-            "name": "Emergency Plan",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 7
             },
@@ -1442,9 +1657,10 @@
         "name": "Momentary Union",
         "actions": [
           {
-            "name": "Momentary Union",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 175,
+            "concerto": 20,
             "healing": {
               "targets": "$team",
               "attr": "hp",
@@ -1590,8 +1806,9 @@
         "name": "Cycle of Life",
         "actions": [
           {
-            "name": "Concentration: Healing",
+            "name": "Concentration Healing",
             "healing": {
+              "targets": "$team",
               "attr": "hp",
               "multipliers": [
                 {
@@ -1649,8 +1866,9 @@
         "name": "Overflowing Frost",
         "actions": [
           {
-            "name": "Overflowing Frost",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
@@ -1742,7 +1960,7 @@
         "name": "Rejuvinating Flow",
         "actions": [
           {
-            "name": "Rejuvinating Flow",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -1756,13 +1974,12 @@
       "mainEcho": 390080005,
       "rotation": [
         "introSkill.0",
+        "normalAttack.0",
+        "normalAttack.1",
         "resonanceLiberation.0",
         "normalAttack.0",
         "normalAttack.1",
-        "normalAttack.2",
-        "normalAttack.3",
-        "resonanceSkill.0",
-        "outroSkill.0"
+        "resonanceSkill.0"
       ],
       "duration": 4310
     },
@@ -1807,6 +2024,99 @@
         }
       },
       {
+        "ref": "forte_lionsSpirit",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "stacks": 10
+        },
+        "maxStacks": 10
+      },
+      {
+        "ref": "forte_stridingLion",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "offset": 1000
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "effectStacks": {
+                "OR": [
+                  {
+                    "HAS": "liberation_lionsVigor"
+                  },
+                  {
+                    "forte_lionsSpirit": 1
+                  }
+                ]
+              }
+            },
+            "cooldown": 1000,
+            "action": {
+              "concerto": 3.5
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "forte_lionsSpirit",
+                "spec": {
+                  "stacks": 1
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "forte_stridingLion",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "HAS": "forte_lionsSpirit"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "when": "interval",
+            "cooldown": 1000,
+            "action": {
+              "concerto": 7
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "forte_lionsSpirit",
+                "spec": {
+                  "stacks": 2
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "forte_stridingLion",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "HAS": "forte_lionsSpirit"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "ref": "inherent1",
         "buff": {
           "filter": {
@@ -1849,9 +2159,26 @@
         }
       },
       {
+        "rank": 2,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "restoreEnergy": {
+              "flat": 10
+            }
+          }
+        }
+      },
+      {
         "rank": 3,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -1870,7 +2197,7 @@
         "rank": 4,
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "outroSkill.0"
@@ -1900,7 +2227,7 @@
       {
         "rank": 6,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.3"
@@ -1912,7 +2239,9 @@
         "buff": {
           "filter": {
             "action": {
-              "type": "basicAttack"
+              "damage": {
+                "type": "basicAttack"
+              }
             }
           },
           "stats": {
@@ -2137,7 +2466,7 @@
             }
           },
           {
-            "name": "Feral Roars",
+            "name": "Basic Attack: Feral Roars",
             "type": "basicAttack",
             "concerto": 4,
             "restoreEnergy": {
@@ -2292,7 +2621,7 @@
         "name": "Ancient Arts",
         "actions": [
           {
-            "name": "Ancient Arts",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
             "concerto": 3.33,
             "restoreEnergy": {
@@ -2329,7 +2658,7 @@
             }
           },
           {
-            "name": "Furious Punches",
+            "name": "Resonance Skill: Furious Punches",
             "type": "resonanceSkill",
             "concerto": 3.82,
             "restoreEnergy": {
@@ -2372,9 +2701,10 @@
         "name": "Strive: Lion's Vigor",
         "actions": [
           {
-            "name": "Strive: Lion's Vigor",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 16.8,
               "multipliers": [
@@ -2450,6 +2780,7 @@
           {
             "name": "Basic Attack: Feral Gyrate 1",
             "type": "basicAttack",
+            "needsState": "forte_stridingLion",
             "concerto": 5.83,
             "restoreEnergy": {
               "mv": 5.83
@@ -2512,6 +2843,7 @@
           {
             "name": "Basic Attack: Feral Gyrate 2",
             "type": "basicAttack",
+            "needsState": "forte_stridingLion",
             "concerto": 3.78,
             "restoreEnergy": {
               "mv": 3.78
@@ -2550,6 +2882,7 @@
           {
             "name": "Resonance Skill: Mountain Roamer",
             "type": "resonanceSkill",
+            "needsState": "forte_stridingLion",
             "concerto": 3.32,
             "restoreEnergy": {
               "mv": 3.32
@@ -2588,6 +2921,7 @@
           {
             "name": "Basic Attack: Stormy Kicks",
             "type": "basicAttack",
+            "needsState": "forte_stridingLion",
             "concerto": 9.62,
             "restoreEnergy": {
               "mv": 9.62
@@ -2691,8 +3025,9 @@
         "name": "Lion Awakens",
         "actions": [
           {
-            "name": "Lion Awakens",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -2733,7 +3068,7 @@
         "name": "Frosty Marks",
         "actions": [
           {
-            "name": "Frosty Marks",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -2765,11 +3100,11 @@
         "forteCircuit.2",
         "forteCircuit.3",
         "forteCircuit.1",
+        "forteCircuit.3",
         "forteCircuit.4",
-        "forteCircuit.5",
-        "outroSkill.0"
+        "forteCircuit.5"
       ],
-      "duration": 12700
+      "duration": 13000
     },
     "teamPreset": [
       1104,
@@ -2899,6 +3234,79 @@
           "stats": {
             "glacioDmgAmp%": 0.2,
             "resonanceSkillDmgAmp%": 0.25
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.2"
+            }
+          },
+          "action": {
+            "restoreEnergy": {
+              "flat": 15
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.2"
+            }
+          },
+          "duration": 27000
+        },
+        "buff": {
+          "stats": {
+            "critRate%": 0.1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.0",
+                "forteCircuit.1",
+                "forteCircuit.2"
+              ]
+            }
+          },
+          "duration": 27000
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.15
+          }
+        },
+        "maxStacks": 3
+      },
+      {
+        "rank": 4,
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 30000
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.2
           }
         }
       }
@@ -3155,8 +3563,9 @@
         "name": "Manifestation",
         "actions": [
           {
-            "name": "Manifestation",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 7.92
             },
@@ -3198,7 +3607,8 @@
           {
             "name": "Living Canvas",
             "type": "resonanceLiberation",
-            "energyCost": 125
+            "energyCost": 125,
+            "concerto": 20
           },
           {
             "name": "Inklit Spirit",
@@ -3239,7 +3649,7 @@
         "name": "Ink and Wash",
         "actions": [
           {
-            "name": "Conjuration",
+            "name": "Heavy Attack: Conjuration",
             "type": "heavyAttack",
             "concerto": 6.69,
             "restoreEnergy": {
@@ -3276,8 +3686,9 @@
             }
           },
           {
-            "name": "Stroke of Genius",
+            "name": "Resonance Skill: Stroke of Genius",
             "type": "resonanceSkill",
+            "concerto": 13,
             "restoreEnergy": {
               "mv": 7
             },
@@ -3312,8 +3723,9 @@
             }
           },
           {
-            "name": "Creation's Zenith",
+            "name": "Resonance Skill: Creation's Zenith",
             "type": "resonanceSkill",
+            "concerto": 13,
             "restoreEnergy": {
               "mv": 7.02
             },
@@ -3354,8 +3766,9 @@
         "name": "Radiant Ruin",
         "actions": [
           {
-            "name": "Radiant Ruin",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10.02
             },
@@ -3395,7 +3808,7 @@
         "name": "Carve and Draw",
         "actions": [
           {
-            "name": "Carve and Draw",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]

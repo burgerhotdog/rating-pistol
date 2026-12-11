@@ -1,4 +1,12 @@
 Characters:
+    Sanhua
+        S3 approximated with chance
+    Baizhi
+        Euphonia goes to $first when swapOn
+        No S5
+    Zhezhi
+        Ult is simplified
+        No S2, S5, S6
     Jingran
     Suoming
         Unfinished

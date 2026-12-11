@@ -1141,7 +1141,7 @@
     "effects": [
       {
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -1160,7 +1160,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -2341,7 +2341,7 @@
     "effects": [
       {
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -2360,7 +2360,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -3870,7 +3870,7 @@
     "effects": [
       {
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -3889,7 +3889,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -4931,7 +4931,7 @@
     "effects": [
       {
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -4950,7 +4950,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -6137,7 +6137,7 @@
     "effects": [
       {
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -6156,7 +6156,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
