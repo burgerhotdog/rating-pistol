@@ -9221,7 +9221,19 @@
               ]
             }
           },
-          "cooldown": 25000
+          "cooldown": 25000,
+          "uses": 1
+        },
+        "use": {
+          "when": "swapOn",
+          "action": "resonanceSkill.3",
+          "commands": {
+            "type": "apply",
+            "ref": "inherent1_springsBirth",
+            "spec": {
+              "uses": 10
+            }
+          }
         }
       },
       {
@@ -9324,6 +9336,34 @@
           "stats": {
             "defIgnore%": 0.06,
             "havocResIgnore%": 0.12
+          }
+        }
+      },
+      {
+        "ref": "inherent1_springsBirth",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 2000,
+          "filter": {
+            "health": {
+              "<": 1
+            }
+          },
+          "action": {
+            "healing": {
+              "targets": "$storeOwner",
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": 0.0034,
+                  "flat": 62
+                }
+              ]
+            }
           }
         }
       },
@@ -9797,7 +9837,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
-            "concerto": 7.2,
+            "concerto": 7.5,
             "restoreEnergy": {
               "mv": 2.28
             },
@@ -9835,7 +9875,7 @@
           {
             "name": "Resonance Skill: Awakening Spring",
             "type": "resonanceSkill",
-            "concerto": 9.6,
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 5
             },
@@ -9878,7 +9918,7 @@
           {
             "name": "Drizzle Stance: Resonance Skill",
             "type": "resonanceSkill",
-            "concerto": 7.2,
+            "concerto": 7.5,
             "restoreEnergy": {
               "mv": 2.27
             },
@@ -9940,6 +9980,7 @@
           {
             "name": "Enrichment",
             "healing": {
+              "targets": "$onField",
               "attr": "hp",
               "multipliers": [
                 {
@@ -10073,7 +10114,7 @@
           {
             "name": "Drizzle Stance: Basic Attack 1",
             "type": "basicAttack",
-            "concerto": 3.96,
+            "concerto": 4,
             "restoreEnergy": {
               "mv": 1.24
             },
@@ -10136,7 +10177,7 @@
           {
             "name": "Drizzle Stance: Basic Attack 2",
             "type": "basicAttack",
-            "concerto": 5.6,
+            "concerto": 6,
             "restoreEnergy": {
               "mv": 1.75
             },
@@ -10271,7 +10312,7 @@
           {
             "name": "Drizzle Stance: Basic Attack 3",
             "type": "basicAttack",
-            "concerto": 8.4,
+            "concerto": 8.5,
             "restoreEnergy": {
               "mv": 2.64
             },
@@ -10567,7 +10608,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 10,
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 10
             },
