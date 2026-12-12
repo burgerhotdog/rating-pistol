@@ -113,18 +113,13 @@ function createDamageDataLookup(damage) {
 
   for (const { rate_lv, element_power = 0, energy = 0, weakness_lvl = 0 } of Object.values(damage)) {
     const termKey = String(rate_lv[0] / 10000);
-    const existing = lookup[termKey];
+
+    if (lookup[termKey]) continue;
 
     lookup[termKey] = {
-      concerto: element_power
-        ? element_power / 100
-        : existing?.concerto ?? 0,
-      energy: energy
-        ? energy / 100
-        : existing?.energy ?? 0,
-      offTuneBuildup: weakness_lvl
-        ? weakness_lvl / 10000
-        : existing?.offTuneBuildup ?? 0,
+      concerto: element_power / 100,
+      energy: energy / 100,
+      offTuneBuildup: weakness_lvl / 10000,
     };
   }
 
@@ -210,32 +205,34 @@ function parseSkills(data) {
   return result;
 }
 
-export function wwCharacter(id, data) {
-  const b = data.stats[6][90];
+function parseStats(data) {
+  const base = data.stats[6][90];
 
-  const s = {
-    baseHp: Math.floor(b.life),
-    baseAtk: Math.floor(b.atk),
-    baseDef: Math.floor(b.def),
+  const stats = {
+    baseHp: Math.floor(base.life),
+    baseAtk: Math.floor(base.atk),
+    baseDef: Math.floor(base.def),
   };
 
-  const asc = {};
+  const treeStats = {};
+  for (const { node_type, skill } of Object.values(data.skill_trees)) {
+    if (node_type !== 4 || !skill) continue;
 
-  for (const v of Object.values(data.skill_trees)) {
-    if (v.node_type !== 4 || !v.skill) continue;
-
-    const stat = statNames[v.skill.name];
+    const stat = statNames[skill.name];
     if (!stat) continue;
 
-    asc[stat] =
-      (asc[stat] ?? 0)
-      + Number(v.skill.param[0].replace(/%$/, '')) / 100;
+    treeStats[stat] ??= 0;
+    treeStats[stat] += Number(skill.param[0].replace(/%$/, '')) / 100;
   }
 
-  for (const [stat, val] of Object.entries(asc).reverse()) {
-    s[stat] = round(val, stat.endsWith('%') ? 4 : 1);
+  for (const [stat, val] of Object.entries(treeStats).reverse()) {
+    stats[stat] = round(val, stat.endsWith('%') ? 4 : 1);
   }
 
+  return stats;
+}
+
+export function wwCharacter(id, data) {
   return {
     disabled: true,
     name: String(data.name),
@@ -245,7 +242,7 @@ export function wwCharacter(id, data) {
     quality: Number(data.rarity),
     element: elements[Number(data.element) - 1],
     type: types[Number(data.weapon) - 1],
-    stats: s,
+    stats: parseStats(data),
     effects: [],
     skills: parseSkills(data),
     memberPreset: {},

@@ -36,18 +36,13 @@ function createDamageDataLookup(damage) {
 
   for (const { rate_lv, element_power = 0, energy = 0, weakness_lvl = 0 } of Object.values(damage)) {
     const termKey = String(rate_lv[0] / 10000);
-    const existing = lookup[termKey];
+
+    if (lookup[termKey]) continue;
 
     lookup[termKey] = {
-      concerto: element_power
-        ? element_power / 100
-        : existing?.concerto ?? 0,
-      energy: energy
-        ? energy / 100
-        : existing?.energy ?? 0,
-      offTuneBuildup: weakness_lvl
-        ? weakness_lvl / 10000
-        : existing?.offTuneBuildup ?? 0,
+      concerto: element_power / 100,
+      energy: energy / 100,
+      offTuneBuildup: weakness_lvl / 10000,
     };
   }
 

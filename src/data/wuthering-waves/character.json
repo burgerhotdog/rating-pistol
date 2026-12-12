@@ -9209,31 +9209,10 @@
     "energy": 175,
     "effects": [
       {
-        "ref": "inherent1_pt2",
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "resonanceSkill.1",
-                "introSkill.0"
-              ]
-            }
-          },
-          "cooldown": 25000,
-          "action": {
-            "concerto": 18,
-            "restoreEnergy": {
-              "flat": 13
-            }
-          }
-        }
-      },
-      {
-        "ref": "enrichment",
+        "ref": "skill_enrichment",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -9246,9 +9225,9 @@
         }
       },
       {
-        "ref": "ceaselessLandscape",
+        "ref": "liberation_ceaselessLandscape",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -9258,22 +9237,16 @@
         }
       },
       {
-        "ref": "roamingTranscendent",
+        "ref": "liberation_roamingTranscendent",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "ceaselessLandscape"
-                }
-              },
-              {
-                "action": {
-                  "ref": "outroSkill.0"
-                }
-              }
-            ]
+            "action": {
+              "ref": "outroSkill.0"
+            },
+            "effectStacks": {
+              "HAS": "liberation_ceaselessLandscape"
+            }
           },
           "offset": 6000,
           "duration": 30000
@@ -9283,7 +9256,7 @@
           "filter": {
             "effectStacks": {
               "NOT": {
-                "HAS": "ceaselessLandscape"
+                "HAS": "liberation_ceaselessLandscape"
               }
             }
           }
@@ -9300,28 +9273,22 @@
           "by": "$team",
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "inflict": {
-                    "status": {
-                      "HAS": [
-                        "spectroFrazzle",
-                        "fusionBurst",
-                        "glacioChafe",
-                        "aeroErosion",
-                        "electroFlare"
-                      ]
-                    }
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "ceaselessLandscape"
+            "action": {
+              "inflict": {
+                "status": {
+                  "HAS": [
+                    "spectroFrazzle",
+                    "fusionBurst",
+                    "glacioChafe",
+                    "aeroErosion",
+                    "electroFlare"
+                  ]
                 }
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "liberation_ceaselessLandscape"
+            }
           },
           "duration": 15000
         },
@@ -9333,22 +9300,16 @@
           "by": "$team",
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "consume": {
-                    "status": {
-                      "HAS": "havocBane"
-                    }
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "roamingTranscendent"
+            "action": {
+              "consume": {
+                "status": {
+                  "HAS": "havocBane"
                 }
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "liberation_roamingTranscendent"
+            }
           },
           "duration": 30000
         },
@@ -9367,10 +9328,32 @@
         }
       },
       {
+        "ref": "inherent1_pt2",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.1",
+                "introSkill.0"
+              ]
+            }
+          },
+          "cooldown": 25000,
+          "action": {
+            "concerto": 18,
+            "restoreEnergy": {
+              "flat": 13
+            }
+          }
+        },
         "buff": {
           "filter": {
             "action": {
-              "ref": "resonanceSkill.1"
+              "ref": [
+                "resonanceSkill.1",
+                "introSkill.0"
+              ]
             }
           },
           "cooldown": 25000,
@@ -9381,23 +9364,10 @@
         }
       },
       {
-        "buff": {
-          "filter": {
-            "action": {
-              "ref": "introSkill.0"
-            }
-          },
-          "cooldown": 25000,
-          "stats": {
-            "critRate%": 0.8,
-            "glacioDmgBonus%": 2.4
-          }
-        }
-      },
-      {
+        "ref": "outro_buff",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "outroSkill"
@@ -9412,26 +9382,20 @@
         }
       },
       {
-        "ref": "reflectingShadows",
+        "ref": "outro_reflectingShadows",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "outroSkill.0",
-                    "resonanceLiberation.1"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "roamingTranscendent"
-                }
-              }
-            ]
+            "action": {
+              "ref": [
+                "outroSkill.0",
+                "resonanceLiberation.1"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "liberation_roamingTranscendent"
+            }
           },
           "duration": 6000
         },
@@ -10107,13 +10071,12 @@
         "name": "Lambent Gold",
         "actions": [
           {
-            "name": "Basic Attack 1",
+            "name": "Drizzle Stance: Basic Attack 1",
             "type": "basicAttack",
             "concerto": 3.96,
             "restoreEnergy": {
               "mv": 1.24
             },
-            "tagged": "Drizzle Stance",
             "damage": {
               "offTuneBuildup": 0.3936,
               "multipliers": [
@@ -10171,13 +10134,12 @@
             }
           },
           {
-            "name": "Basic Attack 2",
+            "name": "Drizzle Stance: Basic Attack 2",
             "type": "basicAttack",
             "concerto": 5.6,
             "restoreEnergy": {
               "mv": 1.75
             },
-            "tagged": "Drizzle Stance",
             "damage": {
               "offTuneBuildup": 0.56,
               "multipliers": [
@@ -10307,13 +10269,12 @@
             }
           },
           {
-            "name": "Basic Attack 3",
+            "name": "Drizzle Stance: Basic Attack 3",
             "type": "basicAttack",
             "concerto": 8.4,
             "restoreEnergy": {
               "mv": 2.64
             },
-            "tagged": "Drizzle Stance",
             "damage": {
               "offTuneBuildup": 0.8304,
               "multipliers": [
@@ -10421,13 +10382,12 @@
             }
           },
           {
-            "name": "Basic Attack 4",
+            "name": "Drizzle Stance: Basic Attack 4",
             "type": "basicAttack",
             "concerto": 8,
             "restoreEnergy": {
               "mv": 2.5
             },
-            "tagged": "Drizzle Stance",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -10464,13 +10424,12 @@
             }
           },
           {
-            "name": "Heavy Attack",
+            "name": "Drizzle Stance: Heavy Attack",
             "type": "heavyAttack",
             "concerto": 12,
             "restoreEnergy": {
               "mv": 3.78
             },
-            "tagged": "Drizzle Stance",
             "damage": {
               "offTuneBuildup": 1.2,
               "multipliers": [
@@ -10527,7 +10486,7 @@
             }
           },
           {
-            "name": "Illuminating Dew",
+            "name": "Drizzle Stance: Heavy Attack: Illuminating Dew",
             "type": "heavyAttack",
             "concerto": 8.8,
             "restoreEnergy": {
@@ -10564,7 +10523,7 @@
             }
           },
           {
-            "name": "Swallow's Cut",
+            "name": "Drizzle Stance: Mid-air Attack: Swallow's Cut",
             "type": "mid-airAttack",
             "concerto": 9.03,
             "restoreEnergy": {
