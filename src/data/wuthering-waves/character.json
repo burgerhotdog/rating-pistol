@@ -3830,8 +3830,7 @@
         "forteCircuit.1",
         "forteCircuit.1",
         "resonanceLiberation.0",
-        "forteCircuit.2",
-        "outroSkill.0"
+        "forteCircuit.2"
       ],
       "duration": 7020
     },
@@ -3859,20 +3858,39 @@
     "energy": 100,
     "effects": [
       {
+        "ref": "inherent1",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.1",
+                "resonanceSkill.2",
+                "resonanceSkill.3",
+                "resonanceSkill.4"
+              ]
+            }
+          },
+          "action": "resonanceSkill.5"
+        }
+      },
+      {
+        "ref": "inherent1_buff",
         "buff": {
           "filter": {
             "action": {
-              "ref": "resonanceSkill.0"
+              "ref": "resonanceSkill.5"
             }
           },
           "stats": {
-            "healingMv%": 0.3
+            "healingMv%": -0.7
           }
         }
       },
       {
+        "ref": "inherent2",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "introSkill.0"
@@ -3887,7 +3905,7 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -3902,7 +3920,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 28000
             }
@@ -3910,7 +3928,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -3937,7 +3955,7 @@
       {
         "rank": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "introSkill.0"
@@ -3954,7 +3972,7 @@
       {
         "rank": 6,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -4176,7 +4194,7 @@
             }
           },
           {
-            "name": "Frostfall",
+            "name": "Heavy Attack: Frostfall",
             "type": "heavyAttack",
             "concerto": 4.8,
             "damage": {
@@ -4291,8 +4309,9 @@
         "name": "Scroll Divination",
         "actions": [
           {
-            "name": "Scroll Divination",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
@@ -4329,28 +4348,6 @@
               "targets": "$team",
               "multipliers": [
                 {
-                  "flat": [
-                    1041,
-                    1097,
-                    1162,
-                    1302,
-                    1469,
-                    1627,
-                    1655,
-                    1692,
-                    1720,
-                    1767,
-                    1912,
-                    2058,
-                    2204,
-                    2350,
-                    2495,
-                    2641,
-                    2787,
-                    2933,
-                    3078,
-                    3224
-                  ],
                   "mv": [
                     0.39,
                     0.4056,
@@ -4372,14 +4369,37 @@
                     1.3595,
                     1.427,
                     1.4946
+                  ],
+                  "flat": [
+                    1041,
+                    1097,
+                    1162,
+                    1302,
+                    1469,
+                    1627,
+                    1655,
+                    1692,
+                    1720,
+                    1767,
+                    1912,
+                    2058,
+                    2204,
+                    2350,
+                    2495,
+                    2641,
+                    2787,
+                    2933,
+                    3078,
+                    3224
                   ]
                 }
               ]
             }
           },
           {
-            "name": "Chime",
+            "name": "Basic Attack: Chime",
             "type": "basicAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 5
             },
@@ -4463,8 +4483,9 @@
             }
           },
           {
-            "name": "Ruyi",
+            "name": "Basic Attack: Ruyi",
             "type": "basicAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 5
             },
@@ -4523,8 +4544,9 @@
             }
           },
           {
-            "name": "Ding",
+            "name": "Basic Attack: Ding",
             "type": "basicAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 5
             },
@@ -4584,8 +4606,9 @@
             }
           },
           {
-            "name": "Mask",
+            "name": "Basic Attack: Mask",
             "type": "basicAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 5.01
             },
@@ -4643,6 +4666,60 @@
                 }
               ]
             }
+          },
+          {
+            "name": "Treasured Peace Healing",
+            "healing": {
+              "targets": "$team",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.39,
+                    0.4056,
+                    0.4212,
+                    0.4446,
+                    0.4758,
+                    0.507,
+                    0.5655,
+                    0.6318,
+                    0.702,
+                    0.819,
+                    0.8866,
+                    0.9541,
+                    1.0217,
+                    1.0892,
+                    1.1568,
+                    1.2244,
+                    1.2919,
+                    1.3595,
+                    1.427,
+                    1.4946
+                  ],
+                  "flat": [
+                    1041,
+                    1097,
+                    1162,
+                    1302,
+                    1469,
+                    1627,
+                    1655,
+                    1692,
+                    1720,
+                    1767,
+                    1912,
+                    2058,
+                    2204,
+                    2350,
+                    2495,
+                    2641,
+                    2787,
+                    2933,
+                    3078,
+                    3224
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -4650,9 +4727,10 @@
         "name": "Fortune's Favor",
         "actions": [
           {
-            "name": "Fortune's Favor",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 100,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 9.6,
               "multipliers": [
@@ -4689,12 +4767,14 @@
         "name": "Poetic Essence",
         "actions": [
           {
-            "name": "Poetic Essence",
-            "type": "resonanceSkill",
+            "name": "Heavy Attack: Poetic Essence",
+            "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
             "damage": {
+              "type": "resonanceSkill",
               "offTuneBuildup": 0.4,
               "multipliers": [
                 {
@@ -4836,8 +4916,9 @@
         "name": "Scroll of Wonders",
         "actions": [
           {
-            "name": "Scroll of Wonders",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -4901,7 +4982,7 @@
         "name": "Timeless Classics",
         "actions": [
           {
-            "name": "Timeless Classics",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -4923,8 +5004,7 @@
         "normalAttack.2",
         "normalAttack.3",
         "resonanceSkill.0",
-        "resonanceSkill.3",
-        "outroSkill.0"
+        "resonanceSkill.3"
       ],
       "duration": 6500
     },
@@ -4972,29 +5052,6 @@
         }
       },
       {
-        "ref": "inherent2",
-        "apply": {
-          "when": "use",
-          "filter": {
-            "action": {
-              "ref": [
-                "resonanceLiberation.0",
-                "introSkill.0",
-                "resonanceSkill.1",
-                "resonanceLiberation.1",
-                "forteCircuit.0"
-              ]
-            }
-          },
-          "duration": 4000
-        },
-        "buff": {
-          "stats": {
-            "defIgnore%": 0.18
-          }
-        }
-      },
-      {
         "ref": "forte_finalBow",
         "apply": {
           "when": "use",
@@ -5019,6 +5076,29 @@
           },
           "stats": {
             "damageMv%": 0.8
+          }
+        }
+      },
+      {
+        "ref": "inherent2",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "introSkill.0",
+                "resonanceSkill.1",
+                "resonanceLiberation.1",
+                "forteCircuit.0"
+              ]
+            }
+          },
+          "duration": 4000
+        },
+        "buff": {
+          "stats": {
+            "defIgnore%": 0.18
           }
         }
       }
@@ -5150,7 +5230,7 @@
             }
           },
           {
-            "name": "Necessary Measures 1",
+            "name": "Basic Attack: Necessary Measures 1",
             "type": "basicAttack",
             "concerto": 1.95,
             "restoreEnergy": {
@@ -5187,7 +5267,7 @@
             }
           },
           {
-            "name": "Necessary Measures 2",
+            "name": "Basic Attack: Necessary Measures 2",
             "type": "basicAttack",
             "concerto": 3.96,
             "restoreEnergy": {
@@ -5248,7 +5328,7 @@
             }
           },
           {
-            "name": "Necessary Measures 3",
+            "name": "Basic Attack: Necessary Measures 3",
             "type": "basicAttack",
             "concerto": 6.9,
             "restoreEnergy": {
@@ -5397,8 +5477,9 @@
             }
           },
           {
-            "name": "Containment Tactics",
+            "name": "Heavy Attack: Containment Tactics",
             "type": "heavyAttack",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 2.26
             },
@@ -5520,7 +5601,7 @@
             }
           },
           {
-            "name": "Customary Greetings",
+            "name": "Mid-air Attack: Customary Greetings",
             "type": "mid-airAttack",
             "concerto": 4.2,
             "restoreEnergy": {
@@ -5647,8 +5728,9 @@
         "name": "Art of Violence",
         "actions": [
           {
-            "name": "Art of Violence",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 2
             },
@@ -5707,8 +5789,9 @@
             }
           },
           {
-            "name": "Chromatic Splendor",
+            "name": "Resonance Skill: Chromatic Splendor",
             "type": "resonanceSkill",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 3
             },
@@ -5893,7 +5976,8 @@
                   "times": 4
                 }
               ]
-            }
+            },
+            "duration": 1000
           },
           {
             "name": "Resonance Liberation: Fatal Finale",
@@ -5937,8 +6021,9 @@
         "name": "Lethal Repertoire",
         "actions": [
           {
-            "name": "Imminent Oblivion",
+            "name": "Heavy Attack: Imminent Oblivion",
             "type": "heavyAttack",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 17
             },
@@ -6004,8 +6089,9 @@
         "name": "Wintertime Aria",
         "actions": [
           {
-            "name": "Wintertime Aria",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -6070,7 +6156,7 @@
         "name": "Closing Remark",
         "actions": [
           {
-            "name": "Closing Remark",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -6102,8 +6188,7 @@
         "resonanceLiberation.1",
         "resonanceLiberation.2",
         "resonanceSkill.0",
-        "resonanceSkill.1",
-        "outroSkill.0"
+        "resonanceSkill.1"
       ],
       "duration": 13300
     },
@@ -6131,10 +6216,12 @@
     "energy": 125,
     "effects": [
       {
+        "ref": "forte_glacioBite",
         "stores": "global",
         "rule": "glacioBite"
       },
       {
+        "ref": "inherent1_apply",
         "stores": "$team",
         "use": {
           "when": "inflict",
@@ -6154,11 +6241,11 @@
           "commands": [
             {
               "type": "apply",
-              "ref": "snowRust"
+              "ref": "inherent1_snowRust"
             },
             {
               "type": "apply",
-              "ref": "snowRust2Rule",
+              "ref": "inherent1_snowRustStack2",
               "filter": {
                 "effectStacks": {
                   "snowRust": 2
@@ -6169,18 +6256,19 @@
         }
       },
       {
-        "ref": "snowRust",
+        "ref": "inherent1_snowRust",
         "apply": {
           "when": "command"
         },
         "maxStacks": 3
       },
       {
+        "ref": "inherent1_snowRustStack1pt1",
         "stores": "global",
         "buff": {
           "filter": {
             "effectStacks": {
-              "snowRust": {
+              "inherent1_snowRust": {
                 ">=": 1
               }
             }
@@ -6191,10 +6279,11 @@
         }
       },
       {
+        "ref": "inherent1_snowRustStack1pt2",
         "buff": {
           "filter": {
             "effectStacks": {
-              "snowRust": {
+              "inherent1_snowRust": {
                 ">=": 1
               }
             }
@@ -6205,7 +6294,7 @@
         }
       },
       {
-        "ref": "snowRust2Rule",
+        "ref": "inherent1_snowRustStack2",
         "stores": "global",
         "apply": {
           "when": "command"
@@ -6213,11 +6302,12 @@
         "rule": "snowRust2Rule"
       },
       {
+        "ref": "inherent1_snowRustStack3",
         "stores": "global",
         "buff": {
           "filter": {
             "effectStacks": {
-              "snowRust": {
+              "inherent1_snowRust": {
                 ">=": 3
               }
             }
@@ -6228,12 +6318,13 @@
         }
       },
       {
+        "ref": "outro",
         "stores": "$ally",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 20000
@@ -6564,13 +6655,12 @@
             }
           },
           {
-            "name": "Basic Attack 1",
+            "name": "Foreclaimed Self: Basic Attack 1",
             "type": "basicAttack",
             "concerto": 1.6,
             "restoreEnergy": {
               "mv": 0.84
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.2832,
@@ -6603,13 +6693,12 @@
             }
           },
           {
-            "name": "Basic Attack 2",
+            "name": "Foreclaimed Self: Basic Attack 2",
             "type": "basicAttack",
             "concerto": 2.6,
             "restoreEnergy": {
               "mv": 1.36
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.46,
@@ -6666,13 +6755,12 @@
             }
           },
           {
-            "name": "Basic Attack 3",
+            "name": "Foreclaimed Self: Basic Attack 3",
             "type": "basicAttack",
             "concerto": 5.45,
             "restoreEnergy": {
               "mv": 2.86
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -6735,13 +6823,12 @@
             }
           },
           {
-            "name": "Basic Attack 4",
+            "name": "Foreclaimed Self: Basic Attack 4",
             "type": "basicAttack",
             "concerto": 4.85,
             "restoreEnergy": {
               "mv": 2.55
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -6875,13 +6962,12 @@
             }
           },
           {
-            "name": "Basic Attack 5",
+            "name": "Foreclaimed Self: Basic Attack 5",
             "type": "basicAttack",
             "concerto": 3.94,
             "restoreEnergy": {
               "mv": 2.06
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -6943,13 +7029,12 @@
             }
           },
           {
-            "name": "Heavy Attack",
+            "name": "Foreclaimed Self: Heavy Attack",
             "type": "heavyAttack",
             "concerto": 3.47,
             "restoreEnergy": {
               "mv": 1.81
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.616,
@@ -6982,12 +7067,12 @@
             }
           },
           {
-            "name": "Heavy Attack: Bitterfrost",
+            "name": "Foreclaimed Self: Heavy Attack: Bitterfrost",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -7050,13 +7135,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 1",
+            "name": "Foreclaimed Self: Mid-air Attack 1",
             "type": "mid-airAttack",
             "concerto": 3.13,
             "restoreEnergy": {
               "mv": 1.63
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.5523,
@@ -7137,13 +7221,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 2",
+            "name": "Foreclaimed Self: Mid-air Attack 2",
             "type": "mid-airAttack",
             "concerto": 3.4,
             "restoreEnergy": {
               "mv": 1.8
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -7253,13 +7336,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 3",
+            "name": "Foreclaimed Self: Mid-air Attack 3",
             "type": "mid-airAttack",
             "concerto": 3.61,
             "restoreEnergy": {
               "mv": 1.89
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -7297,13 +7379,12 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Foreclaimed Self: Dodge Counter",
             "type": "dodgeCounter",
             "concerto": 5.3,
             "restoreEnergy": {
               "mv": 2.78
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.94,
@@ -7427,13 +7508,12 @@
             }
           },
           {
-            "name": "Frostblight: Jade Cleave",
+            "name": "Foreclaimed Self: Resonance Skill: Frostblight: Jade Cleave",
             "type": "resonanceSkill",
             "concerto": 3,
             "restoreEnergy": {
               "mv": 10
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "offTuneBuildup": 0.5312,
               "multipliers": [
@@ -7466,13 +7546,12 @@
             }
           },
           {
-            "name": "Frostblight: Petalfall",
+            "name": "Foreclaimed Self: Resonance Skill: Frostblight: Petalfall",
             "type": "resonanceSkill",
             "concerto": 3.65,
             "restoreEnergy": {
               "mv": 10.3
             },
-            "tagged": "Foreclaimed Self",
             "damage": {
               "offTuneBuildup": 0.644,
               "multipliers": [
@@ -7534,8 +7613,9 @@
         "name": "Foreclaiming",
         "actions": [
           {
-            "name": "Foreclaiming: Inward Vision",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "concerto": 20,
             "inflict": {
               "status": {
                 "glacioChafe": 4
@@ -7572,9 +7652,10 @@
             }
           },
           {
-            "name": "Foreclaiming: Blade Liberation Base",
+            "name": "Resonance Liberation: Blade Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "multipliers": [
                 {
@@ -7629,7 +7710,7 @@
             }
           },
           {
-            "name": "Total Foreclaiming: Blade Liberation DMG Increase per Snowforged Blade",
+            "name": "Blade Liberation Increase per Snowforged Blade",
             "damage": {
               "type": "resonanceLiberation",
               "multipliers": [
@@ -7666,13 +7747,12 @@
         "name": "Everfrost Dominion",
         "actions": [
           {
-            "name": "Iai",
+            "name": "Basic Attack: Iai",
             "type": "basicAttack",
             "concerto": 3.59,
             "restoreEnergy": {
               "mv": 1.88
             },
-            "tagged": "Foreclaimed Self",
             "inflict": {
               "status": {
                 "glacioChafe": 3
@@ -7752,8 +7832,9 @@
         "name": "Frostedge",
         "actions": [
           {
-            "name": "Frostedge",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -7799,7 +7880,7 @@
         "name": "Snowlight Blessing",
         "actions": [
           {
-            "name": "Snowlight Blessing",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -7830,8 +7911,7 @@
         "normalAttack.12",
         "resonanceLiberation.1",
         "resonanceLiberation.2",
-        "resonanceSkill.0",
-        "outroSkill.0"
+        "resonanceSkill.0"
       ],
       "duration": 10500
     },
@@ -9100,8 +9180,7 @@
         "resonanceLiberation.1",
         "resonanceLiberation.2",
         "resonanceLiberation.3",
-        "resonanceLiberation.4",
-        "outroSkill.0"
+        "resonanceLiberation.4"
       ],
       "duration": 7530
     },
@@ -10574,8 +10653,7 @@
         "forteCircuit.1",
         "forteCircuit.2",
         "forteCircuit.3",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 7800
     },
@@ -11293,8 +11371,7 @@
         "forteCircuit.1",
         "resonanceLiberation.0",
         "forteCircuit.2",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 8830
     },
@@ -12311,8 +12388,7 @@
         "resonanceLiberation.3",
         "resonanceLiberation.4",
         "resonanceLiberation.6",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 11690
     },
@@ -13183,8 +13259,7 @@
         "normalAttack.2",
         "normalAttack.3",
         "forteCircuit.0",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 5620
     },
@@ -14190,8 +14265,7 @@
         "resonanceSkill.1",
         "forteCircuit.0",
         "resonanceLiberation.0",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 9780
     },
@@ -15777,8 +15851,7 @@
         "normalAttack.13",
         "normalAttack.14",
         "forteCircuit.1",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 8200
     },
@@ -17487,8 +17560,7 @@
         "normalAttack.8",
         "normalAttack.10",
         "normalAttack.6",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 8140
     },
@@ -19265,8 +19337,7 @@
         "forteCircuit.4",
         "forteCircuit.2",
         "forteCircuit.3",
-        "forteCircuit.4",
-        "outroSkill.0"
+        "forteCircuit.4"
       ],
       "duration": 12200
     },
@@ -20574,8 +20645,7 @@
         "resonanceSkill.3",
         "resonanceSkill.0",
         "forteCircuit.3",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ]
     },
     "teamPreset": [
@@ -22543,8 +22613,7 @@
         "normalAttack.3",
         "forteCircuit.0",
         "resonanceSkill.7",
-        "resonanceLiberation.1",
-        "outroSkill.0"
+        "resonanceLiberation.1"
       ],
       "duration": 11690
     },
@@ -24175,8 +24244,7 @@
         "normalAttack.13",
         "resonanceSkill.2",
         "resonanceSkill.3",
-        "resonanceLiberation.1",
-        "outroSkill.0"
+        "resonanceLiberation.1"
       ],
       "duration": 5630
     },
@@ -25873,8 +25941,7 @@
         "forteCircuit.1",
         "resonanceSkill.0",
         "resonanceSkill.2",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 13370
     },
@@ -29158,8 +29225,7 @@
         "resonanceSkill.0",
         "resonanceLiberation.0",
         "resonanceSkill.3",
-        "resonanceSkill.0",
-        "outroSkill.0"
+        "resonanceSkill.0"
       ],
       "duration": 2960
     },
@@ -30526,8 +30592,7 @@
         "forteCircuit.3",
         "forteCircuit.7",
         "forteCircuit.8",
-        "forteCircuit.9",
-        "outroSkill.0"
+        "forteCircuit.9"
       ],
       "duration": 10200
     },
@@ -31509,8 +31574,7 @@
         "forteCircuit.1",
         "resonanceLiberation.4",
         "forteCircuit.2",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 13300
     },
@@ -32746,8 +32810,7 @@
         "resonanceLiberation.2",
         "resonanceLiberation.2",
         "resonanceLiberation.2",
-        "resonanceLiberation.3",
-        "outroSkill.0"
+        "resonanceLiberation.3"
       ],
       "duration": 11170
     },
@@ -33534,8 +33597,7 @@
         "normalAttack.3",
         "normalAttack.6",
         "normalAttack.9",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ]
     },
     "teamPreset": [
@@ -35866,8 +35928,7 @@
         "resonanceLiberation.3",
         "resonanceLiberation.3",
         "resonanceLiberation.3",
-        "resonanceLiberation.4",
-        "outroSkill.0"
+        "resonanceLiberation.4"
       ],
       "duration": 7890
     },
@@ -38095,8 +38156,7 @@
         "resonanceSkill.0",
         "resonanceSkill.1",
         "resonanceLiberation.0",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 7690
     },
@@ -41027,8 +41087,7 @@
         "normalAttack.3",
         "forteCircuit.1",
         "resonanceLiberation.0",
-        "resonanceSkill.1",
-        "outroSkill.0"
+        "resonanceSkill.1"
       ],
       "rotation": [
         "introSkill.5",
@@ -41039,8 +41098,7 @@
         "normalAttack.17",
         "forteCircuit.3",
         "resonanceLiberation.1",
-        "resonanceSkill.0",
-        "outroSkill.0"
+        "resonanceSkill.0"
       ]
     },
     "teamPreset": [
@@ -42976,15 +43034,13 @@
         "normalAttack.4",
         "resonanceSkill.0",
         "resonanceLiberation.0",
-        "normalAttack.0",
-        "outroSkill.0"
+        "normalAttack.0"
       ],
       "rotation": [
         "introSkill.3",
         "forteCircuit.1",
         "forteCircuit.2",
-        "forteCircuit.3",
-        "outroSkill.0"
+        "forteCircuit.3"
       ]
     },
     "teamPreset": [
@@ -43730,8 +43786,7 @@
         "normalAttack.4",
         "normalAttack.6",
         "resonanceSkill.0",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 5030
     },
@@ -44489,8 +44544,7 @@
         "normalAttack.3",
         "normalAttack.4",
         "forteCircuit.1",
-        "forteCircuit.0",
-        "outroSkill.0"
+        "forteCircuit.0"
       ],
       "duration": 5500
     },
@@ -45396,8 +45450,7 @@
         "resonanceLiberation.1",
         "resonanceLiberation.2",
         "resonanceLiberation.3",
-        "resonanceSkill.0",
-        "outroSkill.0"
+        "resonanceSkill.0"
       ],
       "duration": 12170
     },
@@ -46653,8 +46706,7 @@
         "forteCircuit.1",
         "forteCircuit.1",
         "forteCircuit.4",
-        "forteCircuit.9",
-        "outroSkill.0"
+        "forteCircuit.9"
       ]
     },
     "teamPreset": [
@@ -47796,8 +47848,7 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "normalAttack.6",
-        "forteCircuit.2",
-        "outroSkill.0"
+        "forteCircuit.2"
       ],
       "duration": 5960
     },
@@ -48572,8 +48623,7 @@
         "normalAttack.3",
         "resonanceSkill.0",
         "forteCircuit.0",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 4500
     },
@@ -50719,8 +50769,7 @@
         "forteCircuit.2",
         "forteCircuit.3",
         "forteCircuit.4",
-        "resonanceLiberation.1",
-        "outroSkill.0"
+        "resonanceLiberation.1"
       ],
       "duration": 13230
     },
@@ -52200,8 +52249,7 @@
         "forteCircuit.4",
         "forteCircuit.6",
         "forteCircuit.6",
-        "forteCircuit.7",
-        "outroSkill.0"
+        "forteCircuit.7"
       ],
       "duration": 8430
     },
@@ -53624,8 +53672,7 @@
         "resonanceLiberation.0",
         "forteCircuit.4",
         "forteCircuit.5",
-        "forteCircuit.6",
-        "outroSkill.0"
+        "forteCircuit.6"
       ],
       "duration": 6350
     },
@@ -55090,8 +55137,7 @@
         "normalAttack.3",
         "normalAttack.4",
         "forteCircuit.1",
-        "forteCircuit.4",
-        "outroSkill.0"
+        "forteCircuit.4"
       ],
       "duration": 11090
     },
@@ -56508,8 +56554,7 @@
         "forteCircuit.2",
         "forteCircuit.3",
         "forteCircuit.4",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 12400
     },
@@ -57354,8 +57399,7 @@
         "normalAttack.1",
         "forteCircuit.0",
         "forteCircuit.1",
-        "forteCircuit.2",
-        "outroSkill.0"
+        "forteCircuit.2"
       ],
       "duration": 5560
     },
@@ -58675,8 +58719,7 @@
         "resonanceLiberation.0",
         "forteCircuit.1",
         "forteCircuit.2",
-        "forteCircuit.3",
-        "outroSkill.0"
+        "forteCircuit.3"
       ],
       "duration": 3350
     },
@@ -59835,8 +59878,7 @@
         "forteCircuit.0",
         "forteCircuit.0",
         "forteCircuit.0",
-        "forteCircuit.5",
-        "outroSkill.0"
+        "forteCircuit.5"
       ],
       "duration": 12410
     },
@@ -61882,8 +61924,7 @@
         "resonanceSkill.2",
         "resonanceSkill.3",
         "resonanceSkill.4",
-        "forteCircuit.3",
-        "outroSkill.0"
+        "forteCircuit.3"
       ],
       "duration": 11600
     },
@@ -63085,8 +63126,7 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "forteCircuit.2",
-        "resonanceLiberation.1",
-        "outroSkill.0"
+        "resonanceLiberation.1"
       ],
       "duration": 12640
     },
@@ -64760,8 +64800,7 @@
         "forteCircuit.1",
         "forteCircuit.4",
         "forteCircuit.6",
-        "forteCircuit.9",
-        "outroSkill.0"
+        "forteCircuit.9"
       ],
       "duration": 7210
     },
@@ -66292,8 +66331,7 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "forteCircuit.2",
-        "forteCircuit.4",
-        "outroSkill.0"
+        "forteCircuit.4"
       ],
       "duration": 7100
     },
@@ -67569,8 +67607,7 @@
         "resonanceSkill.3",
         "forteCircuit.0",
         "resonanceLiberation.0",
-        "resonanceSkill.0",
-        "outroSkill.0"
+        "resonanceSkill.0"
       ],
       "duration": 12400
     },
@@ -70151,8 +70188,7 @@
         "resonanceLiberation.3",
         "resonanceLiberation.4",
         "resonanceLiberation.5",
-        "resonanceLiberation.7",
-        "outroSkill.0"
+        "resonanceLiberation.7"
       ],
       "duration": 11830
     },
@@ -71396,8 +71432,7 @@
         "resonanceSkill.0",
         "forteCircuit.0",
         "forteCircuit.4",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ]
     },
     "teamPreset": [
@@ -72399,8 +72434,7 @@
         "normalAttack.2",
         "normalAttack.3",
         "resonanceSkill.0",
-        "resonanceSkill.1",
-        "outroSkill.0"
+        "resonanceSkill.1"
       ],
       "duration": 8440
     },
@@ -73367,8 +73401,7 @@
         "resonanceSkill.4",
         "resonanceSkill.5",
         "forteCircuit.0",
-        "forteCircuit.1",
-        "outroSkill.0"
+        "forteCircuit.1"
       ],
       "duration": 7610
     },
@@ -74298,8 +74331,7 @@
         "resonanceSkill.3",
         "resonanceSkill.5",
         "resonanceSkill.4",
-        "resonanceSkill.6",
-        "outroSkill.0"
+        "resonanceSkill.6"
       ],
       "duration": 15500
     },
@@ -75419,8 +75451,7 @@
         "forteCircuit.3",
         "forteCircuit.4",
         "forteCircuit.5",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 11300
     },
@@ -76120,8 +76151,7 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "forteCircuit.2",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 6650
     },
@@ -77226,8 +77256,7 @@
         "forteCircuit.6",
         "forteCircuit.4",
         "forteCircuit.7",
-        "resonanceSkill.2",
-        "outroSkill.0"
+        "resonanceSkill.2"
       ],
       "duration": 7060
     },
@@ -78481,8 +78510,7 @@
         "normalAttack.2",
         "forteCircuit.1",
         "normalAttack.4",
-        "resonanceLiberation.0",
-        "outroSkill.0"
+        "resonanceLiberation.0"
       ],
       "duration": 9450
     },
@@ -80605,8 +80633,7 @@
         "forteCircuit.7",
         "resonanceLiberation.0",
         "forteCircuit.1",
-        "forteCircuit.2",
-        "outroSkill.0"
+        "forteCircuit.2"
       ],
       "duration": 10140
     },
