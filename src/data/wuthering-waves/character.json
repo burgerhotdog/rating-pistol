@@ -8652,8 +8652,9 @@
         "name": "Clear As Day",
         "actions": [
           {
-            "name": "Clear As Day",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "concerto": 20,
             "damage": {
               "type": [
                 "basicAttack",
@@ -8689,7 +8690,7 @@
             }
           },
           {
-            "name": "Tracing Forms 1",
+            "name": "Basic Attack: Tracing Forms 1",
             "type": "basicAttack",
             "concerto": 2.07,
             "restoreEnergy": {
@@ -8751,7 +8752,7 @@
             }
           },
           {
-            "name": "Tracing Forms 2",
+            "name": "Basic Attack: Tracing Forms 2",
             "type": "basicAttack",
             "concerto": 4.02,
             "restoreEnergy": {
@@ -8813,7 +8814,7 @@
             }
           },
           {
-            "name": "Tracing Forms 3",
+            "name": "Basic Attack: Tracing Forms 3",
             "type": "basicAttack",
             "concerto": 11.2,
             "restoreEnergy": {
@@ -8854,7 +8855,7 @@
           {
             "name": "Letting It Go",
             "type": "resonanceLiberation",
-            "concerto": 7.88,
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 3.36
             },
@@ -9072,7 +9073,7 @@
           {
             "name": "Clip It",
             "type": "introSkill",
-            "concerto": 4.13,
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 11.75
             },
@@ -9114,7 +9115,7 @@
           {
             "name": "Clip It: Hard Cut",
             "type": "introSkill",
-            "concerto": 4.93,
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 12.09
             },
@@ -9207,6 +9208,27 @@
     },
     "energy": 175,
     "effects": [
+      {
+        "ref": "inherent1_pt2",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.1",
+                "introSkill.0"
+              ]
+            }
+          },
+          "cooldown": 25000,
+          "action": {
+            "concerto": 18,
+            "restoreEnergy": {
+              "flat": 13
+            }
+          }
+        }
+      },
       {
         "ref": "enrichment",
         "stores": "$team",
@@ -9815,7 +9837,6 @@
             "restoreEnergy": {
               "mv": 2.28
             },
-            "tagged": "Zephyr Stance",
             "damage": {
               "offTuneBuildup": 0.72,
               "multipliers": [
@@ -9848,13 +9869,12 @@
             }
           },
           {
-            "name": "Awakening Spring",
+            "name": "Resonance Skill: Awakening Spring",
             "type": "resonanceSkill",
-            "concerto": 27.6,
+            "concerto": 9.6,
             "restoreEnergy": {
-              "mv": 18
+              "mv": 5
             },
-            "tagged": "Zephyr Stance",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -9892,13 +9912,12 @@
             }
           },
           {
-            "name": "Resonance Skill",
+            "name": "Drizzle Stance: Resonance Skill",
             "type": "resonanceSkill",
             "concerto": 7.2,
             "restoreEnergy": {
               "mv": 2.27
             },
-            "tagged": "Drizzle Stance",
             "damage": {
               "offTuneBuildup": 0.72,
               "multipliers": [
@@ -10016,9 +10035,10 @@
         "name": "Song of Thoroughfare",
         "actions": [
           {
-            "name": "Song of Thoroughfare",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
-            "energyCost": 175
+            "energyCost": 175,
+            "concerto": 20
           },
           {
             "name": "Plume Step",
@@ -10586,11 +10606,11 @@
         "name": "Tinkling Jade",
         "actions": [
           {
-            "name": "Tinkling Jade",
+            "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 27.6,
+            "concerto": 10,
             "restoreEnergy": {
-              "mv": 23
+              "mv": 10
             },
             "inflict": {
               "status": {
