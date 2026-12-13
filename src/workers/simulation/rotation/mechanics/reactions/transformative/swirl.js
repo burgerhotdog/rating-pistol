@@ -1,6 +1,6 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { consumeAura } from '../aura';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 export function reactSwirl(ctx, ownerId, auraKey, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
@@ -14,7 +14,7 @@ export function reactSwirl(ctx, ownerId, auraKey, gaugeUnits, action) {
     wasHit = true;
 
     if (ctx.saveSnapshots) {
-      const snapshot = buildTransformativeReactionSnapshot(ctx, ownerId, 'swirl', auraElement);
+      const snapshot = buildSnapshot(ctx, ownerId, 'swirl', auraElement);
       ctx.snapshots.push(snapshot);
     }
 

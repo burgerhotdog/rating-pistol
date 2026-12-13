@@ -1,4 +1,4 @@
-import { consumeAura } from '../consumeAura';
+import { consumeAura } from './consumeAura';
 
 // Returns whether the aura is absent after decay
 export function decayElementalAura(auraStore, element, elapsed) {

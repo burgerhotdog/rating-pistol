@@ -1,6 +1,6 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { consumeAura } from '../aura';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const bloomAction = {
   damage: {
@@ -37,7 +37,7 @@ export function reactBloom(ctx, applier, auraElement, gaugeUnits, action) {
       (ctx.states.globalCooldowns.bloom ??= []).push(500);
 
       if (ctx.saveSnapshots) {
-        const snapshot = buildTransformativeReactionSnapshot(ctx, oldestCore.ownerId, 'bloom', 'dendro');
+        const snapshot = buildSnapshot(ctx, oldestCore.ownerId, 'bloom', 'dendro');
         ctx.snapshots.push(snapshot);
       }
 
@@ -53,4 +53,31 @@ export function reactBloom(ctx, applier, auraElement, gaugeUnits, action) {
   ctx.runEffects('reaction', { ownerId: applier, action, reaction: bloomReaction });
 
   return excess;
+}
+
+export function advanceBloomTimers(bloomState, step) {
+  for (const core of bloomState.cores) {
+    core.timeLeft -= step;
+  }
+}
+
+export function fireBloomCores(ctx) {
+  const bloomState = ctx.states.aura.bloom;
+  if (!bloomState) return;
+
+  while (bloomState.cores[0]?.timeLeft <= 0) {
+    const core = bloomState.cores.shift();
+
+    if (ctx.states.globalCooldowns.bloom?.length !== 2) {
+      (ctx.states.globalCooldowns.bloom ??= []).push(500);
+
+      if (ctx.saveSnapshots) {
+        ctx.snapshots.push(buildSnapshot(ctx, core.ownerId, 'bloom', 'dendro'));
+      }
+
+      decayBuffUses(ctx, bloomAction, [core.ownerId]);
+
+      ctx.runEffects('hit', { action: bloomAction });
+    }
+  }
 }

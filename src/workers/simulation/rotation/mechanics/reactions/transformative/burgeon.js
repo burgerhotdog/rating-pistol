@@ -1,5 +1,5 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const burgeonReaction = {
   reaction: 'burgeon',
@@ -31,7 +31,7 @@ export function reactBurgeon(ctx, applier, action) {
       (globalCooldowns.burgeon ??= []).push(500);
 
       if (ctx.saveSnapshots) {
-        const snapshot = buildTransformativeReactionSnapshot(ctx, applier, 'burgeon', 'dendro');
+        const snapshot = buildSnapshot(ctx, applier, 'burgeon', 'dendro');
         ctx.snapshots.push(snapshot);
       }
 

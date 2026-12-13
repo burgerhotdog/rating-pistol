@@ -1,6 +1,6 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { consumeAura } from '../aura';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const superconductAction = {
   damage: {
@@ -25,7 +25,7 @@ export function reactSuperconduct(ctx, ownerId, auraKey, gaugeUnits, action) {
     wasHit = true;
 
     if (ctx.saveSnapshots) {
-      const snapshot = buildTransformativeReactionSnapshot(ctx, ownerId, 'superconduct', 'cryo');
+      const snapshot = buildSnapshot(ctx, ownerId, 'superconduct', 'cryo');
       ctx.snapshots.push(snapshot);
     }
 

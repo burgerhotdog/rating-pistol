@@ -1,5 +1,5 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const hyperbloomAction = {
   damage: {
@@ -31,7 +31,7 @@ export function reactHyperbloom(ctx, applier, action) {
       (globalCooldowns.hyperbloom ??= []).push(500);
 
       if (ctx.saveSnapshots) {
-        const snapshot = buildTransformativeReactionSnapshot(ctx, applier, 'hyperbloom', 'dendro');
+        const snapshot = buildSnapshot(ctx, applier, 'hyperbloom', 'dendro');
         ctx.snapshots.push(snapshot);
       }
 

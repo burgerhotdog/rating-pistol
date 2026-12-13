@@ -18,37 +18,24 @@ const computeBase = (compressed, statMap) => {
   return mvDamageValue * mvMultiplier;
 };
 
-const getBaseDmgBonus = (statMap, type) =>
-  getAttr('stellarGlimmerBaseDmg%', statMap) +
-  getAttr(`${type}BaseDmg%`, statMap);
-
-const getEmBonus = (statMap) => {
-  const emValue = getAttr('elementalMastery', statMap);
-  return (6 * emValue) / (emValue + 2000);
-};
-
-const getRxnBonus = (statMap, type) =>
-  getAttr('stellarGlimmerReactionBonus%', statMap) +
-  getAttr(`${type}ReactionBonus%`, statMap);
-
-const getRxnFlat = (statMap, type) =>
-  getAttr('stellarGlimmerFlat', statMap) +
-  getAttr(`${type}Flat`, statMap);
+function getEmBonus(statMap) {
+  const em = getAttr('elementalMastery', statMap);
+  return (6 * em) / (em + 2000);
+}
 
 export function runStellarFormula(action, statMap, rxnMult = 1) {
   const { type, element, compressed } = action.damage;
 
-  const rxnDamage =
-    rxnMult *
-    computeBase(compressed, statMap) *
-    (1 + getBaseDmgBonus(statMap, type)) *
-    (1 + getEmBonus(statMap) + getRxnBonus(statMap, type)) +
-    getRxnFlat(statMap, type);
+  const baseDamage =
+    rxnMult * computeBase(compressed, statMap) *
+    (1 + getAttr('stellarGlimmerBaseDmg%', statMap) + getAttr(`${type}BaseDmg%`, statMap)) *
+    (1 + getEmBonus(statMap) + getAttr('stellarGlimmerReactionBonus%', statMap) + getAttr(`${type}ReactionBonus%`, statMap)) +
+    getAttr('stellarGlimmerFlat', statMap) + getAttr(`${type}Flat`, statMap);
 
   const elevation = 1 + getAttr('elevation%', statMap);
 
   return (
-    rxnDamage *
+    baseDamage *
     getCritMult(statMap) *
     getResMult(GI, element, statMap) *
     elevation

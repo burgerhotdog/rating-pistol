@@ -1,5 +1,5 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const shatteredAction = {
   damage: {
@@ -22,7 +22,7 @@ export function reactShattered(ctx, ownerId, action) {
     wasHit = true;
 
     if (ctx.saveSnapshots) {
-      const snapshot = buildTransformativeReactionSnapshot(ctx, ownerId, 'shattered', 'physical');
+      const snapshot = buildSnapshot(ctx, ownerId, 'shattered', 'physical');
       ctx.snapshots.push(snapshot);
     }
 

@@ -1,6 +1,6 @@
-import { buildElevationSnapshot } from '../../../snapshot';
 import { consumeAura } from '../aura';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const lunarCrystallizeReaction = {
   reaction: 'lunarCrystallize',
@@ -40,8 +40,7 @@ export function reactLunarCrystallize(ctx, ownerId, gaugeUnits, action) {
 
     for (let i = 0; i < 3; i++) {
       if (ctx.saveSnapshots) {
-        const snapshot = buildElevationSnapshot(ctx, 'lunarCrystallize');
-        ctx.snapshots.push(snapshot);
+        ctx.snapshots.push(buildSnapshot(ctx, 'lunarCrystallize'));
       }
 
       decayBuffUses(ctx, lunarCrystallizeAction, ctx.cache.memberIds);

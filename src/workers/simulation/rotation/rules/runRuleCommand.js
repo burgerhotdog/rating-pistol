@@ -1,6 +1,6 @@
 import { CHARACTER, GI } from '@/data';
 import { toMergedObj, getAttr } from '@/utils';
-import { buildTransformativeReactionSnapshot } from '../snapshot';
+import { buildSnapshot } from '../mechanics/reactions/transformative/buildSnapshot';
 import { decayBuffUses, runApplyEffect, runUseEffect, updateHealth } from '../states';
 import { updateBondOfLife } from '../mechanics/bond-of-life';
 import { countGeoConstructs } from '../mechanics/geo-constructs';
@@ -43,7 +43,7 @@ const ruleHandlers = {
 
         if (ctx.saveSnapshots) {
           ctx.snapshots.push(
-            buildTransformativeReactionSnapshot(ctx, core.ownerId, 'bloom', 'dendro')
+            buildSnapshot(ctx, core.ownerId, 'bloom', 'dendro')
           );
         }
 
@@ -73,8 +73,7 @@ const ruleHandlers = {
 
   seaDyedFoam(ctx, effect) {
     if (ctx.saveSnapshots) {
-      const snapshot = buildTransformativeReactionSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical');
-      ctx.snapshots.push(snapshot);
+      ctx.snapshots.push(buildSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical'));
     }
 
     decayBuffUses(ctx, {

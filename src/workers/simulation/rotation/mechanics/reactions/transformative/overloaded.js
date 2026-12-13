@@ -1,6 +1,6 @@
-import { buildTransformativeReactionSnapshot } from '../../../snapshot';
 import { consumeAura } from '../aura';
 import { decayBuffUses } from '../../../states';
+import { buildSnapshot } from './buildSnapshot';
 
 const overloadedAction = {
   damage: {
@@ -25,7 +25,7 @@ export function reactOverloaded(ctx, ownerId, auraElement, gaugeUnits, action) {
     wasHit = true;
 
     if (ctx.saveSnapshots) {
-      const snapshot = buildTransformativeReactionSnapshot(ctx, ownerId, 'overloaded', 'pyro');
+      const snapshot = buildSnapshot(ctx, ownerId, 'overloaded', 'pyro');
       ctx.snapshots.push(snapshot);
     }
 

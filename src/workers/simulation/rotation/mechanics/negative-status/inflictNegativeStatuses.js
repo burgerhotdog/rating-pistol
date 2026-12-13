@@ -16,8 +16,7 @@ function inflictGlacioChafe(ctx, stacks) {
   if (ctx.saveSnapshots) {
     const glacioBiteEnabled = ctx.hasRule('glacioBite');
     const snapshotState = glacioBiteEnabled ? { ...state, stacks: stackLimit } : state;
-    const snapshot = buildSnapshot(ctx, snapshotState);
-    ctx.snapshots.push(snapshot);
+    ctx.snapshots.push(buildSnapshot(ctx, snapshotState));
   }
 
   if (state.stacks === stackLimit) {
@@ -43,8 +42,7 @@ function inflictFusionBurst(ctx, stacks) {
     state.stacks = stackLimit;
 
     if (ctx.saveSnapshots) {
-      const snapshot = buildSnapshot(ctx, state);
-      ctx.snapshots.push(snapshot);
+      ctx.snapshots.push(buildSnapshot(ctx, state));
     }
 
     delete ctx.states.negativeStatuses.fusionBurst;
@@ -101,8 +99,7 @@ function inflictSpectroFrazzle(ctx, stacks) {
   state.stacks = Math.min(state.stacks + stacks, stackLimit);
 
   if (heliacalEmberEnabled && ctx.saveSnapshots) {
-    const snapshot = buildSnapshot(ctx, { ...state, stacks });
-    ctx.snapshots.push(snapshot);
+    ctx.snapshots.push(buildSnapshot(ctx, { ...state, stacks }));
   }
 }
 

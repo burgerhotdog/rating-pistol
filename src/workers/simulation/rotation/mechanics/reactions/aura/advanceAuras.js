@@ -1,16 +1,22 @@
+import { advanceQuicken } from '../additive';
 import {
   advanceBloomTimers,
+  fireBloomCores,
   advanceBurningTimers,
-  advanceChargedTimers,
-  advanceQuicken,
+  fireBurning,
+  advanceElectroChargedTimers,
+  fireElectroCharged,
+} from '../transformative';
+import {
+  advanceLunarChargedTimers,
+  fireLunarCharged,
+} from '../lunar';
+import {
   advanceStellarConductTimers,
   advanceStellarSwirlTimers,
-  decayElementalAura,
-  fireBloomCores,
-  fireBurning,
-  fireCharged,
   fireStellarSwirl,
-} from './advance';
+} from '../stellar';
+import { decayElementalAura } from './decayElementalAura';
 
 const isHandledByCharged = (state) =>
   state.reaction === 'electroCharged' ||
@@ -80,7 +86,13 @@ export function advanceAuraTimers(ctx, step) {
   const charged = hasCharged(auraStore);
   const burning = hasBurning(auraStore);
 
-  if (charged) advanceChargedTimers(ctx, step);
+  if (charged) {
+    if (ctx.cache.lunarCharged) {
+      advanceLunarChargedTimers(ctx, step);
+    } else {
+      advanceElectroChargedTimers(ctx, step);
+    }
+  }
   if (burning) advanceBurningTimers(ctx, step);
 
   for (const state of Object.values(auraStore)) {
@@ -123,7 +135,12 @@ export function advanceAuraTimers(ctx, step) {
 }
 
 export function fireAuraTicks(ctx) {
-  fireCharged(ctx);
+  if (ctx.cache.lunarCharged) {
+    fireLunarCharged(ctx);
+  } else {
+    fireElectroCharged(ctx);
+  }
+
   fireBurning(ctx);
   fireStellarSwirl(ctx);
   fireBloomCores(ctx);
