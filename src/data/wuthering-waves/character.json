@@ -60094,7 +60094,7 @@
       {
         "ref": "liberation_inner",
         "apply": {
-          "by": "command"
+          "when": "command"
         },
         "remove": {
           "when": "use",

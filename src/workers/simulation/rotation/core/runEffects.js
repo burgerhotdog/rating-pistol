@@ -1,16 +1,23 @@
 import { GI } from '@/data';
 import { runRemoveEffect, runUseEffect, runApplyEffect } from '../states';
 
-function checkBy(ctx, effect, by, id, storeOwnerId) {
-  if (by[0] === '$any') return true;
+function handleBy(ctx, by, triggerId, defaultId, effectOwnerId) {
+  if (!by) return triggerId === defaultId;
 
-  return by.some((option) => {
-    if (option === '$storeOwner') {
-      return storeOwnerId === id;
-    }
+  const { memberIds } = ctx.cache;
 
-    return option === id;
-  });
+  switch (by) {
+    case '$any':
+      return true;
+    case '$team':
+      return memberIds.includes(triggerId);
+    case '$ally':
+      return memberIds.includes(triggerId) && triggerId !== effectOwnerId;
+    case '$first':
+      return triggerId === memberIds[0];
+    default:
+      return triggerId === by;
+  }
 }
 
 function selectRemove(ctx, when, state, event, storeOwnerId) {
@@ -18,13 +25,13 @@ function selectRemove(ctx, when, state, event, storeOwnerId) {
   if (!effect.remove) return;
 
   const ownerField = effect.ownerId === ctx.states.onFieldId ? 'onField' : 'offField';
-  const eventOwnerId = event.ownerId ?? event.action?.ownerId;
+  const triggerId = event.ownerId ?? event.action?.ownerId ?? storeOwnerId;
 
   for (const [index, remove] of effect.remove.entries()) {
     if (remove.when !== when) continue;
-    if (!checkBy(ctx, effect, remove.by, eventOwnerId ?? storeOwnerId, storeOwnerId)) continue;
+    if (!handleBy(ctx, remove.by, triggerId, storeOwnerId, effect.ownerId)) continue;
     if (remove.field && remove.field !== ownerField) continue;
-    if (!ctx.eventFilter(remove.filter, effect.ownerId, event, eventOwnerId ?? storeOwnerId)) continue;
+    if (!ctx.eventFilter(remove.filter, effect.ownerId, event, triggerId)) continue;
 
     return { state, index };
   }
@@ -35,14 +42,14 @@ function selectUse(ctx, when, state, event, storeOwnerId) {
   if (!effect.use) return;
 
   const ownerField = effect.ownerId === ctx.states.onFieldId ? 'onField' : 'offField';
-  const eventOwnerId = event.ownerId ?? event.action?.ownerId;
+  const triggerId = event.ownerId ?? event.action?.ownerId ?? storeOwnerId;
 
   for (const [index, use] of effect.use.entries()) {
     if (use.when !== when) continue;
-    if (!checkBy(ctx, effect, use.by, eventOwnerId ?? storeOwnerId, storeOwnerId)) continue;
+    if (!handleBy(ctx, use.by, triggerId, storeOwnerId, effect.ownerId)) continue;
     if (state.isRunning || state.useCooldown) continue;
     if (use.field && use.field !== ownerField) continue;
-    if (!ctx.eventFilter(use.filter, effect.ownerId, event, eventOwnerId ?? storeOwnerId)) continue;
+    if (!ctx.eventFilter(use.filter, effect.ownerId, event, triggerId)) continue;
 
     return { state, index };
   }
@@ -123,7 +130,7 @@ function tryApply(ctx, when, effect, event) {
     if (applyCooldowns[effect.key]) continue;
 
     const applier = event.ownerId ?? event.action?.ownerId ?? effect.ownerId;
-    if (!checkBy(ctx, effect, apply.by, applier)) continue;
+    if (!handleBy(ctx, apply.by, applier, effect.ownerId, effect.ownerId)) continue;
 
     const ownerField = effect.ownerId === states.onFieldId ? 'onField' : 'offField';
     if (apply.field && apply.field !== ownerField) continue;

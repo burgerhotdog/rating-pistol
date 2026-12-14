@@ -4,21 +4,18 @@ import { normalizeAction } from './action';
 import { handleSpecialEffect } from './specialEffect';
 import { standardIcd } from './normalizeIcd';
 
-function normalizeScope(rawScope, { ownerId, memberIds }) {
-  switch (rawScope) {
+function normalizeStores(rawStores, { ownerId, memberIds }) {
+  switch (rawStores) {
     case undefined: return [ownerId];
     case '$team':   return memberIds;
     case '$ally':   return memberIds.filter((id) => id !== ownerId);
     case '$first':  return [memberIds[0]];
-    default:        return toArray(rawScope);
+    default:        return toArray(rawStores);
   }
 }
 
 export const normalizeEffect = (gameId, rawEffect, spec) => {
-  const {
-    ownerId, sourceId, index,
-    memberIds,
-  } = spec;
+  const { ownerId, sourceId, index, memberIds } = spec;
 
   const effect = {
     ...rawEffect,
@@ -32,13 +29,11 @@ export const normalizeEffect = (gameId, rawEffect, spec) => {
   }
 
   // Scope
-  effect.stores = normalizeScope(rawEffect.stores, { ownerId, memberIds });
+  effect.stores = normalizeStores(rawEffect.stores, { ownerId, memberIds });
 
   if (effect.apply) {
     effect.apply = toArray(effect.apply).map((rawApply) => {
       const apply = { ...rawApply };
-
-      apply.by = normalizeScope(apply.by, { ownerId, memberIds });
 
       if (spec.sourceType !== 'character') {
         apply.field ??= 'onField';
@@ -73,9 +68,6 @@ export const normalizeEffect = (gameId, rawEffect, spec) => {
     effect.remove = toArray(effect.remove).map((rawRemove) => {
       const remove = { ...rawRemove };
 
-      remove.by ??= '$storeOwner';
-      remove.by = normalizeScope(remove.by, { ownerId, memberIds });
-
       const cooldown = remove.cooldown;
       const hasRankedCooldown = cooldown && Array.isArray(cooldown);
       if (hasRankedCooldown) {
@@ -93,9 +85,6 @@ export const normalizeEffect = (gameId, rawEffect, spec) => {
   if (effect.use) {
     effect.use = toArray(effect.use).map((rawUse) => {
       const use = { ...rawUse };
-
-      use.by ??= '$storeOwner';
-      use.by = normalizeScope(use.by, { ownerId, memberIds });
 
       const cooldown = use.cooldown;
       const hasRankedCooldown = cooldown && Array.isArray(cooldown);

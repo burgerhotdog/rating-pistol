@@ -33,7 +33,9 @@ function recordTuneBreak(ctx) {
   };
 
   // Tune break
-  if (ctx.saveSnapshots) ctx.snapshots.push(buildSnapshot());
+  if (ctx.saveSnapshots) {
+    ctx.snapshots.push(buildSnapshot());
+  }
 
   // Tune response
   const { shifting } = ctx.states.tune;
@@ -48,25 +50,17 @@ function recordTuneBreak(ctx) {
       ctx.snapshots.push(snapshot);
     }
 
-    const { applyCooldowns } = ctx.states;
-    for (const memberId in ctx.cache.member) {
-      const mCache = ctx.cache.member[memberId];
+    // Aemeath rupturousTrail & betweenTheStars
+    if (!ctx.cache.memberIds.includes(1210)) continue;
+    const aemeathEffDefs = ctx.cache.member[1210].effects;
+    for (const effectKey in aemeathEffDefs) {
+      const effect = aemeathEffDefs[effectKey];
+      if (!effect.apply) continue;
 
-      for (const effectKey in mCache.effects) {
-        const effect = mCache.effects[effectKey];
-        const { apply } = effect;
-
-        if (
-          apply?.when !== 'tuneResponse' ||
-          !apply.by.some((id) => id === responseOwnerId) ||
-          applyCooldowns[effectKey]
-        ) continue;
-
-        runApplyEffect(ctx, effect, apply, { applier: responseOwnerId });
-
-        if (apply.commands) {
-          ctx.runCommands(apply.commands, effect.ownerId);
-        }
+      for (const apply of effect.apply) {
+        if (apply.when === 'tuneResponse') {
+          runApplyEffect(ctx, effect, apply, { applier: responseOwnerId });
+        };
       }
     }
   }
