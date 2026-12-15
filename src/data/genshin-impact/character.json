@@ -77620,59 +77620,97 @@
         }
       },
       {
-        "ref": "masterstroke",
-        "apply": [
+        "ref": "skill_masterstroke",
+        "stores": "$ally",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 13000
+        },
+        "use": [
           {
             "when": "hit",
             "filter": {
-              "action": {
-                "ref": "elementalSkill.0"
-              }
+              "special": "lohen_willToWin30"
             },
-            "duration": 13000
+            "cooldown": 100,
+            "commands": {
+              "type": "apply",
+              "ref": "skill_willToWin",
+              "spec": {
+                "uses": 1,
+                "stacks": 80
+              }
+            }
           },
           {
-            "when": "start",
+            "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "masterstroke"
-                  }
-                }
-              ]
+              "special": "lohen_willToWin10"
             },
-            "duration": 1650,
-            "extend": true
+            "cooldown": 100,
+            "commands": {
+              "type": "apply",
+              "ref": "skill_willToWin",
+              "spec": {
+                "uses": 1,
+                "stacks": 60
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "special": "lohen_willToWin"
+            },
+            "cooldown": 100,
+            "commands": {
+              "type": "apply",
+              "ref": "skill_willToWin",
+              "spec": {
+                "uses": 1,
+                "stacks": 1
+              }
+            }
           }
         ],
-        "maxExtensions": 1
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "skill_willToWin"
+          }
+        }
       },
       {
-        "ref": "willToWin",
+        "ref": "skill_willToWin",
         "apply": {
-          "by": "$ally",
-          "when": "hit",
+          "when": "command"
+        },
+        "use": {
+          "when": "use",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "masterstroke"
-                }
-              }
-            ]
+            "action": {
+              "ref": [
+                "elementalSkill.8",
+                "elementalBurst.0"
+              ]
+            }
           },
-          "cooldown": 100
+          "commands": {
+            "type": "apply",
+            "ref": "skill_willToWinBuff"
+          }
+        },
+        "maxStacks": 100
+      },
+      {
+        "ref": "skill_willToWinBuff",
+        "apply": {
+          "when": "command"
         },
         "remove": {
           "when": "end",
@@ -77693,26 +77731,40 @@
         "maxStacks": 100
       },
       {
-        "stores": [
-          "$applier",
-          10000129
-        ],
+        "ref": "burst_extend",
+        "use": {
+          "when": "start",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "effectStacks": {
+              "HAS": "skill_masterstroke"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "skill_masterstroke",
+            "spec": {
+              "duration": 1650,
+              "extend": true
+            }
+          }
+        }
+      },
+      {
+        "ref": "a4_ally",
+        "stores": "$applier",
         "apply": {
           "by": "$ally",
           "when": "reaction",
           "filter": {
-            "AND": [
-              {
-                "reaction": {
-                  "elements": "cryo"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "masterstroke"
-                }
-              }
-            ]
+            "reaction": {
+              "elements": "cryo"
+            },
+            "effectStacks": {
+              "HAS": "skill_masterstroke"
+            }
           },
           "duration": 8000
         },
@@ -77723,32 +77775,61 @@
         }
       },
       {
+        "ref": "a4_self",
+        "apply": {
+          "by": "$ally",
+          "when": "reaction",
+          "filter": {
+            "reaction": {
+              "elements": "cryo"
+            },
+            "effectStacks": {
+              "HAS": "skill_masterstroke"
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.15
+          }
+        }
+      },
+      {
+        "ref": "witchesEveRite",
         "enable": {
           "secretRite": true
         },
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "elementalSkill.8",
-                    "elementalBurst.0"
-                  ]
-                }
+        "apply": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.8"
               },
-              {
-                "effectStacks": {
-                  "willToWin": {
-                    ">=": 50
-                  }
+              "effectStacks": {
+                "skill_willToWin": {
+                  ">=": 50
                 }
               }
-            ]
+            },
+            "duration": 6000
           },
-          "duration": 6000
-        },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "skill_willToWin": {
+                  ">=": 50
+                }
+              }
+            },
+            "duration": 6000
+          }
+        ],
         "buff": {
           "stats": {
             "normalAttackDmgBonus%": 0.4,

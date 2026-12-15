@@ -1,20 +1,11 @@
 import { CHARACTER } from '@/data';
-import { toArray, resolveRankedValue } from '@/utils';
-import { normalizeAction } from './action';
+import { toArray } from '../../toArray';
+import { resolveRankedValue } from '../../resolve';
+import { normalizeAction } from '../action';
+import { standardIcd } from '../normalizeIcd';
 import { handleSpecialEffect } from './specialEffect';
-import { standardIcd } from './normalizeIcd';
 
-function normalizeStores(rawStores, { ownerId, memberIds }) {
-  switch (rawStores) {
-    case undefined: return [ownerId];
-    case '$team':   return memberIds;
-    case '$ally':   return memberIds.filter((id) => id !== ownerId);
-    case '$first':  return [memberIds[0]];
-    default:        return toArray(rawStores);
-  }
-}
-
-export const normalizeEffect = (gameId, rawEffect, spec) => {
+export function normalizeEffect(gameId, rawEffect, spec) {
   const { ownerId, sourceId, index, memberIds } = spec;
 
   const effect = {
@@ -27,9 +18,6 @@ export const normalizeEffect = (gameId, rawEffect, spec) => {
   if (effect.special) {
     handleSpecialEffect(gameId, effect, spec);
   }
-
-  // Scope
-  effect.stores = normalizeStores(rawEffect.stores, { ownerId, memberIds });
 
   if (effect.apply) {
     effect.apply = toArray(effect.apply).map((rawApply) => {
@@ -166,14 +154,14 @@ export const normalizeEffect = (gameId, rawEffect, spec) => {
     effect.buff.every((buff) => buff.stats && !buff.filter) &&
     !effect.apply &&
     !effect.remove &&
-    !rawEffect.stores &&
+    !effect.stores &&
     !effect.chance
   ) {
     effect.static = true;
   }
 
   return effect;
-};
+}
 
 function normalizeBuff(gameId, rawBuff, effect, spec) {
   const buff = { ...rawBuff };

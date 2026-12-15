@@ -80,7 +80,9 @@ export function runAction(ctx, rawAction, options = {}) {
   let healingSnapshot;
   let shieldSnapshot;
   if (canSnapshot(action)) {
-    if (action.damage && ctx.saveSnapshots) {
+    if (action.damage && (
+      ctx.saveSnapshots || (ctx.buildMaps[10000129] && action.damage.compressed)
+    )) {
       damageSnapshot = buildSnapshot(ctx, action, 'damage', options);
     }
 
@@ -133,8 +135,9 @@ export function runAction(ctx, rawAction, options = {}) {
       rxnScaleMult = calcStunMult(ctx, action);
     }
 
+    let hitDamageSnapshot;
     if (damageSnapshot) {
-      ctx.snapshots.push({
+      hitDamageSnapshot = {
         ...damageSnapshot,
         runtime: damageSnapshot.runtime + actionRuntime - hitOffsets[0],
         unresolved: {
@@ -143,7 +146,8 @@ export function runAction(ctx, rawAction, options = {}) {
           scaleFlat: rxnScaleFlat,
           dew: verdantDewMult,
         },
-      });
+      };
+      if (ctx.saveSnapshots) ctx.snapshots.push(hitDamageSnapshot);
     }
 
     // Healing/shield are a single occurrence regardless of hit count, so only
@@ -161,7 +165,7 @@ export function runAction(ctx, rawAction, options = {}) {
       tryNightsoulBurst(ctx, action);
     }
 
-    runEffectsWhen('hit');
+    ctx.runEffects('hit', { action, damageSnapshot: hitDamageSnapshot });
   }
 
   advanceTimeTo(duration);

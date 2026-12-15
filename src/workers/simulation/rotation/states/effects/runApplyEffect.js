@@ -2,10 +2,13 @@ import { applyCooldown } from '../cooldowns';
 import { absorbElement } from '../../mechanics/reactions';
 
 export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
+  const { memberIds } = ctx.cache;
   const { memberEffects, globalEffects } = ctx.states;
   const { maxStacks = 1 } = effect;
 
   function updateState(store, storeOwnerId) {
+    if (!store) return;
+
     const prev = store[effect.key];
     if (prev && effect.maxExtensions && !prev.extensionsLeft && apply.extend) {
       return;
@@ -103,17 +106,43 @@ export function runApplyEffect(ctx, effect, apply = {}, spec = {}) {
     }
   }
 
-  for (const target of effect.stores) {
-    if (target === 'global') {
-      updateState(globalEffects);
-    } else if (target === '$applier') {
+  switch (effect.stores) {
+    case undefined:
+      updateState(memberEffects[effect.ownerId], effect.ownerId);
+      break;
+
+    case 'global':
+      updateState(globalEffects)
+      break;
+
+    case '$first':
+      updateState(memberEffects[memberIds[0]], memberIds[0]);
+      break;
+
+    case '$applier':
       updateState(memberEffects[spec.applier], spec.applier);
-    } else if (target === '$onField') {
-      const { onFieldId } = ctx.states;
-      updateState(memberEffects[onFieldId], onFieldId);
-    } else if (target in memberEffects) {
-      updateState(memberEffects[target], target);
-    }
+      break;
+
+    case '$onField':
+      updateState(memberEffects[ctx.states.onFieldId], ctx.states.onFieldId);
+      break;
+
+    case '$team':
+      for (const memberId of ctx.cache.memberIds) {
+        updateState(memberEffects[memberId], memberId);
+      }
+      break;
+
+    case '$ally':
+      for (const memberId of ctx.cache.memberIds) {
+        if (memberId === effect.ownerId) continue;
+        updateState(memberEffects[memberId], memberId);
+      }
+      break;
+
+    default:
+      updateState(memberEffects[effect.stores], effect.stores);
+      break;
   }
 
   if (apply.cooldown) {

@@ -1,5 +1,6 @@
-export * from './modifyEffect';
 export * from './action';
-export * from './normalizeEffect';
+export * from './effect';
+
+export * from './modifyEffect';
 export * from './resolveEffectTokens';
 export * from './resolveModifyEffects';

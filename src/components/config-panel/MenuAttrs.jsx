@@ -68,10 +68,15 @@ const isStaticBuff = (effect) => (
   !effect.apply
 );
 
-const appliesToCharId = (effect, charId) =>
-  !effect.stores ||
-  toArray(effect.stores).some((store) => ['global', '$team', charId].includes(store));
+function appliesToCharId(effect, charId) {
+  if (!Object.hasOwn(effect, 'stores')) return true;
 
+  return (
+    effect.stores === 'global' ||
+    effect.stores === '$team' ||
+    effect.stores === charId
+  );
+}
 
 function buildMenuMap(gameId, charId, team, spec = {}) {
   const member = team.find((member) => member?.id === charId);
