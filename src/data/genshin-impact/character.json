@@ -85743,7 +85743,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 60
           },
           {
             "name": "Hit 1",
@@ -86610,7 +86611,6 @@
     ]
   },
   "10000149": {
-    "disabled": true,
     "name": "Anastasya",
     "version": 7.3,
     "id": 10000149,
@@ -86861,6 +86861,283 @@
           {
             "when": "interval",
             "action": "elementalSkill.22"
+          }
+        ]
+      },
+      {
+        "ref": "burst",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 1
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "effectStacks": {
+                "HAS": "skill_blessingOfHonor"
+              }
+            },
+            "action": "elementalBurst.9",
+            "commands": {
+              "type": "apply",
+              "ref": "burst_freezeBlessingTimer",
+              "spec": {
+                "duration": 14000
+              }
+            }
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "effectStacks": {
+                "HAS": "skill_blessingOfHonor"
+              }
+            },
+            "action": "elementalBurst.8",
+            "commands": {
+              "type": "apply",
+              "ref": "burst_freezeBlessingTimer",
+              "spec": {
+                "duration": 14000
+              }
+            }
+          },
+          {
+            "when": "interval",
+            "action": "elementalBurst.1",
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "burst_freezeCrownTimer",
+                "spec": {
+                  "duration": 20000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "burst_toTheNewWorldBuff",
+                "spec": {
+                  "duration": 20000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "burst_palestarCrownAdditional",
+                "spec": {
+                  "duration": 20000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "burst_freezeCrownTimer",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "filter": {
+            "effectStacks": {
+              "HAS": "skill_palestarCrown"
+            }
+          },
+          "cooldown": 100,
+          "commands": {
+            "type": "apply",
+            "ref": "skill_palestarCrown",
+            "spec": {
+              "duration": 100,
+              "extend": true
+            }
+          }
+        }
+      },
+      {
+        "ref": "burst_toTheNewWorldBuff",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "stellarGlimmerReactionBonus%": "elementalBurst.2"
+          }
+        }
+      },
+      {
+        "ref": "burst_palestarCrownAdditional",
+        "apply": {
+          "when": "command"
+        },
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalSkill.2"
+              }
+            },
+            "cooldown": 100,
+            "action": "elementalBurst.4"
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              }
+            },
+            "cooldown": 100,
+            "action": "elementalBurst.3"
+          }
+        ],
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "burst_palestarEdictTriumph",
+            "spec": {
+              "uses": 1
+            }
+          }
+        }
+      },
+      {
+        "ref": "burst_palestarEdictTriumph",
+        "apply": {
+          "when": "command"
+        },
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalBurst.5"
+              }
+            },
+            "action": "elementalBurst.7"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.5"
+              }
+            },
+            "action": "elementalBurst.6"
+          }
+        ]
+      },
+      {
+        "ref": "burst_freezeBlessingTimer",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "filter": {
+            "effectStacks": {
+              "HAS": "skill_blessingOfHonor"
+            }
+          },
+          "cooldown": 100,
+          "commands": {
+            "type": "apply",
+            "ref": "skill_blessingOfHonor",
+            "spec": {
+              "duration": 100,
+              "extend": true
+            }
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "burst_palestarEdictDoom",
+            "spec": {
+              "uses": 3
+            }
+          }
+        }
+      },
+      {
+        "ref": "burst_palestarEdictDoom",
+        "apply": {
+          "when": "command"
+        },
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalBurst.10"
+              }
+            },
+            "action": [
+              "elementalBurst.11",
+              "elementalBurst.13"
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.10"
+              }
+            },
+            "action": [
+              "elementalBurst.11",
+              "elementalBurst.12"
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalBurst.14"
+              }
+            },
+            "action": "elementalBurst.16"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.14"
+              }
+            },
+            "action": "elementalBurst.15"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "radiance": "stellarSwirl",
+              "action": {
+                "ref": "elementalBurst.17"
+              }
+            },
+            "action": "elementalBurst.19"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.17"
+              }
+            },
+            "action": "elementalBurst.18"
           }
         ]
       },
@@ -87725,12 +88002,13 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "energyCost": 50
           },
           {
-            "name": "Elemental Burst: To the New World",
-            "type": "elementalBurst",
+            "name": "To the New World",
             "damage": {
+              "type": "elementalBurst",
               "multipliers": [
                 {
                   "mv": [
@@ -87893,10 +88171,6 @@
             }
           },
           {
-            "name": "Elemental Burst: The Evernight Yields to Dawn",
-            "type": "elementalBurst"
-          },
-          {
             "name": "The Evernight Yields to Dawn: Stellar-Conduct",
             "damage": {
               "type": "stellarConduct",
@@ -87951,7 +88225,7 @@
             }
           },
           {
-            "name": "Elemental Skill: Palestar Edict: Doom",
+            "name": "Elemental Skill: Palestar Edict: Doom 1",
             "type": "elementalSkill"
           },
           {
@@ -88037,6 +88311,10 @@
             }
           },
           {
+            "name": "Elemental Skill: Palestar Edict: Doom 2",
+            "type": "elementalSkill"
+          },
+          {
             "name": "Palestar Edict: Doom 2: Stellar-Conduct",
             "damage": {
               "type": "stellarConduct",
@@ -88089,6 +88367,10 @@
                 }
               ]
             }
+          },
+          {
+            "name": "Elemental Skill: Palestar Edict: Doom 3",
+            "type": "elementalSkill"
           },
           {
             "name": "Palestar Edict: Doom 3: Stellar-Conduct",
@@ -88151,7 +88433,16 @@
       "weaponId": 15517,
       "setCounts": {
         "15049": 4
-      }
+      },
+      "rotation": [
+        "elementalBurst.5",
+        "elementalSkill.0",
+        "elementalBurst.0"
+      ],
+      "rotationInit": [
+        "elementalSkill.0",
+        "elementalBurst.0"
+      ]
     }
   },
   "10000150": {
