@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Swords, Boxes, Astroid } from 'lucide-react';
+import { Swords, Boxes } from 'lucide-react';
 import {
   Box,
   Card,
@@ -17,7 +17,6 @@ import { Switch, Tabs } from '@/components/Colored';
 import { useAccent } from '@/hooks';
 import WeaponsDialog from './WeaponsDialog';
 import SetsDialog from './SetsDialog';
-import RankChart from './RankChart';
 
 const Lab = ({ results }) => {
   const accent = useAccent();
@@ -38,11 +37,6 @@ const Lab = ({ results }) => {
     results.userMember &&
     results.userDps &&
     results.setResults;
-
-  const rankChartReady =
-    results.userMember &&
-    results.userDps &&
-    results.rankResults;
 
   return (
     <Card component={Stack} sx={{ flex: 1 }}>
@@ -99,7 +93,6 @@ const Lab = ({ results }) => {
         >
           <Tab value={0} title="Weapons" icon={<Swords size={24} />} />
           <Tab value={1} title="Sets" icon={<Boxes size={24} />} />
-          <Tab value={2} title="Ranks" icon={<Astroid size={24} />} />
         </Tabs>
 
         <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', px: 2 }}>
@@ -116,12 +109,6 @@ const Lab = ({ results }) => {
               userMember={results.userMember}
               userDps={results.userDps}
               setResults={results.setResults}
-            />
-          ) : tab === 2 && rankChartReady ? (
-            <RankChart
-              userMember={results.userMember}
-              userDps={results.userDps}
-              rankResults={results.rankResults}
             />
           ) : (
             <Skeleton variant="rectangular" />
