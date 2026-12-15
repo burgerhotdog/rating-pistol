@@ -6,7 +6,7 @@ to improve:
     elevation rxns use all chars
     guoba swirl
     Iansan movement rule
-    multiple shields
+    multiple shields / rework shielded
     stale mvIndex for indexed restoreEnergy.flat
     rotation ability cooldowns
     fill out needsState

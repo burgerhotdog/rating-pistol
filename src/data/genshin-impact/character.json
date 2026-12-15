@@ -84741,7 +84741,6 @@
     ]
   },
   "10000147": {
-    "disabled": true,
     "name": "Danica",
     "version": 7.3,
     "id": 10000147,
@@ -84756,14 +84755,520 @@
       "baseDef": 776,
       "atk%": 0.288
     },
-    "energy": 0.74784,
-    "effects": [],
+    "energy": 60,
+    "effects": [
+      {
+        "ref": "skill_stormAnchor",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "skill_stormAnchor"
+              }
+            }
+          },
+          "duration": 25000,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_applyWillToCleanseOffField"
+            },
+            {
+              "type": "apply",
+              "ref": "skill_applyWillToCleanseOnField"
+            }
+          ]
+        },
+        "use": {
+          "by": "$ally",
+          "when": "hit",
+          "filter": {
+            "field": "onField",
+            "action": {
+              "damage": {
+                "element": [
+                  "electro",
+                  "cryo"
+                ]
+              }
+            }
+          },
+          "cooldown": 1500,
+          "action": "elementalSkill.3"
+        },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "skill_applyWillToCleanseOffField"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_applyWillToCleanseOnField"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_willToCleanse"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_maxWillToCleanse"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_royalGuard"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_cleaner"
+            },
+            {
+              "type": "remove",
+              "ref": "burst_enhancements"
+            },
+            {
+              "type": "remove",
+              "ref": "a4_purge"
+            },
+            {
+              "type": "remove",
+              "ref": "a4_protect"
+            }
+          ]
+        }
+      },
+      {
+        "ref": "skill_applyWillToCleanseOffField",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "by": "$ally",
+          "when": "hit",
+          "field": "offField",
+          "filter": {
+            "field": "onField",
+            "action": {
+              "damage": {
+                "element": [
+                  "electro",
+                  "cryo"
+                ]
+              }
+            }
+          },
+          "cooldown": 100,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_willToCleanse",
+              "spec": {
+                "stacks": 50
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_maxWillToCleanse",
+              "filter": {
+                "effectStacks": {
+                  "skill_willToCleanse": 100
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "skill_applyWillToCleanseOnField",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "hit",
+          "field": "onField",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.4",
+                "elementalSkill.5",
+                "elementalSkill.6",
+                "elementalSkill.7"
+              ]
+            }
+          },
+          "cooldown": 300,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_willToCleanse",
+              "spec": {
+                "stacks": 25
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_maxWillToCleanse",
+              "filter": {
+                "effectStacks": {
+                  "skill_willToCleanse": 100
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "skill_willToCleanse",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2"
+              ]
+            }
+          }
+        },
+        "maxStacks": 100
+      },
+      {
+        "ref": "skill_maxWillToCleanse",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill_royalGuard",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "skill_cleaner"
+              }
+            }
+          },
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "skill_applyWillToCleanseOnField"
+            },
+            {
+              "type": "apply",
+              "ref": "skill_stormAnchor",
+              "spec": {
+                "duration": 25000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "skill_cleaner",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "skill_royalGuard"
+              }
+            }
+          },
+          "commands": {
+            "type": "remove",
+            "ref": "skill_applyWillToCleanseOffField"
+          }
+        }
+      },
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1",
+                "elementalSkill.2"
+              ]
+            }
+          },
+          "cooldown": 16000,
+          "action": {
+            "particles": 5
+          }
+        }
+      },
+      {
+        "ref": "burst_hit1",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 1
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalBurst.2"
+          },
+          {
+            "when": "interval",
+            "action": "elementalBurst.1"
+          }
+        ]
+      },
+      {
+        "ref": "burst_hit234",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 3,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 100,
+          "action": "elementalBurst.3"
+        }
+      },
+      {
+        "ref": "burst_hit5",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 1,
+          "offset": 400
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalBurst.5"
+          },
+          {
+            "when": "interval",
+            "action": "elementalBurst.4"
+          }
+        ]
+      },
+      {
+        "ref": "burst_enhancements",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 20000
+        }
+      },
+      {
+        "ref": "burst_royalGuardEnhancement",
+        "stores": "$team",
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "AND": [
+                {
+                  "HAS": "skill_royalGuard"
+                },
+                {
+                  "HAS": "burst_enhancements"
+                }
+              ]
+            }
+          },
+          "specRefs": {
+            "atk": {
+              "attr": "atk",
+              "step": 1,
+              "value": "elementalBurst.6",
+              "maxValue": "elementalBurst.7"
+            }
+          }
+        }
+      },
+      {
+        "ref": "burst_cleanerEnhancement",
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            },
+            "effectStacks": {
+              "AND": [
+                {
+                  "HAS": "skill_cleaner"
+                },
+                {
+                  "HAS": "burst_enhancements"
+                }
+              ]
+            }
+          },
+          "statRefs": {
+            "damageMv": "elementalBurst.8"
+          }
+        }
+      },
+      {
+        "ref": "a1",
+        "stores": "global",
+        "buff": [
+          {
+            "filter": {
+              "radiance": "stellarConduct",
+              "effectStacks": {
+                "HAS": "skill_stormAnchor"
+              }
+            },
+            "stats": {
+              "electroResReduction%": 0.3,
+              "cryoResReduction%": 0.3
+            }
+          },
+          {
+            "filter": {
+              "effectStacks": {
+                "HAS": "skill_stormAnchor"
+              }
+            },
+            "stats": {
+              "electroResReduction%": 0.15
+            }
+          }
+        ]
+      },
+      {
+        "ref": "a4_purge",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            }
+          }
+        },
+        "use": {
+          "when": "hit",
+          "field": "onField",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.4",
+                "elementalSkill.5",
+                "elementalSkill.6",
+                "elementalSkill.7"
+              ]
+            }
+          },
+          "cooldown": 300,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_willToCleanse",
+              "spec": {
+                "stacks": 25
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_maxWillToCleanse",
+              "filter": {
+                "effectStacks": {
+                  "skill_willToCleanse": 100
+                }
+              }
+            }
+          ]
+        },
+        "buff": {
+          "stats": {
+            "attackSpd%": 0.2
+          }
+        },
+        "maxStacks": 3
+      },
+      {
+        "ref": "a4_protect",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.2
+          }
+        }
+      },
+      {
+        "ref": "stellarJubilee",
+        "stores": "global",
+        "buff": {
+          "specs": {
+            "stellarConductBaseDmg%": {
+              "attr": "atk",
+              "step": 100,
+              "value": 0.007,
+              "maxValue": 0.14
+            }
+          }
+        }
+      }
+    ],
     "skills": {
       "normalAttack": {
         "name": "Canon of Cleanliness",
         "actions": [
           {
-            "name": "1-Hit DMG",
+            "name": "Normal Attack 1",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -84790,7 +85295,7 @@
             }
           },
           {
-            "name": "2-Hit DMG",
+            "name": "Normal Attack 2",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -84817,7 +85322,7 @@
             }
           },
           {
-            "name": "3-Hit DMG",
+            "name": "Normal Attack 3",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -84845,7 +85350,7 @@
             }
           },
           {
-            "name": "4-Hit DMG",
+            "name": "Normal Attack 4",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -84872,8 +85377,8 @@
             }
           },
           {
-            "name": "Charged Attack Cyclic DMG",
-            "type": "normalAttack",
+            "name": "Charged Attack",
+            "type": "chargedAttack",
             "damage": {
               "multipliers": [
                 {
@@ -84899,8 +85404,8 @@
             }
           },
           {
-            "name": "Charged Attack Final DMG",
-            "type": "normalAttack",
+            "name": "Charged Attack: Final",
+            "type": "chargedAttack",
             "damage": {
               "multipliers": [
                 {
@@ -84926,35 +85431,8 @@
             }
           },
           {
-            "name": "Low/High Plunge DMG 1",
-            "type": "normalAttack",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    1.49144,
-                    1.612836,
-                    1.734233,
-                    1.907656,
-                    2.029052,
-                    2.167791,
-                    2.358556,
-                    2.549322,
-                    2.740087,
-                    2.948195,
-                    3.156303,
-                    3.364411,
-                    3.572519,
-                    3.780627,
-                    3.988735
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Low/High Plunge DMG 2",
-            "type": "normalAttack",
+            "name": "Plunging Attack",
+            "type": "plungingAttack",
             "damage": {
               "multipliers": [
                 {
@@ -84986,9 +85464,10 @@
         "rankModify": 5,
         "actions": [
           {
-            "name": "Skill DMG",
+            "name": "Elemental Skill",
             "type": "elementalSkill",
             "damage": {
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
@@ -85013,9 +85492,11 @@
             }
           },
           {
-            "name": "Will to Protect Stellar-Conduct DMG",
+            "name": "Elemental Skill: Will to Protect",
             "type": "elementalSkill",
+            "needsState": "skill_maxWillToCleanse",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -85037,12 +85518,55 @@
                   ]
                 }
               ]
+            },
+            "shield": {
+              "duration": 25000,
+              "multipliers": [
+                {
+                  "mv": [
+                    2.33472,
+                    2.509824,
+                    2.684928,
+                    2.9184,
+                    3.093504,
+                    3.268608,
+                    3.50208,
+                    3.735552,
+                    3.969024,
+                    4.202496,
+                    4.435968,
+                    4.66944,
+                    4.96128,
+                    5.25312,
+                    5.54496
+                  ],
+                  "flat": [
+                    1463.7135,
+                    1610.1051,
+                    1768.6962,
+                    1939.4865,
+                    2122.476,
+                    2317.665,
+                    2525.0532,
+                    2744.6406,
+                    2976.4275,
+                    3220.4138,
+                    3476.599,
+                    3744.984,
+                    4025.568,
+                    4318.3516,
+                    4623.334
+                  ]
+                }
+              ]
             }
           },
           {
-            "name": "Will to Purge Stellar-Conduct DMG",
+            "name": "Elemental Skill: Will to Purge",
             "type": "elementalSkill",
+            "needsState": "skill_maxWillToCleanse",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -85067,9 +85591,10 @@
             }
           },
           {
-            "name": "Storm Anchor Coordinated Attack DMG",
-            "type": "elementalSkill",
+            "name": "Storm Anchor: Coordinated Attack",
             "damage": {
+              "type": "elementalSkill",
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
@@ -85094,55 +85619,11 @@
             }
           },
           {
-            "name": "Shield DMG Absorption",
-            "type": "elementalSkill",
+            "name": "Storm Anchor: Normal Attack 1",
+            "type": "normalAttack",
             "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    2.33472,
-                    2.509824,
-                    2.684928,
-                    2.9184,
-                    3.093504,
-                    3.268608,
-                    3.50208,
-                    3.735552,
-                    3.969024,
-                    4.202496,
-                    4.435968,
-                    4.66944,
-                    4.96128,
-                    5.25312,
-                    5.54496
-                  ]
-                },
-                {
-                  "mv": [
-                    1463.7135,
-                    1610.1051,
-                    1768.6962,
-                    1939.4865,
-                    2122.476,
-                    2317.665,
-                    2525.0532,
-                    2744.6406,
-                    2976.4275,
-                    3220.4138,
-                    3476.599,
-                    3744.984,
-                    4025.568,
-                    4318.3516,
-                    4623.334
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Storm Anchor Normal Attack 1-Hit Electro DMG",
-            "type": "elementalSkill",
-            "damage": {
+              "gauge": 1,
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -85167,9 +85648,11 @@
             }
           },
           {
-            "name": "Storm Anchor Normal Attack 2-Hit Electro DMG",
-            "type": "elementalSkill",
+            "name": "Storm Anchor: Normal Attack 2",
+            "type": "normalAttack",
             "damage": {
+              "gauge": 1,
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -85194,9 +85677,11 @@
             }
           },
           {
-            "name": "Storm Anchor Normal Attack 3-Hit Electro DMG",
-            "type": "elementalSkill",
+            "name": "Storm Anchor: Normal Attack 3",
+            "type": "normalAttack",
             "damage": {
+              "gauge": 1,
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -85222,9 +85707,11 @@
             }
           },
           {
-            "name": "Storm Anchor Normal Attack 4-Hit Electro DMG",
-            "type": "elementalSkill",
+            "name": "Storm Anchor: Normal Attack 4",
+            "type": "normalAttack",
             "damage": {
+              "gauge": 1,
+              "icd": "Normal Attack",
               "multipliers": [
                 {
                   "mv": [
@@ -85255,9 +85742,14 @@
         "rankModify": 3,
         "actions": [
           {
-            "name": "1-Hit Electro DMG/Stellar-Conduct DMG 1",
-            "type": "elementalBurst",
+            "name": "Elemental Burst",
+            "type": "elementalBurst"
+          },
+          {
+            "name": "Hit 1",
             "damage": {
+              "type": "elementalBurst",
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
@@ -85282,9 +85774,9 @@
             }
           },
           {
-            "name": "1-Hit Electro DMG/Stellar-Conduct DMG 2",
-            "type": "elementalBurst",
+            "name": "Hit 1: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -85309,9 +85801,9 @@
             }
           },
           {
-            "name": "2/3/4-Hit Electro DMG",
-            "type": "elementalBurst",
+            "name": "Hit 2/3/4",
             "damage": {
+              "type": "elementalBurst",
               "multipliers": [
                 {
                   "mv": [
@@ -85336,9 +85828,10 @@
             }
           },
           {
-            "name": "5-Hit Electro DMG/Stellar-Conduct DMG 1",
-            "type": "elementalBurst",
+            "name": "Hit 5",
             "damage": {
+              "type": "elementalBurst",
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
@@ -85363,9 +85856,9 @@
             }
           },
           {
-            "name": "5-Hit Electro DMG/Stellar-Conduct DMG 2",
-            "type": "elementalBurst",
+            "name": "Hit 5: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -85391,11 +85884,10 @@
           },
           {
             "name": "ATK Bonus Ratio",
-            "type": "elementalBurst",
-            "damage": {
+            "buff": {
               "multipliers": [
                 {
-                  "mv": [
+                  "flat": [
                     0.055,
                     0.06,
                     0.065,
@@ -85418,11 +85910,10 @@
           },
           {
             "name": "Max ATK Bonus",
-            "type": "elementalBurst",
-            "damage": {
+            "buff": {
               "multipliers": [
                 {
-                  "mv": [
+                  "flat": [
                     220,
                     240,
                     260,
@@ -85445,11 +85936,10 @@
           },
           {
             "name": "Will to Purge DMG Increase",
-            "type": "elementalBurst",
-            "damage": {
+            "buff": {
               "multipliers": [
                 {
-                  "mv": [
+                  "flat": [
                     0.3904,
                     0.41968,
                     0.44896,
@@ -85473,7 +85963,19 @@
         ]
       }
     },
-    "memberPreset": {}
+    "memberPreset": {
+      "weaponId": 12517,
+      "setCounts": {
+        "15048": 4
+      },
+      "rotation": [
+        "elementalSkill.1",
+        "elementalBurst.0"
+      ],
+      "rotationInit": [
+        "elementalSkill.0"
+      ]
+    }
   },
   "10000148": {
     "name": "Alyosha",
@@ -86123,14 +86625,272 @@
       "baseDef": 779,
       "critDmg%": 0.384
     },
-    "energy": 2.004,
-    "effects": [],
+    "energy": 50,
+    "effects": [
+      {
+        "ref": "skill_blessingOfLove",
+        "apply": {
+          "by": "$any",
+          "when": "enterCombat"
+        }
+      },
+      {
+        "ref": "skill_blessingOfHonor",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "duration": 15000,
+          "commands": {
+            "type": "remove",
+            "ref": "skill_blessingOfLove"
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "skill_blessingOfLove"
+          }
+        }
+      },
+      {
+        "ref": "skill_palestarCrown",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 20000,
+          "offset": 2000
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "cooldown": 2000,
+            "action": [
+              "elementalSkill.2",
+              "elementalSkill.3"
+            ]
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl"
+            },
+            "cooldown": 2000,
+            "action": [
+              "elementalSkill.2",
+              "elementalSkill.4"
+            ]
+          },
+          {
+            "when": "interval",
+            "cooldown": 2000,
+            "action": [
+              "elementalSkill.2",
+              "elementalSkill.2"
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "skill_blessedSpear1",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.5"
+            }
+          },
+          "uses": 1
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalSkill.7"
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl"
+            },
+            "action": "elementalSkill.8"
+          },
+          {
+            "when": "interval",
+            "action": "elementalSkill.6"
+          }
+        ]
+      },
+      {
+        "ref": "skill_blessedSpear2",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.9"
+            }
+          },
+          "uses": 1,
+          "offset": 100
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalSkill.11"
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl"
+            },
+            "action": "elementalSkill.12"
+          },
+          {
+            "when": "interval",
+            "action": "elementalSkill.10"
+          }
+        ]
+      },
+      {
+        "ref": "skill_blessedSpear3",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.13"
+            }
+          },
+          "uses": 1
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalSkill.15"
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl"
+            },
+            "action": "elementalSkill.16"
+          },
+          {
+            "when": "interval",
+            "action": "elementalSkill.14"
+          }
+        ]
+      },
+      {
+        "ref": "skill_blessedSpear4",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.17"
+            }
+          },
+          "uses": 1,
+          "offset": 200
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalSkill.19"
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl"
+            },
+            "action": "elementalSkill.20"
+          },
+          {
+            "when": "interval",
+            "action": "elementalSkill.18"
+          }
+        ]
+      },
+      {
+        "ref": "skill_blessedSpear5",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.21"
+            }
+          },
+          "uses": 1,
+          "offset": 200
+        },
+        "use": [
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarConduct"
+            },
+            "action": "elementalSkill.23"
+          },
+          {
+            "when": "interval",
+            "filter": {
+              "radiance": "stellarSwirl"
+            },
+            "action": "elementalSkill.24"
+          },
+          {
+            "when": "interval",
+            "action": "elementalSkill.22"
+          }
+        ]
+      },
+      {
+        "ref": "stellarJubilee",
+        "stores": "global",
+        "buff": {
+          "specs": {
+            "stellarConductBaseDmg%": {
+              "attr": "atk",
+              "step": 100,
+              "value": 0.007,
+              "maxValue": 0.14
+            },
+            "stellarSwirlBaseDmg%": {
+              "attr": "atk",
+              "step": 100,
+              "value": 0.007,
+              "maxValue": 0.14
+            }
+          }
+        }
+      }
+    ],
     "skills": {
       "normalAttack": {
         "name": "The Dawn Beyond the Everwinter",
         "actions": [
           {
-            "name": "1-Hit DMG",
+            "name": "Normal Attack 1",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -86157,7 +86917,7 @@
             }
           },
           {
-            "name": "2-Hit DMG",
+            "name": "Normal Attack 2",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -86184,7 +86944,7 @@
             }
           },
           {
-            "name": "3-Hit DMG",
+            "name": "Normal Attack 3",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -86212,7 +86972,7 @@
             }
           },
           {
-            "name": "4-Hit DMG",
+            "name": "Normal Attack 4",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -86240,7 +87000,7 @@
             }
           },
           {
-            "name": "5-Hit DMG",
+            "name": "Normal Attack 5",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -86267,8 +87027,8 @@
             }
           },
           {
-            "name": "Fully-Charged Aimed Shot",
-            "type": "normalAttack",
+            "name": "Charged Attack",
+            "type": "chargedAttack",
             "damage": {
               "multipliers": [
                 {
@@ -86294,35 +87054,8 @@
             }
           },
           {
-            "name": "Low/High Plunge DMG 1",
-            "type": "normalAttack",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    1.136335,
-                    1.228828,
-                    1.32132,
-                    1.453452,
-                    1.545944,
-                    1.65165,
-                    1.796995,
-                    1.94234,
-                    2.087686,
-                    2.246244,
-                    2.404802,
-                    2.563361,
-                    2.721919,
-                    2.880478,
-                    3.039036
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Low/High Plunge DMG 2",
-            "type": "normalAttack",
+            "name": "Plunging Attack",
+            "type": "plungingAttack",
             "damage": {
               "multipliers": [
                 {
@@ -86354,7 +87087,7 @@
         "rankModify": 5,
         "actions": [
           {
-            "name": "Tap Skill DMG",
+            "name": "Elemental Skill",
             "type": "elementalSkill",
             "damage": {
               "multipliers": [
@@ -86381,7 +87114,7 @@
             }
           },
           {
-            "name": "Hold Skill DMG",
+            "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
             "damage": {
               "multipliers": [
@@ -86408,9 +87141,9 @@
             }
           },
           {
-            "name": "Palestar Crown Cryo DMG",
-            "type": "elementalSkill",
+            "name": "Palestar Crown",
             "damage": {
+              "type": "elementalSkill",
               "multipliers": [
                 {
                   "mv": [
@@ -86429,16 +87162,15 @@
                     1.36,
                     1.44,
                     1.52
-                  ],
-                  "times": 2
+                  ]
                 }
               ]
             }
           },
           {
-            "name": "Palestar Crown Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalSkill",
+            "name": "Palestar Crown: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86463,9 +87195,9 @@
             }
           },
           {
-            "name": "Palestar Crown Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalSkill",
+            "name": "Palestar Crown: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -86490,9 +87222,13 @@
             }
           },
           {
-            "name": "1-Hit Cryo DMG",
-            "type": "elementalSkill",
+            "name": "Normal Attack: Blessed Spear: Dolgomernoye 1",
+            "type": "normalAttack"
+          },
+          {
+            "name": "Blessed Spear 1",
             "damage": {
+              "type": "normalAttack",
               "multipliers": [
                 {
                   "mv": [
@@ -86517,120 +87253,9 @@
             }
           },
           {
-            "name": "2-Hit Cryo DMG",
-            "type": "elementalSkill",
+            "name": "Blessed Spear 1: Stellar-Conduct",
             "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    0.328488,
-                    0.353125,
-                    0.377761,
-                    0.41061,
-                    0.435247,
-                    0.459883,
-                    0.492732,
-                    0.525581,
-                    0.55843,
-                    0.591278,
-                    0.624127,
-                    0.656976,
-                    0.698037,
-                    0.739098,
-                    0.780159
-                  ],
-                  "times": 2
-                }
-              ]
-            }
-          },
-          {
-            "name": "3-Hit Cryo DMG",
-            "type": "elementalSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    0.797496,
-                    0.857308,
-                    0.91712,
-                    0.99687,
-                    1.056682,
-                    1.116494,
-                    1.196244,
-                    1.275994,
-                    1.355743,
-                    1.435493,
-                    1.515242,
-                    1.594992,
-                    1.694679,
-                    1.794366,
-                    1.894053
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "4-Hit Cryo DMG",
-            "type": "elementalSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    0.294176,
-                    0.316239,
-                    0.338302,
-                    0.36772,
-                    0.389783,
-                    0.411846,
-                    0.441264,
-                    0.470682,
-                    0.500099,
-                    0.529517,
-                    0.558934,
-                    0.588352,
-                    0.625124,
-                    0.661896,
-                    0.698668
-                  ],
-                  "times": 3
-                }
-              ]
-            }
-          },
-          {
-            "name": "5-Hit Cryo DMG",
-            "type": "elementalSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": [
-                    0.354328,
-                    0.380903,
-                    0.407477,
-                    0.44291,
-                    0.469485,
-                    0.496059,
-                    0.531492,
-                    0.566925,
-                    0.602358,
-                    0.63779,
-                    0.673223,
-                    0.708656,
-                    0.752947,
-                    0.797238,
-                    0.841529
-                  ],
-                  "times": 3
-                }
-              ]
-            }
-          },
-          {
-            "name": "1-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalSkill",
-            "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86655,9 +87280,9 @@
             }
           },
           {
-            "name": "1-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalSkill",
+            "name": "Blessed Spear 1: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -86682,9 +87307,63 @@
             }
           },
           {
-            "name": "2-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalSkill",
+            "name": "Normal Attack: Blessed Spear: Dolgomernoye 2",
+            "type": "normalAttack",
             "damage": {
+              "multipliers": [
+                {
+                  "mv": [
+                    0.328488,
+                    0.353125,
+                    0.377761,
+                    0.41061,
+                    0.435247,
+                    0.459883,
+                    0.492732,
+                    0.525581,
+                    0.55843,
+                    0.591278,
+                    0.624127,
+                    0.656976,
+                    0.698037,
+                    0.739098,
+                    0.780159
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 2",
+            "damage": {
+              "type": "normalAttack",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.328488,
+                    0.353125,
+                    0.377761,
+                    0.41061,
+                    0.435247,
+                    0.459883,
+                    0.492732,
+                    0.525581,
+                    0.55843,
+                    0.591278,
+                    0.624127,
+                    0.656976,
+                    0.698037,
+                    0.739098,
+                    0.780159
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 2: Stellar-Conduct",
+            "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86709,9 +87388,9 @@
             }
           },
           {
-            "name": "2-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalSkill",
+            "name": "Blessed Spear 2: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -86736,9 +87415,40 @@
             }
           },
           {
-            "name": "3-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalSkill",
+            "name": "Normal Attack: Blessed Spear: Dolgomernoye 3",
+            "type": "normalAttack"
+          },
+          {
+            "name": "Blessed Spear 3",
             "damage": {
+              "type": "normalAttack",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.797496,
+                    0.857308,
+                    0.91712,
+                    0.99687,
+                    1.056682,
+                    1.116494,
+                    1.196244,
+                    1.275994,
+                    1.355743,
+                    1.435493,
+                    1.515242,
+                    1.594992,
+                    1.694679,
+                    1.794366,
+                    1.894053
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 3: Stellar-Conduct",
+            "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86763,9 +87473,9 @@
             }
           },
           {
-            "name": "3-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalSkill",
+            "name": "Blessed Spear 3: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -86790,9 +87500,64 @@
             }
           },
           {
-            "name": "4-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalSkill",
+            "name": "Normal Attack: Blessed Spear: Dolgomernoye 4",
+            "type": "normalAttack",
             "damage": {
+              "multipliers": [
+                {
+                  "mv": [
+                    0.294176,
+                    0.316239,
+                    0.338302,
+                    0.36772,
+                    0.389783,
+                    0.411846,
+                    0.441264,
+                    0.470682,
+                    0.500099,
+                    0.529517,
+                    0.558934,
+                    0.588352,
+                    0.625124,
+                    0.661896,
+                    0.698668
+                  ],
+                  "times": 2
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 4",
+            "damage": {
+              "type": "normalAttack",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.294176,
+                    0.316239,
+                    0.338302,
+                    0.36772,
+                    0.389783,
+                    0.411846,
+                    0.441264,
+                    0.470682,
+                    0.500099,
+                    0.529517,
+                    0.558934,
+                    0.588352,
+                    0.625124,
+                    0.661896,
+                    0.698668
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 4: Stellar-Conduct",
+            "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86817,9 +87582,9 @@
             }
           },
           {
-            "name": "4-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalSkill",
+            "name": "Blessed Spear 4: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -86844,9 +87609,64 @@
             }
           },
           {
-            "name": "5-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalSkill",
+            "name": "Normal Attack: Blessed Spear: Dolgomernoye 5",
+            "type": "normalAttack",
             "damage": {
+              "multipliers": [
+                {
+                  "mv": [
+                    0.354328,
+                    0.380903,
+                    0.407477,
+                    0.44291,
+                    0.469485,
+                    0.496059,
+                    0.531492,
+                    0.566925,
+                    0.602358,
+                    0.63779,
+                    0.673223,
+                    0.708656,
+                    0.752947,
+                    0.797238,
+                    0.841529
+                  ],
+                  "times": 2
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 5",
+            "damage": {
+              "type": "normalAttack",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.354328,
+                    0.380903,
+                    0.407477,
+                    0.44291,
+                    0.469485,
+                    0.496059,
+                    0.531492,
+                    0.566925,
+                    0.602358,
+                    0.63779,
+                    0.673223,
+                    0.708656,
+                    0.752947,
+                    0.797238,
+                    0.841529
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Blessed Spear 5: Stellar-Conduct",
+            "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86871,9 +87691,9 @@
             }
           },
           {
-            "name": "5-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalSkill",
+            "name": "Blessed Spear 5: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -86904,7 +87724,11 @@
         "rankModify": 3,
         "actions": [
           {
-            "name": "To the New World Skill DMG",
+            "name": "Elemental Burst",
+            "type": "elementalBurst"
+          },
+          {
+            "name": "Elemental Burst: To the New World",
             "type": "elementalBurst",
             "damage": {
               "multipliers": [
@@ -86932,11 +87756,10 @@
           },
           {
             "name": "To the New World Stellar Glimmer Reaction DMG Increase",
-            "type": "elementalBurst",
-            "damage": {
+            "buff": {
               "multipliers": [
                 {
-                  "mv": [
+                  "flat": [
                     0.165,
                     0.18,
                     0.195,
@@ -86958,9 +87781,9 @@
             }
           },
           {
-            "name": "Palestar Crown Additional Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalBurst",
+            "name": "Palestar Crown Additional Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -86985,9 +87808,9 @@
             }
           },
           {
-            "name": "Palestar Crown Additional Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalBurst",
+            "name": "Palestar Crown Additional Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -87012,9 +87835,13 @@
             }
           },
           {
-            "name": "Triumph Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalBurst",
+            "name": "Elemental Skill: Palestar Edict: Triumph",
+            "type": "elementalSkill"
+          },
+          {
+            "name": "Palestar Edict: Triumph: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -87039,9 +87866,9 @@
             }
           },
           {
-            "name": "Triumph Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Triumph: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -87066,9 +87893,13 @@
             }
           },
           {
-            "name": "The Evernight Yields to Dawn Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalBurst",
+            "name": "Elemental Burst: The Evernight Yields to Dawn",
+            "type": "elementalBurst"
+          },
+          {
+            "name": "The Evernight Yields to Dawn: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -87093,9 +87924,9 @@
             }
           },
           {
-            "name": "The Evernight Yields to Dawn Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalBurst",
+            "name": "The Evernight Yields to Dawn: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -87120,9 +87951,13 @@
             }
           },
           {
-            "name": "Doom 1-Hit Cryo DMG",
-            "type": "elementalBurst",
+            "name": "Elemental Skill: Palestar Edict: Doom",
+            "type": "elementalSkill"
+          },
+          {
+            "name": "Palestar Edict: Doom 1",
             "damage": {
+              "type": "elementalSkill",
               "multipliers": [
                 {
                   "mv": [
@@ -87148,9 +87983,9 @@
             }
           },
           {
-            "name": "Doom 1-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Doom 1: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -87175,9 +88010,9 @@
             }
           },
           {
-            "name": "Doom 1-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Doom 1: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -87202,9 +88037,9 @@
             }
           },
           {
-            "name": "Doom 2-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Doom 2: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -87229,9 +88064,9 @@
             }
           },
           {
-            "name": "Doom 2-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Doom 2: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -87256,9 +88091,9 @@
             }
           },
           {
-            "name": "Doom 3-Hit Stellar-Conduct/Stellar Swirl DMG 1",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Doom 3: Stellar-Conduct",
             "damage": {
+              "type": "stellarConduct",
               "multipliers": [
                 {
                   "mv": [
@@ -87283,9 +88118,9 @@
             }
           },
           {
-            "name": "Doom 3-Hit Stellar-Conduct/Stellar Swirl DMG 2",
-            "type": "elementalBurst",
+            "name": "Palestar Edict: Doom 3: Stellar Swirl",
             "damage": {
+              "type": "stellarSwirl",
               "multipliers": [
                 {
                   "mv": [
@@ -87312,7 +88147,12 @@
         ]
       }
     },
-    "memberPreset": {}
+    "memberPreset": {
+      "weaponId": 15517,
+      "setCounts": {
+        "15049": 4
+      }
+    }
   },
   "10000150": {
     "name": "Odette",
