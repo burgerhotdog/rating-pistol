@@ -3,6 +3,10 @@ Characters:
         No constellations
     Alhaitham
         No constellations
+    Anastasya
+        Estimated ICD
+        No A1, A4
+        No constellations
     Arlecchino
         No C2, C4, C6
     Ayato

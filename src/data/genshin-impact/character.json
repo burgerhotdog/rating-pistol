@@ -86865,6 +86865,24 @@
         ]
       },
       {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1"
+              ]
+            }
+          },
+          "cooldown": 15000,
+          "action": {
+            "particles": 5
+          }
+        }
+      },
+      {
         "ref": "burst",
         "apply": {
           "when": "use",
@@ -86968,7 +86986,7 @@
           "when": "command"
         },
         "buff": {
-          "specs": {
+          "statRefs": {
             "stellarGlimmerReactionBonus%": "elementalBurst.2"
           }
         }
@@ -87367,6 +87385,7 @@
             "name": "Elemental Skill",
             "type": "elementalSkill",
             "damage": {
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
@@ -87394,6 +87413,7 @@
             "name": "Elemental Skill: Hold",
             "type": "elementalSkill",
             "damage": {
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
@@ -87421,6 +87441,12 @@
             "name": "Palestar Crown",
             "damage": {
               "type": "elementalSkill",
+              "gauge": 1,
+              "icd": {
+                "tag": "Crown",
+                "time": 1600,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87506,6 +87532,12 @@
             "name": "Blessed Spear 1",
             "damage": {
               "type": "normalAttack",
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87614,6 +87646,12 @@
             "name": "Blessed Spear 2",
             "damage": {
               "type": "normalAttack",
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87699,6 +87737,12 @@
             "name": "Blessed Spear 3",
             "damage": {
               "type": "normalAttack",
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87780,6 +87824,12 @@
             "name": "Normal Attack: Blessed Spear: Dolgomernoye 4",
             "type": "normalAttack",
             "damage": {
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87808,6 +87858,12 @@
             "name": "Blessed Spear 4",
             "damage": {
               "type": "normalAttack",
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87889,6 +87945,12 @@
             "name": "Normal Attack: Blessed Spear: Dolgomernoye 5",
             "type": "normalAttack",
             "damage": {
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -87917,6 +87979,12 @@
             "name": "Blessed Spear 5",
             "damage": {
               "type": "normalAttack",
+              "gauge": 1,
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -88009,6 +88077,7 @@
             "name": "To the New World",
             "damage": {
               "type": "elementalBurst",
+              "gauge": 1,
               "multipliers": [
                 {
                   "mv": [
