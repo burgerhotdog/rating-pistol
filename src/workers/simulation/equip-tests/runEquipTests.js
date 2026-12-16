@@ -3,7 +3,7 @@ import { createEvaluateEquipMap } from './evaluateEquipMap';
 import { testExtraSubstat } from './testExtraSubstat';
 
 export async function runEquipTests(cache, equipMaps, currId, calibration) {
-  const { scoreUpdates, dpsUpdates, equipListConfigs } = await runTrials(cache, equipMaps, currId, true, calibration);
+  const { scoreUpdates, dpsUpdates, equipListConfigs } = await runTrials(cache, equipMaps, currId, calibration);
 
   const evaluateEquipMap = createEvaluateEquipMap(cache, equipMaps, currId, calibration);
   const { score, dps } = evaluateEquipMap();

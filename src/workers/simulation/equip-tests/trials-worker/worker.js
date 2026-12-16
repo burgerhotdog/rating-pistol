@@ -1,36 +1,33 @@
 import { mean } from 'simple-statistics';
 import { MISC, SUBSTAT } from '@/data';
-import { buildEquipMap, buildSkippable, getMainstatConfigKey, sumSubstatRolls } from '@/utils';
+import { buildSkippable, getMainstatConfigKey, sumSubstatRolls } from '@/utils';
 import { createEvaluateEquipMap } from '../evaluateEquipMap';
 import { createAdvanceTrial } from './advance';
 
 const NUM_TRIALS = 125;
-const NUM_TRIALS_QUICK = 25;
-
 const NUM_DAYS = 30;
-const NUM_DAYS_QUICK = 14;
 
 let cache;
 let gameId;
 let evaluateEquipMap;
 let trials;
 
-function initTrials(numTrials) {
+function initTrials() {
   const { maxEquips } = MISC[cache.gameId];
   const results = evaluateEquipMap();
 
-  return Array.from({ length: numTrials }, () => ({
+  return Array.from({ length: NUM_TRIALS }, () => ({
     equipList: new Array(maxEquips).fill(null),
     results,
   }));
 }
 
-function runTrials(numDays, currId) {
+function runTrials(currId) {
   const { score } = evaluateEquipMap();
   const skippable = buildSkippable(gameId, score, evaluateEquipMap);
   const advanceTrial = createAdvanceTrial(cache, evaluateEquipMap, currId, skippable);
 
-  for (let day = 1; day <= numDays; day++) {
+  for (let day = 1; day <= NUM_DAYS; day++) {
     for (const trial of trials) {
       advanceTrial(trial);
     }
@@ -42,21 +39,6 @@ function runTrials(numDays, currId) {
       dps: mean(trials.map(({ results }) => results.dps)),
     });
   }
-}
-
-function reportMeanEquipMap() {
-  const meanEquipMap = {};
-
-  for (const trial of trials) {
-    const equipMap = buildEquipMap(trial.equipList, true);
-
-    for (const stat in equipMap) {
-      const value = equipMap[stat] / trials.length;
-      meanEquipMap[stat] = (meanEquipMap[stat] ?? 0) + value;
-    }
-  }
-
-  self.postMessage({ type: 'meanEquipMap', meanEquipMap });
 }
 
 function reportEquipListConfigs() {
@@ -87,21 +69,14 @@ function reportEquipListConfigs() {
 }
 
 self.onmessage = ({ data }) => {
-  const { equipMaps, currId, quick, calibration } = data;
-
-  const numTrials = quick ? NUM_TRIALS_QUICK : NUM_TRIALS;
-  const numDays = quick ? NUM_DAYS_QUICK : NUM_DAYS;
+  const { equipMaps, currId, calibration } = data;
 
   cache = data.cache;
   gameId = cache.gameId;
   evaluateEquipMap = createEvaluateEquipMap(cache, equipMaps, currId, calibration);
-  trials = initTrials(numTrials);
+  trials = initTrials();
 
-  runTrials(numDays, currId);
+  runTrials(currId);
 
-  if (quick) {
-    reportMeanEquipMap();
-  } else {
-    reportEquipListConfigs();
-  }
+  reportEquipListConfigs();
 };

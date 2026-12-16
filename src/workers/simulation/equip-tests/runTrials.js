@@ -36,7 +36,7 @@ function mergeEquipListConfigs(equipListConfigs) {
   return merged;
 }
 
-export function collectResults(workers, payload, isMainChar) {
+export function collectResults(workers, payload) {
   return new Promise((resolve) => {
     const pending = new Map();
     const scoreUpdates = [];
@@ -62,9 +62,7 @@ export function collectResults(workers, payload, isMainChar) {
         mean: mean(workerMeans.dps),
       });
 
-      if (isMainChar) {
-        self.postMessage({ message: `Day ${day}`, progressDay: day });
-      }
+      self.postMessage({ message: `Day ${day}`, progressDay: day });
 
       pending.delete(day);
     };
@@ -104,8 +102,8 @@ export function collectResults(workers, payload, isMainChar) {
   });
 }
 
-export async function runTrials(cache, equipMaps, currId, isMainChar = false, calibration = { damage: 1 }) {
-  if (isMainChar) self.postMessage({ message: `Running Trials` });
+export async function runTrials(cache, equipMaps, currId, calibration = { damage: 1 }) {
+  self.postMessage({ message: `Running Trials` });
 
   const workers = Array.from({ length: 4 }, () => new Worker(
     new URL('./trials-worker/worker.js', import.meta.url),
@@ -116,11 +114,10 @@ export async function runTrials(cache, equipMaps, currId, isMainChar = false, ca
     cache,
     equipMaps,
     currId,
-    quick: !isMainChar,
     calibration,
   };
 
-  const results = await collectResults(workers, payload, isMainChar);
+  const results = await collectResults(workers, payload);
 
   workers.forEach((worker) => worker.terminate());
 
