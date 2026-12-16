@@ -7,8 +7,6 @@ import { calibrate } from './calibrate';
 import { benchmarkSkillLevels } from './skill-level-tests';
 import { runEquipTests, runTrials } from './equip-tests';
 import { runLabTests } from './lab-tests';
-import { rankTests } from './rank-tests';
-import { memberTests } from './member-tests';
 
 async function resolveEquipMaps(cache, allowBlank = false) {
   const equipMaps = {};
@@ -90,14 +88,20 @@ self.onmessage = async ({ data }) => {
   const {
     rotationOrder,
     snapshots: userSnapshots,
-    bonusEnergy,
-    time: userRotationTime,
     dps: userDps,
+    equipEnergyReqs,
   } = getRotationOrder(rawCache, equipMaps);
+
+  console.table(Object.fromEntries(
+    rawCache.memberIds.map((id) => [
+      CHARACTER[rawCache.gameId][id].name,
+      { equipEnergyRequirement: (equipEnergyReqs[id] * 100).toFixed(1) },
+    ]),
+  ));
+
   self.postMessage({
     rotationOrder,
     userSnapshots,
-    userRotationTime,
     userDps,
   });
 
@@ -110,7 +114,7 @@ self.onmessage = async ({ data }) => {
     }),
   };
 
-  const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId);
+  const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
   self.postMessage({ scoreCeiling, dpsCeiling });
 
   const { benchmarkLevels, benchmarkLevelsSource } = benchmarkSkillLevels(cache, equipMaps, charId, userDps);
@@ -140,20 +144,8 @@ self.onmessage = async ({ data }) => {
   } = findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit);
   self.postMessage({ fit, benchmarkDay, benchmarkScore, benchmarkDps });
 
-  const { weaponResults, setResults } = runLabTests(cache, equipMaps, bonusEnergy);
+  const { weaponResults, setResults } = runLabTests(cache, equipMaps);
   self.postMessage({ weaponResults, setResults });
-
-  const rankResults = rankTests(cache, equipMaps, charId);
-  self.postMessage({ rankResults });
-
-  try {
-    const memberResults = await memberTests(data.team, cache, equipMaps, charId, data.builds, userDps);
-    self.postMessage({ memberResults });
-  } catch (error) {
-    console.error('Member tests failed:', error);
-    self.postMessage({ status: 'error', memberTestError: error.message });
-    return;
-  }
 
   self.postMessage({ status: 'done' });
 };

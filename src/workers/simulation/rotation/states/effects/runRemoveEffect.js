@@ -1,4 +1,6 @@
 export function runRemoveEffect(state, remove = {}) {
+  if (!state) return;
+
   const { store, effect } = state;
 
   state.stacks -= remove.stacks ?? state.stacks;

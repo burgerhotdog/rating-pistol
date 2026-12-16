@@ -1,27 +1,25 @@
 import { CHARACTER, GI } from '@/data';
 import { toMergedObj, getAttr } from '@/utils';
-import { getBuffMap } from '../getStatMap';
-import { buildTransformativeReactionSnapshot } from '../snapshot';
-import { applyUnisonBoon, countGeoConstructs, decayBuffUses, runApplyEffect, updateBondOfLife, updateHealth } from '../states';
-import { runRestoreEnergy } from '../restoreEnergy';
-import { runUseEffect } from '../states';
+import { buildSnapshot } from '../mechanics/reactions/transformative/buildSnapshot';
+import { decayBuffUses, runApplyEffect, runUseEffect, updateHealth } from '../states';
+import { updateBondOfLife } from '../mechanics/bond-of-life';
+import { countGeoConstructs } from '../mechanics/geo-constructs';
+import { applyUnisonBoon } from '../mechanics/unison';
 
 const ruleHandlers = {
   venti_restoreEnergy(ctx, _, __, state) {
     if (!state.absorbElement) return;
 
-    if (ctx.saveSnapshots) {
-      const targets = ctx.cache.memberIds.filter((memberId) =>
-        CHARACTER[GI][memberId].element === state.absorbElement
-      );
+    const targets = ctx.cache.memberIds.filter((memberId) =>
+      CHARACTER[GI][memberId].element === state.absorbElement
+    );
 
-      runRestoreEnergy(ctx, {
-        restoreEnergy: {
-          targets,
-          flat: 15
-        },
-      });
-    }
+    ctx.runAction({
+      restoreEnergy: {
+        targets,
+        flat: 15
+      },
+    });
   },
 
   zhongli_steleResonance(ctx, effect, _, state) {
@@ -45,7 +43,7 @@ const ruleHandlers = {
 
         if (ctx.saveSnapshots) {
           ctx.snapshots.push(
-            buildTransformativeReactionSnapshot(ctx, core.ownerId, 'bloom', 'dendro')
+            buildSnapshot(ctx, core.ownerId, 'bloom', 'dendro')
           );
         }
 
@@ -75,9 +73,9 @@ const ruleHandlers = {
 
   seaDyedFoam(ctx, effect) {
     if (ctx.saveSnapshots) {
-      const snapshot = buildTransformativeReactionSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical');
-      ctx.snapshots.push(snapshot);
+      ctx.snapshots.push(buildSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical'));
     }
+
     decayBuffUses(ctx, {
       damage: {
         element: 'physical',
@@ -87,7 +85,7 @@ const ruleHandlers = {
   },
 
   arlecchinoBalemoon(ctx) {
-    const { buffMap } = getBuffMap(ctx, { memberId: 10000096, resolveNow: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000096, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps['10000096'], buffMap);
     const bolValue = ctx.states.bondOfLife['10000096'];
     const hpValue = getAttr('hp', statMap);
@@ -97,35 +95,35 @@ const ruleHandlers = {
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000096, bondOfLife: -healRatio });
     if (overflow) {
-      updateHealth(ctx, { ownerId: 10000096 }, 10000096, { value: overflow });
+      updateHealth(ctx, 10000096, { value: overflow }, { ownerId: 10000096 });
     }
 
     ctx.runEffects('healed', { ownerId: 10000096 });
   },
 
   clorindeHealBol104(ctx) {
-    const { buffMap } = getBuffMap(ctx, { memberId: 10000098, resolveNow: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000098, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps[10000098], buffMap);
 
     const healRatio = 1.04 * (1 + getAttr('healingBonus%', statMap) + getAttr('healingReceived%', statMap));
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000098, bondOfLife: -healRatio });
     if (overflow) {
-      updateHealth(ctx, { ownerId: 10000098 }, 10000098, { value: overflow });
+      updateHealth(ctx, 10000098, { value: overflow }, { ownerId: 10000098 });
     }
 
     ctx.runEffects('healed', { ownerId: 10000098 });
   },
 
   clorindeHealBol110(ctx) {
-    const { buffMap } = getBuffMap(ctx, { memberId: 10000098, resolveNow: true });
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000098, resolveNow: true });
     const statMap = toMergedObj(ctx.buildMaps[10000098], buffMap);
 
     const healRatio = 1.1 * (1 + getAttr('healingBonus%', statMap) + getAttr('healingReceived%', statMap));
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000098, bondOfLife: -healRatio });
     if (overflow) {
-      updateHealth(ctx, { ownerId: 10000098 }, 10000098, { value: overflow });
+      updateHealth(ctx, 10000098, { value: overflow }, { ownerId: 10000098 });
     }
 
     ctx.runEffects('healed', { ownerId: 10000098 });

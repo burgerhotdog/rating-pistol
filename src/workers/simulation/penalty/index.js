@@ -1,1 +1,1 @@
-export * from './penalty';
+export * from './energyPenalty';

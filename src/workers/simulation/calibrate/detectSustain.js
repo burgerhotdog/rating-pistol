@@ -1,7 +1,7 @@
 import { MAINSTAT, SUBSTAT } from '@/data';
 
 export const detectSustain = (gameId, runEquipMap) => {
-  const baseTotals = runEquipMap({}).totals;
+  const baseRates = runEquipMap({}).rates;
   let hasHealing = false;
   let hasShield = false;
   const alreadyTested = new Set();
@@ -10,13 +10,13 @@ export const detectSustain = (gameId, runEquipMap) => {
     if (alreadyTested.has(stat)) return;
     alreadyTested.add(stat);
 
-    const statTotals = runEquipMap({ [stat]: value }).totals;
+    const statRates = runEquipMap({ [stat]: value }).rates;
 
-    if (!hasHealing && statTotals.healing > baseTotals.healing) {
+    if (!hasHealing && statRates.healing > baseRates.healing) {
       hasHealing = true;
     }
 
-    if (!hasShield && statTotals.shield > baseTotals.shield) {
+    if (!hasShield && statRates.shield > baseRates.shield) {
       hasShield = true;
     }
   }

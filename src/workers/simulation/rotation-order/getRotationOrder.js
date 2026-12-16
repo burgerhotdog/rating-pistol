@@ -1,7 +1,7 @@
 import { CHARACTER, WW } from '@/data';
-import { getTotals } from '@/utils';
+import { toMergedObj } from '@/utils';
 import { runRotation } from '../rotation';
-import { computeDuration } from '../duration';
+import { getEquipEnergyReqs, createGetPenaltyMult } from '../penalty';
 
 function getPermutations(arr) {
   if (arr.length <= 1) return [arr];
@@ -14,18 +14,21 @@ function getPermutations(arr) {
 
 function testOrder(cache, equipMaps, order) {
   const testCache = withRotationOrder(cache, order);
+  const { charId } = testCache;
+  const fullRotation = runRotation(testCache, equipMaps, charId);
+  const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, fullRotation.energyRecord, equipMaps);
+  const getAdjustedRates = createGetPenaltyMult(testCache, equipMaps, charId, equipEnergyReqs, fullRotation);
 
-  const { snapshots, bonusEnergy } = runRotation(testCache, equipMaps);
-  const totals = getTotals(snapshots);
-  const time = computeDuration(testCache, equipMaps, bonusEnergy);
-  const dps = totals.damage / time * 1000;
+  const { baseMap, staticMap } = testCache.member[charId];
+  const statMap = toMergedObj(baseMap, staticMap, equipMaps[charId] ?? {}, testCache.teamResonance?.stats ?? {});
+  const snapshots = fullRotation.snapshots(statMap).map(({ unresolved: _, ...snapshot }) => snapshot);
+  const dps = getAdjustedRates(equipMaps[charId]).damage;
 
   return {
     rotationOrder: order,
     snapshots,
-    bonusEnergy,
-    time,
     dps,
+    equipEnergyReqs,
   };
 }
 
@@ -58,7 +61,7 @@ export function getTestOrders(gameId, memberIds) {
 }
 
 export function getRotationOrder(cache, equipMaps) {
-  let bestResults = { dps: 0 };
+  let bestResults = { dps: -Infinity };
 
   const testOrders = getTestOrders(cache.gameId, cache.memberIds);
 

@@ -19,12 +19,15 @@ const reactionEnablers = {
     100000057, // Traveler: Cryo
     10000150, // Odette
     10000136, // Mitya
+    10000147, // Danica
+    10000149, // Anastasya
   ]),
   stellarSwirl: new Set([
     10000133, // Sandrone
     100000057, // Traveler: Cryo
     10000150, // Odette
     10000143, // Vesna
+    10000149, // Anastasya
   ]),
 };
 

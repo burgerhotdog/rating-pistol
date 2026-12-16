@@ -1,4 +1,17 @@
-import { GI, WW, ZZZ } from '@/data';
+import { CHARACTER, GI, WW, ZZZ } from '@/data';
+
+function initEnergyStates(gameId, memberIds) {
+  const energyStates = {};
+
+  for (const memberId of memberIds) {
+    const { energy } = CHARACTER[gameId][memberId];
+    if (!energy) continue;
+
+    energyStates[memberId] = energy;
+  }
+
+  return energyStates;
+}
 
 export const initStates = (gameId, memberIds) => {
   const initPerMember = (init = () => ({})) =>
@@ -7,14 +20,16 @@ export const initStates = (gameId, memberIds) => {
   return {
     runtime: 0,
     onFieldId: null,
-    shielded: null,
+    shielded: 0,
     rules: {},
     globalCooldowns: {},
     applyCooldowns: {},
     globalEffects: {},
     memberEffects: initPerMember(),
     memberHealth: initPerMember(() => 1),
+    energy: initEnergyStates(gameId, memberIds),
     ...(gameId === GI && {
+      particles: [],
       aura: {},
       icd: initPerMember(),
       sourcewaterDroplets: {
@@ -28,6 +43,7 @@ export const initStates = (gameId, memberIds) => {
       })),
     }),
     ...(gameId === WW && {
+      concerto: initPerMember(() => 0),
       negativeStatuses: {},
       tune: {
         offTune: 0,

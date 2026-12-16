@@ -905,7 +905,7 @@
           }
         },
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalSkill"
@@ -914,11 +914,8 @@
           "cooldown": 10000,
           "duration": 10000,
           "commands": {
-            "type": "apply",
-            "ref": "drainEnergy",
-            "spec": {
-              "uses": 1
-            }
+            "type": "use",
+            "ref": "drainEnergy"
           }
         },
         "buff": {
@@ -932,12 +929,16 @@
       },
       {
         "bonus": 4,
-        "ref": "drainEnergy",
-        "apply": {
-          "when": "command"
+        "enable": {
+          "owner": {
+            "energy": {
+              ">=": 15
+            }
+          }
         },
+        "ref": "drainEnergy",
         "use": {
-          "when": "interval",
+          "when": "command",
           "action": {
             "restoreEnergy": {
               "flat": -15
@@ -3201,6 +3202,200 @@
           "stats": {
             "stellarConductReactionBonus%": 0.5,
             "stellarSwirlReactionBonus%": 0.5
+          }
+        }
+      }
+    ]
+  },
+  "15049": {
+    "name": "Epochal Advent",
+    "version": 7.3,
+    "id": 15049,
+    "icon": "genshin-impact/set/15049.webp",
+    "bonuses": [
+      2,
+      4
+    ],
+    "halfStat": "atk%",
+    "effects": [
+      {
+        "bonus": 2,
+        "buff": {
+          "stats": {
+            "atk%": 0.28
+          }
+        }
+      },
+      {
+        "bonus": 4,
+        "ref": "starspark",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": [
+                "elementalSkill",
+                "elementalBurst",
+                "normalAttack"
+              ]
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "starsparkDecay",
+            "filter": {
+              "effectStacks": {
+                "NOT": {
+                  "HAS": "starsparkDecay"
+                }
+              }
+            },
+            "spec": {
+              "offset": 3000
+            }
+          }
+        },
+        "maxStacks": 2
+      },
+      {
+        "bonus": 4,
+        "ref": "starsparkDecay",
+        "apply": {
+          "when": "swapOn",
+          "filter": {
+            "effectStacks": {
+              "HAS": "starspark"
+            }
+          },
+          "offset": 3000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "starspark",
+              "spec": {
+                "stacks": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "starsparkDecay",
+              "filter": {
+                "effectStacks": {
+                  "NOT": {
+                    "HAS": "starspark"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "bonus": 4,
+        "ref": "undyingRadiance",
+        "buff": [
+          {
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "stellarConduct",
+                    "stellarSwirl"
+                  ],
+                  "element": "cryo"
+                }
+              },
+              "effectStacks": {
+                "HAS": "starspark"
+              }
+            },
+            "stats": {
+              "critRate%": 0.4
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "damage": {
+                  "element": "cryo"
+                }
+              },
+              "effectStacks": {
+                "HAS": "starspark"
+              }
+            },
+            "stats": {
+              "critRate%": 0.2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "15050": {
+    "name": "Empyrean Sojourn",
+    "version": 7.3,
+    "id": 15050,
+    "icon": "genshin-impact/set/15050.webp",
+    "bonuses": [
+      2,
+      4
+    ],
+    "halfStat": "energyRecharge%",
+    "effects": [
+      {
+        "bonus": 2,
+        "buff": {
+          "stats": {
+            "energyRecharge%": 0.2
+          }
+        }
+      },
+      {
+        "bonus": 4,
+        "buff": {
+          "stats": {
+            "elementalSkillDmgBonus%": 0.25,
+            "elementalBurstDmgBonus%": 0.25
+          }
+        }
+      },
+      {
+        "bonus": 4,
+        "stores": "$team",
+        "apply": {
+          "when": "hit",
+          "field": "*",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              }
+            }
+          },
+          "duration": 10000
+        },
+        "buff": {
+          "filter": {
+            "character": {
+              "HAS": [
+                "radiantYang",
+                "profoundYin"
+              ]
+            }
+          },
+          "stats": {
+            "elementalDmgBonus%": 0.3
           }
         }
       }

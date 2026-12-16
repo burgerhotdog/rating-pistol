@@ -1222,14 +1222,10 @@
           "duration": 4000
         },
         "buff": {
-          "specs": {
-            "atk%": {
-              "attr": "offTuneBuildupRate%",
-              "step": 0.01,
-              "value": 0.002,
-              "maxValue": 0.25
-            }
-          }
+          "stats": {
+            "atk%": 0.2
+          },
+          "rule": "haloOfStarryRadiance_offTuneBuildupRate"
         }
       }
     ]

@@ -1,35 +1,10 @@
-import { GI, WW, ZZZ, CHARACTER } from '@/data';
+import { CHARACTER, GI, WW } from '@/data';
 import { toArray, lerp } from '@/utils';
 import { normalizeActionBuff } from './buff';
 import { normalizeGauge } from './gauge';
 import { normalizeIcd } from './icd';
-
-const DEFAULT_DURATIONS = {
-  [GI]: {
-    'normalAttack': 750,
-    'chargedAttack': 1000,
-    'plungingAttack': 1000,
-    'elementalSkill': 1000,
-    'elementalBurst': 1500,
-  },
-  [WW]: {
-    'basicAttack': 500,
-    'heavyAttack': 1500,
-    'mid-airAttack': 1000,
-    'dodgeCounter': 1500,
-    'resonanceSkill': 1000,
-    'introSkill': 1000,
-  },
-  [ZZZ]: {
-    'basicAttack': 750,
-    'dodgeCounter': 1000,
-    'dashAttack': 1000,
-    'assistAttack': 1000,
-    'specialAttack': 1000,
-    'exSpecialAttack': 1000,
-    'chainAttack': 2000,
-  },
-};
+import { normalizeDuration } from './duration';
+import { normalizeParticles } from './particles';
 
 export const getCompressed = (multipliers, attr, { index, weaponRank }) => {
   const resolveScaling = (scaling) => {
@@ -85,10 +60,13 @@ export function normalizeAction(gameId, rawAction, spec) {
     return action;
   }
 
-  if (action.type === 'elementalBurst' && CHARACTER[GI][ownerId]?.quality === 5) {
-    action.duration ??= 2000;
+  normalizeDuration(gameId, action);
+  normalizeParticles(action);
+
+  if (action.concerto && Array.isArray(action.concerto)) {
+    const [r1, r5] = action.concerto;
+    action.concerto = lerp(r1, r5, (spec.weaponRank - 1) / 4);
   }
-  action.duration ??= DEFAULT_DURATIONS[gameId][action.type] ?? 0;
 
   if (action.restoreEnergy) {
     const restoreEnergy = action.restoreEnergy = { ...action.restoreEnergy };
@@ -102,13 +80,12 @@ export function normalizeAction(gameId, rawAction, spec) {
     }
 
     if (restoreEnergy.flat && Array.isArray(restoreEnergy.flat)) {
-      const [r1, r5] = restoreEnergy.flat;
-      restoreEnergy.flat = lerp(r1, r5, (spec.weaponRank - 1) / 4);
-    }
-
-    if (restoreEnergy.erScaled && Array.isArray(restoreEnergy.erScaled)) {
-      const [r1, r5] = restoreEnergy.erScaled;
-      restoreEnergy.erScaled = lerp(r1, r5, (spec.weaponRank - 1) / 4);
+      if (restoreEnergy.flat.length === 2) {
+        const [r1, r5] = restoreEnergy.flat;
+        restoreEnergy.flat = lerp(r1, r5, (spec.weaponRank - 1) / 4);
+      } else {
+        restoreEnergy.flat = restoreEnergy.flat[spec.mvIndex];
+      }
     }
   }
 

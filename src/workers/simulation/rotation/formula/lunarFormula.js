@@ -1,8 +1,12 @@
 import { GI } from '@/data';
 import { getAttr } from '@/utils';
-import { getExclusiveEmBonus } from './getEmBonus';
 import { getCritMult } from './getCritMult';
 import { getResMult } from './enemyRes';
+
+function getEmBonus(statMap) {
+  const em = getAttr('elementalMastery', statMap);
+  return (6 * em) / (em + 2000);
+}
 
 const computeBase = (compressed, statMap) => {
   const { mvs, hitCount } = compressed;
@@ -28,24 +32,11 @@ export function runLunarFormula(action, statMap) {
       ? 1
       : 1.6;
 
-  const emValue = getAttr('elementalMastery', statMap);
-
   const baseDamage =
-    rxnMultiplier *
-    computeBase(compressed, statMap) *
-    (
-      1 +
-      getAttr('lunarBaseDmg%', statMap) +
-      getAttr(`${type}BaseDmg%`, statMap)
-    ) *
-    (
-      1 +
-      getExclusiveEmBonus(emValue) +
-      getAttr('lunarReactionBonus%', statMap) +
-      getAttr(`${type}ReactionBonus%`, statMap)
-    ) +
-    getAttr('lunarFlat', statMap) +
-    getAttr(`${type}Flat`, statMap);
+    rxnMultiplier * computeBase(compressed, statMap) *
+    (1 + getAttr('lunarBaseDmg%', statMap) + getAttr(`${type}BaseDmg%`, statMap)) *
+    (1 + getEmBonus(statMap) + getAttr('lunarReactionBonus%', statMap) + getAttr(`${type}ReactionBonus%`, statMap)) +
+    getAttr('lunarFlat', statMap) + getAttr(`${type}Flat`, statMap);
 
   const elevation = 1 + getAttr('elevation%', statMap);
 

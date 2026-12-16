@@ -24,7 +24,7 @@ it('replaces echo actions only in the main rotation during set tests', () => {
   const cache = buildCache({ gameId: WW, charId: member.id, team: [member] });
   const original = structuredClone(cache);
 
-  runSetBonusTests(cache, { [member.id]: {} }, member.id, () => 1);
+  runSetBonusTests(cache, { [member.id]: {} }, member.id);
 
   const overrides = vi.mocked(runVariantDps).mock.calls.map((call) => call[3]);
   expect(overrides[0].rotation.some((action) => action.type === 'echoSkill')).toBe(false);

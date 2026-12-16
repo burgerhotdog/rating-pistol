@@ -95,7 +95,27 @@
       "baseAtk": 448,
       "def%": 0.293
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "collectParticles",
+          "field": "onField",
+          "action": {
+            "healing": {
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.01,
+                    0.02
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "11304": {
     "name": "Dark Iron Sword",
@@ -241,24 +261,20 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -3470,7 +3486,23 @@
       "baseAtk": 401,
       "hp%": 0.352
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "filter": {
+            "health": {
+              "<": 0.9
+            }
+          },
+          "stats": {
+            "chargedAttackDmgBonus%": [
+              0.3,
+              0.5
+            ]
+          }
+        }
+      }
+    ]
   },
   "12302": {
     "name": "Bloodtainted Greatsword",
@@ -3624,24 +3656,20 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -5226,6 +5254,101 @@
       }
     ]
   },
+  "12438": {
+    "name": "Blazing Lionfang",
+    "version": 7.3,
+    "id": 12438,
+    "icon": "genshin-impact/weapon/12438.webp",
+    "quality": 4,
+    "type": "claymore",
+    "stats": {
+      "baseAtk": 510,
+      "energyRecharge%": 0.459
+    },
+    "effects": [
+      {
+        "ref": "revitalizingSpark",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "swapOn",
+          "filter": {
+            "effectStacks": {
+              "HAS": "revitalizingSpark"
+            }
+          },
+          "cooldown": 14000,
+          "action": {
+            "damage": {
+              "multipliers": [
+                {
+                  "mv": [
+                    2.8,
+                    5.6
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "applySpark",
+        "apply": {
+          "when": "swapOff",
+          "duration": 5000
+        },
+        "remove": {
+          "when": "swapOn"
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "revitalizingSpark"
+          }
+        }
+      },
+      {
+        "ref": "removeSpark",
+        "apply": {
+          "when": "swapOn",
+          "duration": 10000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "revitalizingSpark"
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "enterCombat",
+          "commands": {
+            "type": "apply",
+            "ref": "applySpark",
+            "spec": {
+              "duration": 5000
+            }
+          }
+        }
+      }
+    ]
+  },
   "12501": {
     "name": "Skyward Pride",
     "version": 1.0,
@@ -6088,6 +6211,118 @@
       }
     ]
   },
+  "12517": {
+    "name": "Torrents of Spring",
+    "version": 7.3,
+    "id": 12517,
+    "icon": "genshin-impact/weapon/12517.webp",
+    "quality": 5,
+    "type": "claymore",
+    "stats": {
+      "baseAtk": 741,
+      "atk%": 0.165
+    },
+    "effects": [
+      {
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.16,
+              0.32
+            ]
+          }
+        }
+      },
+      {
+        "ref": "attendantsMeasure",
+        "stores": "$team",
+        "apply": {
+          "when": "hit",
+          "field": "*",
+          "filter": {
+            "action": {
+              "damage": {
+                "element": "electro"
+              }
+            }
+          },
+          "duration": 15000
+        },
+        "buff": [
+          {
+            "filter": {
+              "field": "onField",
+              "effectStacks": {
+                "HAS": "enhanced"
+              }
+            },
+            "stats": {
+              "stellarConductReactionBonus%": [
+                0.4,
+                0.8
+              ]
+            }
+          },
+          {
+            "filter": {
+              "field": "onField"
+            },
+            "stats": {
+              "stellarConductReactionBonus%": [
+                0.2,
+                0.4
+              ]
+            }
+          }
+        ],
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "enhanced"
+          }
+        }
+      },
+      {
+        "ref": "enhanced",
+        "apply": [
+          {
+            "when": "reaction",
+            "field": "*",
+            "filter": {
+              "reaction": {
+                "reaction": "stellarConduct"
+              },
+              "effectStacks": {
+                "HAS": "attendantsMeasure"
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "field": "*",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": "stellarConduct"
+                }
+              },
+              "effectStacks": {
+                "HAS": "attendantsMeasure"
+              }
+            }
+          }
+        ],
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.16,
+              0.32
+            ]
+          }
+        }
+      }
+    ]
+  },
   "13101": {
     "name": "Beginner's Protector",
     "version": 1.0,
@@ -6259,7 +6494,6 @@
     ]
   },
   "13403": {
-    "disabled": true,
     "name": "Crescent Pike",
     "version": 1.0,
     "id": 13403,
@@ -6271,7 +6505,36 @@
       "baseAtk": 565,
       "physicalDmgBonus%": 0.345
     },
-    "effects": []
+    "effects": [
+      {
+        "apply": {
+          "when": "collectParticles",
+          "duration": 5000
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
+              }
+            }
+          },
+          "specs": {
+            "damageFlat": {
+              "attr": "atk",
+              "step": 1,
+              "value": [
+                0.2,
+                0.4
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "13404": {
     "name": "Blackcliff Pole",
@@ -6415,24 +6678,20 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -8453,7 +8712,28 @@
     "stats": {
       "baseAtk": 401,
       "energyRecharge%": 0.39
-    }
+    },
+    "effects": [
+      {
+        "use": {
+          "when": "collectParticles",
+          "field": "onField",
+          "action": {
+            "healing": {
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.01,
+                    0.02
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "14304": {
     "name": "Emerald Orb",
@@ -8536,24 +8816,20 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -9375,19 +9651,11 @@
     },
     "effects": [
       {
+        "ref": "buff",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
-          "filter": {
-            "OR": [
-              {
-                "field": "offField"
-              },
-              {
-                "effectStacks": {
-                  "HAS": "onFieldTimer"
-                }
-              }
-            ]
-          },
           "stats": {
             "hp%": [
               0.32,
@@ -9401,10 +9669,47 @@
         }
       },
       {
-        "ref": "onFieldTimer",
+        "ref": "applyBuff",
+        "apply": {
+          "when": "swapOff",
+          "duration": 5000
+        },
+        "remove": {
+          "when": "swapOn"
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "buff"
+          }
+        }
+      },
+      {
+        "ref": "removeBuff",
         "apply": {
           "when": "swapOn",
           "duration": 10000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "buff"
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "enterCombat",
+          "commands": {
+            "type": "apply",
+            "ref": "applyBuff",
+            "spec": {
+              "duration": 5000
+            }
+          }
         }
       }
     ]
@@ -12368,16 +12673,10 @@
         "stores": "$team",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "character": {
-                  "tagged": "hexerei"
-                }
-              },
-              {
-                "field": "offField"
-              }
-            ]
+            "character": {
+              "HAS": "hexerei"
+            },
+            "field": "offField"
           },
           "specs": {
             "dmgBonus%": {
@@ -12850,24 +13149,20 @@
       {
         "use": {
           "when": "hit",
+          "field": "onField",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            }
           },
-          "cooldown": 6000,
+          "cooldown": [
+            12000,
+            6000
+          ],
           "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "erScaled": 4.2,
-              "critScaled": true
+            "particles": {
+              "element": "clear",
+              "value": 3
             }
           }
         }
@@ -13149,16 +13444,10 @@
       },
       {
         "ref": "applyBuff",
-        "apply": [
-          {
-            "when": "swapOff",
-            "offset": 1000
-          },
-          {
-            "when": "enterCombat",
-            "offset": 1000
-          }
-        ],
+        "apply": {
+          "when": "swapOff",
+          "offset": 1000
+        },
         "remove": {
           "when": "swapOn"
         },
@@ -13203,6 +13492,18 @@
             "ref": "buff",
             "spec": {
               "stacks": 2
+            }
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "enterCombat",
+          "commands": {
+            "type": "apply",
+            "ref": "applyBuff",
+            "spec": {
+              "offset": 1000
             }
           }
         }
@@ -13720,7 +14021,6 @@
     ]
   },
   "15426": {
-    "disabled": true,
     "name": "Cloudforged",
     "version": 4.7,
     "id": 15426,
@@ -13731,7 +14031,32 @@
       "baseAtk": 510,
       "elementalMastery": 165
     },
-    "effects": []
+    "effects": [
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "restoreEnergy": {
+                "flat": {
+                  "<": 0
+                }
+              }
+            }
+          },
+          "duration": 18000
+        },
+        "buff": {
+          "stats": {
+            "elementalMastery": [
+              40,
+              80
+            ]
+          }
+        },
+        "maxStacks": 2
+      }
+    ]
   },
   "15427": {
     "name": "Range Gauge",
@@ -15610,6 +15935,158 @@
             ]
           }
         }
+      }
+    ]
+  },
+  "15517": {
+    "name": "Silverdawn",
+    "version": 7.3,
+    "id": 15517,
+    "icon": "genshin-impact/weapon/15517.webp",
+    "quality": 5,
+    "type": "bow",
+    "stats": {
+      "baseAtk": 674,
+      "critDmg%": 0.441
+    },
+    "effects": [
+      {
+        "ref": "whiteCrownsBequest",
+        "apply": {
+          "when": "use",
+          "field": "*",
+          "filter": {
+            "action": {
+              "type": [
+                "elementalSkill",
+                "elementalBurst"
+              ]
+            }
+          },
+          "duration": 6000
+        },
+        "use": [
+          {
+            "when": "reaction",
+            "filter": {
+              "reaction": {
+                "reaction": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              }
+            },
+            "cooldown": 100,
+            "commands": {
+              "type": "apply",
+              "ref": "whiteCrownsBequest",
+              "spec": {
+                "duration": 3000,
+                "extend": true
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "stellarConduct",
+                    "stellarSwirl"
+                  ]
+                }
+              }
+            },
+            "cooldown": 100,
+            "commands": {
+              "type": "apply",
+              "ref": "whiteCrownsBequest",
+              "spec": {
+                "duration": 3000,
+                "extend": true
+              }
+            }
+          }
+        ],
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.4,
+              0.88
+            ]
+          }
+        },
+        "maxExtensions": 8
+      },
+      {
+        "buff": {
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              }
+            },
+            "effectStacks": {
+              "HAS": "whiteCrownsBequest"
+            }
+          },
+          "stats": {
+            "critDmg%": [
+              0.4,
+              0.88
+            ]
+          }
+        }
+      },
+      {
+        "use": [
+          {
+            "when": "reaction",
+            "filter": {
+              "reaction": {
+                "reaction": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              }
+            },
+            "cooldown": 18000,
+            "action": {
+              "restoreEnergy": {
+                "flat": [
+                  10,
+                  12
+                ]
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "stellarConduct",
+                    "stellarSwirl"
+                  ]
+                }
+              }
+            },
+            "cooldown": 18000,
+            "action": {
+              "restoreEnergy": {
+                "flat": [
+                  10,
+                  12
+                ]
+              }
+            }
+          }
+        ]
       }
     ]
   }

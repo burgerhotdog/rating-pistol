@@ -1,29 +1,25 @@
-import { GI, WW } from '@/data';
+import { WW } from '@/data';
 import { getAttr, toMergedObj } from '@/utils';
-import { initStates, initPassives, handleUnisonResponse } from './states';
-import { createEventFilter } from './filter';
-import { runAction } from './runAction';
-import { runEffects } from './runEffects';
-import { runCommands } from './runCommands';
+import { initStates, initPassives } from './states';
+import { runAction, runCommands, runEffects, getBuffMap, createEventFilter } from './core';
 import { resolveSnapshot } from './snapshot';
 import { hasRule } from './rules';
+import { runTuneBreak } from './mechanics/tune-break';
+import { handleUnisonResponse } from './mechanics/unison';
+import { tryOutro } from './mechanics/concerto';
 
 const initBuildMaps = (cache, equipMaps) => {
-  const { gameId, memberIds } = cache;
   const buildMaps = {};
 
-  for (const memberId of memberIds) {
-    const sources = [
-      cache.member[memberId].baseMap,
-      cache.member[memberId].staticMap,
+  for (const memberId of cache.memberIds) {
+    const { baseMap, staticMap } = cache.member[memberId];
+
+    buildMaps[memberId] = toMergedObj(
+      baseMap,
+      staticMap,
       equipMaps[memberId] ?? {},
-    ];
-
-    if (gameId === GI) {
-      sources.push(cache.teamResonance.stats);
-    }
-
-    buildMaps[memberId] = toMergedObj(...sources);
+      cache.teamResonance?.stats ?? {},
+    );
   }
 
   return buildMaps;
@@ -41,7 +37,7 @@ const initAttrMaps = (buildMaps) => {
         ? stat[4].toLowerCase() + stat.slice(5)
         : stat;
 
-      if (!(attr in attrMap)) {
+      if (!Object.hasOwn(attrMap, attr)) {
         attrMap[attr] = getAttr(attr, buildMap);
       }
     }
@@ -69,6 +65,8 @@ function updateOnFieldId(ctx, prev, next) {
 }
 
 function runCycle(ctx, order, appearances, init = false) {
+  const { gameId } = ctx.cache;
+
   function getRotation(memberId) {
     const mCache = ctx.cache.member[memberId];
 
@@ -85,18 +83,35 @@ function runCycle(ctx, order, appearances, init = false) {
 
   for (const memberId of order) {
     if (memberId !== ctx.states.onFieldId) {
-      updateOnFieldId(ctx, ctx.states.onFieldId, memberId)
+      updateOnFieldId(ctx, ctx.states.onFieldId, memberId);
     }
 
     for (const action of getRotation(memberId)) {
       ctx.runAction(action);
+
+      if (
+        gameId === WW &&
+        action.type !== 'outroSkill' &&
+        ctx.states.tune.offTune === 36
+      ) {
+        runTuneBreak(ctx);
+      }
+    }
+
+    if (gameId === WW) {
+      if (ctx.logsEnabled && !init) {
+        const concerto = ctx.states.concerto[memberId];
+        console.log('Outro check', { memberId, concerto, canOutro: concerto === 100 });
+      }
+
+      tryOutro(ctx, memberId);
     }
 
     appearances[memberId]++;
   }
 }
 
-export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
+export const runRotation = (cache, equipMaps, specId, disableUlt = undefined, logsEnabled = false) => {
   const { gameId, memberIds } = cache;
 
   const ctx = {
@@ -105,12 +120,10 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
     states: initStates(gameId, memberIds),
     snapshots: [],
     saveSnapshots: false,
-    bonusEnergy: Object.fromEntries(memberIds.map((id) => [id, { flat: 0, erScaled: 0, critScaled: [] }])),
+    energyRecord: Object.fromEntries(memberIds.map((id) => [id, []])),
     buildMaps: initBuildMaps(cache, equipMaps),
-    ...(gameId === WW && {
-      offTuneBuildup: [],
-    }),
-    logFilter,
+    disableUlt,
+    logsEnabled,
   };
 
   ctx.attrMaps = initAttrMaps(ctx.buildMaps);
@@ -119,22 +132,19 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
   ctx.runAction = (action, options) => runAction(ctx, action, options);
   ctx.runEffects = (when, event) => runEffects(ctx, when, event);
   ctx.runCommands = (sourceId, commands, applier, state) => runCommands(ctx, sourceId, commands, applier, state);
+  ctx.getBuffMap = (options) => getBuffMap(ctx, options);
   initPassives(ctx);
 
   // Rotation loop
   const memberOrder = cache.rotationOrder ?? memberIds.toReversed();
   const appearances = Object.fromEntries(memberIds.map((id) => [id, 0]));
-
-  // First pass to initialize states
   ctx.runEffects('enterCombat');
   runCycle(ctx, memberOrder, appearances, true);
-  if (gameId === WW) {
-    ctx.offTuneBuildup.push(ctx.states.tune.offTune);
-  }
-
-  // Second pass to record snapshots
   ctx.saveSnapshots = true;
   runCycle(ctx, memberOrder, appearances);
+
+  const durationSeconds = ctx.states.runtime / 1000;
+  if (durationSeconds <= 0) throw new Error('Rotation cannot advance simulation time');
 
   // Resolve snapshots
   for (const snapshot of ctx.snapshots) {
@@ -144,7 +154,8 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
   if (!specId) {
     return {
       snapshots: ctx.snapshots.map(({ unresolved: _, ...snapshot }) => snapshot),
-      bonusEnergy: ctx.bonusEnergy,
+      energyRecord: ctx.energyRecord,
+      durationSeconds,
     };
   }
 
@@ -166,6 +177,7 @@ export const runRotation = (cache, equipMaps, specId, logFilter = false) => {
 
       return resolved;
     }),
-    bonusEnergy: ctx.bonusEnergy,
+    energyRecord: ctx.energyRecord,
+    durationSeconds,
   };
 };

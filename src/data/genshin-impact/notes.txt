@@ -3,6 +3,11 @@ Characters:
         No constellations
     Alhaitham
         No constellations
+    Anastasya
+        Estimated ICD
+        A1 assumes 4 party members
+        A4 no global cooldown for level 2 swirl
+        No constellations
     Arlecchino
         No C2, C4, C6
     Ayato
@@ -11,6 +16,8 @@ Characters:
         No constellations
     Barbara
         No A4
+    Beidou
+        No extra particles from parry
     Columbina
         Moonridge Dew has no 18s cooldown
         No constellations
@@ -34,6 +41,9 @@ Characters:
         C1 doesnt pass along to next
         C2 is inaccurate because of C1
         No C4, C6
+    Danica
+        Estimated ICD
+        No constellations
     Dehya
         No dmg mitigation
         No C2+
@@ -73,8 +83,6 @@ Characters:
         Overflow handling is inaccurate
     Ifa
         C6 50% chance is simulated
-    Illuga
-        No geo construct rule
     Ineffa
         No constellations
     Itto
@@ -83,7 +91,7 @@ Characters:
         No A1, A4
         No C1, C2, C4
     Kaeya
-        No constellations
+        No C2 ext on kill
     Kinich
         No constellations
     Kokomi
@@ -91,12 +99,14 @@ Characters:
     Kirara
         No urgent neko parcel mode
     Klee
+        Particles attached to skill cast not bounce
         No constellations
     Lauma
         Pale hymn stacks share duration with converted stacks
         No C6
+    Lan Yan
+        Particles tied to cast
     Linnea
-        Passive 2 always buffs linnea
         No constellations
     Lohen
         No level increase
@@ -204,6 +214,7 @@ Characters:
     Wanderer
         No constellations
     Wriothesley
+        Rebuke vaulting fist no particle
         No constellations
     Xianyun
         Storm Pinion stuck at 1 stack
@@ -248,7 +259,7 @@ Weapons:
     Eye of Perception
         Effect always hits
     Ferrous Shadow
-        No effect
+        Always filtered when hp < 90%
     Fillet Blade
         Effect always hits
     Finale of the Deep
@@ -268,11 +279,9 @@ Weapons:
     Oathsworn Eye
         ER might not work in calcs
     Otherworldly Story
-        Effect disabled
+        Doesn't scale on number of particles
     Prospectors Drill
         Might double count healing performed on self
-    Sacrificial Jade
-        No 5s buffer
     Sapwood Blade
         Leaf buff applied to $first instantly
     Skyward Atlas
@@ -298,7 +307,7 @@ Weapons:
     The Viridescent Hunt
         Effect always hits
     Traveler's Handy Sword
-        No effect
+        Doesn't scale on number of particles
     Wandering Evenstar
         buff is constant instead of snapshotting
     Wolf's Gravestone
@@ -306,6 +315,8 @@ Weapons:
     Xiphos' Moonlight
         Permanent buff, not interval application
         Might not apply to rotation time calculation
+
+    Favonius weapons don't need crit
 
     Weapon series with inactive effects
         Sacrificial

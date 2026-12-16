@@ -20,9 +20,10 @@ function handleDamageAttrs(usedAttrs, gameId, action) {
     usedAttrs.add('lunarReactionBonus%');
     usedAttrs.add(`${type}ReactionBonus%`);
     usedAttrs.add('lunarFlat');
-    usedAttrs.add(`${type}Flat%`);
+    usedAttrs.add(`${type}Flat`);
     usedAttrs.add('elementalMastery');
     usedAttrs.add('elementalMastery%');
+    usedAttrs.add('elevation%');
   } else if (isStellar) {
     usedAttrs.add('stellarGlimmerBaseDmg%');
     usedAttrs.add(`${type}BaseDmg%`);

@@ -1,5 +1,4 @@
 import { clamp, toMergedObj, getAttr } from '@/utils';
-import { getBuffMap } from '../getStatMap';
 
 function getLowest(healthStore) {
   let lowest;
@@ -24,11 +23,11 @@ export function getTargetId(ctx, target) {
   return target;
 }
 
-export function updateHealth(ctx, action, ownerId, spec) {
+export function updateHealth(ctx, targetId, spec, action) {
   const healthStore = ctx.states.memberHealth;
   const { value, min = 0, max = 1 } = spec;
 
-  const prev = healthStore[ownerId];
+  const prev = healthStore[targetId];
 
   if (value > 0 && prev >= max) return;
   if (value < 0 && prev <= min) return;
@@ -37,24 +36,23 @@ export function updateHealth(ctx, action, ownerId, spec) {
   const diff = next - prev;
   if (diff === 0) return;
 
-  healthStore[ownerId] = next;
-  ctx.runEffects('healthUpdate', { ownerId, action });
+  healthStore[targetId] = next;
 
-  if (ctx.hasRule('trackFanfare')) {
-    const isC2 = ctx.hasRule('trackFanfareC2');
+  if (ctx.hasRule('furina_trackFanfare')) {
+    const isC2 = ctx.hasRule('furina_c2');
     const c2Mult = isC2 ? 3.5 : 1;
     const stacks = Math.round(Math.abs(diff) * 100 * c2Mult);
 
     if (!isC2) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect15',
+        key: '10000089.10000089:effect13',
         spec: { stacks },
       }], 10000089, action.ownerId);
       return;
     }
 
-    const currentStacks = ctx.states.memberEffects[10000089]['10000089.10000089:effect15']?.stacks ?? 0;
+    const currentStacks = ctx.states.memberEffects[10000089]['10000089.10000089:effect13']?.stacks ?? 0;
     const roomLeft = 400 - currentStacks;
     const toFanfare = Math.min(stacks, roomLeft);
     const toOverflow = stacks - toFanfare;
@@ -62,7 +60,7 @@ export function updateHealth(ctx, action, ownerId, spec) {
     if (toFanfare > 0) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect15',
+        key: '10000089.10000089:effect13',
         spec: { stacks: toFanfare },
       }], 10000089, action.ownerId);
     }
@@ -70,11 +68,16 @@ export function updateHealth(ctx, action, ownerId, spec) {
     if (toOverflow > 0) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect21',
+        key: '10000089.10000089:effect19',
         spec: { stacks: toOverflow },
       }], 10000089, action.ownerId);
     }
   }
+
+  ctx.runEffects('healthUpdate', {
+    ownerId: targetId,
+    action,
+  });
 }
 
 export function convertHealingToValue(ctx, healingSnapshot, targetId) {
@@ -86,7 +89,7 @@ export function convertHealingToValue(ctx, healingSnapshot, targetId) {
   const healingStatMap = toMergedObj(statMapOwnerIdBuildMap, buffMap);
   const healingValue = formula(healingStatMap);
 
-  const { buffMap: targetBuffMap } = getBuffMap(ctx, { memberId: targetId, resolveNow: true });
+  const { buffMap: targetBuffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
   const targetStatMap = toMergedObj(ctx.buildMaps[targetId], targetBuffMap);
   const maxHp = getAttr('hp', targetStatMap);
   const healingReceivedMultiplier = 1 + getAttr('healingReceived%', targetStatMap);

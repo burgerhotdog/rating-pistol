@@ -2,16 +2,13 @@ export function advanceShielded(ctx, elapsed) {
   const { states } = ctx;
   if (!states.shielded) return;
 
-  const remaining = states.shielded -= elapsed;
-
-  if (remaining <= 0) {
-    states.shielded = false;
-  }
+  const prev = states.shielded;
+  states.shielded = Math.max(0, prev - elapsed);
 }
 
-export function updateShielded(ctx, shield) {
-  const prev = ctx.states.shielded ?? 0;
-  const next = Math.max(shield.duration, prev);
+export function updateShielded(ctx, duration) {
+  const { states } = ctx;
 
-  ctx.states.shielded = next;
+  const prev = states.shielded;
+  states.shielded = Math.max(duration, prev);
 }

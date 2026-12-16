@@ -1,12 +1,35 @@
 import { GI, WW, ZZZ } from '@/data';
-import { advanceIcds } from './icd';
-import { getAuraBoundary, advanceAuraTimers, fireAuraTicks } from './aura';
+import {
+  getParticlesBoundary,
+  advanceParticles,
+  fireParticles,
+} from '../mechanics/particles';
+import {
+  getAuraBoundary,
+  advanceAuraTimers,
+  fireAuraTicks,
+  advanceIcds,
+} from '../mechanics/reactions';
+import {
+  advanceSourcewaterDroplets,
+} from '../mechanics/sourcewater-droplets';
 import {
   getNegativeStatusBoundary,
   advanceNegativeStatusTimers,
   fireNegativeStatusTicks,
-} from './negative-statuses';
-import { getTuneBoundary, advanceTuneTimers } from './tune';
+} from '../mechanics/negative-status';
+import {
+  getTuneBoundary,
+  advanceTuneTimers,
+} from '../mechanics/tune-break';
+import {
+  advanceUnison,
+  getUnisonBoundary,
+  fireUnison,
+} from '../mechanics/unison';
+import {
+  advanceDaze,
+} from '../mechanics/daze';
 import {
   getEffectBoundary,
   advanceEffectTimers,
@@ -16,16 +39,17 @@ import {
 } from './effects';
 import { advanceCooldowns } from './cooldowns';
 import { advanceShielded } from './shielded';
-import { advanceDaze } from './daze';
-import { advanceUnison } from './unison';
-import { advanceSourcewaterDroplets } from './sourcewaterDroplets';
 
 const getBoundary = (ctx) => {
   const { gameId } = ctx.cache;
   let boundary = getEffectBoundary(ctx);
 
   if (gameId === GI) {
-    boundary = Math.min(boundary, getAuraBoundary(ctx));
+    boundary = Math.min(
+      boundary,
+      getParticlesBoundary(ctx),
+      getAuraBoundary(ctx),
+    );
   }
 
   if (gameId === WW) {
@@ -33,6 +57,7 @@ const getBoundary = (ctx) => {
       boundary,
       getNegativeStatusBoundary(ctx),
       getTuneBoundary(ctx),
+      getUnisonBoundary(ctx),
     );
   }
 
@@ -45,6 +70,7 @@ const advanceTimers = (ctx, step) => {
   const { gameId } = ctx.cache;
 
   if (gameId === GI) {
+    advanceParticles(ctx, step);
     advanceAuraTimers(ctx, step);
     advanceIcds(ctx, step);
     advanceSourcewaterDroplets(ctx, step);
@@ -69,12 +95,14 @@ const fireDue = (ctx) => {
   const { gameId } = ctx.cache;
 
   if (gameId === GI) {
+    fireParticles(ctx);
     fireAuraTicks(ctx);
     fireAuraChecks(ctx);
   }
 
   if (gameId === WW) {
     fireNegativeStatusTicks(ctx);
+    fireUnison(ctx);
   }
 
   fireEffectUses(ctx);
@@ -83,7 +111,6 @@ const fireDue = (ctx) => {
 
 export const advanceStates = (ctx, elapsed) => {
   if (!elapsed) return;
-  const { states, saveSnapshots } = ctx;
 
   // Interval effects that are already off cooldown fire before time passes
   fireDue(ctx);
@@ -95,10 +122,7 @@ export const advanceStates = (ctx, elapsed) => {
 
     advanceTimers(ctx, step);
     remaining -= step;
-
-    if (saveSnapshots) {
-      states.runtime += step;
-    }
+    if (ctx.saveSnapshots) ctx.states.runtime += step;
 
     fireDue(ctx);
   }

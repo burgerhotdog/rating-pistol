@@ -1,8 +1,8 @@
 import { CHARACTER, MISC } from '@/data';
-import { getTotals, getMvIndex, resolveBuffValue } from '@/utils';
+import { getMvIndex, resolveBuffValue } from '@/utils';
 import { runRotation } from '../rotation';
-import { computeDuration } from '../duration';
 import { getSkillLevelRotations, updateSkillLevelAction } from '../skillLevelActions';
+import { getEquipEnergyReqs, createGetPenaltyMult } from '../penalty';
 
 export function benchmarkSkillLevels(cache, equipMaps, charId, userDps) {
   const gameId = cache.gameId;
@@ -79,10 +79,10 @@ export function benchmarkSkillLevels(cache, equipMaps, charId, userDps) {
         },
       };
 
-      const { snapshots, bonusEnergy } = runRotation(testCache, equipMaps);
-      const time = computeDuration(testCache, equipMaps, bonusEnergy);
-      const totals = getTotals(snapshots);
-      const dps = totals.damage / time * 1000;
+      const fullRotation = runRotation(testCache, equipMaps, charId);
+      const equipEnergyReqs = getEquipEnergyReqs(gameId, fullRotation.energyRecord, equipMaps);
+      const getAdjustedRates = createGetPenaltyMult(testCache, equipMaps, charId, equipEnergyReqs, fullRotation);
+      const dps = getAdjustedRates(equipMaps[charId]).damage;
 
       const improvement = dps / benchmarkDps - 1;
       const cost = skillLevelUpgradeCostsPrecomputed[benchmarkLevel - 1];
