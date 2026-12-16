@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import { ECHO, SET } from '@/data';
 import { useAccent, useData } from '@/hooks';
-import { formatDmg, formatNum, formatStr } from '@/utils';
+import { formatDmg, formatNum } from '@/utils';
 
 // Trailing `|<echoId>` encodes the main echo that produced the result, if any
 function splitComboKey(comboKey) {
@@ -20,18 +20,6 @@ function splitComboKey(comboKey) {
   return separatorIndex === -1
     ? { setKey: comboKey, echoId: null }
     : { setKey: comboKey.slice(0, separatorIndex), echoId: Number(comboKey.slice(separatorIndex + 1)) };
-}
-
-function toSetCounts(comboKey) {
-  const { setKey } = splitComboKey(comboKey);
-  if (setKey === 'none') return {};
-  return Object.fromEntries(
-    setKey.split('+')
-      .map((setStr) => {
-        const [setId, count] = setStr.split('_');
-        return [setId, Number(count)];
-      })
-  );
 }
 
 function toComboKey(setCounts, echoId) {
@@ -49,67 +37,21 @@ function getComboIcons(comboKey, setDatas) {
   return icons.filter(Boolean);
 }
 
-const toEquivKey = (gameId, setCounts) =>
-  Object.entries(setCounts)
-    .map(([id, count]) => {
-      const { halfStat } = SET[gameId][id];
-
-      if (count !== 2 || !halfStat) {
-        return `${id}_${count}`;
-      }
-
-      return `${halfStat}_${count}`;
-    })
-    .join('+');
-
-function buildData(gameId, setResults, userDps, userSetCounts, userMainEcho, limit = false) {
-  const userEquivKey = toEquivKey(gameId, userSetCounts);
-
-  const isUser = (comboKey) => {
-    const testSetCounts = toSetCounts(comboKey);
-    const testEquivKey = toEquivKey(gameId, testSetCounts);
-    return testEquivKey === userEquivKey && splitComboKey(comboKey).echoId === (userMainEcho ?? null);
-  };
-
-  const hasUserConfig = setResults.some(({ comboKey }) => isUser(comboKey));
-
+function buildData(setResults, userDps, userSetCounts, userMainEcho) {
   const dataEntries = [
     ...setResults,
-    ...(!hasUserConfig
-      ? [{
-          comboKey: toComboKey(userSetCounts, userMainEcho),
-          dps: userDps,
-        }]
-      : []
-    ),
-  ].toSorted((a, b) => {
-    if (a.comboKey === 'none') return 1;
-    if (b.comboKey === 'none') return -1;
-    return b.dps - a.dps;
-  });
-
-  let limitLeft = 6;
-  const bestDps = dataEntries[0].dps;
+    { comboKey: toComboKey(userSetCounts, userMainEcho), dps: userDps, isUser: true },
+  ].toSorted((a, b) => b.dps - a.dps);
 
   const data = dataEntries
-    .filter(({ comboKey, dps }) => {
-      if (!limit) return true;
-      if (isUser(comboKey)) return true;
-      if (comboKey === 'none') return true;
-
-      if (limitLeft && (dps / bestDps) >= 0.9) {
-        limitLeft--;
-        return true;
-      }
-    })
-    .map(({ comboKey, dps }) => ({
+    .map(({ comboKey, dps, isUser = false }) => ({
       comboKey,
-      name: comboKey,
+      name: isUser ? `current:${comboKey}` : comboKey,
       dps,
       pct: (dps / userDps) * 100,
-      isUser: isUser(comboKey),
+      isUser,
       fill: "url(#accentGradient)",
-      ...(!isUser(comboKey) && { filter: 'brightness(0.5)' }),
+      ...(!isUser && { filter: 'brightness(0.5)' }),
     }));
 
   return [
@@ -123,12 +65,12 @@ function buildData(gameId, setResults, userDps, userSetCounts, userMainEcho, lim
   ];
 }
 
-const renderTooltip = ({ gameId, payload, label = '' }) => {
+const renderTooltip = ({ gameId, payload }) => {
   if (!payload?.[0]?.payload) return;
-  const { empty, dps, pct, isUser } = payload[0].payload;
+  const { empty, dps, pct, isUser, comboKey } = payload[0].payload;
   if (empty) return;
 
-  const { setKey, echoId } = splitComboKey(label);
+  const { setKey, echoId } = splitComboKey(comboKey);
   const echoName = echoId != null ? ECHO[echoId]?.name : null;
 
   const labelParts = setKey.split('+');
@@ -137,13 +79,8 @@ const renderTooltip = ({ gameId, payload, label = '' }) => {
     : labelParts
       .map((part) => {
         const [id, count] = part.split('_');
-        const { name, halfStat } = SET[gameId][id] ?? {};
-
-        if (count !== '2' || !halfStat) {
-          return `${name} (${count}pc)`;
-        }
-
-        return `${formatStr(halfStat)} (${count}pc)`;
+        const { name } = SET[gameId][id] ?? {};
+        return `${name} (${count}pc)`;
       });
 
   const diff = pct - 100;
@@ -152,6 +89,7 @@ const renderTooltip = ({ gameId, payload, label = '' }) => {
   return (
     <Paper elevation={6} sx={{ px: 1, py: 0.5 }}>
       <Stack>
+        {isUser && <Typography variant="caption">Current build</Typography>}
         {adjustedLabelParts.map((labelPart, i) => (
           <Typography key={i} variant="caption" color="textSecondary">
             {labelPart}
@@ -186,7 +124,7 @@ const SetsDialog = ({ userMember, userDps, setResults }) => {
   const accent = useAccent();
   const setDatas = useData('set');
 
-  const data = buildData(gameId, setResults, userDps, userMember.setCounts, userMember.mainEcho);
+  const data = buildData(setResults, userDps, userMember.setCounts, userMember.mainEcho);
 
   const chartHeight = data.length * 64 + 40;
 

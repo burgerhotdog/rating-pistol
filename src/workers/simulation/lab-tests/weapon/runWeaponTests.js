@@ -64,7 +64,7 @@ function testWeapon(
   };
 }
 
-export function runWeaponTests(cache, equipMaps, charId) {
+export function runWeaponTests(cache, equipMaps, charId, weaponIds) {
   const { gameId } = cache;
   const { type: charType } = CHARACTER[gameId][charId];
   const mCache = cache.member[charId];
@@ -93,8 +93,11 @@ export function runWeaponTests(cache, equipMaps, charId) {
 
   const results = [];
 
-  for (const weapData of Object.values(WEAPON[gameId])) {
-    if (weapData.disabled || weapData.type !== charType) continue;
+  for (const weaponId of weaponIds) {
+    const weapData = WEAPON[gameId][weaponId];
+    if (!weapData || weapData.disabled || weapData.type !== charType) {
+      throw new Error(`Invalid weapon for comparison: ${weaponId}`);
+    }
 
     const result = testWeapon(
       cache,

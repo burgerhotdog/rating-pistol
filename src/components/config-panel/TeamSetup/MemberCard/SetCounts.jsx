@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useData } from '@/hooks';
 import { MultiAutocomplete } from '../../../Autocomplete';
 
-const SetCounts = ({ memberId, setCounts = {}, onChange }) => {
+const SetCounts = ({ memberId, setCounts = {}, onChange, disabled = false, excludeDisabled = false }) => {
   const setDatas = useData('set');
   const { maxEquips } = useData('misc');
 
@@ -14,6 +14,7 @@ const SetCounts = ({ memberId, setCounts = {}, onChange }) => {
 
     for (let bonus = maxBonus; bonus > 0; bonus--) {
       for (const setData of Object.values(setDatas)) {
+        if (excludeDisabled && setData.disabled) continue;
         if (!setData.bonuses.includes(bonus)) continue;
         options.push({ ...setData, bonus });
       }
@@ -24,7 +25,7 @@ const SetCounts = ({ memberId, setCounts = {}, onChange }) => {
       b.version - a.version ||
       b.id - a.id
     );
-  }, [setDatas, maxBonus]);
+  }, [setDatas, maxBonus, excludeDisabled]);
 
   const value = useMemo(
     () => Object.entries(setCounts)
@@ -61,7 +62,7 @@ const SetCounts = ({ memberId, setCounts = {}, onChange }) => {
       value={value}
       onChange={handleChange}
       label="Set Bonuses"
-      disabled={!memberId}
+      disabled={!memberId || disabled}
     />
   );
 };

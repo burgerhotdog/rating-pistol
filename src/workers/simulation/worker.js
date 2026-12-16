@@ -7,7 +7,6 @@ import { calibrate, getTrialBuild } from './calibrate';
 import { benchmarkSkillLevels } from './skill-level-tests';
 import { runEquipTests } from './equip-tests';
 import { createEvaluateEquipMap } from './equip-tests/evaluateEquipMap';
-import { runLabTests } from './lab-tests';
 
 function resolveEquipMaps(cache, allowBlank = false) {
   const equipMaps = {};
@@ -22,9 +21,6 @@ function resolveEquipMaps(cache, allowBlank = false) {
       equipMaps[member.id] = {};
       continue;
     }
-
-    const memberName = CHARACTER[cache.gameId][member.id].name;
-    self.postMessage({ title: `Generating trial build for ${memberName}` });
 
     const trialEquipMaps = resolveEquipMaps(cache, true);
     const runEquipMap = createEvaluateEquipMap(cache, trialEquipMaps, member.id);
@@ -115,6 +111,8 @@ self.onmessage = async ({ data }) => {
     }),
   };
 
+  self.postMessage({ labContext: { cache, equipMaps } });
+
   const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
   self.postMessage({ scoreCeiling, dpsCeiling });
 
@@ -144,9 +142,6 @@ self.onmessage = async ({ data }) => {
     benchmarkDps,
   } = findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit);
   self.postMessage({ fit, benchmarkDay, benchmarkScore, benchmarkDps });
-
-  const { weaponResults, setResults } = runLabTests(cache, equipMaps);
-  self.postMessage({ weaponResults, setResults });
 
   self.postMessage({ status: 'done' });
 };

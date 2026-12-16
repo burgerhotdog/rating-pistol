@@ -1,4 +1,4 @@
-import { SET, ECHO, GI, HSR, WW, ZZZ } from '@/data';
+import { SET, ECHO, WW } from '@/data';
 import {
   isEnabled,
   normalizeAction,
@@ -8,68 +8,6 @@ import {
   toMergedObj,
 } from '@/utils';
 import { runVariantDps } from './variantDps';
-import { buildUsefulSetBonuses } from './buildUsefulSetBonuses';
-
-function combinations(arr, k) {
-  const results = [];
-  const combo = [];
- 
-  function backtrack(start) {
-    if (combo.length === k) {
-      results.push([...combo]);
-      return;
-    }
-
-    for (let i = start; i < arr.length; i++) {
-      combo.push(arr[i]);
-      backtrack(i + 1);
-      combo.pop();
-    }
-  }
- 
-  backtrack(0);
-  return results;
-}
-
-function toSizeGroups(partition) {
-  const counts = new Map();
-  for (const size of partition) {
-    counts.set(size, (counts.get(size) || 0) + 1);
-  }
-  return [...counts.entries()]
-    .map(([size, count]) => ({ size, count }))
-    .sort((a, b) => b.size - a.size);
-}
-
-function assignPartition(groups, usefulSetBonuses) {
-  const results = [];
- 
-  function recurse(groupIdx, used, chosen) {
-    if (groupIdx === groups.length) {
-      results.push(chosen);
-      return;
-    }
- 
-    const { size, count } = groups[groupIdx];
-    const candidates = [...usefulSetBonuses[size]]
-      .filter((setId) => !used.has(setId));
- 
-    for (const combo of combinations(candidates, count)) {
-      const newUsed = new Set(used);
-
-      combo.forEach((id) => newUsed.add(id));
- 
-      recurse(
-        groupIdx + 1,
-        newUsed,
-        [...chosen, ...combo.map((setId) => ({ size, setId }))]
-      );
-    }
-  }
- 
-  recurse(0, new Set(), []);
-  return results;
-}
 
 function getNormalizedSetEffects(effectSources, gameId, ownerId, memberIds, counts) {
   const normalized = {};
@@ -154,7 +92,7 @@ function getEchoCandidates(gameId, testSetIds) {
   });
 }
 
-export function runSetBonusTests(cache, equipMaps, charId) {
+export function runSetBonusTests(cache, equipMaps, charId, configurations) {
   const gameId = cache.gameId;
   const mCache = cache.member[charId];
 
@@ -177,9 +115,9 @@ export function runSetBonusTests(cache, equipMaps, charId) {
     action.type !== 'echoSkill' || action.ownerId !== charId
   );
 
-  const runTest = (effectSources, { testEcho = true } = {}) => {
+  const runTest = (effectSources) => {
     const setEffects = getNormalizedSetEffects(effectSources, gameId, charId, cache.memberIds, cache.counts);
-    const testSetIds = testEcho ? effectSources.map(({ sourceId }) => sourceId) : [];
+    const testSetIds = effectSources.map(({ sourceId }) => sourceId);
     const echoCandidates = getEchoCandidates(gameId, testSetIds);
 
     const runWithEcho = (echoId) => {
@@ -223,60 +161,14 @@ export function runSetBonusTests(cache, equipMaps, charId) {
     return best;
   };
 
-  // Pass 1: Find which sets are worth combining, ignoring main echo so a lucky echo match can't prop up a dead set
-  const { dps: baselineDps } = runTest([], { testEcho: false });
-  const usefulSetBonuses = buildUsefulSetBonuses(gameId, baselineDps, runTest);
-
-  // Pass 2: build the actual results, with main echo candidates tested
-  const results = [];
-  results.push({ comboKey: 'none', dps: baselineDps });
-
-  for (const sizes of getBonusPartitions(gameId)) {
-    const assignments = assignPartition(toSizeGroups(sizes), usefulSetBonuses);
-    const seen2pc = new Set();
-
-    for (const assignment of assignments) {
-      if (sizes.includes(2)) {
-        const key = get2pcKey(gameId, assignment);
-
-        if (seen2pc.has(key)) continue;
-        seen2pc.add(key);
-      }
-
-      const effectSources = assignment.map(({ size, setId }) => ({
-        rawEffects: SET[gameId][setId].effects,
-        pieces: size,
-        sourceId: setId,
-      }));
-
-      const { dps, echoId } = runTest(effectSources);
-      const key = assignment.map(({ setId, size }) => `${setId}_${size}`).join('+');
-      const keyWithEcho = echoId != null ? `${key}|${echoId}` : key;
-
-      results.push({ comboKey: keyWithEcho, dps });
-    }
-  }
-
-  return results;
-}
-
-function get2pcKey(gameId, assignment) {
-  return assignment
-    .filter(({ size }) => size === 2)
-    .map(({ setId }) => SET[gameId][setId].halfStat ?? setId)
-    .sort()
-    .join('|');
-}
-
-function getBonusPartitions(gameId) {
-  switch (gameId) {
-    case GI:
-      return [[4], [2, 2]];
-    case HSR:
-      return [];
-    case WW:
-      return [[5], [3, 2], [2, 2, 1]];
-    case ZZZ:
-      return [[4, 2], [2, 2, 2]];
-  }
+  return configurations.map((setCounts) => {
+    const effectSources = Object.entries(setCounts).map(([setId, pieces]) => ({
+      rawEffects: SET[gameId][setId].effects,
+      pieces,
+      sourceId: Number(setId),
+    }));
+    const { dps, echoId } = runTest(effectSources);
+    const key = Object.entries(setCounts).map(([setId, size]) => `${setId}_${size}`).join('+') || 'none';
+    return { comboKey: echoId != null ? `${key}|${echoId}` : key, dps };
+  });
 }

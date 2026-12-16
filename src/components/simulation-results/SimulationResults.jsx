@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Stack, Tab } from '@mui/material';
+import { Box, Skeleton, Stack, Tab } from '@mui/material';
 import { Info, Timeline, Science } from '@mui/icons-material';
 import { Tabs } from '@/components/Colored';
 import { useAccent, useData, useSimulation } from '@/hooks';
@@ -48,7 +48,11 @@ const SimulationResults = ({ team }) => {
 
       {tab === 0 && <Overview results={results} />}
       {tab === 1 && <Equips results={results} />}
-      {tab === 2 && <Lab results={results} />}
+      {results.labContext && results.userDps != null ? (
+        <Box sx={{ display: tab === 2 ? 'flex' : 'none', flex: 1 }}>
+          <Lab results={results} />
+        </Box>
+      ) : tab === 2 && <Skeleton variant="rectangular" />}
     </Stack>
   );
 };

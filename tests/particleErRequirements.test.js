@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GI } from '@/data';
-import { getParticleErRequirements } from '@/workers/simulation/penalty/getParticleErRequirements';
+import { getEquipEnergyReqs } from '@/workers/simulation/penalty';
 import { handleRestoreEnergy } from '@/workers/simulation/rotation/core/run-action/restoreEnergy';
 import {
   advanceParticles,
@@ -9,33 +9,22 @@ import {
 } from '@/workers/simulation/rotation/mechanics/particles';
 
 describe('particle-based ER requirements', () => {
-  it('uses flat energy and base particle energy without applying preset thresholds', () => {
-    const cache = {
-      memberIds: [1, 2, 3, 4, 5, 6],
-      member: {
-        1: { energy: 80 },
-        2: { energy: 60 },
-        3: { energy: 60 },
-        4: { energy: 60 },
-        5: { energy: 60 },
-        6: {},
-      },
+  it('calculates equipment ER from recorded costs, flat energy and particles', () => {
+    const energyRecord = {
+      1: [{ type: 'cost', value: 80 }, { type: 'flat', value: 20 }, { type: 'mv', value: 30, energyRate: 1 }],
+      2: [{ type: 'cost', value: 60 }, { type: 'mv', value: 100, energyRate: 1 }],
+      3: [{ type: 'cost', value: 60 }, { type: 'flat', value: 60 }],
+      4: [{ type: 'cost', value: 60 }, { type: 'flat', value: 10 }],
+      5: [{ type: 'cost', value: 60 }, { type: 'flat', value: 70 }, { type: 'mv', value: 10, energyRate: 1 }],
     };
-    const bonusEnergy = {
-      1: { particles: 30, flat: 20 },
-      2: { particles: 100, flat: 0 },
-      3: { particles: 0, flat: 60 },
-      4: { particles: 0, flat: 10 },
-      5: { particles: 10, flat: 70 },
-      6: { particles: 5, flat: 0 },
-    };
+    const equipMaps = Object.fromEntries(Object.keys(energyRecord).map((id) => [id, {}]));
 
-    expect(getParticleErRequirements(cache, bonusEnergy)).toEqual({
-      1: 2,
-      2: 1,
-      3: 1,
+    expect(getEquipEnergyReqs(GI, energyRecord, equipMaps)).toEqual({
+      1: 1,
+      2: 0,
+      3: 0,
       4: Infinity,
-      5: 1,
+      5: 0,
     });
   });
 
@@ -71,5 +60,12 @@ describe('particle-based ER requirements', () => {
     advanceParticles(ctx, 1000);
     fireParticles(ctx);
     handleRestoreEnergy(ctx, { restoreEnergy: { targets: [ayaka], flat: 10 } });
+
+    ctx.energyRecord[ayaka].push({ type: 'cost', value: 80 });
+    ctx.energyRecord[fischl].push({ type: 'cost', value: 60 });
+    const requirements = getEquipEnergyReqs(GI, ctx.energyRecord, { [ayaka]: {}, [fischl]: {} });
+
+    expect(requirements[ayaka]).toBeCloseTo(70 / 13.6 - 1);
+    expect(requirements[fischl]).toBeCloseTo(60 / 9.2 - 1);
   });
 });

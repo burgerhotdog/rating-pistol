@@ -230,12 +230,20 @@ describe('rotation phases', () => {
     expect(evaluate(equipMaps[id]).dps).toBeCloseTo(expectedDps);
   });
 
-  it('reports an error when skipping the ult leaves no timed actions', () => {
+  it('preserves elapsed time when the only action is a skipped ult', () => {
     const { cache, id, equipMaps } = createCache();
     const result = runRotation(cache, equipMaps, id);
     const requirements = getEquipEnergyReqs(GI, result.energyRecord, equipMaps);
+    const skipped = runRotation(cache, equipMaps, id, id);
 
-    expect(() => createGetPenaltyMult(cache, equipMaps, id, requirements, result))
+    expect(skipped.durationSeconds).toBe(2);
+    expect(skipped.snapshots({})).toEqual([]);
+    expect(createGetPenaltyMult(cache, equipMaps, id, requirements, result)().damage).toBe(0);
+  });
+
+  it('reports an error when a rotation cannot advance time', () => {
+    const { cache, id, equipMaps } = createCache(0);
+    expect(() => runRotation(cache, equipMaps, id))
       .toThrow('Rotation cannot advance simulation time');
   });
 
