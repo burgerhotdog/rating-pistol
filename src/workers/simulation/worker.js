@@ -3,12 +3,13 @@ import { CHARACTER } from '@/data';
 import { estimateDps } from '@/utils';
 import { buildCache } from './cache';
 import { getRotationOrder } from './rotation-order';
-import { calibrate } from './calibrate';
+import { calibrate, getTrialBuild } from './calibrate';
 import { benchmarkSkillLevels } from './skill-level-tests';
-import { runEquipTests, runTrials } from './equip-tests';
+import { runEquipTests } from './equip-tests';
+import { createEvaluateEquipMap } from './equip-tests/evaluateEquipMap';
 import { runLabTests } from './lab-tests';
 
-async function resolveEquipMaps(cache, allowBlank = false) {
+function resolveEquipMaps(cache, allowBlank = false) {
   const equipMaps = {};
 
   for (const member of Object.values(cache.member)) {
@@ -25,10 +26,10 @@ async function resolveEquipMaps(cache, allowBlank = false) {
     const memberName = CHARACTER[cache.gameId][member.id].name;
     self.postMessage({ title: `Generating trial build for ${memberName}` });
 
-    const trialEquipMaps = await resolveEquipMaps(cache, true);
-    const { meanEquipMap } = await runTrials(cache, trialEquipMaps, member.id);
+    const trialEquipMaps = resolveEquipMaps(cache, true);
+    const runEquipMap = createEvaluateEquipMap(cache, trialEquipMaps, member.id);
 
-    equipMaps[member.id] = meanEquipMap;
+    equipMaps[member.id] = getTrialBuild(cache.gameId, runEquipMap, member.id);
   }
 
   return equipMaps;
@@ -83,7 +84,7 @@ self.onmessage = async ({ data }) => {
     userMember: rawCache.member[charId],
   });
 
-  const equipMaps = await resolveEquipMaps(rawCache);
+  const equipMaps = resolveEquipMaps(rawCache);
 
   const {
     rotationOrder,

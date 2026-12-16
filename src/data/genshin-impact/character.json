@@ -46662,7 +46662,7 @@
       10000086,
       10000058,
       10000150,
-      10000024
+      10000147
     ]
   },
   "10000087": {
@@ -81175,8 +81175,7 @@
         "normalAttack.3",
         "elementalSkill.0",
         "normalAttack.3",
-        "elementalSkill.0",
-        "elementalBurst.0"
+        "elementalSkill.0"
       ]
     },
     "teamPreset": [
@@ -85976,7 +85975,13 @@
       "rotationInit": [
         "elementalSkill.0"
       ]
-    }
+    },
+    "teamPreset": [
+      10000086,
+      10000058,
+      10000150,
+      10000147
+    ]
   },
   "10000148": {
     "name": "Alyosha",
