@@ -85040,7 +85040,10 @@
             "filter": {
               "radiance": "stellarConduct"
             },
-            "action": "elementalBurst.2"
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.2"
+            ]
           },
           {
             "when": "interval",
@@ -85084,7 +85087,10 @@
             "filter": {
               "radiance": "stellarConduct"
             },
-            "action": "elementalBurst.5"
+            "action": [
+              "elementalBurst.4",
+              "elementalBurst.5"
+            ]
           },
           {
             "when": "interval",
@@ -85109,6 +85115,7 @@
         "stores": "$team",
         "buff": {
           "filter": {
+            "radiance": "stellarConduct",
             "effectStacks": {
               "AND": [
                 {
@@ -85134,6 +85141,7 @@
         "ref": "burst_cleanerEnhancement",
         "buff": {
           "filter": {
+            "radiance": "stellarConduct",
             "action": {
               "ref": "elementalSkill.2"
             },
@@ -85270,6 +85278,11 @@
             "name": "Normal Attack 1",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85297,6 +85310,11 @@
             "name": "Normal Attack 2",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85324,6 +85342,11 @@
             "name": "Normal Attack 3",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85352,6 +85375,11 @@
             "name": "Normal Attack 4",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85379,6 +85407,11 @@
             "name": "Charged Attack",
             "type": "chargedAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85406,6 +85439,11 @@
             "name": "Charged Attack: Final",
             "type": "chargedAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85622,7 +85660,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85651,7 +85693,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85680,7 +85726,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85710,7 +85760,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85804,6 +85858,8 @@
             "name": "Hit 2/3/4",
             "damage": {
               "type": "elementalBurst",
+              "gauge": 1,
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -87609,7 +87665,7 @@
               "type": "elementalSkill",
               "gauge": 1,
               "icd": {
-                "tag": "Crown",
+                "tag": "Elemental Skill",
                 "time": 1600,
                 "hits": 2
               },
@@ -88467,6 +88523,12 @@
             "name": "Palestar Edict: Doom 1",
             "damage": {
               "type": "elementalSkill",
+              "gauge": 1,
+              "icd": {
+                "tag": "Elemental Skill",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
