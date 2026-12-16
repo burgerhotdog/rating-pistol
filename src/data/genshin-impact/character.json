@@ -86903,13 +86903,26 @@
               }
             },
             "action": "elementalBurst.9",
-            "commands": {
-              "type": "apply",
-              "ref": "burst_freezeBlessingTimer",
-              "spec": {
-                "duration": 14000
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "burst_freezeBlessingTimer",
+                "spec": {
+                  "duration": 14000
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "a1_divideToAlly"
+              },
+              {
+                "type": "apply",
+                "ref": "a1_divideToSelf",
+                "spec": {
+                  "duration": 22000
+                }
               }
-            }
+            ]
           },
           {
             "when": "interval",
@@ -86919,13 +86932,26 @@
               }
             },
             "action": "elementalBurst.8",
-            "commands": {
-              "type": "apply",
-              "ref": "burst_freezeBlessingTimer",
-              "spec": {
-                "duration": 14000
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "burst_freezeBlessingTimer",
+                "spec": {
+                  "duration": 14000
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "a1_divideToAlly"
+              },
+              {
+                "type": "apply",
+                "ref": "a1_divideToSelf",
+                "spec": {
+                  "duration": 22000
+                }
               }
-            }
+            ]
           },
           {
             "when": "interval",
@@ -86951,6 +86977,17 @@
                 "spec": {
                   "duration": 20000
                 }
+              },
+              {
+                "type": "remove",
+                "ref": "a1_divideToSelf"
+              },
+              {
+                "type": "apply",
+                "ref": "a1_divideToAlly",
+                "spec": {
+                  "duration": 28000
+                }
               }
             ]
           }
@@ -86975,6 +87012,15 @@
             "spec": {
               "duration": 100,
               "extend": true
+            }
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "burst_palestarEdictTriumph",
+            "spec": {
+              "uses": 1
             }
           }
         }
@@ -87018,16 +87064,7 @@
             "cooldown": 100,
             "action": "elementalBurst.3"
           }
-        ],
-        "expire": {
-          "commands": {
-            "type": "apply",
-            "ref": "burst_palestarEdictTriumph",
-            "spec": {
-              "uses": 1
-            }
-          }
-        }
+        ]
       },
       {
         "ref": "burst_palestarEdictTriumph",
@@ -87158,6 +87195,130 @@
             "action": "elementalBurst.18"
           }
         ]
+      },
+      {
+        "ref": "a1_accolades",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.0",
+                "elementalSkill.1"
+              ]
+            }
+          },
+          "duration": 20000
+        }
+      },
+      {
+        "ref": "a1_divideToAlly",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "ref": "a1_divideToSelf",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "ref": "a1_buffAlly",
+        "stores": "$ally",
+        "buff": [
+          {
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "HAS": "a1_accolades"
+                  },
+                  {
+                    "HAS": "a1_divideToAlly"
+                  }
+                ]
+              }
+            },
+            "stats": {
+              "critDmg%": 0.16
+            }
+          },
+          {
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "HAS": "a1_accolades"
+                  },
+                  {
+                    "NOT": {
+                      "HAS": "a1_divideToSelf"
+                    }
+                  }
+                ]
+              }
+            },
+            "stats": {
+              "critDmg%": 0.12
+            }
+          }
+        ]
+      },
+      {
+        "ref": "a1_buffSelf",
+        "buff": [
+          {
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "HAS": "a1_accolades"
+                  },
+                  {
+                    "HAS": "a1_divideToSelf"
+                  }
+                ]
+              }
+            },
+            "stats": {
+              "critDmg%": 0.48
+            }
+          },
+          {
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "HAS": "a1_accolades"
+                  },
+                  {
+                    "NOT": {
+                      "HAS": "a1_divideToAlly"
+                    }
+                  }
+                ]
+              }
+            },
+            "stats": {
+              "critDmg%": 0.12
+            }
+          }
+        ]
+      },
+      {
+        "ref": "a4",
+        "stores": "global",
+        "rule": "anastasya_a4"
+      },
+      {
+        "ref": "a4_swirlBuff",
+        "stores": "global",
+        "buff": {
+          "stats": {
+            "stellarSwirlBaseDmg%": 0.1
+          }
+        }
       },
       {
         "ref": "stellarJubilee",

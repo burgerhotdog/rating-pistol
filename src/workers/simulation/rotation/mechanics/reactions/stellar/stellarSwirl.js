@@ -1,6 +1,6 @@
+import { decayBuffUses } from '../../../states';
 import { applyCryo } from '../applyGauge';
 import { consumeAura } from '../aura';
-import { decayBuffUses } from '../../../states';
 import { buildSnapshot } from './buildSnapshot';
 
 const stellarSwirlReaction = {
@@ -25,12 +25,13 @@ const stellarSwirlAnemoAction = {
 export function reactStellarSwirl(ctx, ownerId, auraKey, gaugeUnits, action) {
   const auraStore = ctx.states.aura;
   const hasWV = ctx.hasRule('wanderingVortex');
+  const hasAnaRule = ctx.hasRule('anastasya_a4');
 
   const state = auraStore.stellarSwirl ??= {
     reaction: 'stellarSwirl',
     timeLeft: hasWV ? 12000 : 8000,
     vortexTimer: Infinity,
-    vortexHits: 0,
+    vortexHits: hasAnaRule ? 2 : 0,
     ownerId: null,
     wanderingVortex: 0,
   };

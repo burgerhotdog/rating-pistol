@@ -5,7 +5,8 @@ Characters:
         No constellations
     Anastasya
         Estimated ICD
-        No A1, A4
+        A1 assumes 4 party members
+        A4 no global cooldown for level 2 swirl
         No constellations
     Arlecchino
         No C2, C4, C6
