@@ -13307,8 +13307,9 @@
     "energy": 125,
     "effects": [
       {
+        "ref": "liberation_fieryFeather",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -13329,6 +13330,37 @@
         }
       },
       {
+        "ref": "forte_enflamement",
+        "apply": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "resonanceSkill.1",
+                  "resonanceSkill.2"
+                ]
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "resonanceLiberation.0"
+              }
+            },
+            "stacks": 4
+          }
+        ],
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          }
+        },
         "buff": {
           "filter": {
             "action": {
@@ -13339,11 +13371,13 @@
             }
           },
           "stats": {
-            "fusionDmgBonus%": 0.1
+            "fusionDmgBonus%": 0.05
           }
-        }
+        },
+        "maxStacks": 4
       },
       {
+        "ref": "inherent2",
         "buff": {
           "filter": {
             "action": {
@@ -13360,7 +13394,7 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -13375,7 +13409,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 10000
             }
@@ -13383,7 +13417,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -13884,12 +13918,12 @@
         "name": "Tripartite Flames",
         "actions": [
           {
-            "name": "Capture",
+            "name": "Resonance Skill: True Sight: Capture",
             "type": "resonanceSkill",
+            "concerto": 14,
             "restoreEnergy": {
               "mv": 8
             },
-            "tagged": "True Sight",
             "damage": {
               "offTuneBuildup": 1.248,
               "multipliers": [
@@ -13944,12 +13978,12 @@
             }
           },
           {
-            "name": "Conquest",
+            "name": "Basic Attack: True Sight: Conquest",
             "type": "basicAttack",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 4.04
             },
-            "tagged": "True Sight",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.8985,
@@ -14028,12 +14062,12 @@
             }
           },
           {
-            "name": "Charge",
+            "name": "Basic Attack: True Sight: Charge",
             "type": "basicAttack",
+            "concerto": 6,
             "restoreEnergy": {
               "mv": 2.57
             },
-            "tagged": "True Sight",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.4353,
@@ -14093,9 +14127,10 @@
         "name": "Radiance of Fealty",
         "actions": [
           {
-            "name": "Radiance of Fealty",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 10.08,
               "multipliers": [
@@ -14131,8 +14166,9 @@
         "name": "Flaming Sacrifice",
         "actions": [
           {
-            "name": "Flaming Sacrifice",
+            "name": "Heavy Attack: Flaming Sacrifice",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 6.61
             },
@@ -14196,8 +14232,9 @@
         "name": "Obedience of Rules",
         "actions": [
           {
-            "name": "Obedience of Rules",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -14260,7 +14297,7 @@
         "name": "Strategy of Duality",
         "actions": [
           {
-            "name": "Strategy of Duality",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -15343,8 +15380,9 @@
         "name": "Anchors Aweigh!",
         "actions": [
           {
-            "name": "Anchors Aweigh!",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 7.18
             },
@@ -15403,13 +15441,14 @@
             }
           },
           {
-            "name": "Plunging Attack",
-            "type": "basicAttack",
+            "name": "Resonance Skill: Plunging Attack",
+            "type": "resonanceSkill",
             "concerto": 3.1,
             "restoreEnergy": {
               "mv": 1.55
             },
             "damage": {
+              "type": "basicAttack",
               "offTuneBuildup": 0.496,
               "multipliers": [
                 {
@@ -15445,9 +15484,10 @@
         "name": "To the Horizon",
         "actions": [
           {
-            "name": "To the Horizon",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 175,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -15563,7 +15603,7 @@
           {
             "name": "Returned from Ashes",
             "type": "resonanceSkill",
-            "concerto": 30,
+            "concerto": 50,
             "restoreEnergy": {
               "mv": 30
             },
@@ -15785,8 +15825,9 @@
         "name": "Applaud for Me!",
         "actions": [
           {
-            "name": "Applaud for Me!",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "damage": {
               "offTuneBuildup": 1.2,
               "multipliers": [
@@ -15847,7 +15888,7 @@
         "name": "The Course is Set!",
         "actions": [
           {
-            "name": "The Course is Set!",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -38269,8 +38310,7 @@
           "when": "unisonResponse",
           "commands": {
             "type": "rule",
-            "ref": "inherent2",
-            "rule": "hsinExtraBoon"
+            "rule": "hsin_extraBoon"
           }
         }
       },
@@ -38363,8 +38403,7 @@
           "when": "unisonResponse",
           "commands": {
             "type": "rule",
-            "ref": "s6",
-            "rule": "hsinExtraBoonS6"
+            "rule": "hsin_extraBoonS6"
           }
         }
       }

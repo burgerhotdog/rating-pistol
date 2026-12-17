@@ -42491,7 +42491,7 @@
     "energy": 80,
     "effects": [
       {
-        "ref": "fireCores",
+        "ref": "skill_fireCores",
         "use": {
           "when": "use",
           "filter": {
@@ -42504,8 +42504,7 @@
           },
           "commands": {
             "type": "rule",
-            "ref": "skillRadialScan",
-            "rule": "kavehFireCores"
+            "rule": "kaveh_fireCores"
           }
         }
       },
@@ -52776,26 +52775,20 @@
     "energy": 60,
     "effects": [
       {
-        "ref": "masqueOfTheRedDeath",
+        "ref": "normal_masqueOfTheRedDeath",
         "modify": {
           "type": "action",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": [
-                    "normalAttack",
-                    "chargedAttack",
-                    "plungingAttack"
-                  ]
-                }
-              },
-              {
-                "bondOfLife": {
-                  ">=": 0.3
-                }
-              }
-            ]
+            "action": {
+              "type": [
+                "normalAttack",
+                "chargedAttack",
+                "plungingAttack"
+              ]
+            },
+            "bondOfLife": {
+              ">=": 0.3
+            }
           },
           "spec": {
             "damage": {
@@ -52806,20 +52799,14 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "normalAttack"
-                  }
-                }
-              },
-              {
-                "bondOfLife": {
-                  ">=": 0.3
-                }
+            "action": {
+              "damage": {
+                "type": "normalAttack"
               }
-            ]
+            },
+            "bondOfLife": {
+              ">=": 0.3
+            }
           },
           "cooldown": 30,
           "action": {
@@ -52828,20 +52815,14 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "normalAttack"
-                  }
-                }
-              },
-              {
-                "bondOfLife": {
-                  ">=": 0.3
-                }
+            "action": {
+              "damage": {
+                "type": "normalAttack"
               }
-            ]
+            },
+            "bondOfLife": {
+              ">=": 0.3
+            }
           },
           "specRefs": {
             "damageFlat": {
@@ -52854,7 +52835,7 @@
         }
       },
       {
-        "ref": "skillCleave",
+        "ref": "skill_cleave",
         "apply": {
           "when": "use",
           "filter": {
@@ -52871,7 +52852,7 @@
         }
       },
       {
-        "ref": "bloodDebtDirective",
+        "ref": "skill_bloodDebtDirective",
         "apply": {
           "when": "hit",
           "filter": {
@@ -52880,80 +52861,21 @@
             }
           },
           "duration": 30000,
-          "uses": 1,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "bloodDebtDirectiveTicks",
-              "spec": {
-                "uses": 2,
-                "offset": 5000
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "bloodDebtDueApplier",
-              "spec": {
-                "uses": 1,
-                "offset": 5000
-              }
-            }
-          ]
+          "uses": 1
         },
         "use": [
           {
             "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": [
-                      "normalAttack.6",
-                      "elementalBurst.0"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "bloodDebtDue"
-                    }
-                  }
-                }
-              ]
-            },
-            "action": {
-              "bondOfLife": 0.65
-            },
-            "commands": [
-              {
-                "type": "remove",
-                "ref": "bloodDebtDirectiveTicks"
+              "action": {
+                "ref": [
+                  "normalAttack.6",
+                  "elementalBurst.0"
+                ]
               },
-              {
-                "type": "remove",
-                "ref": "bloodDebtDueApplier"
+              "effectStacks": {
+                "HAS": "a1_bloodDebtDue"
               }
-            ]
-          },
-          {
-            "when": "use",
-            "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": [
-                      "normalAttack.6",
-                      "elementalBurst.0"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "bloodDebtDue"
-                  }
-                }
-              ]
             },
             "action": {
               "bondOfLife": 1.3
@@ -52961,20 +52883,51 @@
             "commands": [
               {
                 "type": "remove",
-                "ref": "bloodDebtDirectiveTicks"
+                "ref": "skill_bloodDebtDirectiveTicks"
               },
               {
                 "type": "remove",
-                "ref": "bloodDebtDue"
+                "ref": "a1_bloodDebtDue"
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "normalAttack.6",
+                  "elementalBurst.0"
+                ]
+              }
+            },
+            "action": {
+              "bondOfLife": 0.65
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_bloodDebtDirectiveTicks"
+              },
+              {
+                "type": "remove",
+                "ref": "a1_applyBloodDebtDue"
               }
             ]
           }
         ]
       },
       {
-        "ref": "bloodDebtDirectiveTicks",
+        "ref": "skill_bloodDebtDirectiveTicks",
         "apply": {
-          "when": "command"
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "uses": 2,
+          "offset": 5000
         },
         "use": {
           "when": "interval",
@@ -52983,7 +52936,7 @@
         }
       },
       {
-        "ref": "balemoonRising",
+        "ref": "burst_balemoonRising",
         "use": {
           "when": "hit",
           "filter": {
@@ -52993,31 +52946,40 @@
           },
           "commands": {
             "type": "rule",
-            "ref": "balemoonRising",
-            "rule": "arlecchinoBalemoon"
+            "rule": "arlecchino_balemoon"
           }
         }
       },
       {
-        "ref": "bloodDebtDueApplier",
+        "ref": "a1_applyBloodDebtDue",
         "apply": {
-          "when": "command"
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "duration": 5000
         },
-        "use": {
-          "when": "interval",
+        "expire": {
           "commands": {
             "type": "apply",
-            "ref": "bloodDebtDue"
+            "ref": "a1_bloodDebtDue"
           }
         }
       },
       {
-        "ref": "bloodDebtDue",
+        "ref": "a1_bloodDebtDue",
         "apply": {
           "when": "command"
         }
       },
       {
+        "ref": "passive",
+        "apply": {
+          "by": "$any",
+          "when": "enterCombat"
+        },
         "buff": {
           "stats": {
             "pyroDmgBonus%": 0.4
@@ -53028,7 +52990,7 @@
         "rank": 1,
         "modify": {
           "type": "effect",
-          "ref": "masqueOfTheRedDeath",
+          "ref": "normal_masqueOfTheRedDeath",
           "spec": {
             "buff": {
               "specs": {
@@ -57639,8 +57601,7 @@
           },
           "commands": {
             "type": "rule",
-            "ref": "a4_1",
-            "rule": "xilonenFakeNightsoulBurst"
+            "rule": "xilonen_nightsoulBurst"
           }
         }
       },
@@ -71114,8 +71075,7 @@
           "duration": 15000,
           "commands": {
             "type": "rule",
-            "rule": "seedsOfDeceit1",
-            "ref": "seedsOfDeceit"
+            "rule": "nefer_seedsOfDeceit1"
           }
         },
         "rule": "seedsOfDeceit"
@@ -71133,7 +71093,7 @@
           },
           "commands": {
             "type": "rule",
-            "rule": "seedsOfDeceit2",
+            "rule": "nefer_seedsOfDeceit2",
             "ref": "veilsOfFalsehood",
             "spec": {
               "uses": 1
@@ -83752,9 +83712,9 @@
     },
     "teamPreset": [
       10000143,
-      10000140,
+      10000149,
       10000150,
-      10000076
+      10000140
     ]
   },
   "10000143": {
@@ -84734,9 +84694,9 @@
     },
     "teamPreset": [
       10000143,
-      10000140,
+      10000149,
       10000150,
-      10000076
+      10000140
     ]
   },
   "10000147": {

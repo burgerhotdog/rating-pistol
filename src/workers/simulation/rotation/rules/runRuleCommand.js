@@ -31,69 +31,41 @@ const ruleHandlers = {
     }
   },
 
-  kavehFireCores(ctx) {
-    const bloomState = ctx.states.aura.bloom;
-    if (!bloomState) return;
+  kaveh_fireCores(ctx) {
+    const { aura, globalCooldowns } = ctx.states;
+    const cores = aura.bloom?.cores;
 
-    while (bloomState.cores.length > 0) {
-      const core = bloomState.cores.shift();
+    const bloomAction = { damage: { type: 'bloom', element: 'dendro' } };
 
-      if (ctx.states.globalCooldowns.bloom?.length !== 2) {
-        (ctx.states.globalCooldowns.bloom ??= []).push(500);
+    while (cores?.length > 0) {
+      const core = cores.shift();
+
+      if (globalCooldowns.bloom?.length !== 2) {
+        (globalCooldowns.bloom ??= []).push(500);
 
         if (ctx.saveSnapshots) {
-          ctx.snapshots.push(
-            buildSnapshot(ctx, core.ownerId, 'bloom', 'dendro')
-          );
+          ctx.snapshots.push(buildSnapshot(ctx, core.ownerId, 'bloom', 'dendro'));
         }
+        decayBuffUses(ctx, bloomAction, [core.ownerId]);
 
-        decayBuffUses(ctx, {
-          damage: {
-            type: 'bloom',
-            element: 'dendro',
-          },
-        }, [core.ownerId]);
-
-        ctx.runEffects('hit', { action: {
-          damage: {
-            type: 'bloom',
-            element: 'dendro',
-          },
-        }});
+        ctx.runEffects('hit', { action: bloomAction });
       }
     }
   },
 
-  oceanHuedClam(ctx, effect) {
-    ctx.states.rules['oceanHuedClam'] = {
-      ownerId: effect.ownerId,
-      value: 0,
-    };
-  },
-
-  seaDyedFoam(ctx, effect) {
-    if (ctx.saveSnapshots) {
-      ctx.snapshots.push(buildSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical'));
-    }
-
-    decayBuffUses(ctx, {
-      damage: {
-        element: 'physical',
-      },
-    }, [effect.ownerId]);
-    delete ctx.states.rules.oceanHuedClam;
-  },
-
-  arlecchinoBalemoon(ctx) {
+  arlecchino_balemoon(ctx) {
     const { buffMap } = ctx.getBuffMap({ memberId: 10000096, resolveNow: true });
-    const statMap = toMergedObj(ctx.buildMaps['10000096'], buffMap);
-    const bolValue = ctx.states.bondOfLife['10000096'];
+    const statMap = toMergedObj(ctx.buildMaps[10000096], buffMap);
+
+    const bolRatio = ctx.states.bondOfLife[10000096];
     const hpValue = getAttr('hp', statMap);
     const atkValue = getAttr('atk', statMap);
-    const healValue = bolValue * hpValue * 1.5 + atkValue * 1.5;
+
+    const healValue = bolRatio * hpValue * 1.5 + atkValue * 1.5;
     const healRatio = healValue / hpValue;
 
     const overflow = updateBondOfLife(ctx, { ownerId: 10000096, bondOfLife: -healRatio });
+
     if (overflow) {
       updateHealth(ctx, 10000096, { value: overflow }, { ownerId: 10000096 });
     }
@@ -129,11 +101,11 @@ const ruleHandlers = {
     ctx.runEffects('healed', { ownerId: 10000098 });
   },
 
-  xilonenFakeNightsoulBurst(ctx) {
+  xilonen_nightsoulBurst(ctx) {
     ctx.runEffects('nightsoulBurst');
   },
 
-  seedsOfDeceit1(ctx) {
+  nefer_seedsOfDeceit1(ctx) {
     const bloomState = ctx.states.aura.bloom;
     if (!bloomState) return;
 
@@ -143,7 +115,7 @@ const ruleHandlers = {
     bloomState.seedsOfDeceit += numCores;
   },
 
-  seedsOfDeceit2(ctx, effect, spec) {
+  nefer_seedsOfDeceit2(ctx, effect, spec) {
     const bloomState = ctx.states.aura.bloom;
     if (!bloomState) return;
 
@@ -157,12 +129,30 @@ const ruleHandlers = {
     }
   },
 
-  hsinExtraBoon(ctx) {
-    applyUnisonBoon(ctx, 'hsinExtraBoon');
+  oceanHuedClam(ctx, effect) {
+    ctx.states.rules['oceanHuedClam'] = {
+      ownerId: effect.ownerId,
+      value: 0,
+    };
   },
 
-  hsinExtraBoonS6(ctx) {
-    applyUnisonBoon(ctx, 'hsinExtraBoonS6');
+  seaDyedFoam(ctx, effect) {
+    const clamAction = { damage: { element: 'physical' } };
+
+    if (ctx.saveSnapshots) {
+      ctx.snapshots.push(buildSnapshot(ctx, effect.ownerId, 'oceanHuedClam', 'physical'));
+    }
+    decayBuffUses(ctx, clamAction, [effect.ownerId]);
+
+    delete ctx.states.rules.oceanHuedClam;
+  },
+
+  hsin_extraBoon(ctx) {
+    applyUnisonBoon(ctx, 'hsin_extraBoon');
+  },
+
+  hsin_extraBoonS6(ctx) {
+    applyUnisonBoon(ctx, 'hsin_extraBoonS6');
   },
 };
 
