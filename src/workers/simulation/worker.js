@@ -104,11 +104,7 @@ self.onmessage = async ({ data }) => {
 
   const cache = {
     ...rawCache,
-    ...(rotationOrder.length === 5 ? {
-      rotationOrder,
-    } : {
-      memberIds: rotationOrder,
-    }),
+    ...(rotationOrder.length === 5 ? { rotationOrder } : { memberIds: rotationOrder }),
   };
 
   self.postMessage({ labContext: { cache, equipMaps } });

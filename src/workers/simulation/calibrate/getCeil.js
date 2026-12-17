@@ -6,6 +6,14 @@ const ROLLS_PER_SLOT = 6;   // 1 initial roll + 5 upgrades
 const UPGRADE_BUDGET = 25;
 const EPS = 1e-9;
 
+function getCostPattern(id) {
+  if (id === 1409 || id === 1212) {
+    return [4, 4, 1, 1, 1];
+  }
+
+  return [4, 3, 3, 1, 1];
+}
+
 // Trial builds (used to fill in teammates without a saved build) pre-seed
 // this many rolls of every substat before running the normal greedy search.
 const TRIAL_SEED_PER_STAT = 2;
@@ -308,9 +316,7 @@ function getOptionsPerSlot(gameId, evalId, skippable) {
     );
   }
 
-  const costPattern = evalId === 1409
-    ? [4, 4, 1, 1, 1]
-    : [4, 3, 3, 1, 1];
+  const costPattern = getCostPattern(evalId);
 
   return costPattern.map((cost) =>
     Object.keys(MAINSTAT[WW][cost])
@@ -328,7 +334,7 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
     for (const set of Object.values(skippable.mainstats)) set.delete(MISC[gameId].energyAttr);
   }
 
-  const costPattern = currId === 1409 ? [4, 4, 1, 1, 1] : [4, 3, 3, 1, 1];
+  const costPattern = getCostPattern(currId);
   const optionsPerSlot = getOptionsPerSlot(gameId, currId, skippable.mainstats);
 
   const makeEquipMap = (combo) =>
@@ -395,7 +401,7 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
 export function getTrialBuild(gameId, runEquipMap, currId) {
   const skippable = buildSkippable(gameId, runEquipMap);
 
-  const costPattern = currId === 1409 ? [4, 4, 1, 1, 1] : [4, 3, 3, 1, 1];
+  const costPattern = getCostPattern(currId);
   const optionsPerSlot = getOptionsPerSlot(gameId, currId, skippable.mainstats);
 
   const makeEquipMap = (combo) =>
@@ -422,9 +428,7 @@ export function getTrialBuild(gameId, runEquipMap, currId) {
 
   const result = gameId === WW
     ? greedyFillSubstatsWW(equipMap, runEquipMap, skippable.substats, 0, TRIAL_SEED_PER_STAT_WW)
-    : greedyFillSubstats(
-        gameId, equipMap, runEquipMap, skippable.substats, bestCombo, 0, 0, TRIAL_SEED_PER_STAT,
-      );
+    : greedyFillSubstats(gameId, equipMap, runEquipMap, skippable.substats, bestCombo, 0, 0, TRIAL_SEED_PER_STAT);
 
   return result.equipMap;
 }
