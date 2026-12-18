@@ -3233,24 +3233,7 @@
     },
     "effects": [
       {
-        "ref": "buffGuard",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "type": [
-                "elementalSkill",
-                "elementalBurst"
-              ]
-            }
-          }
-        }
-      },
-      {
-        "ref": "prevBuff",
+        "ref": "nextBuff",
         "apply": {
           "when": "command"
         },
@@ -3260,48 +3243,92 @@
         "maxStacks": 2
       },
       {
-        "ref": "windsOfDevotion",
-        "apply": {
-          "when": "start",
-          "filter": {
-            "AND": [
+        "ref": "applyBuff",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "nextBuff": 2
+              }
+            },
+            "commands": [
               {
-                "action": {
-                  "type": [
-                    "elementalSkill",
-                    "elementalBurst"
-                  ]
+                "type": "use",
+                "ref": "windsOfPlenty",
+                "spec": {
+                  "respectCooldown": true
                 }
               },
               {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "buffGuard"
-                      }
-                    },
-                    {
-                      "NOT": {
-                        "HAS": "prevBuff"
-                      }
-                    }
-                  ]
-                }
+                "type": "remove",
+                "ref": "nextBuff"
               }
             ]
           },
-          "duration": 10000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "buffGuard"
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "nextBuff": 1
+              }
             },
-            {
-              "type": "apply",
-              "ref": "prevBuff"
-            }
-          ]
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "windsOfDefiance",
+                "spec": {
+                  "duration": 10000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "nextBuff"
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              }
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "windsOfDevotion",
+                "spec": {
+                  "duration": 10000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "nextBuff"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "windsOfDevotion",
+        "apply": {
+          "when": "command"
         },
         "remove": {
           "when": "swapOff"
@@ -3318,44 +3345,7 @@
       {
         "ref": "windsOfDefiance",
         "apply": {
-          "when": "start",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": [
-                    "elementalSkill",
-                    "elementalBurst"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "buffGuard"
-                      }
-                    },
-                    {
-                      "prevBuff": 1
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 10000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "buffGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevBuff"
-            }
-          ]
+          "when": "command"
         },
         "remove": {
           "when": "swapOff"
@@ -3371,84 +3361,17 @@
       },
       {
         "ref": "windsOfPlenty",
-        "apply": {
-          "when": "start",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": [
-                    "elementalSkill",
-                    "elementalBurst"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "buffGuard"
-                      }
-                    },
-                    {
-                      "prevBuff": 2
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "uses": 1,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "buffGuard"
-            },
-            {
-              "type": "remove",
-              "ref": "prevBuff"
+        "use": {
+          "when": "command",
+          "cooldown": 4000,
+          "action": {
+            "restoreEnergy": {
+              "flat": [
+                5,
+                7
+              ]
             }
-          ]
-        },
-        "remove": {
-          "when": "swapOff"
-        },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": "energyCd"
-                }
-              }
-            },
-            "action": {
-              "restoreEnergy": {
-                "flat": [
-                  5,
-                  7
-                ]
-              }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "energyCd",
-              "spec": {
-                "duration": 4000
-              }
-            }
-          },
-          {
-            "when": "interval"
           }
-        ]
-      },
-      {
-        "ref": "energyCd",
-        "apply": {
-          "when": "command"
         }
       }
     ]

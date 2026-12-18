@@ -4,34 +4,25 @@ import { buildSkippable, getMainstatConfigKey, sumSubstatRolls } from '@/utils';
 import { createEvaluateEquipMap } from '../evaluateEquipMap';
 import { createAdvanceTrial } from './advance';
 
-const NUM_TRIALS = 125;
-const NUM_DAYS = 30;
+const NUM_TRIALS = 250;
+const NUM_DAYS = 61;
 
-let cache;
-let gameId;
-let evaluateEquipMap;
-let trials;
+self.onmessage = ({ data }) => {
+  const { cache, equipMaps, currId, calibration } = data;
+  const { gameId } = cache;
 
-function initTrials() {
-  const { maxEquips } = MISC[cache.gameId];
-  const results = evaluateEquipMap();
+  const evaluateEquipMap = createEvaluateEquipMap(cache, equipMaps, currId, calibration);
 
-  return Array.from({ length: NUM_TRIALS }, () => ({
-    equipList: new Array(maxEquips).fill(null),
-    results,
+  const baselineResults = evaluateEquipMap();
+  const trials = Array.from({ length: NUM_TRIALS }, () => ({
+    equipList: new Array(MISC[gameId].maxEquips).fill(null),
+    results: baselineResults,
   }));
-}
 
-function runTrials(currId) {
-  const { score } = evaluateEquipMap();
-  const skippable = buildSkippable(gameId, score, evaluateEquipMap);
+  const skippable = buildSkippable(gameId, baselineResults.score, evaluateEquipMap);
   const advanceTrial = createAdvanceTrial(cache, evaluateEquipMap, currId, skippable);
-
   for (let day = 1; day <= NUM_DAYS; day++) {
-    for (const trial of trials) {
-      advanceTrial(trial);
-    }
-
+    for (const trial of trials) advanceTrial(trial);
     self.postMessage({
       type: 'progress',
       day,
@@ -39,19 +30,13 @@ function runTrials(currId) {
       dps: mean(trials.map(({ results }) => results.dps)),
     });
   }
-}
-
-function reportEquipListConfigs() {
-  const substatKeys = Object.keys(SUBSTAT[gameId]);
-
-  const initConfig = () => ({
-    trialCount: 0,
-    substatRolls: Object.fromEntries(
-      substatKeys.map((stat) => [stat, []])
-    ),
-  });
 
   const equipListConfigs = {};
+  const substatKeys = Object.keys(SUBSTAT[gameId]);
+  const initConfig = () => ({
+    trialCount: 0,
+    substatRolls: Object.fromEntries(substatKeys.map((stat) => [stat, []])),
+  });
 
   for (const trial of trials) {
     const configKey = getMainstatConfigKey(gameId, trial.equipList);
@@ -66,17 +51,4 @@ function reportEquipListConfigs() {
   }
 
   self.postMessage({ type: 'equipListConfigs', equipListConfigs });
-}
-
-self.onmessage = ({ data }) => {
-  const { equipMaps, currId, calibration } = data;
-
-  cache = data.cache;
-  gameId = cache.gameId;
-  evaluateEquipMap = createEvaluateEquipMap(cache, equipMaps, currId, calibration);
-  trials = initTrials();
-
-  runTrials(currId);
-
-  reportEquipListConfigs();
 };

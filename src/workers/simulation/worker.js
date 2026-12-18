@@ -1,6 +1,4 @@
-import { linearRegression } from 'simple-statistics';
 import { CHARACTER } from '@/data';
-import { estimateDps } from '@/utils';
 import { buildCache } from './cache';
 import { getRotationOrder } from './rotation-order';
 import { calibrate, getTrialBuild } from './calibrate';
@@ -31,27 +29,14 @@ function resolveEquipMaps(cache, allowBlank = false) {
   return equipMaps;
 }
 
-const getFit = (mpsProgression, mpsCeiling) => {
-  const logPoints = mpsProgression
-    .slice(-5)
-    .map(({ day, mean }) => [
-      Math.log(day),
-      Math.log(mpsCeiling - mean),
-    ]);
-
-  const { m, b } = linearRegression(logPoints);
-
-  return { k: -m, A: Math.exp(b) };
-};
-
-function findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit) {
+function findBenchmark(scoreProgression, dpsProgression) {
   let benchmarkDay = 0;
-  let benchmarkScore = estimateDps(0, scoreCeiling, scoreProgression, fit);
+  let benchmarkScore = scoreProgression[0].mean;
   let previousImprovement = null;
   let increaseCount = 0;
 
-  while (benchmarkDay < 30) {
-    const nextDps = estimateDps(benchmarkDay + 1, scoreCeiling, scoreProgression, fit);
+  while (benchmarkDay < 60) {
+    const nextDps = scoreProgression[benchmarkDay + 1].mean;
     const improvement = nextDps / benchmarkScore - 1;
 
     if (previousImprovement !== null && improvement >= previousImprovement) {
@@ -96,11 +81,7 @@ self.onmessage = async ({ data }) => {
     ]),
   ));
 
-  self.postMessage({
-    rotationOrder,
-    userSnapshots,
-    userDps,
-  });
+  self.postMessage({ rotationOrder, userSnapshots, userDps });
 
   const cache = {
     ...rawCache,
@@ -131,13 +112,8 @@ self.onmessage = async ({ data }) => {
     userScore,
   });
 
-  const fit = getFit(scoreProgression, scoreCeiling);
-  const {
-    benchmarkDay,
-    benchmarkScore,
-    benchmarkDps,
-  } = findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit);
-  self.postMessage({ fit, benchmarkDay, benchmarkScore, benchmarkDps });
+  const { benchmarkDay, benchmarkScore, benchmarkDps } = findBenchmark(scoreProgression, dpsProgression);
+  self.postMessage({ benchmarkDay, benchmarkScore, benchmarkDps });
 
   self.postMessage({ status: 'done' });
 };

@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Paper, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import {
@@ -11,77 +10,37 @@ import {
   YAxis,
 } from 'recharts';
 import { useAccent } from '@/hooks';
-import { estimateDay, estimateDps, formatDmg, formatNum } from '@/utils';
+import { formatDmg, formatNum } from '@/utils';
 
-function buildData(dpsProgression, userDay, userDps, maxDay, dpsCeiling, fit) {
+function buildData(progression, userScore) {
   const data = [];
+  let userDayPassed = false;
 
-  for (const { day, mean } of dpsProgression) {
-    if (day > maxDay) continue;
+  for (const { day, mean } of progression.slice(0, -1)) {
+    const datapoint = { day };
 
-    if (day < userDay) {
-      data.push({ day, solidMean: mean });
-    } else if (day > userDay) {
-      data.push({ day, dottedMean: mean });
-    } else {
-      data.push({ day, solidMean: mean, dottedMean: mean });
+    if (!userDayPassed && mean > userScore) {
+      userDayPassed = true;
+      data.at(-1).dottedMean = data.at(-1).solidMean;
     }
-  }
 
-  const step = maxDay / dpsProgression.length;
-
-  for (let i = step; i <= maxDay; i += step) {
-    const day = Math.round(i);
-
-    if (day <= dpsProgression.length) continue;
-
-    const mean = dpsCeiling - fit.A * day ** -fit.k;
-
-    if (day < userDay) {
-      data.push({ day, solidMean: mean });
-    } else if (day > userDay) {
-      data.push({ day, dottedMean: mean });
+    if (!userDayPassed) {
+      datapoint.solidMean = mean;
     } else {
-      data.push({ day, solidMean: mean, dottedMean: mean });
+      datapoint.dottedMean = mean;
     }
-  }
 
-  if (!Number.isInteger(userDay)) {
-    const hiIndex = data.findIndex(({ day }) => day > userDay);
-
-    if (hiIndex !== -1) {
-      data.splice(hiIndex, 0, { day: userDay, solidMean: userDps, dottedMean: userDps });
-    } else {
-      data.push({ day: userDay, solidMean: userDps, dottedMean: userDps });
-    }
+    data.push(datapoint);
   }
 
   return data;
 }
 
-const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, fit, benchmarkDay }) => {
+const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, benchmarkDay }) => {
   const { palette } = useTheme();
   const accent = useAccent();
 
-  const userDay = estimateDay(userScore, scoreCeiling, scoreProgression, fit);
-
-  const maxDay = Math.ceil(Math.max(userDay, benchmarkDay, 1) * 1.25);
-  const data = buildData(scoreProgression, userDay, userScore, maxDay, scoreCeiling, fit);
-
-  const ticks = useMemo(() => {
-    const interval = Math.max(1, Math.ceil(maxDay / 6));
-    const ticks = [];
-
-    for (let day = 0; day < maxDay; day += interval) {
-      ticks.push(day);
-    }
-
-    if (ticks.at(-1) !== maxDay) {
-      ticks.push(maxDay);
-    }
-
-    return ticks;
-  }, [maxDay]);
+  const data = buildData(scoreProgression, userScore);
 
   return (
     <ComposedChart
@@ -94,9 +53,7 @@ const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, fit, bench
 
       <XAxis
         dataKey="day"
-        domain={[0, maxDay]}
         tick={{ fontSize: 12 }}
-        ticks={ticks}
         type="number"
         label={{
           value: 'Days',
@@ -147,16 +104,14 @@ const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, fit, bench
         activeDot={false}
       />
 
-      {fit && scoreCeiling != null && (
-        <Area
-          type="monotone"
-          dataKey="dottedMean"
-          stroke={accent}
-          strokeDasharray="5 3"
-          fill="none"
-          activeDot={false}
-        />
-      )}
+      <Area
+        type="monotone"
+        dataKey="dottedMean"
+        stroke={accent}
+        strokeDasharray="5 3"
+        fill="none"
+        activeDot={false}
+      />
 
       <Tooltip
         content={({ payload }) => {
@@ -164,8 +119,9 @@ const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, fit, bench
           const { solidMean, dottedMean, day = 0 } = payload[0].payload;
           const value = solidMean ?? dottedMean;
 
-          const nextDps = estimateDps(day + 1, scoreCeiling, scoreProgression, fit);
-          const diff = nextDps - value;
+          const nextScore = scoreProgression[day + 1].mean;
+
+          const diff = nextScore - value;
           const diffPct = diff / value * 100;
 
           return (

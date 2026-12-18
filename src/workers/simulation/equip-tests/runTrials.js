@@ -1,17 +1,5 @@
 import { mean } from 'simple-statistics';
 
-function mergeMeanEquipMaps(meanEquipMaps) {
-  const merged = {};
-
-  for (const partial of meanEquipMaps) {
-    for (const stat in partial) {
-      merged[stat] = (merged[stat] ?? 0) + partial[stat] / meanEquipMaps.length;
-    }
-  }
-
-  return merged;
-}
-
 function mergeEquipListConfigs(equipListConfigs) {
   const merged = {};
 
@@ -41,7 +29,6 @@ export function collectResults(workers, payload) {
     const pending = new Map();
     const scoreUpdates = [];
     const dpsUpdates = [];
-    const workerMeanEquipMaps = [];
     const workerEquipListConfigs = [];
 
     const handleProgress = ({ day, score: workerScore, dps: workerDps }) => {
@@ -52,15 +39,8 @@ export function collectResults(workers, payload) {
 
       if (workerMeans.score.length !== workers.length) return;
 
-      scoreUpdates.push({
-        day,
-        mean: mean(workerMeans.score),
-      });
-
-      dpsUpdates.push({
-        day,
-        mean: mean(workerMeans.dps),
-      });
+      scoreUpdates.push({ day, mean: mean(workerMeans.score) });
+      dpsUpdates.push({ day, mean: mean(workerMeans.dps) });
 
       self.postMessage({ message: `Day ${day}`, progressDay: day });
 
@@ -71,15 +51,6 @@ export function collectResults(workers, payload) {
       switch (data.type) {
         case 'progress':
           handleProgress(data);
-          break;
-
-        case 'meanEquipMap':
-          workerMeanEquipMaps.push(data.meanEquipMap);
-          if (workerMeanEquipMaps.length === workers.length) {
-            resolve({
-              meanEquipMap: mergeMeanEquipMaps(workerMeanEquipMaps),
-            });
-          }
           break;
 
         case 'equipListConfigs':
@@ -110,13 +81,7 @@ export async function runTrials(cache, equipMaps, currId, calibration = { damage
     { type: 'module' },
   ));
 
-  const payload = {
-    cache,
-    equipMaps,
-    currId,
-    calibration,
-  };
-
+  const payload = { cache, equipMaps, currId, calibration };
   const results = await collectResults(workers, payload);
 
   workers.forEach((worker) => worker.terminate());

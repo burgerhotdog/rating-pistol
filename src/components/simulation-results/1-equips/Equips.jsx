@@ -11,6 +11,7 @@ import { formatNum, formatStr } from '@/utils';
 import Mainstats from './Mainstats';
 import SubstatsChart from './SubstatsChart';
 import TrajectoryChart from './TrajectoryChart';
+import LoadingBar from './LoadingBar';
 
 const ExtraSubstat = ({ userScore, extraSubstats }) => {
   const extraSubstatsList = Object.entries(extraSubstats)
@@ -20,9 +21,9 @@ const ExtraSubstat = ({ userScore, extraSubstats }) => {
 
   return (
     <>
-      {extraSubstatsList.map(({ stat, diff }, i) => {
+      {extraSubstatsList.map(({ stat, diff }) => {
         return (
-          <Stack key={i} direction="row" spacing={1} sx={{ justifyContent: 'space-between' }}>
+          <Stack key={stat} direction="row" spacing={1} sx={{ justifyContent: 'space-between' }}>
             <Typography
               variant="body2"
               sx={{
@@ -63,8 +64,11 @@ const Equips = ({ results }) => {
     results.scoreProgression &&
     results.userScore &&
     results.scoreCeiling &&
-    results.fit &&
     results.benchmarkDay != null;
+
+  if (!results.equipListConfigs) {
+    return <LoadingBar results={results} />
+  }
 
   return (
     <Stack spacing={1} sx={{ flex: 1 }}>
@@ -121,7 +125,6 @@ const Equips = ({ results }) => {
               scoreProgression={results.scoreProgression}
               userScore={results.userScore}
               scoreCeiling={results.scoreCeiling}
-              fit={results.fit}
               benchmarkDay={results.benchmarkDay}
             />
           ) : (
