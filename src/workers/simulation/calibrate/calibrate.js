@@ -4,7 +4,7 @@ import { detectSustain } from './detectSustain';
 import { createGetPenaltyMult } from '../penalty';
 import { runRotation } from '../rotation';
 
-const MAX_ROLLS_PER_STAT = 2;
+const MAX_ROLLS_PER_STAT = 3;
 const MAX_DPS_LOSS = 0.1;
 
 export function getSustainWeight(baseRates, dpsCeilRates, sustainCeilRates, sustainParts) {
@@ -52,18 +52,12 @@ export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
     return getCeil(gameId, runEquipMap, specId, equipEnergyReqs[specId], maxRollsPerStat);
   };
 
-  const dpsCeilResults = optimize({ damage: 1, healing: 0.001, shield: 0.001 });
-
   const sustainStats = detectSustain(gameId, runEquipMap);
   const sustainParts = Object.keys(sustainStats);
 
   // Early exit for characters that don't provide sustain
   if (sustainParts.length === 0) {
-    return {
-      calibration: { damage: 1 },
-      dpsCeiling: dpsCeilResults.dps,
-      scoreCeiling: dpsCeilResults.score,
-    };
+    return { calibration: { damage: 1 } };
   }
 
   console.log(sustainStats);
@@ -73,28 +67,18 @@ export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
   const cappedDpsCeilResults = optimize({ damage: 1, healing: 0.001, shield: 0.001 }, MAX_ROLLS_PER_STAT);
   const cappedSustainCeilResults = optimize({ reference: baseRates, damage: 0.001, ...Object.fromEntries(sustainParts.map((part) => [part, 1])) }, MAX_ROLLS_PER_STAT);
 
-  const { calibration, damageLoss, captured } = getSustainWeight(
-    baseRates, cappedDpsCeilResults.rates, cappedSustainCeilResults.rates, sustainParts,
-  );
+  const { calibration, damageLoss, captured } = getSustainWeight(baseRates, cappedDpsCeilResults.rates, cappedSustainCeilResults.rates, sustainParts);
 
-  const hybridCeilResults = optimize(calibration);
+  printLogs(baseResults, cappedDpsCeilResults, cappedSustainCeilResults, sustainParts, calibration, damageLoss, captured);
 
-  printLogs(baseResults, dpsCeilResults, cappedDpsCeilResults, cappedSustainCeilResults, hybridCeilResults, sustainParts, calibration, damageLoss, captured);
-
-  return {
-    calibration,
-    dpsCeiling: dpsCeilResults.dps,
-    scoreCeiling: hybridCeilResults.score,
-  };
+  return { calibration };
 }
 
-function printLogs(baseResults, dpsCeilResults, cappedDpsCeilResults, cappedSustainCeilResults, hybridCeilResults, sustainParts, calibration, damageLoss, captured) {
+function printLogs(baseResults, cappedDpsCeilResults, cappedSustainCeilResults, sustainParts, calibration, damageLoss, captured) {
   console.log(
     `Calibration (${sustainParts.join(', ')})\n` +
     `Damage loss: ${(damageLoss * 100).toFixed(1)}%\n` +
-    sustainParts.map((part) =>
-      `${part}: ${(captured[part] * 100).toFixed(1)}% captured, weight ${calibration[part].toFixed(3)}`
-    ).join('\n')
+    sustainParts.map((part) => `${part}: ${(captured[part] * 100).toFixed(1)}% captured, weight ${calibration[part].toFixed(3)}`).join('\n')
   );
 
   const getPct = (a, b) => b !== 0
@@ -116,9 +100,5 @@ function printLogs(baseResults, dpsCeilResults, cappedDpsCeilResults, cappedSust
     'capped sustainCeil vs baseline (rates)': row(cappedSustainCeilResults.rates, baseResults.rates),
     'capped sustainCeil vs capped dpsCeil (totals)': row(cappedSustainCeilResults.totals, cappedDpsCeilResults.totals),
     'capped sustainCeil vs capped dpsCeil (rates)': row(cappedSustainCeilResults.rates, cappedDpsCeilResults.rates),
-    'dpsCeil vs baseline (totals)': row(dpsCeilResults.totals, baseResults.totals),
-    'dpsCeil vs baseline (rates)': row(dpsCeilResults.rates, baseResults.rates),
-    'hybrid vs dpsCeil (totals)': row(hybridCeilResults.totals, dpsCeilResults.totals),
-    'hybrid vs dpsCeil (rates)': row(hybridCeilResults.rates, dpsCeilResults.rates),
   });
 }

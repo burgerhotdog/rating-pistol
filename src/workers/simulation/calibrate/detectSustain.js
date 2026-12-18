@@ -2,22 +2,20 @@ import { MAINSTAT, SUBSTAT } from '@/data';
 
 function tryEveryStat(gameId, tryStat) {
   const tried = new Set();
-
-  for (const mainstatDatas of Object.values(MAINSTAT[gameId])) {
-    for (const { stat, value } of Object.values(mainstatDatas)) {
+  const iterateStatLookup = (statLookup) => {
+    for (const { stat, value } of Object.values(statLookup)) {
       if (tried.has(stat)) continue;
 
-      tried.add(stat);
       tryStat(stat, value);
+      tried.add(stat);
     }
+  };
+
+  for (const mainstatLookup of Object.values(MAINSTAT[gameId])) {
+    iterateStatLookup(mainstatLookup);
   }
 
-  for (const { stat, value } of Object.values(SUBSTAT[gameId])) {
-    if (tried.has(stat)) continue;
-
-    tried.add(stat);
-    tryStat(stat, value);
-  }
+  iterateStatLookup(SUBSTAT[gameId]);
 }
 
 export function detectSustain(gameId, runEquipMap) {
@@ -27,14 +25,8 @@ export function detectSustain(gameId, runEquipMap) {
 
   const tryStat = (stat, value) => {
     const { totals } = runEquipMap({ [stat]: value });
-
-    if (totals.healing > baseline.healing) {
-      healingStats.push(stat);
-    }
-
-    if (totals.shield > baseline.shield) {
-      shieldStats.push(stat);
-    }
+    if (totals.healing > baseline.healing) healingStats.push(stat);
+    if (totals.shield > baseline.shield) shieldStats.push(stat);
   };
 
   tryEveryStat(gameId, tryStat);

@@ -70,14 +70,13 @@ const TextBox = ({ label, value }) => {
   );
 };
 
-const SummaryCard = ({ userDps, benchmarkDps, dpsCeiling }) => {
+const SummaryCard = ({ userDps, benchmarkDps }) => {
   const { qualityColors } = useTheme();
 
   const userReady = isValidDps(userDps);
   const benchmarkReady = isValidDps(benchmarkDps);
-  const ceilingReady = isValidDps(dpsCeiling);
 
-  const allReady = userReady && benchmarkReady && ceilingReady;
+  const allReady = userReady && benchmarkReady;
   const canGrade = allReady && benchmarkDps > 0;
 
   const benchmarkPct = canGrade
@@ -114,7 +113,6 @@ const SummaryCard = ({ userDps, benchmarkDps, dpsCeiling }) => {
       <Stack direction="row" spacing={2} sx={{ flex: 1 }} >
         <TextBox label="Team DPS" value={userDps} />
         <TextBox label="Benchmark" value={benchmarkDps} />
-        <TextBox label="Theoretical Max" value={dpsCeiling} />
       </Stack>
     </CardContent>
   );

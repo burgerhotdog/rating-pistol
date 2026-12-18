@@ -63,7 +63,6 @@ const Equips = ({ results }) => {
   const trajectoryReady =
     results.scoreProgression &&
     results.userScore &&
-    results.scoreCeiling &&
     results.benchmarkDay != null;
 
   if (!results.equipListConfigs) {
@@ -124,7 +123,6 @@ const Equips = ({ results }) => {
             <TrajectoryChart
               scoreProgression={results.scoreProgression}
               userScore={results.userScore}
-              scoreCeiling={results.scoreCeiling}
               benchmarkDay={results.benchmarkDay}
             />
           ) : (

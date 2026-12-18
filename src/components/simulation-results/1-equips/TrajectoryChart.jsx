@@ -36,7 +36,7 @@ function buildData(progression, userScore) {
   return data;
 }
 
-const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, benchmarkDay }) => {
+const TrajectoryChart = ({ scoreProgression, userScore, benchmarkDay }) => {
   const { palette } = useTheme();
   const accent = useAccent();
 
@@ -63,7 +63,7 @@ const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, benchmarkD
       />
 
       <YAxis
-        domain={[0, scoreCeiling]}
+        domain={[0, 'dataMax']}
         tick={{ fontSize: 12 }}
         tickFormatter={formatDmg}
         label={{
@@ -75,22 +75,10 @@ const TrajectoryChart = ({ scoreProgression, userScore, scoreCeiling, benchmarkD
       />
 
       <ReferenceLine
-        y={scoreCeiling}
-        stroke={palette.warning.main}
-        strokeDasharray="4 4"
-        label={{
-          value: 'Theoretical Max',
-          position: 'insideBottomRight',
-          fontSize: 12,
-          fill: palette.warning.main,
-        }}
-      />
-
-      <ReferenceLine
         x={benchmarkDay}
         label={{
           value: 'Benchmark',
-          position: 'insideTop',
+          position: 'top',
           fontSize: 12,
           fill: palette.text.secondary,
         }}

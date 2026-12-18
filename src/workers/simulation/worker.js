@@ -90,8 +90,7 @@ self.onmessage = async ({ data }) => {
 
   self.postMessage({ labContext: { cache, equipMaps } });
 
-  const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
-  self.postMessage({ scoreCeiling, dpsCeiling });
+  const { calibration } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
 
   const { benchmarkLevels, benchmarkLevelsSource } = benchmarkSkillLevels(cache, equipMaps, charId, userDps);
   self.postMessage({ benchmarkLevels, benchmarkLevelsSource });

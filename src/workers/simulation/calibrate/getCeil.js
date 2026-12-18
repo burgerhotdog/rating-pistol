@@ -381,9 +381,7 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0, maxRol
       for (const { rolls, slots } of plans) {
         const result = gameId === WW
           ? greedyFillSubstatsWW(equipMap, runEquipMap, skippable.substats, rolls)
-          : greedyFillSubstats(
-              gameId, equipMap, runEquipMap, skippable.substats, combo, rolls, slots, 0, maxRollsPerStat,
-            );
+          : greedyFillSubstats(gameId, equipMap, runEquipMap, skippable.substats, combo, rolls, slots, 0, maxRollsPerStat);
 
         if (!best || result.score > best.score) best = result;
       }

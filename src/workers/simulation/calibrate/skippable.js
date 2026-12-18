@@ -16,6 +16,24 @@ function getSkippable(options, isStatUseful) {
   return useless;
 }
 
+function tryEveryStat(gameId, tryStat) {
+  const tried = new Set();
+  const iterateStatLookup = (statLookup) => {
+    for (const { stat, value } of Object.values(statLookup)) {
+      if (tried.has(stat)) continue;
+
+      tryStat(stat, value);
+      tried.add(stat);
+    }
+  };
+
+  for (const mainstatLookup of Object.values(MAINSTAT[gameId])) {
+    iterateStatLookup(mainstatLookup);
+  }
+
+  iterateStatLookup(SUBSTAT[gameId]);
+}
+
 export const buildSkippable = (gameId, runEquipMap) => {
   const { score: baseScore } = runEquipMap({});
 
