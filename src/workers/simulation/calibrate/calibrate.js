@@ -4,7 +4,6 @@ import { detectSustain } from './detectSustain';
 import { createGetPenaltyMult } from '../penalty';
 import { runRotation } from '../rotation';
 
-const MAX_ROLLS_PER_STAT = 3;
 const MAX_DPS_LOSS = 0.1;
 
 export function getSustainWeight(baseRates, dpsCeilRates, sustainCeilRates, sustainParts) {
@@ -47,9 +46,9 @@ export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
   const baseResults = runEquipMap();
   const baseRates = baseResults.rates;
 
-  const optimize = (calibration, maxRollsPerStat) => {
+  const optimize = (calibration) => {
     const runEquipMap = createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, calibration, simulation);
-    return getCeil(gameId, runEquipMap, specId, equipEnergyReqs[specId], maxRollsPerStat);
+    return getCeil(gameId, runEquipMap, specId, equipEnergyReqs[specId]);
   };
 
   const sustainStats = detectSustain(gameId, runEquipMap);
@@ -64,8 +63,8 @@ export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
 
   // Realistic (roll-capped) versions of both ceilings, used only to derive
   // the sustain weight so neither side benefits from unrealistic roll stacking.
-  const cappedDpsCeilResults = optimize({ damage: 1, healing: 0.001, shield: 0.001 }, MAX_ROLLS_PER_STAT);
-  const cappedSustainCeilResults = optimize({ reference: baseRates, damage: 0.001, ...Object.fromEntries(sustainParts.map((part) => [part, 1])) }, MAX_ROLLS_PER_STAT);
+  const cappedDpsCeilResults = optimize({ damage: 1, healing: 0.001, shield: 0.001 });
+  const cappedSustainCeilResults = optimize({ reference: baseRates, damage: 0.001, ...Object.fromEntries(sustainParts.map((part) => [part, 1])) });
 
   const { calibration, damageLoss, captured } = getSustainWeight(baseRates, cappedDpsCeilResults.rates, cappedSustainCeilResults.rates, sustainParts);
 

@@ -1,6 +1,6 @@
 import { MAINSTAT, SUBSTAT, MISC, WW } from '@/data';
 import { buildEquipMap } from '@/utils';
-import { getUsefulStats } from './skippable';
+import { getUsefulStats } from './getUsefulStats';
 
 const ROLLS_PER_SLOT = 6;   // 1 initial roll + 5 upgrades
 const UPGRADE_BUDGET = 25;
@@ -13,11 +13,6 @@ function getCostPattern(id) {
 
   return [4, 3, 3, 1, 1];
 }
-
-// Trial builds (used to fill in teammates without a saved build) pre-seed
-// this many rolls of every substat before running the normal greedy search.
-const TRIAL_SEED_PER_STAT = 2;
-const TRIAL_SEED_PER_STAT_WW = 1;
 
 function erRollsNeeded(gameId, equipMap, requiredEquipEr) {
   const needed = requiredEquipEr - (equipMap[MISC[gameId].energyAttr] ?? 0);
@@ -64,10 +59,7 @@ const FLAT_STAT_BY_COST = {
 const toEquip = (gameId, index, mainstatId, substats = []) => ({
   mainstatId,
   mainstatValue: MAINSTAT[gameId][index][mainstatId].value,
-  substats: substats.map((id) => ({
-    id,
-    value: SUBSTAT[gameId][id].value,
-  })),
+  substats: substats.map((id) => ({ id, value: SUBSTAT[gameId][id].value })),
 });
 
 const toEquipWW = (cost, mainstatId, substats = []) => ({
@@ -75,16 +67,10 @@ const toEquipWW = (cost, mainstatId, substats = []) => ({
   mainstatId,
   mainstatValue: MAINSTAT[WW][cost][mainstatId].value,
   ...FLAT_STAT_BY_COST[cost],
-  substats: substats.map((id) => ({
-    id,
-    value: SUBSTAT[WW][id].value,
-  })),
+  substats: substats.map((id) => ({ id, value: SUBSTAT[WW][id].value })),
 });
 
-function greedyFillSubstats(
-  gameId, equipMap, runEquipMap, usefulStats, mainstatIds,
-  erRolls = 0, erSlots = 0, seedPerStat = 0, maxRollsPerStat = Infinity,
-) {
+function greedyFillSubstats(gameId, equipMap, runEquipMap, usefulStats, mainstatIds, erRolls = 0, erSlots = 0, seedPerStat = 0, maxRollsPerStat = Infinity) {
   const substatPool = Object.keys(SUBSTAT[gameId]).filter((stat) => usefulStats.has(stat));
   const substatsByEquip = mainstatIds.map(() => new Set());
   const rollCounts = {};
@@ -329,7 +315,9 @@ function getOptionsPerSlot(gameId, evalId, usefulStats) {
   });
 }
 
-export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0, maxRollsPerStat = Infinity) {
+const MAX_ROLLS_PER_STAT = 3;
+
+export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
   const usefulStats = getUsefulStats(gameId, runEquipMap);
 
   // Never skip ER when it's required.
@@ -379,7 +367,7 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0, maxRol
       for (const { rolls, slots } of plans) {
         const result = gameId === WW
           ? greedyFillSubstatsWW(equipMap, runEquipMap, usefulStats, rolls)
-          : greedyFillSubstats(gameId, equipMap, runEquipMap, usefulStats, combo, rolls, slots, 0, maxRollsPerStat);
+          : greedyFillSubstats(gameId, equipMap, runEquipMap, usefulStats, combo, rolls, slots, 0, MAX_ROLLS_PER_STAT);
 
         if (!best || result.score > best.score) best = result;
       }
@@ -416,8 +404,7 @@ export function getTrialBuild(gameId, runEquipMap, currId) {
   let bestComboScore = -Infinity;
 
   for (const combo of getMainstatCombos(optionsPerSlot)) {
-    const score = runEquipMap(makeEquipMap(combo)).score;
-
+    const { score } = runEquipMap(makeEquipMap(combo));
     if (score > bestComboScore) {
       bestComboScore = score;
       bestCombo = combo;
@@ -427,8 +414,8 @@ export function getTrialBuild(gameId, runEquipMap, currId) {
   const equipMap = makeEquipMap(bestCombo);
 
   const result = gameId === WW
-    ? greedyFillSubstatsWW(equipMap, runEquipMap, usefulStats, 0, TRIAL_SEED_PER_STAT_WW)
-    : greedyFillSubstats(gameId, equipMap, runEquipMap, usefulStats, bestCombo, 0, 0, TRIAL_SEED_PER_STAT);
+    ? greedyFillSubstatsWW(equipMap, runEquipMap, usefulStats, 0, 1)
+    : greedyFillSubstats(gameId, equipMap, runEquipMap, usefulStats, bestCombo, 0, 0, 2);
 
   return result.equipMap;
 }

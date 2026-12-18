@@ -102,7 +102,7 @@ self.onmessage = async ({ data }) => {
     extraSubstats,
     extraSubstatsControl,
     userScore,
-  } = await runEquipTests(cache, equipMaps, charId, calibration);
+  } = await runEquipTests(cache, equipMaps, charId, equipEnergyReqs, calibration);
   self.postMessage({
     scoreProgression,
     equipListConfigs,
