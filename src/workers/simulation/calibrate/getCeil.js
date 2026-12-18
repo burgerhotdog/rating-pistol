@@ -83,7 +83,7 @@ const toEquipWW = (cost, mainstatId, substats = []) => ({
 
 function greedyFillSubstats(
   gameId, equipMap, runEquipMap, skippable, mainstatIds,
-  erRolls = 0, erSlots = 0, seedPerStat = 0,
+  erRolls = 0, erSlots = 0, seedPerStat = 0, maxRollsPerStat = Infinity,
 ) {
   const substatPool = Object.keys(SUBSTAT[gameId]).filter((stat) => !skippable.has(stat));
   const substatsByEquip = mainstatIds.map(() => new Set());
@@ -171,11 +171,17 @@ function greedyFillSubstats(
     finalResult = bestResult;
   }
 
-  // Stage 2: add up to 5 upgrade rolls for each existing substat.
+  // Stage 2: add up to 5 upgrade rolls for each existing substat, capped per
+  // artifact at `maxRollsPerStat` total rolls (1 initial + upgrades) so the
+  // search can't realistically stack an unrealistic number of rolls onto a
+  // single substat on a single piece. ER keeps the uncapped 5-roll budget
+  // since it's a hard rotation requirement rather than a realism concern.
+  const energyAttr = MISC[gameId].energyAttr;
+  const maxUpgradesPerEquip = Math.max(0, Math.min(5, maxRollsPerStat - 1));
   const maxUpgrades = Object.fromEntries(
     substatPool.map((stat) => [
       stat,
-      5 * substatsByEquip.filter((substats) => substats.has(stat)).length,
+      (stat === energyAttr ? 5 : maxUpgradesPerEquip) * substatsByEquip.filter((substats) => substats.has(stat)).length,
     ]),
   );
 
@@ -324,7 +330,7 @@ function getOptionsPerSlot(gameId, evalId, skippable) {
   );
 }
 
-export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
+export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0, maxRollsPerStat = Infinity) {
   const skippable = buildSkippable(gameId, runEquipMap);
 
   // Never skip ER when it's required.
@@ -376,7 +382,7 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
         const result = gameId === WW
           ? greedyFillSubstatsWW(equipMap, runEquipMap, skippable.substats, rolls)
           : greedyFillSubstats(
-              gameId, equipMap, runEquipMap, skippable.substats, combo, rolls, slots,
+              gameId, equipMap, runEquipMap, skippable.substats, combo, rolls, slots, 0, maxRollsPerStat,
             );
 
         if (!best || result.score > best.score) best = result;
