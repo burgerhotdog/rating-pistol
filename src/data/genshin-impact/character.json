@@ -69776,6 +69776,93 @@
         }
       },
       {
+        "ref": "burst_middle",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 2,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 100,
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_final",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 1,
+          "offset": 300
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.2"
+        }
+      },
+      {
+        "enable": {
+          "ascendantGleam": true
+        },
+        "ref": "burst_additionalMiddle",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "states": {
+              "aura": {
+                "HAS": "lunarCharged"
+              }
+            }
+          },
+          "uses": 2,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 100,
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "enable": {
+          "ascendantGleam": true
+        },
+        "ref": "burst_additionalThunderous",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.3"
+            },
+            "states": {
+              "aura": {
+                "HAS": "lunarCharged"
+              }
+            }
+          },
+          "uses": 1,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.4"
+        }
+      },
+      {
+        "ref": "a1",
         "enable": {
           "ascendantGleam": true
         },
@@ -69786,70 +69873,7 @@
         }
       },
       {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": "elementalBurst.0"
-            }
-          },
-          "action": [
-            "elementalBurst.1",
-            "elementalBurst.2"
-          ]
-        }
-      },
-      {
-        "enable": {
-          "ascendantGleam": true
-        },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
-              },
-              {
-                "states": {
-                  "aura": {
-                    "HAS": "lunarCharged"
-                  }
-                }
-              }
-            ]
-          },
-          "action": "elementalBurst.1"
-        }
-      },
-      {
-        "enable": {
-          "ascendantGleam": true
-        },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.3"
-                }
-              },
-              {
-                "states": {
-                  "aura": {
-                    "HAS": "lunarCharged"
-                  }
-                }
-              }
-            ]
-          },
-          "action": "elementalBurst.4"
-        }
-      },
-      {
+        "ref": "a4",
         "buff": {
           "specs": {
             "elementalMastery": {
@@ -70339,8 +70363,7 @@
                     0.3451,
                     0.3654,
                     0.3857
-                  ],
-                  "times": 2
+                  ]
                 }
               ]
             }
@@ -70375,6 +70398,7 @@
           {
             "name": "Elemental Burst: Thunderous Symphony",
             "type": "elementalBurst",
+            "energyCost": 30,
             "damage": {
               "type": "lunarCharged",
               "multipliers": [
@@ -70438,6 +70462,8 @@
       },
       "rotation": [
         "elementalSkill.0",
+        "elementalSkill.7",
+        "elementalBurst.3",
         "elementalSkill.1",
         "elementalSkill.2",
         "elementalSkill.3",
@@ -70449,9 +70475,7 @@
         "elementalSkill.2",
         "elementalSkill.3",
         "elementalSkill.4",
-        "elementalSkill.5",
-        "elementalSkill.7",
-        "elementalBurst.3"
+        "elementalSkill.5"
       ],
       "duration": 11000
     },
