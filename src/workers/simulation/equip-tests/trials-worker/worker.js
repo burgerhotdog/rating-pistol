@@ -27,7 +27,7 @@ self.onmessage = ({ data }) => {
       type: 'progress',
       day,
       score: mean(trials.map(({ results }) => results.score)),
-      dps: mean(trials.map(({ results }) => results.dps)),
+      dps: mean(trials.map(({ results }) => results.rates.damage)),
     });
   }
 

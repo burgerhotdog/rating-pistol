@@ -10,25 +10,25 @@ function getPreMergedMap(cache, specId) {
   return toMergedObj(statMap, cache.teamResonance.stats);
 }
 
-function runEquipMap(preMerged, equipMap, resolveSnapshots, partWeights, baseRates, getAdjustedRates, durationSeconds) {
+function runEquipMap(preMerged, equipMap, resolveSnapshots, partWeights, baseRates, getAdjustedRates) {
   const statMap = toMergedObj(preMerged, equipMap);
 
   const snapshots = resolveSnapshots(statMap);
   const totals = getTotals(snapshots);
 
   const rates = getAdjustedRates(equipMap, totals);
-  const score = partWeights.reduce((acc, [part, weight]) => {
+
+  let score = 0;
+  for (const [part, weight] of partWeights) {
     const divisor = baseRates?.[part] || 1;
-    return acc + rates[part] / divisor * weight;
-  }, 0);
+    score += rates[part] / divisor * weight;
+  }
 
   return {
     snapshots,
     totals,
     rates,
-    durationSeconds,
     score,
-    dps: rates.damage,
   };
 }
 
@@ -36,7 +36,7 @@ export function createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, cal
   const preMergedMap = getPreMergedMap(cache, specId);
 
   const fullRotation = simulation.fullRotation ?? runRotation(cache, equipMaps, specId);
-  const { snapshots: resolveSnapshots, durationSeconds } = fullRotation;
+  const { snapshots: resolveSnapshots } = fullRotation;
 
   const { reference, ...weights } = calibration;
   const partWeights = Object.entries(weights).filter(Boolean);
@@ -44,5 +44,5 @@ export function createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, cal
   const getAdjustedRates = simulation.getAdjustedRates ??
     createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, fullRotation);
 
-  return (equipMap = {}) => runEquipMap(preMergedMap, equipMap, resolveSnapshots, partWeights, reference, getAdjustedRates, durationSeconds);
+  return (equipMap = {}) => runEquipMap(preMergedMap, equipMap, resolveSnapshots, partWeights, reference, getAdjustedRates);
 }
