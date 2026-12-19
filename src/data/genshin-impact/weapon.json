@@ -2319,7 +2319,7 @@
       {
         "ref": "stack2",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalBurst"
@@ -2329,64 +2329,138 @@
         }
       },
       {
-        "ref": "buff1",
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "SUM": [
-                "stack1",
-                "stack2"
-              ],
-              "==": 0
+        "buff": [
+          {
+            "filter": {
+              "AND": [
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "stack1",
+                      "stack2"
+                    ],
+                    "==": 2
+                  }
+                },
+                {
+                  "OR": [
+                    {
+                      "character": {
+                        "NOT": {
+                          "HAS": "energy"
+                        }
+                      }
+                    },
+                    {
+                      "DIFF": [
+                        "character.energy",
+                        "energy"
+                      ],
+                      ">": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "stats": {
+              "elementalDmgBonus%": [
+                0.28,
+                0.56
+              ]
             }
           },
-          "stats": {
-            "elementalDmgBonus%": [
-              0.08,
-              0.16
-            ]
-          }
-        }
-      },
-      {
-        "ref": "buff2",
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "SUM": [
-                "stack1",
-                "stack2"
-              ],
-              "==": 1
+          {
+            "filter": {
+              "XOR": [
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "stack1",
+                      "stack2"
+                    ],
+                    "==": 2
+                  }
+                },
+                {
+                  "AND": [
+                    {
+                      "effectStacks": {
+                        "SUM": [
+                          "stack1",
+                          "stack2"
+                        ],
+                        "==": 1
+                      }
+                    },
+                    {
+                      "OR": [
+                        {
+                          "character": {
+                            "NOT": {
+                              "HAS": "energy"
+                            }
+                          }
+                        },
+                        {
+                          "DIFF": [
+                            "character.energy",
+                            "energy"
+                          ],
+                          ">": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "stats": {
+              "elementalDmgBonus%": [
+                0.16,
+                0.32
+              ]
             }
           },
-          "stats": {
-            "elementalDmgBonus%": [
-              0.16,
-              0.32
-            ]
-          }
-        }
-      },
-      {
-        "ref": "buff3",
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "SUM": [
-                "stack1",
-                "stack2"
-              ],
-              "==": 2
+          {
+            "filter": {
+              "XOR": [
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "stack1",
+                      "stack2"
+                    ],
+                    "==": 1
+                  }
+                },
+                {
+                  "OR": [
+                    {
+                      "character": {
+                        "NOT": {
+                          "HAS": "energy"
+                        }
+                      }
+                    },
+                    {
+                      "DIFF": [
+                        "character.energy",
+                        "energy"
+                      ],
+                      ">": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "stats": {
+              "elementalDmgBonus%": [
+                0.08,
+                0.16
+              ]
             }
-          },
-          "stats": {
-            "elementalDmgBonus%": [
-              0.28,
-              0.56
-            ]
           }
-        }
+        ]
       }
     ]
   },
@@ -2431,20 +2505,14 @@
         "ref": "ripplingUpheaval",
         "apply": [
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": "elementalSkill"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "wavespike": 1
-                  }
-                }
-              ]
+              "action": {
+                "type": "elementalSkill"
+              },
+              "effectStacks": {
+                "wavespike": 1
+              }
             },
             "duration": 8000,
             "commands": {
@@ -2453,20 +2521,14 @@
             }
           },
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": "elementalSkill"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "wavespike": 2
-                  }
-                }
-              ]
+              "action": {
+                "type": "elementalSkill"
+              },
+              "effectStacks": {
+                "wavespike": 2
+              }
             },
             "duration": 8000,
             "stacks": 2,
@@ -2730,18 +2792,12 @@
           "when": "hit",
           "field": "*",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "damage": {
-                    "element": "geo"
-                  }
-                }
+            "field": "onField",
+            "action": {
+              "damage": {
+                "element": "geo"
               }
-            ]
+            }
           },
           "duration": 15000
         },
@@ -2921,7 +2977,7 @@
     "effects": [
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalSkill"
@@ -2947,7 +3003,7 @@
           }
         },
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalSkill"
@@ -3110,7 +3166,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalSkill"
@@ -13611,18 +13667,48 @@
     },
     "effects": [
       {
-        "buff": {
-          "stats": {
-            "normalAttackDmgBonus%": [
-              0.16,
-              0.32
-            ],
-            "chargedAttackDmgBonus%": [
-              0.12,
-              0.24
-            ]
+        "buff": [
+          {
+            "filter": {
+              "AND": [
+                {
+                  "character": {
+                    "HAS": "energy"
+                  }
+                },
+                {
+                  "DIFF": [
+                    "character.energy",
+                    "energy"
+                  ],
+                  "==": 0
+                }
+              ]
+            },
+            "stats": {
+              "normalAttackDmgBonus%": [
+                0.32,
+                0.64
+              ],
+              "chargedAttackDmgBonus%": [
+                0.24,
+                0.48
+              ]
+            }
+          },
+          {
+            "stats": {
+              "normalAttackDmgBonus%": [
+                0.16,
+                0.32
+              ],
+              "chargedAttackDmgBonus%": [
+                0.12,
+                0.24
+              ]
+            }
           }
-        }
+        ]
       }
     ]
   },

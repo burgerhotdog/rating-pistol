@@ -192,6 +192,7 @@ export function createEventFilter(ctx) {
       field: fieldId === states.onFieldId ? 'onField' : 'offField',
       health: states.memberHealth[fieldId],
       onFieldHealth: states.memberHealth[states.onFieldId],
+      energy: states.energy[fieldId],
       attrMap: ctx.attrMaps[effOwnerId],
       get effectStacks() {
         const value = {};

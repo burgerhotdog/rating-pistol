@@ -268,14 +268,10 @@ Weapons:
         Clear BoL gives max buff
     Frostbearer
         Effect always hits
-    Hamayumi
-        No 100% energy effect
     Heretic's Molten Blade
         No effect
     Messenger
         Not guaranteed crit dmg
-    Mistsplitter Reforged
-        Assumes 100% uptime on below full energy
     Oathsworn Eye
         ER might not work in calcs
     Otherworldly Story

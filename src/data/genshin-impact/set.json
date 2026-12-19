@@ -909,6 +909,9 @@
           "filter": {
             "action": {
               "type": "elementalSkill"
+            },
+            "energy": {
+              ">=": 15
             }
           },
           "cooldown": 10000,
