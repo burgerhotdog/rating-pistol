@@ -378,7 +378,7 @@ export function getCeil(gameId, runEquipMap, currId, requiredEquipEr = 0) {
     console.log(`getCeil: could not reach required ER (${requiredEquipEr}) for ${currId}; using unconstrained ER`);
   }
 
-  return best ?? { fullScore: 0, score: 0 };
+  return best;
 }
 
 // Generates a one-shot "realistic optimal" build for teammates without a

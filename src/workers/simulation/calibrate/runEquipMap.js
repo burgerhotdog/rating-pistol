@@ -16,13 +16,6 @@ function runEquipMap(preMerged, equipMap, resolveSnapshots, partWeights, baseRat
   const snapshots = resolveSnapshots(statMap);
   const totals = getTotals(snapshots);
 
-  const fullScore = partWeights.reduce((acc, [part, weight]) => {
-    const value = totals[part] ?? 0;
-    const divisor = baseRates?.[part] || 1;
-
-    return acc + value / divisor * weight;
-  }, 0);
-
   const rates = getAdjustedRates(equipMap, totals);
   const score = partWeights.reduce((acc, [part, weight]) => {
     const divisor = baseRates?.[part] || 1;
@@ -32,7 +25,6 @@ function runEquipMap(preMerged, equipMap, resolveSnapshots, partWeights, baseRat
   return {
     snapshots,
     totals,
-    fullScore,
     rates,
     durationSeconds,
     score,
