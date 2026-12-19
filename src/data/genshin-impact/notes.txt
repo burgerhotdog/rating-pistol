@@ -315,6 +315,7 @@ Weapons:
     Favonius weapons don't need crit
 
     Weapon series with inactive effects
+        Royal
         Sacrificial
         Blackcliff
 

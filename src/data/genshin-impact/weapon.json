@@ -372,23 +372,7 @@
     "stats": {
       "baseAtk": 510,
       "atk%": 0.413
-    },
-    "effects": [
-      {
-        "buff": {
-          "specs": {
-            "critRate%": {
-              "formula": "royalCrit",
-              "attr": "critRate%",
-              "value": [
-                0.08,
-                0.16
-              ]
-            }
-          }
-        }
-      }
-    ]
+    }
   },
   "11405": {
     "name": "Lion's Roar",
@@ -3743,23 +3727,7 @@
     "stats": {
       "baseAtk": 565,
       "atk%": 0.276
-    },
-    "effects": [
-      {
-        "buff": {
-          "specs": {
-            "critRate%": {
-              "formula": "royalCrit",
-              "attr": "critRate%",
-              "value": [
-                0.08,
-                0.16
-              ]
-            }
-          }
-        }
-      }
-    ]
+    }
   },
   "12405": {
     "name": "Rainslasher",
@@ -6687,23 +6655,7 @@
     "stats": {
       "baseAtk": 565,
       "atk%": 0.276
-    },
-    "effects": [
-      {
-        "buff": {
-          "specs": {
-            "critRate%": {
-              "formula": "royalCrit",
-              "attr": "critRate%",
-              "value": [
-                0.08,
-                0.16
-              ]
-            }
-          }
-        }
-      }
-    ]
+    }
   },
   "13409": {
     "name": "Dragonspine Spear",
@@ -8874,23 +8826,7 @@
     "stats": {
       "baseAtk": 565,
       "atk%": 0.276
-    },
-    "effects": [
-      {
-        "buff": {
-          "specs": {
-            "critRate%": {
-              "formula": "royalCrit",
-              "attr": "critRate%",
-              "value": [
-                0.08,
-                0.16
-              ]
-            }
-          }
-        }
-      }
-    ]
+    }
   },
   "14405": {
     "name": "Solar Pearl",
@@ -13198,23 +13134,7 @@
     "stats": {
       "baseAtk": 510,
       "atk%": 0.413
-    },
-    "effects": [
-      {
-        "buff": {
-          "specs": {
-            "critRate%": {
-              "formula": "royalCrit",
-              "attr": "critRate%",
-              "value": [
-                0.08,
-                0.16
-              ]
-            }
-          }
-        }
-      }
-    ]
+    }
   },
   "15405": {
     "name": "Rust",

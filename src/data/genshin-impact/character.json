@@ -26566,336 +26566,178 @@
     "energy": 90,
     "effects": [
       {
-        "ref": "turretGuard",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "ref": "elementalSkill.0"
-            }
-          }
-        }
-      },
-      {
-        "ref": "prevTurret",
+        "ref": "skill_nextTurret",
         "apply": {
           "when": "command"
         },
         "maxStacks": 2
       },
       {
-        "rank": -2,
-        "ref": "turret1",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
+        "ref": "skill_applyTurret",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "skill_nextTurret": 2
+              }
+            },
+            "commands": [
               {
-                "action": {
-                  "ref": "elementalSkill.0"
+                "type": "apply",
+                "ref": "skill_turret1",
+                "spec": {
+                  "duration": 24000,
+                  "offset": 2000
                 }
               },
               {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": [
-                      "turretGuard",
-                      "prevTurret"
-                    ]
-                  }
-                }
+                "type": "remove",
+                "ref": "skill_nextTurret"
               }
             ]
           },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
-            }
-          ]
-        },
-        "use": [
           {
-            "when": "interval",
+            "when": "use",
             "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
               "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret2",
-                    "turret3"
-                  ]
+                "skill_nextTurret": 1
+              }
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "skill_turret2",
+                "spec": {
+                  "duration": 24000,
+                  "offset": 2000
                 }
+              },
+              {
+                "type": "apply",
+                "ref": "skill_nextTurret"
               }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.1"
+            ]
           },
           {
-            "when": "interval",
+            "when": "use",
             "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret2",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret2"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
+              "action": {
+                "ref": "elementalSkill.0"
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret2"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "skill_turret3",
+                "spec": {
+                  "duration": 24000,
+                  "offset": 2000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "skill_nextTurret"
               }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
+            ]
           }
         ]
       },
       {
         "rank": -2,
-        "ref": "turret2",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "turretGuard"
-                      }
-                    },
-                    {
-                      "prevTurret": 1
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
-            }
-          ]
-        },
+        "ref": "skill_useTurret",
         "use": [
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret3"
-                  ]
-                }
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.1"
+            "action": "elementalSkill.3"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 2
               }
             },
-            "cooldown": 3000,
             "action": "elementalSkill.2"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 1
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
+            "action": "elementalSkill.1"
           }
         ]
       },
       {
-        "rank": -2,
-        "ref": "turret3",
+        "ref": "skill_turret1",
         "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "turretGuard"
-                      }
-                    },
-                    {
-                      "prevTurret": 2
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "remove",
-              "ref": "prevTurret"
-            }
-          ]
+          "when": "command"
         },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret2"
-                  ]
-                }
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.1"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret2"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret2"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret2"
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "skill_useTurret"
           }
-        ]
+        }
+      },
+      {
+        "ref": "skill_turret2",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "skill_useTurret"
+          }
+        }
+      },
+      {
+        "ref": "skill_turret3",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "skill_useTurret"
+          }
+        }
       },
       {
         "ref": "skill_particles",
@@ -26918,137 +26760,101 @@
         }
       },
       {
-        "ref": "tenkoThunderbolt",
+        "ref": "burst_tenkoThunderbolt",
         "apply": [
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "SUM": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ],
-                    "==": 1
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 1
+              }
             },
             "uses": 1,
-            "offset": 2000,
+            "offset": 1000,
             "commands": [
               {
                 "type": "remove",
-                "ref": "turret1"
+                "ref": "skill_turret1"
               },
               {
                 "type": "remove",
-                "ref": "turret2"
+                "ref": "skill_turret2"
               },
               {
                 "type": "remove",
-                "ref": "turret3"
+                "ref": "skill_turret3"
               }
             ]
           },
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "SUM": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ],
-                    "==": 2
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 2
+              }
             },
             "uses": 2,
-            "offset": 2000,
+            "offset": 1000,
             "commands": [
               {
                 "type": "remove",
-                "ref": "turret1"
+                "ref": "skill_turret1"
               },
               {
                 "type": "remove",
-                "ref": "turret2"
+                "ref": "skill_turret2"
               },
               {
                 "type": "remove",
-                "ref": "turret3"
+                "ref": "skill_turret3"
               }
             ]
           },
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "SUM": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ],
-                    "==": 3
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
+              }
             },
             "uses": 3,
-            "offset": 2000,
+            "offset": 1000,
             "commands": [
               {
                 "type": "remove",
-                "ref": "turret1"
+                "ref": "skill_turret1"
               },
               {
                 "type": "remove",
-                "ref": "turret2"
+                "ref": "skill_turret2"
               },
               {
                 "type": "remove",
-                "ref": "turret3"
+                "ref": "skill_turret3"
               }
             ]
           }
@@ -27060,78 +26866,23 @@
         }
       },
       {
-        "ref": "additionalLightningStrike",
+        "ref": "a1",
         "use": [
           {
-            "when": "hit",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "AND": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "action": {
-              "damage": {
-                "type": "elementalSkill",
-                "multipliers": [
-                  {
-                    "mv": 0.4
-                  }
-                ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
               }
-            }
-          },
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "AND": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ]
-                  }
-                }
-              ]
             },
             "action": {
               "damage": {
@@ -27143,10 +26894,37 @@
                 ]
               }
             }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
+              }
+            },
+            "action": {
+              "damage": {
+                "type": "elementalSkill",
+                "multipliers": [
+                  {
+                    "mv": 0.4
+                  }
+                ]
+              }
+            }
           }
         ]
       },
       {
+        "ref": "a4",
         "buff": {
           "filter": {
             "action": {
@@ -27168,6 +26946,7 @@
         }
       },
       {
+        "ref": "witchsRevelation",
         "apply": {
           "by": "$team",
           "when": "reaction",
@@ -27179,13 +26958,25 @@
               ]
             }
           },
-          "cooldown": 2500,
-          "uses": 1,
+          "cooldown": 2500
+        },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4"
+              ]
+            }
+          },
           "commands": {
-            "type": "apply",
-            "ref": "radianceExtraTurretStrike",
-            "spec": {
-              "uses": 1
+            "type": "use",
+            "ref": "witchsRevelation_radiance",
+            "filter": {
+              "radiance": "stellarConduct"
             }
           }
         },
@@ -27206,69 +26997,25 @@
         }
       },
       {
-        "ref": "radianceExtraTurretStrike",
-        "apply": {
-          "when": "command"
-        },
-        "use": [
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
+        "ref": "witchsRevelation_radiance",
+        "use": {
+          "when": "command",
+          "action": {
+            "damage": {
+              "type": "stellarConduct",
+              "multipliers": [
                 {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "ref": [
-                      "elementalSkill.1",
-                      "elementalSkill.2",
-                      "elementalSkill.3",
-                      "elementalSkill.4"
-                    ]
-                  }
+                  "mv": 2
                 }
               ]
-            }
-          },
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": [
-                      "elementalSkill.1",
-                      "elementalSkill.2",
-                      "elementalSkill.3",
-                      "elementalSkill.4"
-                    ]
-                  }
-                }
-              ]
-            },
-            "action": {
-              "damage": {
-                "type": "stellarConduct",
-                "multipliers": [
-                  {
-                    "mv": 2
-                  }
-                ]
-              }
             }
           }
-        ]
+        }
       },
       {
         "rank": 1,
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.1"
@@ -27318,318 +27065,148 @@
       },
       {
         "rank": 2,
-        "ref": "turret1",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "turretGuard"
-                      }
-                    },
-                    {
-                      "NOT": {
-                        "HAS": "prevTurret"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
-            }
-          ]
-        },
+        "ref": "skill_useTurret",
         "use": [
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret2",
-                    "turret3"
-                  ]
-                }
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
+            "action": "elementalSkill.4"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret2",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret2"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 2
               }
             },
-            "cooldown": 3000,
             "action": "elementalSkill.3"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret2"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 1
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.4"
+            "action": "elementalSkill.2"
           }
         ]
       },
       {
         "rank": 2,
-        "ref": "turret2",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
+        "stores": "$team",
+        "buff": [
+          {
+            "filter": {
+              "AND": [
+                {
+                  "OR": [
                     {
-                      "NOT": {
-                        "HAS": "turretGuard"
+                      "character": {
+                        "id": 10000058
                       }
                     },
                     {
-                      "prevTurret": 1
+                      "field": "onField"
                     }
                   ]
+                },
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "skill_turret1",
+                      "skill_turret2",
+                      "skill_turret3"
+                    ],
+                    "==": 1
+                  }
                 }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
+              ]
             },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
+            "stats": {
+              "elementalMastery": 90
             }
-          ]
-        },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret3"
-                  ]
-                }
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
           },
           {
-            "when": "interval",
             "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.4"
-          }
-        ]
-      },
-      {
-        "rank": 2,
-        "ref": "turret3",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
+              "AND": [
+                {
+                  "OR": [
                     {
-                      "NOT": {
-                        "HAS": "turretGuard"
+                      "character": {
+                        "id": 10000058
                       }
                     },
                     {
-                      "prevTurret": 2
+                      "field": "onField"
                     }
                   ]
+                },
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "skill_turret1",
+                      "skill_turret2",
+                      "skill_turret3"
+                    ],
+                    "==": 2
+                  }
                 }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
+              ]
             },
-            {
-              "type": "remove",
-              "ref": "prevTurret"
+            "stats": {
+              "elementalMastery": 120
             }
-          ]
-        },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret2"
-                  ]
-                }
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
           },
           {
-            "when": "interval",
             "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret2"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret2"
-                        }
-                      ]
+              "AND": [
+                {
+                  "OR": [
+                    {
+                      "character": {
+                        "id": 10000058
+                      }
+                    },
+                    {
+                      "field": "onField"
                     }
+                  ]
+                },
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "skill_turret1",
+                      "skill_turret2",
+                      "skill_turret3"
+                    ],
+                    "==": 3
                   }
-                ]
-              }
+                }
+              ]
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret2"
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.4"
+            "stats": {
+              "elementalMastery": 200
+            }
           }
         ]
       },
