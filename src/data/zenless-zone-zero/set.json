@@ -698,7 +698,6 @@
     ]
   },
   "33000": {
-    "disabled": true,
     "name": "Phaethon's Melody",
     "version": 1.6,
     "id": 33000,
@@ -707,7 +706,7 @@
       2,
       4
     ],
-    "halfStat": "",
+    "halfStat": "anomalyMastery%",
     "effects": [
       {
         "bonus": 2,
@@ -719,9 +718,36 @@
       },
       {
         "bonus": 4,
+        "apply": {
+          "by": "$team",
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "exSpecialAttack"
+            }
+          },
+          "duration": 8000
+        },
         "buff": {
           "stats": {
-            "anomalyProficiency": 45,
+            "anomalyProficiency": 45
+          }
+        }
+      },
+      {
+        "bonus": 4,
+        "apply": {
+          "by": "$ally",
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "exSpecialAttack"
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "stats": {
             "etherDmgBonus%": 0.25
           }
         }
@@ -1227,6 +1253,32 @@
     "version": 3.1,
     "id": 34200,
     "icon": "zenless-zone-zero/set/34200.webp",
+    "bonuses": [
+      2,
+      4
+    ],
+    "halfStat": "",
+    "effects": []
+  },
+  "34300": {
+    "disabled": true,
+    "name": "Monument of the Star",
+    "version": 3.4,
+    "id": 34300,
+    "icon": "zenless-zone-zero/set/34300.webp",
+    "bonuses": [
+      2,
+      4
+    ],
+    "halfStat": "",
+    "effects": []
+  },
+  "34400": {
+    "disabled": true,
+    "name": "Bloodwing Nocturne",
+    "version": 3.4,
+    "id": 34400,
+    "icon": "zenless-zone-zero/set/34400.webp",
     "bonuses": [
       2,
       4

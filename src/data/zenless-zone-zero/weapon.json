@@ -603,6 +603,20 @@
     },
     "effects": []
   },
+  "13022": {
+    "disabled": true,
+    "name": "Candlelit Scheme",
+    "version": 3.4,
+    "id": 13022,
+    "icon": "zenless-zone-zero/weapon/13022.webp",
+    "quality": 4,
+    "type": "armorer",
+    "stats": {
+      "baseDef": 356,
+      "def%": 0.4
+    },
+    "effects": []
+  },
   "13101": {
     "name": "Demara Battery Mark II",
     "version": 1.0,
@@ -1682,6 +1696,20 @@
     },
     "effects": []
   },
+  "14160": {
+    "disabled": true,
+    "name": "Dragonfire Mirage",
+    "version": 3.4,
+    "id": 14160,
+    "icon": "zenless-zone-zero/weapon/14160.webp",
+    "quality": 5,
+    "type": "armorer",
+    "stats": {
+      "baseDef": 446,
+      "def%": 0.48
+    },
+    "effects": []
+  },
   "14161": {
     "disabled": true,
     "name": "Crimson Thirst",
@@ -1776,5 +1804,61 @@
         }
       }
     ]
+  },
+  "14163": {
+    "disabled": true,
+    "name": "Incarcerating Grip",
+    "version": 3.3,
+    "id": 14163,
+    "icon": "zenless-zone-zero/weapon/14163.webp",
+    "quality": 5,
+    "type": "attack",
+    "stats": {
+      "baseAtk": 713,
+      "critRate%": 0.24
+    },
+    "effects": []
+  },
+  "14164": {
+    "disabled": true,
+    "name": "Plume of Rebirth",
+    "version": 3.3,
+    "id": 14164,
+    "icon": "zenless-zone-zero/weapon/14164.webp",
+    "quality": 5,
+    "type": "anomaly",
+    "stats": {
+      "baseAtk": 713,
+      "anomalyMastery": 3000
+    },
+    "effects": []
+  },
+  "14165": {
+    "disabled": true,
+    "name": "Requiem Araneae",
+    "version": 3.4,
+    "id": 14165,
+    "icon": "zenless-zone-zero/weapon/14165.webp",
+    "quality": 5,
+    "type": "anomaly",
+    "stats": {
+      "baseAtk": 713,
+      "energyRegen%": 0.6
+    },
+    "effects": []
+  },
+  "14166": {
+    "disabled": true,
+    "name": "Iridescent Starsong",
+    "version": 3.4,
+    "id": 14166,
+    "icon": "zenless-zone-zero/weapon/14166.webp",
+    "quality": 5,
+    "type": "defense",
+    "stats": {
+      "baseAtk": 713,
+      "hp%": 0.3
+    },
+    "effects": []
   }
 }
