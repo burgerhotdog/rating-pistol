@@ -1196,7 +1196,13 @@
         "elementalSkill.0",
         "elementalBurst.0"
       ]
-    }
+    },
+    "teamPreset": [
+      10000052,
+      10000089,
+      10000060,
+      10000003
+    ]
   },
   "10000006": {
     "name": "Lisa",
@@ -23618,6 +23624,9 @@
         "elementalBurst.2",
         "elementalBurst.3",
         "elementalBurst.4",
+        "elementalSkill.0"
+      ],
+      "rotationInit": [
         "elementalSkill.0"
       ],
       "duration": 8500
@@ -88978,7 +88987,31 @@
         "elementalSkill.0",
         "elementalBurst.0"
       ]
-    }
+    },
+    "teamPreset": [
+      {
+        "id": 10000149,
+        "rotation": [
+          "elementalSkill.1",
+          "elementalSkill.5",
+          "elementalSkill.9",
+          "elementalSkill.13",
+          "elementalBurst.0",
+          "elementalSkill.5",
+          "elementalSkill.9",
+          "elementalSkill.13",
+          "elementalSkill.17",
+          "elementalSkill.21",
+          "elementalBurst.10",
+          "elementalBurst.14",
+          "elementalBurst.17"
+        ],
+        "rotationInit": []
+      },
+      10000058,
+      10000150,
+      10000147
+    ]
   },
   "10000150": {
     "name": "Odette",

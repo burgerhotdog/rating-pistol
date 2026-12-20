@@ -70,8 +70,12 @@ function runCycle(ctx, order, appearances, init = false) {
   function getRotation(memberId) {
     const mCache = ctx.cache.member[memberId];
 
-    if (init && mCache.rotationInit) {
-      return mCache.rotationInit;
+    if (init) {
+      if (mCache.rotationInit) {
+        return mCache.rotationInit;
+      } else {
+        return [];
+      }
     }
 
     if (appearances[memberId] % 2) {
@@ -140,6 +144,7 @@ export const runRotation = (cache, equipMaps, specId, disableUlt = undefined, lo
   const appearances = Object.fromEntries(memberIds.map((id) => [id, 0]));
   ctx.runEffects('enterCombat');
   runCycle(ctx, memberOrder, appearances, true);
+  runCycle(ctx, memberOrder, appearances);
   ctx.saveSnapshots = true;
   runCycle(ctx, memberOrder, appearances);
 
