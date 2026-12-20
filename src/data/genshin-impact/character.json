@@ -64253,22 +64253,17 @@
     "nightsoul": 40,
     "effects": [
       {
+        "ref": "skill_nightsoul",
         "use": [
           {
             "when": "nightsoulUpdate",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.4"
-                  }
-                },
-                {
-                  "nightsoul": {
-                    "points": 40
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "nightsoul": {
+                "points": 40
+              }
             },
             "action": {
               "nightsoul": {
@@ -64292,7 +64287,7 @@
         ]
       },
       {
-        "ref": "rainbowCrash",
+        "ref": "a1_rainbowCrash",
         "apply": {
           "when": "hit",
           "filter": {
@@ -64306,7 +64301,7 @@
           "duration": 5000,
           "commands": {
             "type": "apply",
-            "ref": "rainbowCrashFiery",
+            "ref": "a1_rainbowCrashFiery",
             "spec": {
               "duration": 5000
             }
@@ -64336,7 +64331,7 @@
         }
       },
       {
-        "ref": "rainbowCrashFiery",
+        "ref": "a1_rainbowCrashFiery",
         "apply": {
           "when": "command"
         },
@@ -64364,6 +64359,7 @@
         }
       },
       {
+        "ref": "a4",
         "apply": {
           "by": "$any",
           "when": "nightsoulBurst",
@@ -64777,6 +64773,7 @@
           {
             "name": "Fiery Passion: Elemental Burst",
             "type": "elementalBurst",
+            "energyCost": 70,
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -64804,8 +64801,9 @@
             }
           },
           {
-            "name": "Volcano Kablam",
+            "name": "Elemental Burst: Volcano Kablam",
             "type": "elementalBurst",
+            "energyCost": 30,
             "damage": {
               "type": "plungingAttack",
               "nightsoulAligned": true,
