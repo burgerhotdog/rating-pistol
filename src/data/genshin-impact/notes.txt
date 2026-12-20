@@ -116,8 +116,7 @@ Characters:
         No hp restrictions on A1
         No constellations
     Mavuika
-        Double check logic
-        No A4 decay
+        No constellations
     Mona
         Omen duration not skill level reliant
         C6 first half not enabled

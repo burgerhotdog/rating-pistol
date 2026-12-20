@@ -24,12 +24,21 @@ export function updateNightsoulPoints(ctx, action) {
     const nightsoulLimit = CHARACTER[GI][action.ownerId].nightsoul;
     state.points = clamp(state.points + value, 0, nightsoulLimit);
 
-    if (value < 0 && ctx.hasRule('fightingSpirit')) {
-      ctx.runCommands([{
-        type: 'apply',
-        key: '10000106.10000106:effect3',
-        spec: { stacks: -value },
-      }], 10000106, action.ownerId);
+    if (value < 0 && ctx.hasRule('mavuika_fightingSpirit')) {
+      const hasC1 = ctx.hasRule('mavuika_c1')
+      const stacks = hasC1 ? -value * 1.25 : -value;
+      ctx.runCommands([
+        {
+          type: 'apply',
+          key: '10000106.10000106:effect10',
+          spec: { stacks },
+        },
+        ...(hasC1 ? [{
+          type: 'apply',
+          key: '10000106.10000106:effect20',
+          spec: { duration: 8000 },
+        }] : []),
+      ], 10000106, action.ownerId);
     }
   }
 

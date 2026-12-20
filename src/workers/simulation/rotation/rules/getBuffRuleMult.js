@@ -5,8 +5,14 @@ const handlers = {
     return Math.min(stacks, 50);
   },
 
-  arlecchinoMasque(ctx) {
+  arlecchino_masque(ctx) {
     return ctx.states.bondOfLife[10000096] ?? 0;
+  },
+
+  mavuika_a4(ctx) {
+    const { memberEffects } = ctx.states;
+    const { stacks = 0 } = memberEffects[10000106]['10000106.10000106:effect16'] ?? {};
+    return stacks / 20;
   },
 
   ifa_a1(ctx) {

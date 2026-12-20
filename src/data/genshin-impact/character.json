@@ -16187,8 +16187,8 @@
       {
         "id": 10000106,
         "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
+          "elementalBurst.0",
+          "elementalSkill.0"
         ]
       },
       10000041,
@@ -52407,7 +52407,7 @@
               "value": "normalAttack.8"
             }
           },
-          "rule": "arlecchinoMasque"
+          "rule": "arlecchino_masque"
         }
       },
       {
@@ -55196,8 +55196,8 @@
       {
         "id": 10000106,
         "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
+          "elementalBurst.0",
+          "elementalSkill.0"
         ]
       },
       10000099,
@@ -56282,8 +56282,8 @@
       {
         "id": 10000106,
         "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
+          "elementalBurst.0",
+          "elementalSkill.0"
         ]
       },
       10000099,
@@ -56813,8 +56813,8 @@
       {
         "id": 10000106,
         "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
+          "elementalBurst.0",
+          "elementalSkill.0"
         ]
       },
       10000103,
@@ -60336,38 +60336,224 @@
     "nightsoul": 80,
     "effects": [
       {
+        "stores": "global",
+        "rule": "mavuika_fightingSpirit"
+      },
+      {
+        "ref": "blessing_enter",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": true
+            }
+          }
+        }
+      },
+      {
+        "ref": "blessing_leave",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": false
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill_enterBlessing",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": 80
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_flamestrider"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_flamestriderDrain"
+              },
+              {
+                "type": "use",
+                "ref": "blessing_enter"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_ringDrain",
+                "spec": {
+                  "offset": 200
+                }
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": 80
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_ringOfSearingRadiance"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_ringDrain"
+              },
+              {
+                "type": "use",
+                "ref": "blessing_enter"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_flamestriderDrain",
+                "spec": {
+                  "offset": 111
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "skill_ringOfSearingRadiance",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "offset": 2000,
-          "commands": {
-            "type": "apply",
-            "ref": "passiveDrain",
-            "spec": {
-              "offset": 200
-            }
-          }
-        },
-        "remove": {
-          "when": "nightsoulUpdate",
-          "filter": {
-            "nightsoul": {
-              "points": 0
-            }
-          }
+          "offset": 2000
         },
         "use": {
           "when": "interval",
+          "filter": {
+            "effectStacks": {
+              "NOT": {
+                "HAS": "burst_crucibleOfDeathAndLife"
+              }
+            }
+          },
           "cooldown": 2000,
-          "action": "elementalSkill.1"
+          "action": "elementalSkill.3"
         }
       },
       {
-        "ref": "passiveDrain",
+        "ref": "skill_flamestrider",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill_swapForm",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              },
+              "effectStacks": {
+                "HAS": "skill_ringOfSearingRadiance"
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_ringOfSearingRadiance"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_ringDrain"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_flamestrider"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_flamestriderDrain",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "HAS": "burst_crucibleOfDeathAndLife"
+                    }
+                  }
+                },
+                "spec": {
+                  "offset": 111
+                }
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              },
+              "effectStacks": {
+                "HAS": "skill_flamestrider"
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_flamestrider"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_flamestriderDrain"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_ringOfSearingRadiance"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_ringDrain",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "HAS": "burst_crucibleOfDeathAndLife"
+                    }
+                  }
+                },
+                "spec": {
+                  "offset": 200
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "skill_ringDrain",
         "apply": {
           "when": "command"
         },
@@ -60378,13 +60564,16 @@
               "points": 0
             }
           },
-          "commands": {
-            "type": "apply",
-            "ref": "endBlessing",
-            "spec": {
-              "uses": 1
+          "commands": [
+            {
+              "type": "use",
+              "ref": "blessing_leave"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_ringOfSearingRadiance"
             }
-          }
+          ]
         },
         "use": {
           "when": "interval",
@@ -60397,21 +60586,126 @@
         }
       },
       {
-        "ref": "endBlessing",
+        "ref": "skill_flamestriderDrain",
         "apply": {
           "when": "command"
         },
+        "remove": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "nightsoul": {
+              "points": 0
+            }
+          },
+          "commands": [
+            {
+              "type": "use",
+              "ref": "blessing_leave"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_flamestrider"
+            }
+          ]
+        },
         "use": {
           "when": "interval",
+          "cooldown": 111,
           "action": {
             "nightsoul": {
-              "blessing": false
+              "value": -1
             }
           }
         }
       },
       {
-        "ref": "fightingSpirit",
+        "ref": "skill_nightsoulConsumption",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              },
+              "effectStacks": {
+                "NOT": {
+                  "HAS": "burst_crucibleOfDeathAndLife"
+                }
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -3
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "elementalSkill.4",
+                  "elementalSkill.5",
+                  "elementalSkill.6",
+                  "elementalSkill.7",
+                  "elementalSkill.8"
+                ]
+              },
+              "effectStacks": {
+                "NOT": {
+                  "HAS": "burst_crucibleOfDeathAndLife"
+                }
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -1
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.9"
+              },
+              "effectStacks": {
+                "NOT": {
+                  "HAS": "burst_crucibleOfDeathAndLife"
+                }
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -10
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "elementalSkill.10",
+                  "elementalSkill.11"
+                ]
+              },
+              "effectStacks": {
+                "NOT": {
+                  "HAS": "burst_crucibleOfDeathAndLife"
+                }
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ref": "burst_fightingSpirit",
         "apply": {
           "by": "$team",
           "when": "hit",
@@ -60422,45 +60716,46 @@
               }
             }
           },
-          "cooldown": 200,
-          "stacks": 3
+          "cooldown": 100,
+          "stacks": 1.5,
+          "commands": {
+            "type": "apply",
+            "ref": "c1",
+            "spec": {
+              "duration": 8000
+            }
+          }
         },
         "use": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "fightingSpirit": {
-                    ">=": 100
-                  }
-                }
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "effectStacks": {
+              "burst_fightingSpirit": {
+                ">=": 100
               }
-            ]
+            }
           },
           "commands": [
             {
               "type": "apply",
-              "ref": "crucibleOfDeathAndLife",
+              "ref": "burst_crucibleOfDeathAndLife",
               "spec": {
-                "duration": 9000
+                "duration": 8300
               }
             },
             {
               "type": "apply",
-              "ref": "crucibleOfDeathAndLifeOnField",
+              "ref": "a4",
               "spec": {
-                "duration": 9000
+                "duration": 21300
               }
             },
             {
               "type": "remove",
-              "ref": "fightingSpirit",
+              "ref": "burst_fightingSpirit",
               "spec": {
                 "stacks": 1
               }
@@ -60470,22 +60765,110 @@
         "maxStacks": 200
       },
       {
-        "ref": "crucibleOfDeathAndLife",
+        "ref": "burst",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "effectStacks": {
+              "HAS": "burst_crucibleOfDeathAndLife"
+            }
+          },
+          "action": {
+            "nightsoul": {
+              "value": 10
+            }
+          },
+          "commands": [
+            {
+              "type": "use",
+              "ref": "blessing_enter"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_ringDrain"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_flamestriderDrain"
+            },
+            {
+              "type": "use",
+              "ref": "burst_sunfellSlice"
+            },
+            {
+              "type": "apply",
+              "ref": "a4_strength",
+              "spec": {
+                "stacks": 20
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "a4_decay",
+              "spec": {
+                "duration": 20000,
+                "offset": 1000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "burst_sunfellSlice",
+        "use": {
+          "when": "command",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_crucibleOfDeathAndLife",
         "apply": {
           "when": "command"
+        },
+        "remove": {
+          "when": "swapOff",
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_ringDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_ringOfSearingRadiance"
+                }
+              },
+              "spec": {
+                "offset": 200
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestriderDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_flamestrider"
+                }
+              },
+              "spec": {
+                "offset": 111
+              }
+            }
+          ]
         },
         "buff": {
           "filter": {
             "action": {
               "ref": [
                 "elementalBurst.1",
-                "elementalSkill.2",
-                "elementalSkill.3",
-                "elementalSkill.4",
                 "elementalSkill.5",
                 "elementalSkill.6",
+                "elementalSkill.7",
                 "elementalSkill.8",
-                "elementalSkill.9"
+                "elementalSkill.9",
+                "elementalSkill.10",
+                "elementalSkill.11"
               ]
             }
           },
@@ -60493,10 +60876,51 @@
             "damageMv": "elementalBurst.2"
           }
         },
+        "expire": {
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_ringDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_ringOfSearingRadiance"
+                }
+              },
+              "spec": {
+                "offset": 200
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestriderDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_flamestrider"
+                }
+              },
+              "spec": {
+                "offset": 111
+              }
+            }
+          ]
+        },
         "maxStacks": 200
       },
       {
-        "ref": "crucibleOfDeathAndLifeOnField",
+        "ref": "a1",
+        "apply": {
+          "by": "$any",
+          "when": "nightsoulBurst",
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.3
+          }
+        }
+      },
+      {
+        "ref": "a4",
         "stores": "$team",
         "apply": {
           "when": "command"
@@ -60507,53 +60931,61 @@
           },
           "stats": {
             "dmgBonus%": 0.002
-          }
+          },
+          "rule": "mavuika_a4"
         },
         "maxStacks": 200
       },
       {
-        "stores": "global",
-        "rule": "fightingSpirit"
+        "ref": "a4_strength",
+        "apply": {
+          "when": "command"
+        },
+        "maxStacks": 20
       },
       {
+        "ref": "a4_decay",
+        "apply": {
+          "when": "command"
+        },
         "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "crucibleOfDeathAndLife": {
-                    ">=": 100
-                  }
-                }
-              }
-            ]
-          },
-          "action": [
-            {
-              "nightsoul": {
-                "blessing": true,
-                "value": 10
-              }
-            },
-            "elementalBurst.1"
-          ]
+          "when": "interval",
+          "cooldown": 1000,
+          "commands": {
+            "type": "remove",
+            "ref": "a4_strength",
+            "spec": {
+              "stacks": 1
+            }
+          }
         }
       },
       {
+        "rank": 1,
+        "stores": "global",
+        "rule": "mavuika_c1"
+      },
+      {
+        "rank": 1,
+        "modify": {
+          "type": "effect",
+          "ref": "burst_fightingSpirit",
+          "spec": {
+            "apply": {
+              "stacks": 0.375
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1",
         "apply": {
-          "by": "$any",
-          "when": "nightsoulBurst",
-          "duration": 10000
+          "when": "command"
         },
         "buff": {
           "stats": {
-            "atk%": 0.3
+            "atk%": 0.4
           }
         }
       }
@@ -60736,10 +61168,6 @@
             "name": "Elemental Skill",
             "type": "elementalSkill",
             "particles": 5,
-            "nightsoul": {
-              "blessing": true,
-              "value": 80
-            },
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -60767,10 +61195,41 @@
             }
           },
           {
+            "name": "Elemental Skill: Hold",
+            "type": "elementalSkill",
+            "particles": 5,
+            "damage": {
+              "nightsoulAligned": true,
+              "gauge": 1,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.744,
+                    0.7998,
+                    0.8556,
+                    0.93,
+                    0.9858,
+                    1.0416,
+                    1.116,
+                    1.1904,
+                    1.2648,
+                    1.3392,
+                    1.4136,
+                    1.488,
+                    1.581,
+                    1.674,
+                    1.767
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Elemental Skill: Switch form",
+            "type": "elementalSkill"
+          },
+          {
             "name": "Ring of Searing Radiance",
-            "nightsoul": {
-              "value": -3
-            },
             "damage": {
               "type": "elementalSkill",
               "nightsoulAligned": true,
@@ -61082,8 +61541,8 @@
           {
             "name": "Sunfell Slice",
             "damage": {
-              "nightsoulAligned": true,
               "type": "elementalBurst",
+              "nightsoulAligned": true,
               "gauge": 1,
               "multipliers": [
                 {
@@ -61195,18 +61654,18 @@
         "15038": 4
       },
       "rotation": [
-        "elementalSkill.0",
         "elementalBurst.0",
-        "elementalSkill.7",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.9"
+        "elementalSkill.9",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.10",
+        "elementalSkill.11",
+        "elementalSkill.0"
       ]
     },
     "teamPreset": [
@@ -64226,8 +64685,8 @@
       {
         "id": 10000106,
         "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
+          "elementalBurst.0",
+          "elementalSkill.0"
         ]
       },
       10000110,
@@ -64253,110 +64712,161 @@
     "nightsoul": 40,
     "effects": [
       {
-        "ref": "skill_nightsoul",
+        "ref": "enterBlessing",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": true
+            }
+          }
+        }
+      },
+      {
+        "ref": "leaveBlessing",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": false
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill",
         "use": [
           {
-            "when": "nightsoulUpdate",
+            "when": "use",
             "filter": {
               "action": {
-                "ref": "normalAttack.4"
+                "ref": "elementalSkill.0"
               },
-              "nightsoul": {
-                "points": 40
+              "effectStacks": {
+                "HAS": "skill_fieryPassion"
               }
             },
-            "action": {
-              "nightsoul": {
-                "blessing": true
-              }
-            }
+            "action": "elementalSkill.2"
           },
           {
-            "when": "nightsoulUpdate",
+            "when": "use",
             "filter": {
-              "nightsoul": {
-                "points": 0
+              "action": {
+                "ref": "elementalSkill.0"
               }
             },
+            "action": "elementalSkill.1"
+          }
+        ]
+      },
+      {
+        "ref": "skill_fieryPassion",
+        "apply": {
+          "when": "nightsoulUpdate",
+          "filter": {
             "action": {
-              "nightsoul": {
-                "blessing": false
-              }
+              "ref": [
+                "normalAttack.4",
+                "elementalBurst.1"
+              ]
+            },
+            "nightsoul": {
+              "points": 40
             }
+          },
+          "duration": 15000,
+          "commands": {
+            "type": "use",
+            "ref": "enterBlessing"
+          }
+        },
+        "remove": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "nightsoul": {
+              "points": 0
+            }
+          },
+          "commands": {
+            "type": "use",
+            "ref": "leaveBlessing"
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "use",
+            "ref": "leaveBlessing"
+          }
+        }
+      },
+      {
+        "ref": "burst",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "HAS": "skill_fieryPassion"
+              }
+            },
+            "action": "elementalBurst.2"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              }
+            },
+            "action": "elementalBurst.1"
           }
         ]
       },
       {
         "ref": "a1_rainbowCrash",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": [
-                "elementalSkill.0",
-                "elementalSkill.1"
-              ]
+              "ref": "elementalSkill.0"
             }
           },
           "duration": 5000,
-          "commands": {
-            "type": "apply",
-            "ref": "a1_rainbowCrashFiery",
-            "spec": {
-              "duration": 5000
-            }
-          }
+          "uses": 1
         },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "type": "plungingAttack"
-            }
-          }
-        },
-        "buff": {
-          "filter": {
-            "action": {
-              "ref": "normalAttack.4"
+        "buff": [
+          {
+            "filter": {
+              "action": {
+                "ref": "normalAttack.9"
+              }
+            },
+            "specs": {
+              "damageFlat": {
+                "attr": "atk",
+                "step": 1,
+                "value": 1.8
+              }
             }
           },
-          "specs": {
-            "damageFlat": {
-              "attr": "atk",
-              "step": 1,
-              "value": 0.5
+          {
+            "filter": {
+              "action": {
+                "ref": "normalAttack.4"
+              }
+            },
+            "specs": {
+              "damageFlat": {
+                "attr": "atk",
+                "step": 1,
+                "value": 0.5
+              }
             }
           }
-        }
-      },
-      {
-        "ref": "a1_rainbowCrashFiery",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "type": "plungingAttack"
-            }
-          }
-        },
-        "buff": {
-          "filter": {
-            "action": {
-              "ref": "normalAttack.9"
-            }
-          },
-          "specs": {
-            "damageFlat": {
-              "attr": "atk",
-              "step": 1,
-              "value": 1.8
-            }
-          }
-        }
+        ]
       },
       {
         "ref": "a4",
@@ -64521,7 +65031,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Normal Attack 1",
+            "name": "Normal Attack 1 (Fiery Passion)",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -64548,7 +65058,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Normal Attack 2",
+            "name": "Normal Attack 2 (Fiery Passion)",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -64575,7 +65085,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Normal Attack 3",
+            "name": "Normal Attack 3 (Fiery Passion)",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -64602,7 +65112,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Charged Attack",
+            "name": "Charged Attack (Fiery Passion)",
             "type": "chargedAttack",
             "damage": {
               "nightsoulAligned": true,
@@ -64631,7 +65141,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Plunging Attack",
+            "name": "Plunging Attack (Fiery Passion)",
             "type": "plungingAttack",
             "nightsoul": {
               "value": -40
@@ -64672,8 +65182,12 @@
             "particles": 2.5,
             "nightsoul": {
               "value": 20
-            },
+            }
+          },
+          {
+            "name": "Rush",
             "damage": {
+              "type": "elementalSkill",
               "nightsoulAligned": true,
               "gauge": 1,
               "icd": "Varesa General",
@@ -64701,10 +65215,9 @@
             }
           },
           {
-            "name": "Fiery Passion: Elemental Skill",
-            "type": "elementalSkill",
-            "particles": 2.5,
+            "name": "Rush (Fiery Passion)",
             "damage": {
+              "type": "elementalSkill",
               "nightsoulAligned": true,
               "gauge": 1,
               "icd": "Varesa General",
@@ -64740,11 +65253,15 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
-            "energyCost": 70,
+            "energyCost": 70
+          },
+          {
+            "name": "Flying Kick",
             "nightsoul": {
               "value": 40
             },
             "damage": {
+              "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
               "multipliers": [
@@ -64771,10 +65288,9 @@
             }
           },
           {
-            "name": "Fiery Passion: Elemental Burst",
-            "type": "elementalBurst",
-            "energyCost": 70,
+            "name": "Flying Kick (Fiery Passion)",
             "damage": {
+              "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
               "multipliers": [
@@ -64843,21 +65359,30 @@
       },
       "rotation": [
         "elementalSkill.0",
-        "normalAttack.3",
-        "normalAttack.4",
-        "elementalSkill.1",
         "normalAttack.8",
         "normalAttack.9",
-        "elementalBurst.2",
+        "elementalBurst.3",
         "elementalSkill.0",
         "normalAttack.3",
         "normalAttack.4",
-        "elementalSkill.1",
+        "elementalSkill.0",
         "normalAttack.8",
         "normalAttack.9",
-        "elementalBurst.2",
+        "elementalBurst.3",
+        "elementalSkill.0",
         "normalAttack.3",
         "normalAttack.4",
+        "elementalSkill.0",
+        "normalAttack.8",
+        "normalAttack.9",
+        "elementalBurst.3",
+        "normalAttack.3",
+        "normalAttack.4",
+        "normalAttack.3",
+        "normalAttack.4"
+      ],
+      "rotationInit": [
+        "elementalSkill.0",
         "normalAttack.3",
         "normalAttack.4"
       ],
@@ -64868,8 +65393,8 @@
       {
         "id": 10000106,
         "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
+          "elementalBurst.0",
+          "elementalSkill.0"
         ]
       },
       10000110,

@@ -23,20 +23,14 @@ function buildCacheMember(cache, member) {
   const baseMap = mCache.baseMap = buildBaseMap(gameId, member.id, member.weaponId);
   const actionDefs = mCache.actions = getActionDefs(gameId, member, memberIds, baseMap);
 
-  const { rotation, duration } = getConvertedRotation(gameId, member, member.rotation, actionDefs, memberIds, true);
-  mCache.rotation = rotation;
-  mCache.duration = duration;
+  mCache.rotation = getConvertedRotation(gameId, member, member.rotation, actionDefs, memberIds, true);
 
   if (Object.hasOwn(mCache, 'rotationAlt')) {
-    const { rotation, duration } = getConvertedRotation(gameId, member, member.rotationAlt, actionDefs, memberIds);
-    mCache.rotationAlt = rotation;
-    mCache.durationAlt = duration;
+    mCache.rotationAlt = getConvertedRotation(gameId, member, member.rotationAlt, actionDefs, memberIds);
   }
 
   if (Object.hasOwn(mCache, 'rotationInit')) {
-    const { rotation, duration } = getConvertedRotation(gameId, member, member.rotationInit, actionDefs, memberIds);
-    mCache.rotationInit = rotation;
-    mCache.durationInit = duration;
+    mCache.rotationInit = getConvertedRotation(gameId, member, member.rotationInit, actionDefs, memberIds);
   }
 
   if (member.build?.equipList) {

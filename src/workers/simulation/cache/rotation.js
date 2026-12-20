@@ -49,17 +49,11 @@ export const getConvertedRotation = (gameId, member, rawRotation, actionDefs, me
     }
   }
 
-  if (member.duration == null) {
-    return {
-      rotation,
-      duration: durationEstimate,
-    };
+  if (member.duration == null || !isMainRotation) {
+    return rotation;
   }
 
   const durationMinusTimeRemoved = member.duration - timeRemoved;
 
-  return {
-    rotation: adjustTimings(rotation, durationMinusTimeRemoved, durationEstimate),
-    duration: durationMinusTimeRemoved,
-  };
+  return adjustTimings(rotation, durationMinusTimeRemoved, durationEstimate);
 };
