@@ -42,7 +42,7 @@ export const getBuffMap = (ctx, options = {}) => {
         if (candidate.field !== ownerField) return false;
       }
 
-      return ctx.eventFilter(candidate.filter, effect.ownerId, { action }, memberId);
+      return ctx.runFilter(candidate.filter, effect.ownerId, { action }, memberId);
     });
     if (!buff) return;
 

@@ -2970,7 +2970,7 @@
           "AND": [
             {
               "owner": {
-                "hexerei": true
+                "HAS": "hexerei"
               }
             },
             {
@@ -2982,7 +2982,7 @@
         },
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "field": "*",
           "filter": {
             "action": {
@@ -2993,7 +2993,7 @@
         },
         "buff": {
           "filter": {
-            "special": "celestialGift1"
+            "special": "celestialGift_1"
           },
           "stats": {
             "elementalDmgBonus%": 0.2
@@ -3003,20 +3003,14 @@
       {
         "bonus": 4,
         "enable": {
-          "AND": [
-            {
-              "owner": {
-                "hexerei": true
-              }
-            },
-            {
-              "secretRite": true
-            }
-          ]
+          "owner": {
+            "HAS": "hexerei"
+          },
+          "secretRite": true
         },
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "field": "*",
           "filter": {
             "action": {
@@ -3027,7 +3021,7 @@
         },
         "buff": {
           "filter": {
-            "special": "celestialGift2"
+            "special": "celestialGift_2"
           },
           "stats": {
             "elementalDmgBonus%": 0.4

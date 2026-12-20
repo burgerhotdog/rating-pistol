@@ -3,21 +3,14 @@ import { evaluateFilter, resolveBuffSpecs, toMergedObj } from '@/utils';
 import { countGeoConstructs } from '../mechanics/geo-constructs';
 
 function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
-  const gameId = ctx.cache.gameId
-  const onFieldId = ctx.states.onFieldId;
-  const ownerElem = CHARACTER[gameId][effOwnerId]?.element;
-  const actionElem = event.action?.damage?.element;
-  const rxnElems = event.reaction?.elements ?? [];
-  const nsState = ctx.states.nightsoul?.[effOwnerId];
-
   switch (special) {
     case 'linnea_a4': {
-      if (fieldId === onFieldId) {
-        return Object.hasOwn(CHARACTER[GI][onFieldId], 'moonsign');
-      } else {
-        if (fieldId !== 10000130) return false;
-        return !Object.hasOwn(CHARACTER[GI][onFieldId], 'moonsign');
-      }
+      const { onFieldId } = ctx.states;
+      const isOnFieldMoonsign = Object.hasOwn(CHARACTER[GI][onFieldId], 'moonsign');
+
+      if (fieldId === onFieldId) return isOnFieldMoonsign;
+      if (fieldId !== 10000130) return false;
+      return !isOnFieldMoonsign;
     }
 
     case 'illuga_constructs1':
@@ -29,23 +22,24 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
       );
     }
 
-    case 'furina1':
-    case 'furina2':
-    case 'furina3':
-    case 'furina4': {
+    case 'furina_1':
+    case 'furina_2':
+    case 'furina_3':
+    case 'furina_4': {
       if (
-        event.action?.ref !== 'elementalSkill.2' &&
-        event.action?.ref !== 'elementalSkill.3' &&
-        event.action?.ref !== 'elementalSkill.4'
+        event?.action?.ref !== 'elementalSkill.2' &&
+        event?.action?.ref !== 'elementalSkill.3' &&
+        event?.action?.ref !== 'elementalSkill.4'
       ) return false;
 
-      const required = Number(special.at(-1));
+      const { memberHealth } = ctx.states;
 
-      const count = Object.values(ctx.states.memberHealth)
-        .filter((health) => health > 0.5)
-        .length;
+      let count = 0;
+      for (const member in memberHealth) {
+        if (memberHealth[member] > 0.5) count++;
+      }
 
-      return count === required;
+      return count === Number(special.at(-1));
     }
 
     case 'chiori_tamato2':
@@ -53,6 +47,7 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
 
     case 'iansanMovement': {
       const { action } = event;
+      const { onFieldId } = ctx.states;
       if (fieldId !== onFieldId) return false;
       if (!action) return false;
 
@@ -111,62 +106,59 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
       const statMap = toMergedObj(ctx.buildMaps[action.ownerId], buffMap, resolvedBuffs, { damageFlat });
       const damage = formula(statMap) * splitScale * dew * damageScale;
 
-      const required = Number(special.slice(15));
-      const lohenBaseAtk = ctx.buildMaps[10000129].baseAtk;
-      const threshold = required * lohenBaseAtk;
+      const threshold = Number(special.slice(15)) * ctx.buildMaps[10000129].baseAtk;
 
       return damage >= threshold;
-    }
-
-    case 'lohen_willToWin': {
-      return event?.action?.damage;
     }
 
     case 'symphonistOfScents':
       return event?.action?.ownerId === effOwnerId;
 
     case 'cinderCityPyro1':
-      return rxnElems.includes('pyro') && rxnElems.includes(ownerElem);
     case 'cinderCityPyro2':
-      return rxnElems.includes('pyro') && rxnElems.includes(ownerElem) && nsState.blessing;
     case 'cinderCityElectro1':
-      return rxnElems.includes('electro') && rxnElems.includes(ownerElem);
     case 'cinderCityElectro2':
-      return rxnElems.includes('electro') && rxnElems.includes(ownerElem) && nsState.blessing;
     case 'cinderCityHydro1':
-      return rxnElems.includes('hydro') && rxnElems.includes(ownerElem);
     case 'cinderCityHydro2':
-      return rxnElems.includes('hydro') && rxnElems.includes(ownerElem) && nsState.blessing;
     case 'cinderCityDendro1':
-      return rxnElems.includes('dendro') && rxnElems.includes(ownerElem);
     case 'cinderCityDendro2':
-      return rxnElems.includes('dendro') && rxnElems.includes(ownerElem) && nsState.blessing;
     case 'cinderCityAnemo1':
-      return rxnElems.includes('anemo') && rxnElems.includes(ownerElem);
     case 'cinderCityAnemo2':
-      return rxnElems.includes('anemo') && rxnElems.includes(ownerElem) && nsState.blessing;
     case 'cinderCityGeo1':
-      return rxnElems.includes('geo') && rxnElems.includes(ownerElem);
     case 'cinderCityGeo2':
-      return rxnElems.includes('geo') && rxnElems.includes(ownerElem) && nsState.blessing;
     case 'cinderCityCryo1':
-      return rxnElems.includes('cryo') && rxnElems.includes(ownerElem);
-    case 'cinderCityCryo2':
-      return rxnElems.includes('cryo') && rxnElems.includes(ownerElem) && nsState.blessing;
+    case 'cinderCityCryo2': {
+      const [, rawElement, rawNumber] = special.match(/^cinderCity([A-Za-z]+)(\d+)$/);
+      const element = rawElement.toLowerCase();
+      const ownerElement = CHARACTER[GI][effOwnerId]?.element;
+      const reactionElements = event?.reaction?.elements ?? [];
+      const nightsoulState = ctx.states.nightsoul?.[effOwnerId];
 
-    case 'celestialGift1':
-      return actionElem === ownerElem;
-    case 'celestialGift2': {
-      const onFieldElem = CHARACTER[gameId][onFieldId].element;
-      return actionElem === ownerElem || actionElem === onFieldElem;
+      return (
+        reactionElements.includes(element) &&
+        reactionElements.includes(ownerElement) &&
+        (rawNumber === '1' || nightsoulState.blessing)
+      );
+    }
+
+    case 'celestialGift_1':
+    case 'celestialGift_2': {
+      const damageElement = event?.action?.damage?.element;
+      const ownerElement = CHARACTER[GI][effOwnerId].element;
+      const onFieldElement = CHARACTER[GI][ctx.states.onFieldId].element;
+
+      return (
+        damageElement === ownerElement ||
+        (special.at(-1) === '2' && damageElement === onFieldElement)
+      );
     }
 
     case 'consumeConcerto': {
-      const isCamellyaForte = 
+      const isCamellyaForte =
         event.action.ownerId === 1603 &&
         event.action.ref === 'forteCircuit.1';
 
-      const isSuomingForte = 
+      const isSuomingForte =
         event.action.ownerId === 1312 &&
         event.action.ref === 'resonanceSkill.0';
 
@@ -175,57 +167,57 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
   }
 }
 
-export function createEventFilter(ctx) {
+export function runFilter(ctx, filter, effOwnerId, event, fieldId) {
   const { cache, states } = ctx;
   const { gameId } = cache;
-  const { globalEffects, memberEffects } = states;
+  const { onFieldId, globalEffects, memberEffects } = states;
 
-  return (filter, effOwnerId, event, fieldId) => {
-    if (filter?.special) {
-      return evaluateSpecial(ctx, filter.special, effOwnerId, event, fieldId);
-    }
+  if (!filter) return true;
 
-    return evaluateFilter({
-      ...event,
-      states,
-      character: CHARACTER[gameId][fieldId],
-      field: fieldId === states.onFieldId ? 'onField' : 'offField',
-      health: states.memberHealth[fieldId],
-      onFieldHealth: states.memberHealth[states.onFieldId],
-      energy: states.energy[fieldId],
-      attrMap: ctx.attrMaps[effOwnerId],
-      get effectStacks() {
-        const value = {};
-        function checkStore(store) {
-          for (const effectKey in store) {
-            const { stacks } = store[effectKey];
-            if (stacks > (value[effectKey] ?? 0)) {
-              value[effectKey] = stacks;
-            }
+  if (filter.special) {
+    return evaluateSpecial(ctx, filter.special, effOwnerId, event, fieldId);
+  }
+
+  return evaluateFilter({
+    ...event,
+    states,
+    character: CHARACTER[gameId][fieldId],
+    field: fieldId === onFieldId ? 'onField' : 'offField',
+    health: states.memberHealth[fieldId],
+    onFieldHealth: states.memberHealth[onFieldId],
+    energy: states.energy[fieldId],
+    attrMap: ctx.attrMaps[effOwnerId],
+    get effectStacks() {
+      const value = {};
+      function checkStore(store) {
+        for (const effectKey in store) {
+          const { stacks } = store[effectKey];
+          if (stacks > (value[effectKey] ?? 0)) {
+            value[effectKey] = stacks;
           }
         }
+      }
 
-        checkStore(globalEffects);
-        for (const id in memberEffects) {
-          checkStore(memberEffects[id]);
-        }
+      checkStore(globalEffects);
+      for (const id in memberEffects) {
+        checkStore(memberEffects[id]);
+      }
 
-        Object.defineProperty(this, 'effectStacks', { value, enumerable: true });
-        return value;
-      },
-      ...(gameId === GI && {
-        bondOfLife: states.bondOfLife[fieldId],
-        nightsoul: states.nightsoul[effOwnerId],
-        radiance: states.aura.stellarConduct
-          ? 'stellarConduct'
-          : states.aura.stellarSwirl
-            ? 'stellarSwirl'
-            : null,
-      }),
-      ...(gameId === WW && {
-        unison: states.unison[fieldId]?.timeLeft > 0,
-        unisonBoon: Object.keys(states.unison[fieldId]?.boon ?? {}).length,
-      }),
-    }, filter);
-  }
+      Object.defineProperty(this, 'effectStacks', { value, enumerable: true });
+      return value;
+    },
+    ...(gameId === GI && {
+      bondOfLife: states.bondOfLife[fieldId],
+      nightsoul: states.nightsoul[effOwnerId],
+      radiance: states.aura.stellarConduct
+        ? 'stellarConduct'
+        : states.aura.stellarSwirl
+          ? 'stellarSwirl'
+          : null,
+    }),
+    ...(gameId === WW && {
+      unison: states.unison[fieldId]?.timeLeft > 0,
+      unisonBoon: Object.keys(states.unison[fieldId]?.boon ?? {}).length,
+    }),
+  }, filter);
 }

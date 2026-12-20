@@ -31,7 +31,7 @@ function selectRemove(ctx, when, state, event, storeOwnerId) {
     if (remove.when !== when) continue;
     if (!handleBy(ctx, remove.by, triggerId, storeOwnerId, effect.ownerId)) continue;
     if (remove.field && remove.field !== ownerField) continue;
-    if (!ctx.eventFilter(remove.filter, effect.ownerId, event, triggerId)) continue;
+    if (!ctx.runFilter(remove.filter, effect.ownerId, event, triggerId)) continue;
 
     return { state, index };
   }
@@ -49,7 +49,7 @@ function selectUse(ctx, when, state, event, storeOwnerId) {
     if (!handleBy(ctx, use.by, triggerId, storeOwnerId, effect.ownerId)) continue;
     if (state.isRunning || state.useCooldown) continue;
     if (use.field && use.field !== ownerField) continue;
-    if (!ctx.eventFilter(use.filter, effect.ownerId, event, triggerId)) continue;
+    if (!ctx.runFilter(use.filter, effect.ownerId, event, triggerId)) continue;
 
     return { state, index };
   }
@@ -135,7 +135,7 @@ function tryApply(ctx, when, effect, event) {
     const ownerField = effect.ownerId === states.onFieldId ? 'onField' : 'offField';
     if (apply.field && apply.field !== ownerField) continue;
 
-    if (!ctx.eventFilter(apply.filter, effect.ownerId, event, applier)) continue;
+    if (!ctx.runFilter(apply.filter, effect.ownerId, event, applier)) continue;
 
     runApplyEffect(ctx, effect, apply, { applier });
 

@@ -44,7 +44,7 @@ function runUseCommand(ctx, effect, spec = {}, applier) {
     if (spec.respectCooldown && state.useCooldown) return;
 
     for (const [index, use] of effect.use.entries()) {
-      if (!ctx.eventFilter(use.filter, effect.ownerId, {}, applier)) continue;
+      if (!ctx.runFilter(use.filter, effect.ownerId, {}, applier)) continue;
 
       const useSpec = {};
       if (effect.snapshotBuffs) {
@@ -88,7 +88,7 @@ export function runCommands(ctx, commands, sourceId, applier, state) {
   const effectDefs = ctx.cache.member[sourceId].effects;
 
   for (const { filter, type, key, spec, rule } of commands) {
-    if (!ctx.eventFilter(filter, sourceId, {}, applier)) continue;
+    if (!ctx.runFilter(filter, sourceId, {}, applier)) continue;
 
     if (type === 'rule') {
       runRuleCommand(ctx, rule, effectDefs[key], spec, state);

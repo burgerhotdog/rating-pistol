@@ -1,52 +1,9 @@
 import { WW } from '@/data';
-import { getAttr, toMergedObj } from '@/utils';
-import { initStates, initPassives } from './states';
-import { runAction, runCommands, runEffects, getBuffMap, createEventFilter } from './core';
 import { resolveSnapshot } from './snapshot';
-import { hasRule } from './rules';
 import { runTuneBreak } from './mechanics/tune-break';
 import { handleUnisonResponse } from './mechanics/unison';
 import { tryOutro } from './mechanics/concerto';
-
-const initBuildMaps = (cache, equipMaps) => {
-  const buildMaps = {};
-
-  for (const memberId of cache.memberIds) {
-    const { baseMap, staticMap } = cache.member[memberId];
-
-    buildMaps[memberId] = toMergedObj(
-      baseMap,
-      staticMap,
-      equipMaps[memberId] ?? {},
-      cache.teamResonance?.stats ?? {},
-    );
-  }
-
-  return buildMaps;
-};
-
-const initAttrMaps = (buildMaps) => {
-  const attrMaps = {};
-
-  for (const memberId in buildMaps) {
-    const buildMap = buildMaps[memberId];
-    const attrMap = {};
-
-    for (const stat in buildMap) {
-      const attr = stat.startsWith('base')
-        ? stat[4].toLowerCase() + stat.slice(5)
-        : stat;
-
-      if (!Object.hasOwn(attrMap, attr)) {
-        attrMap[attr] = getAttr(attr, buildMap);
-      }
-    }
-
-    attrMaps[memberId] = attrMap;
-  }
-
-  return attrMaps;
-};
+import { initCtx } from './initCtx';
 
 function updateOnFieldId(ctx, prev, next) {
   if (prev) {
@@ -116,28 +73,9 @@ function runCycle(ctx, order, appearances, init = false) {
 }
 
 export const runRotation = (cache, equipMaps, specId, disableUlt = undefined, logsEnabled = false) => {
-  const { gameId, memberIds } = cache;
+  const { memberIds } = cache;
 
-  const ctx = {
-    cache,
-    specId,
-    states: initStates(gameId, memberIds),
-    snapshots: [],
-    saveSnapshots: false,
-    energyRecord: Object.fromEntries(memberIds.map((id) => [id, []])),
-    buildMaps: initBuildMaps(cache, equipMaps),
-    disableUlt,
-    logsEnabled,
-  };
-
-  ctx.attrMaps = initAttrMaps(ctx.buildMaps);
-  ctx.eventFilter = createEventFilter(ctx);
-  ctx.hasRule = (rule) => hasRule(ctx, rule);
-  ctx.runAction = (action, options) => runAction(ctx, action, options);
-  ctx.runEffects = (when, event) => runEffects(ctx, when, event);
-  ctx.runCommands = (sourceId, commands, applier, state) => runCommands(ctx, sourceId, commands, applier, state);
-  ctx.getBuffMap = (options) => getBuffMap(ctx, options);
-  initPassives(ctx);
+  const ctx = initCtx(cache, equipMaps, specId, disableUlt, logsEnabled);
 
   // Rotation loop
   const memberOrder = cache.rotationOrder ?? memberIds.toReversed();

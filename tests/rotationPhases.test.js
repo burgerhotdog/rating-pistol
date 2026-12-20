@@ -6,7 +6,7 @@ import { createRunEquipMap } from '@/workers/simulation/calibrate/runEquipMap';
 import { createEvaluateEquipMap } from '@/workers/simulation/equip-tests/evaluateEquipMap';
 import { getEquipEnergyReqs, createGetPenaltyMult } from '@/workers/simulation/penalty';
 import { runRotation } from '@/workers/simulation/rotation';
-import { createEventFilter } from '@/workers/simulation/rotation/core/filter';
+import { runFilter } from '@/workers/simulation/rotation/core/filter';
 import { runAction } from '@/workers/simulation/rotation/core/run-action/runAction';
 import { initStates } from '@/workers/simulation/rotation/states';
 import { getRotationOrder } from '@/workers/simulation/rotation-order';
@@ -78,7 +78,7 @@ describe('rotation phases', () => {
         }),
       };
       ctx.states.onFieldId = attackerId;
-      ctx.eventFilter = createEventFilter(ctx);
+      ctx.runFilter = (filter, effOwnerId, event, fieldId) => runFilter(ctx, filter, effOwnerId, event, fieldId);;
       ctx.hits = [];
       ctx.runEffects = (when, event) => {
         if (when === 'hit') ctx.hits.push(event);
@@ -100,7 +100,7 @@ describe('rotation phases', () => {
     }
 
     function matches(ctx, special, event) {
-      return ctx.eventFilter({ special }, lohenId, event, attackerId);
+      return ctx.runFilter({ special }, lohenId, event, attackerId);
     }
 
     it.each([

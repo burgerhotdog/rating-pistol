@@ -48108,7 +48108,7 @@
         "buff": [
           {
             "filter": {
-              "special": "furina1"
+              "special": "furina_1"
             },
             "stats": {
               "damageMv%": 0.1
@@ -48116,7 +48116,7 @@
           },
           {
             "filter": {
-              "special": "furina2"
+              "special": "furina_2"
             },
             "stats": {
               "damageMv%": 0.2
@@ -48124,7 +48124,7 @@
           },
           {
             "filter": {
-              "special": "furina3"
+              "special": "furina_3"
             },
             "stats": {
               "damageMv%": 0.3
@@ -48132,7 +48132,7 @@
           },
           {
             "filter": {
-              "special": "furina4"
+              "special": "furina_4"
             },
             "stats": {
               "damageMv%": 0.4
@@ -77912,7 +77912,9 @@
           {
             "when": "hit",
             "filter": {
-              "special": "lohen_willToWin"
+              "action": {
+                "HAS": "damage"
+              }
             },
             "cooldown": 100,
             "commands": {
