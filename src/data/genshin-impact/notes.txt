@@ -159,9 +159,6 @@ Characters:
     Qiqi
         A4 always 100% chance
     Raiden
-        Remember E no snapshot
-        E no 20% less for offField proc
-        E burst buff hardcoded
         Resolve stacks gained hardcoded
         A1 is simulated
         A4 no energy restoration

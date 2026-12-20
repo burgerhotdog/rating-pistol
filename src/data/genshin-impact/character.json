@@ -22590,44 +22590,72 @@
     "energy": 90,
     "effects": [
       {
-        "ref": "eyeOfStormJudgment",
+        "ref": "skill_eyeAttack",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 25000,
-          "commands": {
-            "type": "apply",
-            "ref": "burstBuff",
-            "spec": {
-              "duration": 25000
-            }
-          }
+          "duration": 25000
         },
-        "use": {
-          "by": "$team",
-          "when": "hit",
+        "use": [
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "field": "onField",
+              "action": {
+                "HAS": "damage"
+              }
+            },
+            "cooldown": 900,
+            "action": "elementalSkill.1"
+          },
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "action": {
+                "HAS": "damage"
+              }
+            },
+            "cooldown": 900,
+            "action": "elementalSkill.2"
+          }
+        ]
+      },
+      {
+        "ref": "skill_eyeOfStormyJudgment",
+        "stores": "$team",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
-              "HAS": "damage"
+              "ref": "elementalSkill.0"
             }
           },
-          "cooldown": 900,
-          "action": "elementalSkill.1"
+          "duration": 25000
+        },
+        "buff": {
+          "statRefs": {
+            "elementalBurstDmgBonus%": "elementalSkill.3"
+          },
+          "rule": "raiden_eyeOfStormyJudgment",
+          "snapshot": false
         }
       },
       {
-        "ref": "burstBuff",
-        "stores": "$team",
-        "apply": {
-          "when": "command"
-        },
+        "ref": "skill_eyeCoordinatedDebuff",
         "buff": {
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            }
+          },
           "stats": {
-            "elementalBurstDmgBonus%": 0.24
+            "damageMv%": -0.8
           }
         }
       },
@@ -22676,10 +22704,10 @@
         }
       },
       {
-        "ref": "resolve",
+        "ref": "burst_resolve",
         "apply": {
           "by": "$ally",
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -22696,13 +22724,14 @@
         "maxStacks": 60
       },
       {
+        "ref": "a1",
         "use": {
           "by": "$team",
           "when": "collectParticles",
           "cooldown": 3000,
           "commands": {
             "type": "apply",
-            "ref": "resolve",
+            "ref": "burst_resolve",
             "spec": {
               "uses": 1,
               "stacks": 2
@@ -22711,6 +22740,7 @@
         }
       },
       {
+        "ref": "a4",
         "buff": {
           "specs": {
             "electroDmgBonus%": {
@@ -22995,6 +23025,36 @@
           },
           {
             "name": "Coordinated ATK",
+            "particles": 0.5,
+            "damage": {
+              "type": "elementalSkill",
+              "gauge": 1,
+              "icd": "Elemental Skill",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.42,
+                    0.4515,
+                    0.483,
+                    0.525,
+                    0.5565,
+                    0.588,
+                    0.63,
+                    0.672,
+                    0.714,
+                    0.756,
+                    0.798,
+                    0.84,
+                    0.8925,
+                    0.945,
+                    0.9975
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Coordinated ATK (Weak)",
             "particles": 0.5,
             "damage": {
               "type": "elementalSkill",

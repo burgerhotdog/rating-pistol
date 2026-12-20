@@ -1,4 +1,11 @@
+import { CHARACTER, GI } from '@/data';
+
 const handlers = {
+  raiden_eyeOfStormyJudgment(_, memberId) {
+    const { energy = 0 } = CHARACTER[GI][memberId];
+    return energy;
+  },
+
   neuvillette_a4(ctx) {
     const health = ctx.states.memberHealth[10000087];
     const stacks = (health - 0.3) / 0.01;
@@ -42,10 +49,10 @@ const handlers = {
   },
 };
 
-export function getBuffRuleMult(ctx, rule) {
+export function getBuffRuleMult(ctx, rule, memberId) {
   const handler = handlers[rule];
 
   if (handler) {
-    return handler(ctx);
+    return handler(ctx, memberId);
   }
 }

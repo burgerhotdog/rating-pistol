@@ -46,7 +46,7 @@ export const getBuffMap = (ctx, options = {}) => {
     });
     if (!buff) return;
 
-    const buffMult = stacks * (effect.chance ?? 1) * (getBuffRuleMult(ctx, buff.rule) ?? 1);
+    const buffMult = stacks * (effect.chance ?? 1) * (getBuffRuleMult(ctx, buff.rule, memberId) ?? 1);
 
     if (buff.stats) {
       for (const stat in buff.stats) {
