@@ -31,6 +31,26 @@ const ruleHandlers = {
     }
   },
 
+  raiden_restoreEnergy(ctx) {
+    const { buffMap } = ctx.getBuffMap({ memberId: 10000052, resolveNow: true });
+    const statMap = toMergedObj(ctx.buildMaps[10000052], buffMap);
+
+    const erPctAbove100 = (getAttr('energyRecharge%', statMap) - 1) * 100;
+    const restorationRatio = erPctAbove100 * 0.006;
+
+    const baseAction = ctx.cache.member[10000052].actions['elementalBurst.11'];
+
+    const modifiedAction = {
+      ...baseAction,
+      restoreEnergy: {
+        ...baseAction.restoreEnergy,
+        flat: baseAction.restoreEnergy.flat * restorationRatio,
+      },
+    };
+
+    ctx.runAction(modifiedAction);
+  },
+
   kaveh_fireCores(ctx) {
     const { aura, globalCooldowns } = ctx.states;
     const cores = aura.bloom?.cores;

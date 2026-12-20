@@ -1,4 +1,4 @@
-import { GI, WW, ZZZ } from '@/data';
+import { CHARACTER, GI, WW, ZZZ } from '@/data';
 import { advanceStates, decayBuffUses } from '../../states';
 import { generateParticles } from '../../mechanics/particles';
 import { applyGauge, getVerdantDewMult } from '../../mechanics/reactions';
@@ -57,6 +57,28 @@ export function runAction(ctx, rawAction, options = {}) {
         type: 'cost',
         value: action.energyCost,
       });
+    }
+
+    if (ctx.hasRule('raiden_resolve')) {
+      if (
+        action.ownerId !== 10000052 &&
+        action.category === 'elementalBurst'
+      ) {
+        const resolveRatio = ctx.cache.member[10000052].actions['elementalBurst.10'].buff.value;
+        const c1Ratio = !ctx.hasRule('raiden_c1')
+          ? 1
+          : CHARACTER[GI][action.ownerId].element === 'electro'
+            ? 1.8
+            : 1.2;
+
+        const stacks = action.energyCost * resolveRatio * c1Ratio;
+
+        ctx.runCommands([{
+          type: 'apply',
+          key: '10000052.10000052:effect6',
+          spec: { uses: 1, stacks },
+        }], 10000052, action.ownerId);
+      }
     }
   }
 

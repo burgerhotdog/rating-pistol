@@ -159,10 +159,7 @@ Characters:
     Qiqi
         A4 always 100% chance
     Raiden
-        Resolve stacks gained hardcoded
-        A1 is simulated
-        A4 no energy restoration
-        No C1, C4, C6
+        No C6
     Razor
         No C1
     Rosaria

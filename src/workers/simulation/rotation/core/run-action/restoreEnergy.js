@@ -8,10 +8,8 @@ export function handleRestoreEnergy(ctx, action) {
   const { onFieldId, runtime, energy: energyStore } = ctx.states;
   const { targets, mv, flat } = action.restoreEnergy;
 
-  for (const target of targets) {
-    const targetId = target === '$onField' ? onFieldId : target;
-
-    if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) continue;
+  const handleTarget = (targetId) => {
+    if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) return;
 
     const maxEnergy = CHARACTER[gameId][targetId].energy;
 
@@ -69,5 +67,28 @@ export function handleRestoreEnergy(ctx, action) {
         }
       }
     }
+  };
+
+  switch (targets) {
+    case undefined:
+      handleTarget(action.ownerId);
+      break;
+
+    case '$team':
+      for (const memberId of ctx.cache.memberIds) {
+        handleTarget(memberId);
+      }
+      break;
+
+    case '$ally':
+      for (const memberId of ctx.cache.memberIds) {
+        if (memberId === action.ownerId) continue;
+        handleTarget(memberId);
+      }
+      break;
+
+    case '$onField':
+      handleTarget(onFieldId);
+      break;
   }
 }

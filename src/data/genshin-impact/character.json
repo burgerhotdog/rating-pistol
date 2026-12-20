@@ -22590,6 +22590,10 @@
     "energy": 90,
     "effects": [
       {
+        "stores": "global",
+        "rule": "raiden_resolve"
+      },
+      {
         "ref": "skill_eyeAttack",
         "apply": {
           "when": "use",
@@ -22660,8 +22664,52 @@
         }
       },
       {
+        "ref": "burst_musouIsshin",
         "apply": {
-          "when": "hit",
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 7000
+        },
+        "remove": {
+          "when": "swapOff",
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "burst_resolveBuff"
+            },
+            {
+              "type": "apply",
+              "ref": "c4",
+              "spec": {
+                "duration": 10000
+              }
+            }
+          ]
+        },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "burst_resolveBuff"
+            },
+            {
+              "type": "apply",
+              "ref": "c4",
+              "spec": {
+                "duration": 10000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "burst_restoreEnergy",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -22669,6 +22717,9 @@
           },
           "duration": 7000,
           "uses": 5
+        },
+        "remove": {
+          "when": "swapOff"
         },
         "use": {
           "when": "hit",
@@ -22681,42 +22732,78 @@
                 "elementalBurst.4",
                 "elementalBurst.5",
                 "elementalBurst.6",
-                "elementalBurst.7",
-                "elementalBurst.8",
-                "elementalBurst.9"
+                "elementalBurst.7"
               ]
             }
           },
           "cooldown": 1000,
-          "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "flat": 2.5
-            }
-          }
-        }
-      },
-      {
-        "buff": {
-          "statRefs": {
-            "damageMv": "elementalBurst.8"
+          "commands": {
+            "type": "rule",
+            "rule": "raiden_restoreEnergy"
           }
         }
       },
       {
         "ref": "burst_resolve",
         "apply": {
-          "by": "$ally",
+          "when": "command"
+        },
+        "use": {
           "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
-          "uses": 1,
-          "stacks": 15
+          "commands": {
+            "type": "apply",
+            "ref": "burst_resolveBuff"
+          }
+        },
+        "maxStacks": 60
+      },
+      {
+        "ref": "burst_resolveBuffInitial",
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalBurst.0",
+                "elementalBurst.1",
+                "elementalBurst.2",
+                "elementalBurst.3",
+                "elementalBurst.4",
+                "elementalBurst.5",
+                "elementalBurst.6",
+                "elementalBurst.7"
+              ]
+            }
+          },
+          "statRefs": {
+            "damageMv": "elementalBurst.8"
+          }
+        }
+      },
+      {
+        "ref": "burst_resolveBuff",
+        "apply": {
+          "when": "command"
         },
         "buff": {
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalBurst.0",
+                "elementalBurst.1",
+                "elementalBurst.2",
+                "elementalBurst.3",
+                "elementalBurst.4",
+                "elementalBurst.5",
+                "elementalBurst.6",
+                "elementalBurst.7"
+              ]
+            }
+          },
           "statRefs": {
             "damageMv": "elementalBurst.9"
           }
@@ -22773,6 +22860,19 @@
           },
           "stats": {
             "defIgnore%": 0.6
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "ref": "c4",
+        "stores": "$ally",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.3
           }
         }
       }
@@ -23471,27 +23571,24 @@
           },
           {
             "name": "Musou Isshin Energy Restoration",
-            "buff": {
-              "multipliers": [
-                {
-                  "flat": [
-                    1.6,
-                    1.7,
-                    1.8,
-                    1.9,
-                    2,
-                    2.1,
-                    2.2,
-                    2.3,
-                    2.4,
-                    2.5,
-                    2.5,
-                    2.5,
-                    2.5,
-                    2.5,
-                    2.5
-                  ]
-                }
+            "restoreEnergy": {
+              "targets": "$team",
+              "flat": [
+                1.6,
+                1.7,
+                1.8,
+                1.9,
+                2,
+                2.1,
+                2.2,
+                2.3,
+                2.4,
+                2.5,
+                2.5,
+                2.5,
+                2.5,
+                2.5,
+                2.5
               ]
             }
           }
@@ -45725,9 +45822,6 @@
           },
           "action": {
             "health": {
-              "targets": [
-                10000086
-              ],
               "value": 0.3
             }
           }
@@ -45833,9 +45927,6 @@
           "cooldown": 2000,
           "action": {
             "health": {
-              "targets": [
-                10000086
-              ],
               "value": 0.3
             }
           }
@@ -59987,15 +60078,19 @@
               ]
             },
             "cooldown": 1000,
-            "action": {
-              "restoreEnergy": {
-                "targets": [
-                  "$onField",
-                  10000105
-                ],
-                "flat": 3
+            "action": [
+              {
+                "restoreEnergy": {
+                  "targets": "$onField",
+                  "flat": 3
+                }
+              },
+              {
+                "restoreEnergy": {
+                  "flat": 3
+                }
               }
-            }
+            ]
           }
         ]
       },

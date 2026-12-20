@@ -71,14 +71,6 @@ export function normalizeAction(gameId, rawAction, spec) {
   if (action.restoreEnergy) {
     const restoreEnergy = action.restoreEnergy = { ...action.restoreEnergy };
 
-    if (restoreEnergy.targets === '$team') {
-      restoreEnergy.targets = spec.memberIds;
-    } else if (restoreEnergy.targets === '$ally') {
-      restoreEnergy.targets = spec.memberIds.filter((id) => id !== ownerId);
-    } else {
-      restoreEnergy.targets = toArray(restoreEnergy.targets ?? spec.ownerId);
-    }
-
     if (restoreEnergy.flat && Array.isArray(restoreEnergy.flat)) {
       if (restoreEnergy.flat.length === 2) {
         const [r1, r5] = restoreEnergy.flat;

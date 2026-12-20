@@ -25,7 +25,7 @@ export function updateNightsoulPoints(ctx, action) {
     state.points = clamp(state.points + value, 0, nightsoulLimit);
 
     if (value < 0 && ctx.hasRule('mavuika_fightingSpirit')) {
-      const hasC1 = ctx.hasRule('mavuika_c1')
+      const hasC1 = ctx.hasRule('mavuika_c1');
       const stacks = hasC1 ? -value * 1.25 : -value;
       ctx.runCommands([
         {
