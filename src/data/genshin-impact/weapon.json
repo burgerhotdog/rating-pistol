@@ -889,6 +889,7 @@
     },
     "effects": [
       {
+        "ref": "leaf",
         "apply": {
           "when": "reaction",
           "field": "*",
@@ -924,7 +925,7 @@
       },
       {
         "ref": "leafBuff",
-        "stores": "$first",
+        "stores": "$applier",
         "apply": {
           "when": "command"
         },
@@ -9488,7 +9489,7 @@
     "effects": [
       {
         "apply": {
-          "when": "end",
+          "when": "use",
           "filter": {
             "action": {
               "type": "elementalSkill"
@@ -9520,6 +9521,32 @@
     },
     "effects": [
       {
+        "use": {
+          "when": "interval",
+          "cooldown": 10000,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "selfBuff",
+              "spec": {
+                "duration": 12000
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "allyBuff",
+              "spec": {
+                "duration": 12000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "selfBuff",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
           "specs": {
             "atk": {
@@ -9534,7 +9561,11 @@
         }
       },
       {
+        "ref": "allyBuff",
         "stores": "$ally",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
           "specs": {
             "atk": {

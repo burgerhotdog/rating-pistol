@@ -265,14 +265,8 @@ Weapons:
         No effect
     Messenger
         Not guaranteed crit dmg
-    Oathsworn Eye
-        ER might not work in calcs
-    Otherworldly Story
-        Doesn't scale on number of particles
     Prospectors Drill
         Might double count healing performed on self
-    Sapwood Blade
-        Leaf buff applied to $first instantly
     Skyward Atlas
         Favor of the Clouds always triggers
     Skyward Harp
@@ -284,7 +278,7 @@ Weapons:
     Sturdy Bone
         No effect
     Sword of Descension
-        effect always hits
+        Effect always hits
     Talking Stick
         Effect disabled
     The Alley Flash
@@ -295,21 +289,25 @@ Weapons:
         Might double count healing performed on self
     The Viridescent Hunt
         Effect always hits
-    Traveler's Handy Sword
-        Doesn't scale on number of particles
-    Wandering Evenstar
-        buff is constant instead of snapshotting
     Wolf's Gravestone
         Team buff disabled
+
+    Favonius Weapons
+        Don't need crit
+
+    Otherworldly Story
+    Traveler's Handy Sword
+        Doesn't scale on number of particles
+
     Xiphos' Moonlight
-        Permanent buff, not interval application
+    Wandering Evenstar
+    Makhaira Aquamarine
+        Don't snapshot over their intervals
 
-    Favonius weapons don't need crit
-
-    Weapon series with inactive effects
-        Royal
-        Sacrificial
-        Blackcliff
+    Blackcliff Weapons
+    Sacrificial Weapons
+    Royal Weapons
+        No effect
 
 Sets:
     Bloodstained Chivalry
