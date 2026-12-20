@@ -303,7 +303,6 @@ Weapons:
         Team buff disabled
     Xiphos' Moonlight
         Permanent buff, not interval application
-        Might not apply to rotation time calculation
 
     Favonius weapons don't need crit
 

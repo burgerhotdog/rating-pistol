@@ -952,6 +952,32 @@
     },
     "effects": [
       {
+        "use": {
+          "when": "interval",
+          "cooldown": 10000,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "selfBuff",
+              "spec": {
+                "duration": 12000
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "allyBuff",
+              "spec": {
+                "duration": 12000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "selfBuff",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
           "specs": {
             "energyRecharge%": {
@@ -963,10 +989,15 @@
               ]
             }
           }
-        }
+        },
+        "stackable": true
       },
       {
+        "ref": "allyBuff",
         "stores": "$ally",
+        "apply": {
+          "when": "command"
+        },
         "buff": {
           "specs": {
             "energyRecharge%": {
@@ -978,7 +1009,8 @@
               ]
             }
           }
-        }
+        },
+        "stackable": true
       }
     ]
   },
@@ -4262,14 +4294,14 @@
           "commands": [
             {
               "type": "apply",
-              "ref": "selfAtkBuff",
+              "ref": "selfBuff",
               "spec": {
                 "duration": 12000
               }
             },
             {
               "type": "apply",
-              "ref": "teamAtkBuff",
+              "ref": "allyBuff",
               "spec": {
                 "duration": 12000
               }
@@ -4278,7 +4310,7 @@
         }
       },
       {
-        "ref": "selfAtkBuff",
+        "ref": "selfBuff",
         "apply": {
           "when": "command"
         },
@@ -4297,7 +4329,7 @@
         "stackable": true
       },
       {
-        "ref": "teamAtkBuff",
+        "ref": "allyBuff",
         "stores": "$ally",
         "apply": {
           "when": "command"
