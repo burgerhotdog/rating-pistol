@@ -1,5 +1,5 @@
 import { CHARACTER, WW } from '@/data';
-import { toMergedObj, getEnergyLevel } from '@/utils';
+import { toStatMap, getEnergyLevel } from '@/utils';
 
 export function handleRestoreEnergy(ctx, action) {
   if (!Object.hasOwn(action, 'restoreEnergy')) return;
@@ -30,7 +30,7 @@ export function handleRestoreEnergy(ctx, action) {
       const prev = energyStore[targetId];
 
       const { buffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
-      const statMap = toMergedObj(ctx.buildMaps[targetId], buffMap);
+      const statMap = toStatMap(gameId, ctx.buildMaps[targetId], buffMap);
       const energyRate = getEnergyLevel(gameId, statMap);
 
       energyStore[targetId] = Math.min(maxEnergy, prev + mv * energyRate);
@@ -51,7 +51,7 @@ export function handleRestoreEnergy(ctx, action) {
           const offFieldMaxEnergy = CHARACTER[gameId][memberId].energy;
 
           const { buffMap } = ctx.getBuffMap({ memberId, resolveNow: true });
-          const statMap = toMergedObj(ctx.buildMaps[memberId], buffMap);
+          const statMap = toStatMap(gameId, ctx.buildMaps[memberId], buffMap);
           const energyRate = getEnergyLevel(gameId, statMap);
 
           energyStore[memberId] = Math.min(offFieldMaxEnergy, energyStore[memberId] + 0.5 * mv * energyRate);

@@ -5,6 +5,8 @@ Characters:
         No M6
 
 Weapons:
+    Steel Cushion
+        No buff when hitting from behind
 
 Sets:
     Soul Rock

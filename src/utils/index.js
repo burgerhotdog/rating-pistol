@@ -20,3 +20,4 @@ export * from './math';
 export * from './merge';
 export * from './mvIndex';
 export * from './toArray';
+export * from './toStatMap';

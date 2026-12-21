@@ -33,7 +33,7 @@
         },
         "buff": {
           "stats": {
-            "combatAtk%": 0.09
+            "atk%": 0.09
           }
         }
       },
@@ -52,7 +52,7 @@
         },
         "buff": {
           "stats": {
-            "combatAtk%": 0.09
+            "atk%": 0.09
           }
         }
       },
@@ -71,7 +71,7 @@
         },
         "buff": {
           "stats": {
-            "combatAtk%": 0.09
+            "atk%": 0.09
           }
         }
       }
@@ -117,7 +117,7 @@
         },
         "buff": {
           "stats": {
-            "combatAtk%": 0.15
+            "atk%": 0.15
           }
         }
       }
@@ -213,7 +213,7 @@
         },
         "buff": {
           "stats": {
-            "combatAtk%": 0.25
+            "atk%": 0.25
           }
         }
       }
@@ -489,7 +489,7 @@
         "bonus": 4,
         "buff": {
           "stats": {
-            "combatAtk%": 0.28
+            "atk%": 0.28
           }
         }
       }
@@ -690,7 +690,7 @@
         "maxStacks": 3,
         "buff": {
           "stats": {
-            "combatAtk%": 0.04,
+            "atk%": 0.04,
             "critRate%": 0.04
           }
         }
@@ -1013,7 +1013,7 @@
         "buff": {
           "stats": {
             "critRate%": 0.2,
-            "combatAtk%": 0.1
+            "atk%": 0.1
           }
         }
       }
@@ -1228,7 +1228,7 @@
         },
         "buff": {
           "stats": {
-            "combatAtk%": 0.1
+            "atk%": 0.1
           }
         }
       }

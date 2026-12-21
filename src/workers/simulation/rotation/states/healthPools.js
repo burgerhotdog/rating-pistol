@@ -1,4 +1,4 @@
-import { clamp, toMergedObj, getAttr } from '@/utils';
+import { clamp, toStatMap, getAttr } from '@/utils';
 
 function getLowest(healthStore) {
   let lowest;
@@ -81,16 +81,17 @@ export function updateHealth(ctx, targetId, spec, action) {
 }
 
 export function convertHealingToValue(ctx, healingSnapshot, targetId) {
+  const { gameId } = ctx.cache;
   const { action, buffMap, formula } = healingSnapshot.unresolved;
 
   const statMapOwnerId = action.ownerId;
   const statMapOwnerIdBuildMap = ctx.buildMaps[statMapOwnerId];
 
-  const healingStatMap = toMergedObj(statMapOwnerIdBuildMap, buffMap);
+  const healingStatMap = toStatMap(gameId, statMapOwnerIdBuildMap, buffMap);
   const healingValue = formula(healingStatMap);
 
   const { buffMap: targetBuffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
-  const targetStatMap = toMergedObj(ctx.buildMaps[targetId], targetBuffMap);
+  const targetStatMap = toStatMap(gameId, ctx.buildMaps[targetId], targetBuffMap);
   const maxHp = getAttr('hp', targetStatMap);
   const healingReceivedMultiplier = 1 + getAttr('healingReceived%', targetStatMap);
 

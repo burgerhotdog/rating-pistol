@@ -1,6 +1,5 @@
 {
   "12001": {
-    "disabled": true,
     "name": "[Lunar] Pleniluna",
     "version": 1.0,
     "id": 12001,
@@ -11,10 +10,28 @@
       "baseAtk": 475,
       "atk%": 0.2
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "stats": {
+            "basicAttackDmgBonus%": [
+              0.12,
+              0.2
+            ],
+            "dashAttackDmgBonus%": [
+              0.12,
+              0.2
+            ],
+            "dodgeCounterDmgBonus%": [
+              0.12,
+              0.2
+            ]
+          }
+        }
+      }
+    ]
   },
   "12002": {
-    "disabled": true,
     "name": "[Lunar] Decrescent",
     "version": 1.0,
     "id": 12002,
@@ -25,10 +42,32 @@
       "baseAtk": 475,
       "atk%": 0.2
     },
-    "effects": []
+    "effects": [
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": [
+                "chainAttack",
+                "ultimate"
+              ]
+            }
+          },
+          "duration": 6000
+        },
+        "buff": {
+          "stats": {
+            "dmgBonus%": [
+              0.15,
+              0.25
+            ]
+          }
+        }
+      }
+    ]
   },
   "12003": {
-    "disabled": true,
     "name": "[Lunar] Noviluna",
     "version": 1.0,
     "id": 12003,
@@ -39,10 +78,29 @@
       "baseAtk": 475,
       "critRate%": 0.16
     },
-    "effects": []
+    "effects": [
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "exSpecialAttack"
+            }
+          },
+          "cooldown": 12000,
+          "action": {
+            "restoreEnergy": {
+              "flat": [
+                3,
+                5
+              ]
+            }
+          }
+        }
+      }
+    ]
   },
   "12004": {
-    "disabled": true,
     "name": "[Reverb] Mark I",
     "version": 1.0,
     "id": 12004,
@@ -53,10 +111,31 @@
       "baseAtk": 475,
       "atk%": 0.2
     },
-    "effects": []
+    "effects": [
+      {
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "exSpecialAttack"
+            }
+          },
+          "cooldown": 20000,
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "impact%": [
+              0.08,
+              0.12
+            ]
+          }
+        }
+      }
+    ]
   },
   "12005": {
-    "disabled": true,
     "name": "[Reverb] Mark II",
     "version": 1.0,
     "id": 12005,
@@ -67,10 +146,38 @@
       "baseAtk": 475,
       "energyRegen%": 0.4
     },
-    "effects": []
+    "effects": [
+      {
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": [
+                "exSpecialAttack",
+                "chainAttack"
+              ]
+            }
+          },
+          "cooldown": 20000,
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "anomalyMastery": [
+              10,
+              16
+            ],
+            "anomalyProficiency": [
+              10,
+              16
+            ]
+          }
+        }
+      }
+    ]
   },
   "12006": {
-    "disabled": true,
     "name": "[Reverb] Mark III",
     "version": 1.0,
     "id": 12006,
@@ -81,7 +188,32 @@
       "baseAtk": 475,
       "hp%": 0.2
     },
-    "effects": []
+    "effects": [
+      {
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": [
+                "chainAttack",
+                "ultimate"
+              ]
+            }
+          },
+          "cooldown": 20000,
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.08,
+              0.12
+            ]
+          }
+        }
+      }
+    ]
   },
   "12007": {
     "name": "[Vortex] Revolver",
@@ -970,7 +1102,6 @@
     "effects": []
   },
   "14102": {
-    "disabled": true,
     "name": "Steel Cushion",
     "version": 1.0,
     "id": 14102,
@@ -982,7 +1113,18 @@
       "baseAtk": 684,
       "critRate%": 0.24
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "stats": {
+            "physicalDmgBonus%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      }
+    ]
   },
   "14104": {
     "disabled": true,
@@ -997,7 +1139,35 @@
       "baseAtk": 684,
       "atk%": 0.3
     },
-    "effects": []
+    "effects": [
+      {
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "basicAttack",
+                  "dashAttack",
+                  "dodgeCounter"
+                ]
+              }
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.035,
+              0.07
+            ]
+          }
+        },
+        "maxStacks": 8,
+        "independentStacks": true
+      }
+    ]
   },
   "14105": {
     "disabled": true,

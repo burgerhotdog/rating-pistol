@@ -1,6 +1,11 @@
 import { getAttr } from '../getAttr';
 
-export const resolveSpecs = (specs, sourceMap) => {
+// statMap is the source's live (in-combat) stat map. buildMap is its static,
+// pre-combat build map; it defaults to statMap so callers that never use
+// `preCombat` specs (e.g. GI, WW) can omit it. A spec flagged `preCombat: true`
+// (e.g. ZZZ's Astra scaling off her own initial ATK) reads attr from buildMap
+// instead of statMap (e.g. ZZZ's Miyabi scaling off her current crit rate).
+export const resolveSpecs = (specs, statMap, buildMap = statMap) => {
   const resolved = {};
 
   for (const stat in specs) {
@@ -10,9 +15,10 @@ export const resolveSpecs = (specs, sourceMap) => {
       value,
       offset = 0,
       maxValue = Infinity,
+      preCombat,
     } = specs[stat];
 
-    const attrValue = getAttr(attr, sourceMap);
+    const attrValue = getAttr(attr, preCombat ? buildMap : statMap);
 
     if (attrValue <= offset) continue;
 
@@ -23,14 +29,14 @@ export const resolveSpecs = (specs, sourceMap) => {
   return resolved;
 };
 
-export const resolveBuffSpecs = (buffSpecs, sourceMap) => {
+export const resolveBuffSpecs = (buffSpecs, statMap, buildMap = statMap) => {
   const resolved = {};
 
   for (const { specs, buffMult } of buffSpecs) {
-    const statMap = resolveSpecs(specs, sourceMap);
+    const resolvedSpecs = resolveSpecs(specs, statMap, buildMap);
 
-    for (const stat in statMap) {
-      resolved[stat] = (resolved[stat] ?? 0) + statMap[stat] * buffMult;
+    for (const stat in resolvedSpecs) {
+      resolved[stat] = (resolved[stat] ?? 0) + resolvedSpecs[stat] * buffMult;
     }
   }
 

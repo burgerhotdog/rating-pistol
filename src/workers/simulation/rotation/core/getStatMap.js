@@ -1,5 +1,5 @@
 import { GI, WW } from '@/data';
-import { getAttr, toMergedObj, resolveSpecs } from '@/utils';
+import { getAttr, toMergedObj, toStatMap, resolveSpecs } from '@/utils';
 import { getBuffRuleMult } from '../rules';
 
 export const getBuffMap = (ctx, options = {}) => {
@@ -17,9 +17,9 @@ export const getBuffMap = (ctx, options = {}) => {
   };
 
   function getSpecsSourceMap(memberId) {
-    const buildMap = ctx.buildMaps[memberId];
+    const sourceBuildMap = ctx.buildMaps[memberId];
     const { buffMap } = getBuffMap(ctx, { memberId, ignoreSpecs: true });
-    return toMergedObj(buildMap, buffMap);
+    return { buildMap: sourceBuildMap, statMap: toStatMap(gameId, sourceBuildMap, buffMap) };
   }
 
   function processState(state) {
@@ -64,7 +64,8 @@ export const getBuffMap = (ctx, options = {}) => {
         return;
       }
 
-      const resolvedStatMap = resolveSpecs(buff.specs, getSpecsSourceMap(specsOwnerId));
+      const specsSource = getSpecsSourceMap(specsOwnerId);
+      const resolvedStatMap = resolveSpecs(buff.specs, specsSource.statMap, specsSource.buildMap);
 
       for (const stat in resolvedStatMap) {
         buffMap[stat] = (buffMap[stat] ?? 0) + resolvedStatMap[stat] * buffMult;
