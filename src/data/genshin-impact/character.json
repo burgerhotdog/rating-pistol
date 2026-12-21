@@ -201,22 +201,16 @@
         "rank": 6,
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "chargedAttack"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "caBuffCd"
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": "chargedAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "NOT": {
+                "HAS": "caBuffCd"
+              }
+            }
           },
           "stats": {
             "damageMv": 2.98

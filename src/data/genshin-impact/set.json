@@ -240,14 +240,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "pyro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "pyro"
             }
           },
           "duration": 10000
@@ -265,14 +259,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "hydro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "hydro"
             }
           },
           "duration": 10000
@@ -290,14 +278,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "electro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "electro"
             }
           },
           "duration": 10000
@@ -317,14 +299,8 @@
             "reaction": {
               "OR": [
                 {
-                  "AND": [
-                    {
-                      "reaction": "swirl"
-                    },
-                    {
-                      "elements": "cryo"
-                    }
-                  ]
+                  "reaction": "swirl",
+                  "elements": "cryo"
                 },
                 {
                   "reaction": "stellarSwirl"
@@ -552,17 +528,11 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": [
-                    "crystallize",
-                    "lunarCrystallize"
-                  ]
-                },
-                {
-                  "elements": "hydro"
-                }
-              ]
+              "reaction": [
+                "crystallize",
+                "lunarCrystallize"
+              ],
+              "elements": "hydro"
             }
           },
           "duration": 10000,
@@ -595,14 +565,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "crystallize"
-                },
-                {
-                  "elements": "pyro"
-                }
-              ]
+              "reaction": "crystallize",
+              "elements": "pyro"
             }
           },
           "duration": 10000,
@@ -635,14 +599,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "crystallize"
-                },
-                {
-                  "elements": "cryo"
-                }
-              ]
+              "reaction": "crystallize",
+              "elements": "cryo"
             }
           },
           "duration": 10000,
@@ -675,14 +633,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "crystallize"
-                },
-                {
-                  "elements": "electro"
-                }
-              ]
+              "reaction": "crystallize",
+              "elements": "electro"
             }
           },
           "duration": 10000,
@@ -1011,18 +963,12 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "damage": {
-                    "element": "geo"
-                  }
-                }
+            "field": "onField",
+            "action": {
+              "damage": {
+                "element": "geo"
               }
-            ]
+            }
           },
           "cooldown": 300,
           "duration": 6000
@@ -1083,22 +1029,14 @@
         "apply": {
           "when": "use",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "healing"
-                }
-              },
-              {
-                "states": {
-                  "rule": {
-                    "NOT": {
-                      "HAS": "oceanHuedClam"
-                    }
-                  }
-                }
+            "action": {
+              "HAS": "healing"
+            },
+            "states": {
+              "rule": {
+                "NOT_HAS": "oceanHuedClam"
               }
-            ]
+            }
           },
           "cooldown": 3500,
           "uses": 1,
@@ -1166,22 +1104,16 @@
         "apply": {
           "when": "healthUpdate",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "health": {
-                    "value": {
-                      "<": 0
-                    }
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "nascentLight"
+            "action": {
+              "health": {
+                "value": {
+                  "<": 0
                 }
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "nascentLight"
+            }
           },
           "cooldown": 800
         },
@@ -1199,9 +1131,7 @@
               },
               {
                 "effectStacks": {
-                  "NOT": {
-                    "HAS": "nascentLight"
-                  }
+                  "NOT_HAS": "nascentLight"
                 }
               }
             ]
@@ -1508,147 +1438,56 @@
       },
       {
         "bonus": 4,
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "AND": [
-                {
-                  "HAS": "stack1"
-                },
-                {
-                  "HAS": "stack2"
-                },
-                {
-                  "HAS": "stack3"
-                }
-              ]
+        "buff": [
+          {
+            "filter": {
+              "effectStacks": {
+                "SUM": [
+                  "stack1",
+                  "stack2",
+                  "stack3"
+                ],
+                "==": 3
+              }
+            },
+            "stats": {
+              "atk%": 0.25,
+              "hydroDmgBonus%": 0.15
             }
           },
-          "stats": {
-            "atk%": 0.25,
-            "hydroDmgBonus%": 0.15
-          }
-        }
-      },
-      {
-        "bonus": 4,
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "OR": [
-                {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "stack1"
-                      }
-                    },
-                    {
-                      "HAS": "stack2"
-                    },
-                    {
-                      "HAS": "stack3"
-                    }
-                  ]
-                },
-                {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "stack2"
-                      }
-                    },
-                    {
-                      "HAS": "stack1"
-                    },
-                    {
-                      "HAS": "stack3"
-                    }
-                  ]
-                },
-                {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "stack3"
-                      }
-                    },
-                    {
-                      "HAS": "stack1"
-                    },
-                    {
-                      "HAS": "stack2"
-                    }
-                  ]
-                }
-              ]
+          {
+            "filter": {
+              "effectStacks": {
+                "SUM": [
+                  "stack1",
+                  "stack2",
+                  "stack3"
+                ],
+                "==": 2
+              }
+            },
+            "stats": {
+              "atk%": 0.16,
+              "hydroDmgBonus%": 0.09
             }
           },
-          "stats": {
-            "atk%": 0.16,
-            "hydroDmgBonus%": 0.09
-          }
-        }
-      },
-      {
-        "bonus": 4,
-        "buff": {
-          "filter": {
-            "effectStacks": {
-              "OR": [
-                {
-                  "AND": [
-                    {
-                      "HAS": "stack1"
-                    },
-                    {
-                      "NOT": {
-                        "HAS": [
-                          "stack2",
-                          "stack3"
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "AND": [
-                    {
-                      "HAS": "stack2"
-                    },
-                    {
-                      "NOT": {
-                        "HAS": [
-                          "stack1",
-                          "stack3"
-                        ]
-                      }
-                    }
-                  ]
-                },
-                {
-                  "AND": [
-                    {
-                      "HAS": "stack3"
-                    },
-                    {
-                      "NOT": {
-                        "HAS": [
-                          "stack1",
-                          "stack2"
-                        ]
-                      }
-                    }
-                  ]
-                }
-              ]
+          {
+            "filter": {
+              "effectStacks": {
+                "SUM": [
+                  "stack1",
+                  "stack2",
+                  "stack3"
+                ],
+                "==": 1
+              }
+            },
+            "stats": {
+              "atk%": 0.07,
+              "hydroDmgBonus%": 0.04
             }
-          },
-          "stats": {
-            "atk%": 0.07,
-            "hydroDmgBonus%": 0.04
           }
-        }
+        ]
       }
     ]
   },
@@ -1687,20 +1526,14 @@
           "filter": {
             "OR": [
               {
-                "AND": [
-                  {
-                    "field": "onField"
-                  },
-                  {
-                    "states": {
-                      "shielded": {
-                        "NOT": {
-                          ">": 0
-                        }
-                      }
+                "field": "onField",
+                "states": {
+                  "shielded": {
+                    "NOT": {
+                      ">": 0
                     }
                   }
-                ]
+                }
               },
               {
                 "character": {
@@ -1880,24 +1713,18 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "normalAttack",
-                      "chargedAttack",
-                      "plungingAttack",
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                }
+            "field": "onField",
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack",
+                  "plungingAttack",
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
               }
-            ]
+            }
           },
           "stats": {
             "damageFlat": 1200
@@ -2044,6 +1871,61 @@
       },
       {
         "bonus": 4,
+        "ref": "removeBuff",
+        "use": {
+          "when": "interval",
+          "filter": {
+            "states": {
+              "aura": {
+                "NOT_HAS": "burning"
+              }
+            },
+            "effectStacks": {
+              "NOT_HAS": "grace",
+              "HAS": "burningBuff"
+            }
+          },
+          "cooldown": 1000,
+          "commands": {
+            "type": "remove",
+            "ref": "burningBuff",
+            "spec": {
+              "stacks": 1
+            }
+          }
+        }
+      },
+      {
+        "bonus": 4,
+        "ref": "grace",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "bonus": 4,
+        "ref": "applyGrace",
+        "use": {
+          "when": "interval",
+          "filter": {
+            "states": {
+              "aura": {
+                "HAS": "burning"
+              }
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "grace",
+            "spec": {
+              "duration": 6000
+            }
+          }
+        }
+      },
+      {
+        "bonus": 4,
+        "ref": "applyBuff",
         "use": {
           "when": "interval",
           "filter": {
@@ -2061,38 +1943,6 @@
           "cooldown": 1000,
           "commands": {
             "type": "apply",
-            "ref": "burningBuff"
-          }
-        }
-      },
-      {
-        "bonus": 4,
-        "use": {
-          "when": "interval",
-          "filter": {
-            "states": {
-              "aura": {
-                "NOT": {
-                  "HAS": "burning"
-                }
-              }
-            },
-            "effectStacks": {
-              "AND": [
-                {
-                  "NOT": {
-                    "HAS": "burningGrace"
-                  }
-                },
-                {
-                  "HAS": "burningBuff"
-                }
-              ]
-            }
-          },
-          "cooldown": 1000,
-          "commands": {
-            "type": "remove",
             "ref": "burningBuff",
             "spec": {
               "stacks": 1
@@ -2102,34 +1952,8 @@
       },
       {
         "bonus": 4,
-        "ref": "burningGrace",
-        "apply": {
-          "when": "command"
-        }
-      },
-      {
-        "bonus": 4,
         "use": {
-          "when": "interval",
-          "filter": {
-            "states": {
-              "aura": {
-                "HAS": "burning"
-              }
-            }
-          },
-          "commands": {
-            "type": "apply",
-            "ref": "burningGrace",
-            "spec": {
-              "duration": 6000
-            }
-          }
-        }
-      },
-      {
-        "bonus": 4,
-        "use": {
+          "by": "$any",
           "when": "enterCombat",
           "commands": {
             "type": "apply",
@@ -2572,17 +2396,13 @@
         "bonus": 4,
         "enable": {
           "owner": {
-            "NOT": {
-              "HAS": "energy"
-            }
+            "NOT_HAS": "energy"
           }
         },
         "buff": {
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "normalBuffDisabled"
-              }
+              "NOT_HAS": "normalBuffDisabled"
             }
           },
           "stats": {
@@ -2594,17 +2414,13 @@
         "bonus": 4,
         "enable": {
           "owner": {
-            "NOT": {
-              "HAS": "energy"
-            }
+            "NOT_HAS": "energy"
           }
         },
         "buff": {
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "burstBuffDisabled"
-              }
+              "NOT_HAS": "burstBuffDisabled"
             }
           },
           "stats": {
@@ -2967,18 +2783,12 @@
       {
         "bonus": 4,
         "enable": {
-          "AND": [
-            {
-              "owner": {
-                "HAS": "hexerei"
-              }
-            },
-            {
-              "NOT": {
-                "secretRite": true
-              }
-            }
-          ]
+          "owner": {
+            "HAS": "hexerei"
+          },
+          "NOT": {
+            "secretRite": true
+          }
         },
         "stores": "$team",
         "apply": {
@@ -3242,9 +3052,7 @@
             "ref": "starsparkDecay",
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": "starsparkDecay"
-                }
+                "NOT_HAS": "starsparkDecay"
               }
             },
             "spec": {
@@ -3285,9 +3093,7 @@
               "ref": "starsparkDecay",
               "filter": {
                 "effectStacks": {
-                  "NOT": {
-                    "HAS": "starspark"
-                  }
+                  "NOT_HAS": "starspark"
                 }
               }
             }

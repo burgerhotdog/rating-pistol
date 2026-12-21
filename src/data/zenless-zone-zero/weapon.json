@@ -816,17 +816,11 @@
           "filter": {
             "action": {
               "damage": {
-                "AND": [
-                  {
-                    "element": "ether"
-                  },
-                  {
-                    "type": [
-                      "exSpecialAttack",
-                      "chainAttack",
-                      "ultimate"
-                    ]
-                  }
+                "element": "ether",
+                "type": [
+                  "exSpecialAttack",
+                  "chainAttack",
+                  "ultimate"
                 ]
               }
             }
@@ -848,17 +842,11 @@
           "filter": {
             "action": {
               "damage": {
-                "AND": [
-                  {
-                    "element": "ether"
-                  },
-                  {
-                    "type": [
-                      "exSpecialAttack",
-                      "chainAttack",
-                      "ultimate"
-                    ]
-                  }
+                "element": "ether",
+                "type": [
+                  "exSpecialAttack",
+                  "chainAttack",
+                  "ultimate"
                 ]
               }
             }
