@@ -12137,30 +12137,6 @@
           {
             "when": "hit",
             "filter": {
-              "NOT": {
-                "radiance": "stellarConduct"
-              },
-              "action": {
-                "damage": {
-                  "type": [
-                    "normalAttack",
-                    "chargedAttack"
-                  ]
-                }
-              }
-            },
-            "cooldown": 30000,
-            "commands": {
-              "type": "apply",
-              "ref": "talisman",
-              "spec": {
-                "duration": 6000
-              }
-            }
-          },
-          {
-            "when": "hit",
-            "filter": {
               "radiance": "stellarConduct",
               "action": {
                 "damage": {
@@ -12172,6 +12148,27 @@
               }
             },
             "cooldown": 15000,
+            "commands": {
+              "type": "apply",
+              "ref": "talisman",
+              "spec": {
+                "duration": 6000
+              }
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
+                }
+              }
+            },
+            "cooldown": 30000,
             "commands": {
               "type": "apply",
               "ref": "talisman",
@@ -12355,35 +12352,21 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "character": {
-                  "NOT": {
-                    "id": 10000035
-                  }
-                }
-              },
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "AND": [
-                    {
-                      "HAS": "ownerId"
-                    },
-                    {
-                      "damage": {
-                        "type": [
-                          "stellarConduct",
-                          "stellarSwirl"
-                        ]
-                      }
-                    }
-                  ]
-                }
+            "character": {
+              "NOT": {
+                "id": 10000035
               }
-            ]
+            },
+            "field": "onField",
+            "action": {
+              "HAS": "ownerId",
+              "damage": {
+                "type": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              }
+            }
           },
           "specs": {
             "stellarGlimmerFlat": {
@@ -15609,20 +15592,14 @@
           {
             "filter": {
               "action": {
-                "AND": [
-                  {
-                    "damage": {
-                      "type": "swirl",
-                      "element": "hydro"
-                    }
-                  },
-                  {
-                    "NOT": {
-                      "ownerId": 10000041,
-                      "ref": "elementalBurst.1"
-                    }
-                  }
-                ]
+                "damage": {
+                  "type": "swirl",
+                  "element": "hydro"
+                },
+                "NOT": {
+                  "ownerId": 10000041,
+                  "ref": "elementalBurst.1"
+                }
               }
             },
             "stats": {

@@ -1792,6 +1792,7 @@
             "name": "Basic Attack: Cunning Combo 1",
             "type": "basicAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -1886,6 +1887,7 @@
             "name": "Basic Attack: Cunning Combo 2",
             "type": "basicAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -1980,6 +1982,7 @@
             "name": "Basic Attack: Cunning Combo 3",
             "type": "basicAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -2074,6 +2077,7 @@
             "name": "Basic Attack: Do As I Please 1",
             "type": "basicAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -2168,6 +2172,7 @@
             "name": "Basic Attack: Do As I Please 2",
             "type": "basicAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -2262,6 +2267,7 @@
             "name": "Basic Attack: Do As I Please 3",
             "type": "basicAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -2361,6 +2367,7 @@
             "name": "Dash Attack: Jack in the Box Forward Dash",
             "type": "dashAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -2455,6 +2462,7 @@
             "name": "Dash Attack: Jack in the Box Backward Vault",
             "type": "dashAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -2507,6 +2515,7 @@
             "name": "Dash Attack: Do As I Please Forward Dash",
             "type": "dashAttack",
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [

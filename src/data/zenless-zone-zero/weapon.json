@@ -1115,7 +1115,6 @@
     ]
   },
   "14104": {
-    "disabled": true,
     "name": "The Brimstone",
     "version": 1.0,
     "id": 14104,
@@ -1142,6 +1141,7 @@
               }
             }
           },
+          "cooldown": 500,
           "duration": 8000
         },
         "buff": {
