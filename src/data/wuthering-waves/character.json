@@ -10699,7 +10699,7 @@
           "when": "hit",
           "filter": {
             "action": {
-              "ref": "forteCircuit.2"
+              "ref": "forteCircuit.0"
             }
           },
           "uses": 30
@@ -10707,14 +10707,14 @@
         "use": {
           "when": "interval",
           "cooldown": 100,
-          "action": "forteCircuit.0"
+          "action": "forteCircuit.1"
         }
       },
       {
         "buff": {
           "filter": {
             "action": {
-              "ref": "forteCircuit.1"
+              "ref": "forteCircuit.2"
             }
           },
           "stats": {
@@ -10728,7 +10728,7 @@
           "when": "hit",
           "filter": {
             "action": {
-              "ref": "forteCircuit.0"
+              "ref": "forteCircuit.1"
             }
           },
           "duration": 10000
@@ -10745,7 +10745,7 @@
         "buff": {
           "filter": {
             "action": {
-              "ref": "forteCircuit.1"
+              "ref": "forteCircuit.2"
             }
           },
           "stats": {
@@ -10787,7 +10787,7 @@
           "when": "start",
           "filter": {
             "action": {
-              "ref": "forteCircuit.1"
+              "ref": "forteCircuit.2"
             }
           },
           "duration": 15000
@@ -11105,8 +11105,9 @@
         "name": "Whizzing Fight Spirit",
         "actions": [
           {
-            "name": "Whizzing Fight Spirit",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 6
             },
@@ -11147,9 +11148,10 @@
         "name": "Blazing Flames",
         "actions": [
           {
-            "name": "Blazing Flames",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 150,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 16.8007,
               "multipliers": [
@@ -11211,7 +11213,13 @@
         "name": "Heroic Bullets",
         "actions": [
           {
+            "name": "Resonance Skill: DAKA DAKA!",
+            "type": "resonanceSkill",
+            "concerto": 10
+          },
+          {
             "name": "Thermobaric Bullets",
+            "concerto": 0.5,
             "restoreEnergy": {
               "mv": 0.36
             },
@@ -11247,7 +11255,7 @@
             }
           },
           {
-            "name": "Boom Boom",
+            "name": "Resonance Skill: Boom Boom",
             "type": "resonanceSkill",
             "concerto": 5,
             "restoreEnergy": {
@@ -11282,10 +11290,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "DAKA DAKA!",
-            "type": "resonanceSkill"
           }
         ]
       },
@@ -11293,8 +11297,9 @@
         "name": "Grand Entrance",
         "actions": [
           {
-            "name": "Grand Entrance",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -11381,11 +11386,11 @@
       "mainEcho": 6000091,
       "rotation": [
         "introSkill.0",
+        "forteCircuit.0",
         "forteCircuit.2",
-        "forteCircuit.1",
         "resonanceLiberation.0",
-        "forteCircuit.2",
-        "forteCircuit.1"
+        "forteCircuit.0",
+        "forteCircuit.2"
       ],
       "duration": 8830
     },
@@ -11874,8 +11879,9 @@
         "name": "Flaming Woolies",
         "actions": [
           {
-            "name": "Flaming Woolies",
+            "name": "Resonance Skill: Flaming Woolies",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 15.28
             },
@@ -11911,9 +11917,9 @@
             }
           },
           {
-            "name": "Energetic Welcome",
+            "name": "Resonance Skill: Energetic Welcome",
             "type": "resonanceSkill",
-            "concerto": 1.51,
+            "concerto": 6.51,
             "restoreEnergy": {
               "mv": 0.75
             },
@@ -11953,18 +11959,18 @@
         "name": "Cosmos Rave",
         "actions": [
           {
-            "name": "Cosmos Rave",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
-            "energyCost": 125
+            "energyCost": 125,
+            "concerto": 20
           },
           {
-            "name": "Frolicking 1",
+            "name": "Basic Attack: Frolicking 1",
             "type": "basicAttack",
             "concerto": 2.66,
             "restoreEnergy": {
               "mv": 1.32
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 0.6396,
               "multipliers": [
@@ -11997,13 +12003,12 @@
             }
           },
           {
-            "name": "Frolicking 2",
+            "name": "Basic Attack: Frolicking 2",
             "type": "basicAttack",
             "concerto": 2.49,
             "restoreEnergy": {
               "mv": 1.23
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 0.6,
               "multipliers": [
@@ -12036,13 +12041,12 @@
             }
           },
           {
-            "name": "Frolicking 3",
+            "name": "Basic Attack: Frolicking 3",
             "type": "basicAttack",
             "concerto": 3.88,
             "restoreEnergy": {
               "mv": 3.44
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 0.936,
               "multipliers": [
@@ -12075,13 +12079,12 @@
             }
           },
           {
-            "name": "Frolicking 4",
+            "name": "Basic Attack: Frolicking 4",
             "type": "basicAttack",
             "concerto": 8.58,
             "restoreEnergy": {
               "mv": 4.29
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 2.064,
               "multipliers": [
@@ -12114,13 +12117,12 @@
             }
           },
           {
-            "name": "Heavy Attack",
+            "name": "Heavy Attack (Cosmos)",
             "type": "heavyAttack",
             "concerto": 3.21,
             "restoreEnergy": {
               "mv": 1.6
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 0.7716,
               "multipliers": [
@@ -12152,13 +12154,12 @@
             }
           },
           {
-            "name": "Rampage",
+            "name": "Resonance Skill: Rampage",
             "type": "resonanceSkill",
             "concerto": 8,
             "restoreEnergy": {
               "mv": 6.56
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 0.6168,
               "multipliers": [
@@ -12191,13 +12192,12 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Dodge Counter (Cosmos)",
             "type": "dodgeCounter",
             "concerto": 3.88,
             "restoreEnergy": {
               "mv": 3.44
             },
-            "tagged": "Cosmos",
             "damage": {
               "offTuneBuildup": 0.936,
               "multipliers": [
@@ -12235,12 +12235,14 @@
         "name": "Black & White Woolies",
         "actions": [
           {
-            "name": "Cloudy Frenzy",
-            "type": "resonanceLiberation",
+            "name": "Heavy Attack: Cloudy Frenzy",
+            "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
             "damage": {
+              "type": "resonanceLiberation",
               "offTuneBuildup": 4.032,
               "multipliers": [
                 {
@@ -12271,10 +12273,11 @@
             }
           },
           {
-            "name": "Cosmos Rupture",
-            "type": "resonanceLiberation",
-            "tagged": "Cosmos",
+            "name": "Heavy Attack: Cosmos Rupture",
+            "type": "heavyAttack",
+            "concerto": 10,
             "damage": {
+              "type": "resonanceLiberation",
               "offTuneBuildup": 4.6709,
               "multipliers": [
                 {
@@ -12335,8 +12338,9 @@
         "name": "Woolies Helpers",
         "actions": [
           {
-            "name": "Woolies Helpers",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -12376,7 +12380,7 @@
         "name": "Thermal Field",
         "actions": [
           {
-            "name": "Thermal Field",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -13057,8 +13061,9 @@
         "name": "Passionate Variation",
         "actions": [
           {
-            "name": "Passionate Variation",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 18,
             "restoreEnergy": {
               "mv": 10
             },
@@ -13098,9 +13103,10 @@
         "name": "Violent Finale",
         "actions": [
           {
-            "name": "Violent Finale",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 9.6,
               "multipliers": [
@@ -13170,8 +13176,9 @@
         "name": "Fury Fugue",
         "actions": [
           {
-            "name": "Fury Fugue",
+            "name": "Resonance Skill: Fury Fugue",
             "type": "resonanceSkill",
+            "concerto": 18,
             "restoreEnergy": {
               "mv": 10
             },
@@ -13211,8 +13218,9 @@
         "name": "Dissonance",
         "actions": [
           {
-            "name": "Dissonance",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -17159,9 +17167,10 @@
         "name": "Fire-Kissed Glory",
         "actions": [
           {
-            "name": "Fire-Kissed Glory",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -17193,7 +17202,7 @@
             }
           },
           {
-            "name": "Foebreaker",
+            "name": "Resonance Skill: Foebreaker",
             "type": "resonanceSkill",
             "concerto": 20,
             "damage": {
@@ -17468,8 +17477,9 @@
         "name": "Try Focusing, Eh?",
         "actions": [
           {
-            "name": "Try Focusing, Eh?",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10.02
             },
@@ -17529,8 +17539,9 @@
             }
           },
           {
-            "name": "Nowhere to Run!",
+            "name": "Intro Skill: Nowhere to Run!",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -18428,7 +18439,7 @@
         "name": "Edge Transcended",
         "actions": [
           {
-            "name": "Encroach",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
             "concerto": 2.22,
             "restoreEnergy": {
@@ -18490,8 +18501,9 @@
             }
           },
           {
-            "name": "Ascent of Malice",
+            "name": "Resonance Skill: Ascent of Malice",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 14.76
             },
@@ -18556,9 +18568,10 @@
         "name": "Hellfire Absolution",
         "actions": [
           {
-            "name": "Hellfire Absolution",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "echoSkill",
               "offTuneBuildup": 8.4003,
@@ -19312,8 +19325,9 @@
         "name": "Hellflare Overload",
         "actions": [
           {
-            "name": "Hellflare Overload",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -20183,7 +20197,6 @@
         "actions": [
           {
             "name": "Distributed Array: Team Healing",
-            "tagged": "Wide Field Observation Mode",
             "healing": {
               "targets": "$team",
               "attr": "def",
@@ -20331,12 +20344,12 @@
             }
           },
           {
-            "name": "Distributed Array",
+            "name": "Resonance Skill: Distributed Array",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 18.52
             },
-            "tagged": "Wide Field Observation Mode",
             "damage": {
               "offTuneBuildup": 0.8,
               "multipliers": [
@@ -20374,9 +20387,10 @@
         "name": "Critical Protocol",
         "actions": [
           {
-            "name": "Critical Protocol",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 175,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 7.2,
               "attr": "def",
@@ -20639,8 +20653,9 @@
         "name": "Convergence",
         "actions": [
           {
-            "name": "Convergence",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -22132,6 +22147,7 @@
             "name": "Heavenfall Edict: Overdrive",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 8.4,
               "multipliers": [
@@ -22190,6 +22206,7 @@
           {
             "name": "Heavenfall Edict: Finale",
             "type": "resonanceLiberation",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 20
             },
@@ -22505,6 +22522,7 @@
           {
             "name": "Songs Across the Universe",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -22570,12 +22588,12 @@
             }
           },
           {
-            "name": "Debut of Meteoric Radiance",
+            "name": "Debut of Meteoric Radiance (Mech)",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
-            "tagged": "Mech",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -24047,10 +24065,10 @@
         "name": "Final Act",
         "actions": [
           {
-            "name": "Final Act",
+            "name": "Resonance Liberation (Stagecraft Form)",
             "type": "resonanceLiberation",
-            "tagged": "Stagecraft Form",
             "energyCost": 125,
+            "concerto": 20,
             "inflict": {
               "status": {
                 "$mode": 2
@@ -24088,12 +24106,12 @@
             }
           },
           {
-            "name": "Final Act",
+            "name": "Resonance Liberation (Breakdown Form)",
             "type": "resonanceLiberation",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 30
             },
-            "tagged": "Breakdown Form",
             "inflict": {
               "status": {
                 "$mode": 2
@@ -24180,12 +24198,12 @@
         "name": "Formal Greetings",
         "actions": [
           {
-            "name": "It's Been A While!",
+            "name": "Intro Skill: It's Been A While! (Stagecraft Form)",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
-            "tagged": "Stagecraft Form",
             "inflict": {
               "status": {
                 "$mode": 2
@@ -24223,12 +24241,12 @@
             }
           },
           {
-            "name": "Knock Knock",
+            "name": "Intro Skill: Knock Knock (Breakdown Form)",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10.02
             },
-            "tagged": "Breakdown Form",
             "inflict": {
               "status": {
                 "$mode": 2
@@ -25460,6 +25478,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "heavyAttack",
               "offTuneBuildup": 16.8,
@@ -25921,6 +25940,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
