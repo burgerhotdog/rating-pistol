@@ -207,9 +207,7 @@
               }
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "caBuffCd"
-              }
+              "NOT_HAS": "caBuffCd"
             }
           },
           "stats": {
@@ -1236,20 +1234,12 @@
           {
             "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalSkill.1"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "conductive"
-                    }
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalSkill.1"
+              },
+              "effectStacks": {
+                "NOT_HAS": "conductive"
+              }
             },
             "action": "elementalSkill.2"
           },
@@ -3338,9 +3328,7 @@
                 "ref": "elementalSkill.0"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_soulCompanion"
-                }
+                "NOT_HAS": "burst_soulCompanion"
               }
             },
             "action": {
@@ -3354,9 +3342,7 @@
                 "ref": "elementalSkill.1"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_soulCompanion"
-                }
+                "NOT_HAS": "burst_soulCompanion"
               }
             },
             "action": {
@@ -3621,16 +3607,8 @@
               "ref": "witchsEveRite_2",
               "filter": {
                 "effectStacks": {
-                  "AND": [
-                    {
-                      "HAS": "electroSigil"
-                    },
-                    {
-                      "NOT": {
-                        "HAS": "burst_soulCompanion"
-                      }
-                    }
-                  ]
+                  "HAS": "electroSigil",
+                  "NOT_HAS": "burst_soulCompanion"
                 }
               },
               "spec": {
@@ -3642,9 +3620,7 @@
               "ref": "electroSigil",
               "filter": {
                 "effectStacks": {
-                  "NOT": {
-                    "HAS": "burst_soulCompanion"
-                  }
+                  "NOT_HAS": "burst_soulCompanion"
                 }
               },
               "spec": {
@@ -7071,9 +7047,7 @@
               "ref": "elementalSkill.0"
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "yakshasMask"
-              }
+              "NOT_HAS": "yakshasMask"
             }
           },
           "action": {
@@ -7155,9 +7129,7 @@
           "when": "start",
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "yakshasMask"
-              }
+              "NOT_HAS": "yakshasMask"
             }
           }
         },
@@ -7641,9 +7613,7 @@
               "ref": "normalAttack.0"
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "c6_starJade"
-              }
+              "NOT_HAS": "c6_starJade"
             }
           },
           "uses": 1
@@ -7685,9 +7655,7 @@
                 "ref": "elementalBurst.0"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "jadeScreen"
-                }
+                "NOT_HAS": "jadeScreen"
               }
             },
             "uses": 1,
@@ -9149,27 +9117,19 @@
         "buff": [
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "doubleHexBuff"
-                    }
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "NOT_HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "atk%": 0.225
@@ -9177,25 +9137,19 @@
           },
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "HAS": "doubleHexBuff"
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "atk%": 0.45
@@ -9228,27 +9182,19 @@
         "buff": [
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "doubleHexBuff"
-                    }
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "NOT_HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "elementalMastery": 90
@@ -9256,25 +9202,19 @@
           },
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "HAS": "doubleHexBuff"
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "elementalMastery": 180
@@ -12197,23 +12137,17 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
+              "NOT": {
+                "radiance": "stellarConduct"
+              },
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              }
             },
             "cooldown": 30000,
             "commands": {
@@ -12227,21 +12161,15 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
+              "radiance": "stellarConduct",
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              }
             },
             "cooldown": 15000,
             "commands": {

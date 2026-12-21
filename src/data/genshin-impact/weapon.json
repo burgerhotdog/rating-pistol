@@ -469,18 +469,12 @@
           "when": "hit",
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "HAS": "damage"
-                },
-                {
-                  "damage": {
-                    "NOT": {
-                      "element": "physical"
-                    }
-                  }
+              "HAS": "damage",
+              "damage": {
+                "NOT": {
+                  "element": "physical"
                 }
-              ]
+              }
             }
           },
           "cooldown": 1000,
@@ -1471,9 +1465,7 @@
       {
         "enable": {
           "owner": {
-            "NOT": {
-              "HAS": "arkhe"
-            }
+            "NOT_HAS": "arkhe"
           }
         },
         "use": [
@@ -2113,9 +2105,7 @@
           "field": "*",
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "blockSigils"
-              }
+              "NOT_HAS": "blockSigils"
             }
           },
           "cooldown": 500,
@@ -2317,16 +2307,10 @@
           "filter": {
             "action": {
               "damage": {
-                "AND": [
-                  {
-                    "type": "normalAttack"
-                  },
-                  {
-                    "NOT": {
-                      "element": "physical"
-                    }
-                  }
-                ]
+                "type": "normalAttack",
+                "NOT": {
+                  "element": "physical"
+                }
               }
             }
           },
@@ -2349,33 +2333,25 @@
         "buff": [
           {
             "filter": {
-              "AND": [
+              "effectStacks": {
+                "SUM": [
+                  "stack1",
+                  "stack2"
+                ],
+                "==": 2
+              },
+              "OR": [
                 {
-                  "effectStacks": {
-                    "SUM": [
-                      "stack1",
-                      "stack2"
-                    ],
-                    "==": 2
+                  "character": {
+                    "NOT_HAS": "energy"
                   }
                 },
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "NOT": {
-                          "HAS": "energy"
-                        }
-                      }
-                    },
-                    {
-                      "DIFF": [
-                        "character.energy",
-                        "energy"
-                      ],
-                      ">": 0
-                    }
-                  ]
+                  "DIFF": [
+                    "character.energy",
+                    "energy"
+                  ],
+                  ">": 0
                 }
               ]
             },
@@ -2399,33 +2375,25 @@
                   }
                 },
                 {
-                  "AND": [
+                  "effectStacks": {
+                    "SUM": [
+                      "stack1",
+                      "stack2"
+                    ],
+                    "==": 1
+                  },
+                  "OR": [
                     {
-                      "effectStacks": {
-                        "SUM": [
-                          "stack1",
-                          "stack2"
-                        ],
-                        "==": 1
+                      "character": {
+                        "NOT_HAS": "energy"
                       }
                     },
                     {
-                      "OR": [
-                        {
-                          "character": {
-                            "NOT": {
-                              "HAS": "energy"
-                            }
-                          }
-                        },
-                        {
-                          "DIFF": [
-                            "character.energy",
-                            "energy"
-                          ],
-                          ">": 0
-                        }
-                      ]
+                      "DIFF": [
+                        "character.energy",
+                        "energy"
+                      ],
+                      ">": 0
                     }
                   ]
                 }
@@ -2454,9 +2422,7 @@
                   "OR": [
                     {
                       "character": {
-                        "NOT": {
-                          "HAS": "energy"
-                        }
+                        "NOT_HAS": "energy"
                       }
                     },
                     {
@@ -3014,9 +2980,7 @@
       {
         "enable": {
           "owner": {
-            "NOT": {
-              "HAS": "energy"
-            }
+            "NOT_HAS": "energy"
           }
         },
         "apply": {
@@ -4080,27 +4044,19 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "NOT": {
-                        "HAS": "cryo"
-                      }
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "NOT_HAS": "cryo"
+                }
+              }
             },
             "cooldown": 10000,
             "action": {
@@ -4119,25 +4075,19 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "HAS": "cryo"
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "HAS": "cryo"
+                }
+              }
             },
             "cooldown": 10000,
             "action": {
@@ -5108,23 +5058,15 @@
           {
             "when": "reaction",
             "filter": {
-              "AND": [
-                {
-                  "reaction": {
-                    "reaction": [
-                      "stellarConduct",
-                      "stellarSwirl"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "whichBuff"
-                    }
-                  }
-                }
-              ]
+              "reaction": {
+                "reaction": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              },
+              "effectStacks": {
+                "NOT_HAS": "whichBuff"
+              }
             },
             "cooldown": 12000,
             "commands": {
@@ -5687,20 +5629,14 @@
           "filter": {
             "OR": [
               {
-                "AND": [
-                  {
-                    "field": "onField"
-                  },
-                  {
-                    "states": {
-                      "shielded": {
-                        "NOT": {
-                          ">": 0
-                        }
-                      }
+                "field": "onField",
+                "states": {
+                  "shielded": {
+                    "NOT": {
+                      ">": 0
                     }
                   }
-                ]
+                }
               },
               {
                 "character": {
@@ -5988,19 +5924,13 @@
           "filter": {
             "action": {
               "damage": {
-                "AND": [
-                  {
-                    "type": [
-                      "normalAttack",
-                      "chargedAttack"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "element": "physical"
-                    }
-                  }
-                ]
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ],
+                "NOT": {
+                  "element": "physical"
+                }
               }
             }
           },
@@ -6708,27 +6638,19 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "NOT": {
-                        "HAS": "cryo"
-                      }
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "NOT_HAS": "cryo"
+                }
+              }
             },
             "cooldown": 10000,
             "action": {
@@ -6747,25 +6669,19 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "HAS": "cryo"
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "HAS": "cryo"
+                }
+              }
             },
             "cooldown": 10000,
             "action": {
@@ -9110,27 +9026,19 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "NOT": {
-                        "HAS": "cryo"
-                      }
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "NOT_HAS": "cryo"
+                }
+              }
             },
             "cooldown": 10000,
             "action": {
@@ -9149,25 +9057,19 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "HAS": "cryo"
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "HAS": "cryo"
+                }
+              }
             },
             "cooldown": 10000,
             "action": {
@@ -14286,16 +14188,10 @@
           "when": "start",
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "HAS": "type"
-                },
-                {
-                  "NOT": {
-                    "type": "chargedAttack"
-                  }
-                }
-              ]
+              "HAS": "type",
+              "NOT": {
+                "type": "chargedAttack"
+              }
             }
           },
           "commands": {
@@ -14703,9 +14599,7 @@
               }
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "thusLiedTheViper"
-              }
+              "NOT_HAS": "thusLiedTheViper"
             }
           },
           "cooldown": 30,
@@ -14881,9 +14775,7 @@
               }
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "blockSigils"
-              }
+              "NOT_HAS": "blockSigils"
             }
           },
           "cooldown": 200,

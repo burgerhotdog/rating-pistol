@@ -1427,16 +1427,8 @@
             "ref": "removeTimer",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "searingFeather": 14
-                  },
-                  {
-                    "NOT": {
-                      "HAS": "removeTimer"
-                    }
-                  }
-                ]
+                "searingFeather": 14,
+                "NOT_HAS": "removeTimer"
               }
             },
             "spec": {
@@ -1475,16 +1467,8 @@
               "ref": "removeTimer",
               "filter": {
                 "effectStacks": {
-                  "AND": [
-                    {
-                      "searingFeather": 14
-                    },
-                    {
-                      "NOT": {
-                        "HAS": "removeTimer"
-                      }
-                    }
-                  ]
+                  "searingFeather": 14,
+                  "NOT_HAS": "removeTimer"
                 }
               },
               "spec": {

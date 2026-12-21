@@ -506,9 +506,7 @@
           "when": "start",
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "blessingOfTime"
-              }
+              "NOT_HAS": "blessingOfTime"
             }
           }
         },

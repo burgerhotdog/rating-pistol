@@ -896,9 +896,7 @@
         "bonus": 3,
         "enable": {
           "owner": {
-            "NOT": {
-              "HAS": "energy"
-            }
+            "NOT_HAS": "energy"
           }
         },
         "buff": {

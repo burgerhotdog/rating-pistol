@@ -2079,9 +2079,7 @@
                 "ref": "forte_stridingLion",
                 "filter": {
                   "effectStacks": {
-                    "NOT": {
-                      "HAS": "forte_lionsSpirit"
-                    }
+                    "NOT_HAS": "forte_lionsSpirit"
                   }
                 }
               }
@@ -2106,9 +2104,7 @@
                 "ref": "forte_stridingLion",
                 "filter": {
                   "effectStacks": {
-                    "NOT": {
-                      "HAS": "forte_lionsSpirit"
-                    }
+                    "NOT_HAS": "forte_lionsSpirit"
                   }
                 }
               }
@@ -9267,9 +9263,7 @@
           "when": "expire",
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "liberation_ceaselessLandscape"
-              }
+              "NOT_HAS": "liberation_ceaselessLandscape"
             }
           }
         },
@@ -22920,9 +22914,7 @@
               }
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "outro_enhance"
-              }
+              "NOT_HAS": "outro_enhance"
             }
           },
           "commands": {
@@ -22934,9 +22926,7 @@
           {
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": "outro_enhance"
-                }
+                "NOT_HAS": "outro_enhance"
               }
             },
             "stats": {
@@ -41455,9 +41445,7 @@
             "ref": "sealMaster",
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": "alignedSeals"
-                }
+                "NOT_HAS": "alignedSeals"
               }
             },
             "spec": {
@@ -78926,9 +78914,7 @@
           "when": "start",
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "tonalSwitch"
-              }
+              "NOT_HAS": "tonalSwitch"
             }
           }
         },
