@@ -1,4 +1,6 @@
 Characters:
+    Ciaccona
+        No swap mode ult
     Sanhua
         S3 approximated with chance
     Baizhi
@@ -9,11 +11,10 @@ Characters:
         No S2, S5, S6
     Youhu
         Incomplete
-    Jingran
+    Rover Electro
+        No consume 60 concerto
     Suoming
-        Unfinished
-    Hsin
-        Unfinished
+        No consume concerto
     Lily
         Sillage no 20s cd
         Wish of Praying Dream permanent uptime

@@ -28591,6 +28591,7 @@
           {
             "name": "Leihuang Master",
             "type": "resonanceSkill",
+            "concerto": 3,
             "restoreEnergy": {
               "mv": 3
             },
@@ -28699,6 +28700,7 @@
           {
             "name": "Rumbling Spark",
             "type": "resonanceSkill",
+            "concerto": 25,
             "restoreEnergy": {
               "mv": 15
             },
@@ -28742,6 +28744,7 @@
             "name": "Blazing Might",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 10.7784,
               "attr": "def",
@@ -29239,6 +29242,7 @@
           {
             "name": "Thunder Bombardment",
             "type": "introSkill",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 10
             },
@@ -29873,6 +29877,7 @@
           {
             "name": "Overflowing Radiance",
             "type": "resonanceSkill",
+            "concerto": 4,
             "restoreEnergy": {
               "mv": 1.29
             },
@@ -29962,6 +29967,7 @@
             "name": "Purge of Light",
             "type": "resonanceLiberation",
             "energyCost": 150,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 8.4,
               "multipliers": [
@@ -30408,6 +30414,7 @@
           {
             "name": "Crescent Divinity",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 3.19
             },
@@ -30491,6 +30498,7 @@
           {
             "name": "Solar Flare",
             "type": "resonanceSkill",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 1.98
             },
@@ -30602,6 +30610,7 @@
           {
             "name": "Loong's Halo",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -31094,6 +31103,7 @@
           {
             "name": "Deduction",
             "type": "resonanceSkill",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 6.25
             },
@@ -31136,6 +31146,7 @@
             "name": "Cogitation Model",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 6.72,
               "multipliers": [
@@ -31282,7 +31293,7 @@
           {
             "name": "Divergence",
             "type": "resonanceSkill",
-            "concerto": 5,
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 9.94
             },
@@ -31413,6 +31424,7 @@
           {
             "name": "Decipher",
             "type": "resonanceSkill",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 1.67
             },
@@ -31450,6 +31462,7 @@
           {
             "name": "Law of Reigns",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 4.78
             },
@@ -31512,6 +31525,7 @@
           {
             "name": "Revamp",
             "type": "mid-airAttack",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 2.78
             },
@@ -31580,6 +31594,7 @@
           {
             "name": "Principle",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -32318,6 +32333,7 @@
           {
             "name": "Warrior's Blade",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 9
             },
@@ -32360,6 +32376,7 @@
           {
             "name": "Sword of Eternal Oath",
             "type": "resonanceLiberation",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 4.74
             },
@@ -32702,6 +32719,7 @@
           {
             "name": "Undying Sunlight: Plunge",
             "type": "resonanceSkill",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 11
             },
@@ -32807,6 +32825,7 @@
           {
             "name": "Stride of Goldenflare",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -33183,6 +33202,7 @@
           {
             "name": "Mountain Over Thunder",
             "type": "heavyAttack",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 3
             },
@@ -33219,6 +33239,7 @@
           {
             "name": "Thunder Over Mountain",
             "type": "heavyAttack",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 3
             },
@@ -33255,6 +33276,7 @@
           {
             "name": "Twin Mountains: Team Healing",
             "type": "heavyAttack",
+            "concerto": 15,
             "healing": {
               "targets": "$team",
               "multipliers": [
@@ -33310,6 +33332,7 @@
           {
             "name": "Twin Thunders: Team Healing",
             "type": "heavyAttack",
+            "concerto": 15,
             "healing": {
               "targets": "$team",
               "multipliers": [
@@ -33370,6 +33393,7 @@
           {
             "name": "Thunder Talisman",
             "type": "resonanceSkill",
+            "concerto": 23,
             "restoreEnergy": {
               "mv": 7.5
             },
@@ -33449,6 +33473,7 @@
             "name": "Flashing Thunder Spell",
             "type": "resonanceLiberation",
             "energyCost": 150,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 3.6,
               "multipliers": [
@@ -33557,6 +33582,7 @@
           {
             "name": "Summon and Smite",
             "type": "introSkill",
+            "concerto": 10,
             "damage": {
               "offTuneBuildup": 0.8792,
               "multipliers": [
@@ -35191,7 +35217,8 @@
           {
             "name": "Party 'til Dawn!",
             "type": "resonanceLiberation",
-            "energyCost": 125
+            "energyCost": 125,
+            "concerto": 20
           },
           {
             "name": "Mk. 31 HMG",
@@ -35587,6 +35614,7 @@
           {
             "name": "Yo, It's Big Boomin' Time!",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -35795,6 +35823,7 @@
           {
             "name": "Hey, Leadhead, Come 'n' Get Me!",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
@@ -36938,6 +36967,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 5.76,
               "multipliers": [
@@ -38141,7 +38171,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 10.8,
+            "concerto": 20.8,
             "restoreEnergy": {
               "mv": 3
             },
@@ -39895,12 +39925,14 @@
         "actions": [
           {
             "name": "Resonance Liberation",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "concerto": 20
           },
           {
             "name": "Resonance Liberation: Pillars Across Heaven",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 4.8962,
@@ -40507,7 +40539,7 @@
           {
             "name": "Intro Skill (Electro Flare Mode)",
             "type": "introSkill",
-            "concerto": 4.55,
+            "concerto": 14.55,
             "restoreEnergy": {
               "mv": 10
             },
@@ -40594,7 +40626,7 @@
           {
             "name": "Intro Skill (Unison Mode)",
             "type": "introSkill",
-            "concerto": 3,
+            "concerto": 13,
             "restoreEnergy": {
               "mv": 7.5
             },
@@ -40704,7 +40736,7 @@
           {
             "name": "Intro Skill: Manifold Unison",
             "type": "introSkill",
-            "concerto": 3,
+            "concerto": 13,
             "restoreEnergy": {
               "mv": 7.5
             },
@@ -40815,7 +40847,7 @@
           {
             "name": "Illumining Form: Intro Skill (Electro Flare Mode)",
             "type": "introSkill",
-            "concerto": 6.58,
+            "concerto": 16.58,
             "restoreEnergy": {
               "mv": 10
             },
@@ -40903,7 +40935,7 @@
           {
             "name": "Illumining Form: Intro Skill (Unison Mode)",
             "type": "introSkill",
-            "concerto": 8.17,
+            "concerto": 18.17,
             "restoreEnergy": {
               "mv": 7.51
             },
@@ -41015,7 +41047,7 @@
           {
             "name": "Illumining Form: Intro Skill: Manifold Unison",
             "type": "introSkill",
-            "concerto": 13.17,
+            "concerto": 23.17,
             "restoreEnergy": {
               "mv": 7.51
             },
@@ -41361,6 +41393,24 @@
         "buff": {
           "stats": {
             "electroDmgBonus%": 0.5
+          }
+        }
+      },
+      {
+        "ref": "inherent1_concerto",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "introSkill.2",
+                "introSkill.3"
+              ]
+            }
+          },
+          "cooldown": 25000,
+          "action": {
+            "concerto": 10
           }
         }
       },
@@ -42444,6 +42494,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "unison": 5000,
             "damage": {
               "offTuneBuildup": 8.4,
@@ -42639,6 +42690,7 @@
           {
             "name": "Basic Attack: Umbral Canopy: Engraved Heart",
             "type": "basicAttack",
+            "concerto": 40,
             "damage": {
               "multipliers": [
                 {
@@ -42734,6 +42786,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -42797,6 +42850,7 @@
           {
             "name": "Unfurled Canopy: Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -42907,6 +42961,7 @@
           {
             "name": "Intro Skill: Unison",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -42970,6 +43025,7 @@
           {
             "name": "Unfurled Canopy: Intro Skill: Unison",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -43555,6 +43611,7 @@
           {
             "name": "Zephyr Domain",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 11.82
             },
@@ -43620,6 +43677,7 @@
             "name": "Wind Spirals",
             "type": "resonanceLiberation",
             "energyCost": 100,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 6.144,
               "multipliers": [
@@ -43721,7 +43779,7 @@
           {
             "name": "Feather Release",
             "type": "mid-airAttack",
-            "concerto": 13,
+            "concerto": 43,
             "restoreEnergy": {
               "mv": 6.04
             },
@@ -43787,8 +43845,9 @@
         "name": "Cerulean Song",
         "actions": [
           {
-            "name": "Cerulean Song",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -44453,7 +44512,8 @@
           },
           {
             "name": "Mist Avatar",
-            "type": "resonanceSkill"
+            "type": "resonanceSkill",
+            "concerto": 15
           }
         ]
       },
@@ -44464,6 +44524,7 @@
             "name": "Flower in the Mist",
             "type": "resonanceLiberation",
             "energyCost": 150,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 2.3,
               "multipliers": [
@@ -44548,6 +44609,7 @@
           {
             "name": "Feint Shot",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 30
             },
@@ -45222,6 +45284,7 @@
           {
             "name": "Windqueller",
             "type": "resonanceSkill",
+            "concerto": 16,
             "restoreEnergy": {
               "mv": 9
             },
@@ -45264,7 +45327,8 @@
           {
             "name": "Emerald Storm - Prelude",
             "type": "resonanceLiberation",
-            "energyCost": 125
+            "energyCost": 125,
+            "concerto": 20
           },
           {
             "name": "Lance Of Qingloong 1",
@@ -45392,6 +45456,7 @@
             "name": "Emerald Storm - Finale",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "heavyAttack",
               "offTuneBuildup": 10.752,
@@ -45456,6 +45521,7 @@
           {
             "name": "Tactical Strike",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -46030,6 +46096,7 @@
           {
             "name": "Chi Counter",
             "type": "resonanceSkill",
+            "concerto": 22,
             "restoreEnergy": {
               "mv": 4
             },
@@ -46065,6 +46132,7 @@
           {
             "name": "Chi Parry",
             "type": "resonanceSkill",
+            "concerto": 22,
             "restoreEnergy": {
               "mv": 4
             },
@@ -46106,7 +46174,8 @@
           {
             "name": "Purification Force Field",
             "type": "resonanceLiberation",
-            "energyCost": 150
+            "energyCost": 150,
+            "concerto": 20
           },
           {
             "name": "Purification Force Field: Continuous",
@@ -46180,6 +46249,7 @@
           {
             "name": "Pushing Punch",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
@@ -46252,6 +46322,7 @@
           {
             "name": "Minor Zhoutian: Shock",
             "type": "heavyAttack",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 2
             },
@@ -46288,6 +46359,7 @@
           {
             "name": "Major Zhoutian Inner: Shock",
             "type": "heavyAttack",
+            "concerto": 18,
             "restoreEnergy": {
               "mv": 8
             },
@@ -46324,6 +46396,7 @@
           {
             "name": "Major Zhoutian Outer: Shock",
             "type": "heavyAttack",
+            "concerto": 23,
             "restoreEnergy": {
               "mv": 15.61
             },
@@ -46360,6 +46433,7 @@
           {
             "name": "Yielding Pull",
             "type": "heavyAttack",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 3
             },
@@ -46670,6 +46744,7 @@
           {
             "name": "Essence of Tao",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -47361,6 +47436,7 @@
           {
             "name": "Awakening Gale",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 5
             },
@@ -47421,6 +47497,7 @@
           {
             "name": "Skyfall Severance",
             "type": "resonanceSkill",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 2.52
             },
@@ -47488,6 +47565,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 150,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -47753,6 +47831,7 @@
           {
             "name": "Unbound Flow 1",
             "type": "resonanceSkill",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 10
             },
@@ -47789,6 +47868,7 @@
           },
           {
             "name": "Unbound Flow 2",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 20
             },
@@ -47831,6 +47911,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -48435,6 +48516,7 @@
           {
             "name": "Harmonic Allegro",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 9.6
             },
@@ -48483,6 +48565,7 @@
             "name": "Improvised Symphonic Poem",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -48559,6 +48642,7 @@
           {
             "name": "Quadruple Downbeat",
             "type": "heavyAttack",
+            "concerto": 25,
             "restoreEnergy": {
               "mv": 14.97
             },
@@ -48625,6 +48709,7 @@
           {
             "name": "Roaming with the Wind",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -49583,6 +49668,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 16.28
             },
@@ -49656,11 +49742,13 @@
           {
             "name": "A Knight's Heartfelt Prayers",
             "type": "resonanceLiberation",
-            "energyCost": 125
+            "energyCost": 125,
+            "concerto": 20
           },
           {
             "name": "Blade of Howling Squall",
             "type": "resonanceLiberation",
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 16.8,
               "attr": "hp",
@@ -50546,6 +50634,7 @@
           {
             "name": "Fleurdelys: Resonance Skill: Sword to Answer Waves' Call",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 4.25
             },
@@ -50608,6 +50697,7 @@
           {
             "name": "Fleurdelys: Resonance Skill: May Tempest Break the Tides",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8.82
             },
@@ -50676,6 +50766,7 @@
           {
             "name": "Sword to Mark Tide's Trace",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10.01
             },
@@ -50743,6 +50834,7 @@
           {
             "name": "Sword to Call for Freedom",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 1.76
             },
@@ -51434,6 +51526,7 @@
           {
             "name": "Pulse of Origins",
             "type": "resonanceSkill",
+            "concerto": 6,
             "restoreEnergy": {
               "mv": 4.58
             },
@@ -51495,6 +51588,7 @@
           {
             "name": "Closing Refrain",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 8.15
             },
@@ -51556,6 +51650,7 @@
           {
             "name": "Unfinished Refrain",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 8.15
             },
@@ -51617,6 +51712,7 @@
           {
             "name": "Arc Beyond the Edge",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 9.36
             },
@@ -51661,6 +51757,7 @@
             "name": "Beneath Lunar Tides",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 9.6,
               "multipliers": [
@@ -51778,7 +51875,7 @@
           {
             "name": "Enhanced Moonbow: Basic Attack 1",
             "type": "basicAttack",
-            "concerto": 2.65,
+            "concerto": 6.65,
             "restoreEnergy": {
               "mv": 2.33
             },
@@ -51846,7 +51943,7 @@
           {
             "name": "Enhanced Moonbow: Basic Attack 2",
             "type": "basicAttack",
-            "concerto": 3.51,
+            "concerto": 9.51,
             "restoreEnergy": {
               "mv": 3.27
             },
@@ -51915,7 +52012,7 @@
           {
             "name": "Enhanced Moonbow: Basic Attack 3",
             "type": "basicAttack",
-            "concerto": 7,
+            "concerto": 17,
             "restoreEnergy": {
               "mv": 6
             },
@@ -51984,7 +52081,7 @@
           {
             "name": "Enhanced Moonbow: Dodge Counter",
             "type": "dodgeCounter",
-            "concerto": 3.51,
+            "concerto": 11.51,
             "restoreEnergy": {
               "mv": 1.77
             },
@@ -52053,6 +52150,7 @@
           {
             "name": "Enhanced Arc Beyond the Edge",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 9.36
             },
@@ -52223,6 +52321,7 @@
           {
             "name": "Illuminated Manifestation",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -52891,6 +52990,7 @@
           {
             "name": "Through the Groves",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 15.09
             },
@@ -52929,6 +53029,7 @@
           {
             "name": "Undaunted Wayfarer",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 15.38
             },
@@ -53021,6 +53122,7 @@
             "name": "Sundering Strike",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "echoSkill",
               "offTuneBuildup": 9.6,
@@ -53578,7 +53680,7 @@
           {
             "name": "Thus Spoke the Blade: To Sacrifice",
             "type": "heavyAttack",
-            "concerto": 7.01,
+            "concerto": 37.01,
             "restoreEnergy": {
               "mv": 3.65
             },
@@ -53621,6 +53723,7 @@
           {
             "name": "Attack the Must-Defend",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -54755,6 +54858,7 @@
             "name": "Where Trust Leads Me!",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "echoSkill",
               "offTuneBuildup": 5.04,
@@ -55066,7 +55170,7 @@
           {
             "name": "Learn My True Name",
             "type": "resonanceSkill",
-            "concerto": 20,
+            "concerto": 30,
             "restoreEnergy": {
               "mv": 5.43
             },
@@ -55133,6 +55237,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -56074,6 +56179,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "inflict": {
               "shifting": "tuneStrain"
             },
@@ -56381,6 +56487,7 @@
           {
             "name": "Heavy Attack: Heaven's Reckoning",
             "type": "heavyAttack",
+            "concerto": 25,
             "restoreEnergy": {
               "mv": 23
             },
@@ -56518,6 +56625,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
