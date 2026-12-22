@@ -9067,7 +9067,7 @@
         "name": "Clip It",
         "actions": [
           {
-            "name": "Clip It",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -9109,13 +9109,12 @@
             }
           },
           {
-            "name": "Clip It: Hard Cut",
+            "name": "Intro Skill: Hard Cut",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 12.09
             },
-            "tagged": "Reminiscence",
             "inflict": {
               "status": {
                 "glacioChafe": 1
@@ -10648,7 +10647,7 @@
         "name": "Rippling Waters",
         "actions": [
           {
-            "name": "Rippling Waters",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -11365,7 +11364,7 @@
         "name": "Leaping Flames",
         "actions": [
           {
-            "name": "Leaping Flames",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -13260,7 +13259,7 @@
         "name": "Rage Transposition",
         "actions": [
           {
-            "name": "Rage Transposition",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -17607,7 +17606,7 @@
         "name": "Stand by Me, Warrior",
         "actions": [
           {
-            "name": "Stand by Me, Warrior",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -19367,7 +19366,7 @@
         "name": "Ashen Pursuit",
         "actions": [
           {
-            "name": "Ashen Pursuit",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -20695,7 +20694,7 @@
         "name": "Recursion",
         "actions": [
           {
-            "name": "Recursion",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -22520,7 +22519,7 @@
         "name": "Overture of Departure",
         "actions": [
           {
-            "name": "Songs Across the Universe",
+            "name": "Intro Skill: Songs Across the Universe",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -22588,7 +22587,7 @@
             }
           },
           {
-            "name": "Debut of Meteoric Radiance (Mech)",
+            "name": "Intro Skill: Debut of Meteoric Radiance",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -22660,7 +22659,7 @@
         "name": "Silent Protection",
         "actions": [
           {
-            "name": "Silent Protection",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -24198,7 +24197,7 @@
         "name": "Formal Greetings",
         "actions": [
           {
-            "name": "Intro Skill: It's Been A While! (Stagecraft Form)",
+            "name": "Intro Skill: It's Been A While!",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -24241,7 +24240,7 @@
             }
           },
           {
-            "name": "Intro Skill: Knock Knock (Breakdown Form)",
+            "name": "Intro Skill: Knock Knock",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -29240,7 +29239,7 @@
         "name": "Thunder Bombardment",
         "actions": [
           {
-            "name": "Thunder Bombardment",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 20,
             "restoreEnergy": {
@@ -29283,7 +29282,7 @@
         "name": "Lightning Manipulation",
         "actions": [
           {
-            "name": "Lightning Manipulation",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -30608,7 +30607,7 @@
         "name": "Loong's Halo",
         "actions": [
           {
-            "name": "Loong's Halo",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -30649,7 +30648,7 @@
         "name": "Temporal Bender",
         "actions": [
           {
-            "name": "Temporal Bender",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -31592,7 +31591,7 @@
         "name": "Principle",
         "actions": [
           {
-            "name": "Principle",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -31635,7 +31634,7 @@
         "name": "Chain Rule",
         "actions": [
           {
-            "name": "Chain Rule",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -32823,7 +32822,7 @@
         "name": "Stride of Goldenflare",
         "actions": [
           {
-            "name": "Stride of Goldenflare",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -32866,7 +32865,7 @@
         "name": "Battlesong of the Unyielding",
         "actions": [
           {
-            "name": "Battlesong of the Unyielding",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -32928,20 +32927,23 @@
     "energy": 150,
     "effects": [
       {
+        "ref": "outro_healing",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
-          "duration": 16000
+          "duration": 16000,
+          "offset": 1000
         },
         "use": {
           "when": "interval",
           "cooldown": 1000,
           "action": {
             "healing": {
+              "targets": "$onField",
               "multipliers": [
                 {
                   "mv": 0.18
@@ -32952,12 +32954,13 @@
         }
       },
       {
+        "ref": "outro_buff",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -33580,7 +33583,7 @@
         "name": "Summon and Smite",
         "actions": [
           {
-            "name": "Summon and Smite",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "damage": {
@@ -33611,36 +33614,11 @@
                   ]
                 }
               ]
-            }
-          },
-          {
-            "name": "Summon and Smite: Team Healing",
+            },
             "healing": {
               "targets": "$team",
               "multipliers": [
                 {
-                  "flat": [
-                    350,
-                    379,
-                    408,
-                    448,
-                    477,
-                    510,
-                    556,
-                    602,
-                    648,
-                    696,
-                    754,
-                    811,
-                    869,
-                    926,
-                    983,
-                    1041,
-                    1098,
-                    1156,
-                    1213,
-                    1270
-                  ],
                   "mv": [
                     0.4,
                     0.4328,
@@ -33662,6 +33640,28 @@
                     1.3201,
                     1.3857,
                     1.4513
+                  ],
+                  "flat": [
+                    350,
+                    379,
+                    408,
+                    448,
+                    477,
+                    510,
+                    556,
+                    602,
+                    648,
+                    696,
+                    754,
+                    811,
+                    869,
+                    926,
+                    983,
+                    1041,
+                    1098,
+                    1156,
+                    1213,
+                    1270
                   ]
                 }
               ]
@@ -33673,7 +33673,7 @@
         "name": "Exorcism Spell",
         "actions": [
           {
-            "name": "Exorcism Spell",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -35612,13 +35612,12 @@
         "name": "My Turn!",
         "actions": [
           {
-            "name": "Yo, It's Big Boomin' Time!",
+            "name": "Intro Skill: Yo, It's Big Boomin' Time!",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
-            "tagged": "Huntress",
             "inflict": {
               "shifting": "hack"
             },
@@ -35821,13 +35820,12 @@
             }
           },
           {
-            "name": "Hey, Leadhead, Come 'n' Get Me!",
+            "name": "Intro Skill: Hey, Leadhead, Come 'n' Get Me!",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
-            "tagged": "Guts",
             "inflict": {
               "shifting": "hack"
             },
@@ -43888,7 +43886,7 @@
         "name": "Whispering Breeze",
         "actions": [
           {
-            "name": "Whispering Breeze",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -44607,7 +44605,7 @@
         "name": "Feint Shot",
         "actions": [
           {
-            "name": "Feint Shot",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -44650,7 +44648,7 @@
         "name": "Dissolving Mist",
         "actions": [
           {
-            "name": "Dissolving Mist",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -45519,7 +45517,7 @@
         "name": "Tactical Strike",
         "actions": [
           {
-            "name": "Tactical Strike",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -45561,7 +45559,7 @@
         "name": "Discipline",
         "actions": [
           {
-            "name": "Discipline",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -46742,7 +46740,7 @@
         "name": "Essence of Tao",
         "actions": [
           {
-            "name": "Essence of Tao",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -46807,7 +46805,7 @@
         "name": "Transcendence",
         "actions": [
           {
-            "name": "Transcendence",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -48707,7 +48705,7 @@
         "name": "Roaming with the Wind",
         "actions": [
           {
-            "name": "Roaming with the Wind",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -48754,7 +48752,7 @@
         "name": "Windcalling Tune",
         "actions": [
           {
-            "name": "Windcalling Tune",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -50764,7 +50762,7 @@
         "name": "Sword to Mark Tide's Trace",
         "actions": [
           {
-            "name": "Sword to Mark Tide's Trace",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -50832,7 +50830,7 @@
             }
           },
           {
-            "name": "Sword to Call for Freedom",
+            "name": "Intro Skill: Sword to Call for Freedom",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -50899,7 +50897,7 @@
         "name": "Wind's Divine Blessing",
         "actions": [
           {
-            "name": "Wind's Divine Blessing",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -52319,7 +52317,7 @@
         "name": "Illuminated Manifestation",
         "actions": [
           {
-            "name": "Illuminated Manifestation",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -52386,7 +52384,7 @@
         "name": "From Gloom to Gleam",
         "actions": [
           {
-            "name": "From Gloom to Gleam",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -53721,7 +53719,7 @@
         "name": "Attack the Must-Defend",
         "actions": [
           {
-            "name": "Attack the Must-Defend",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -53813,7 +53811,7 @@
         "name": "Strike Before Ready",
         "actions": [
           {
-            "name": "Strike Before Ready",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "type": "echoSkill",
@@ -58897,7 +58895,7 @@
         "name": "Blossom",
         "actions": [
           {
-            "name": "Blossom",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -60049,7 +60047,7 @@
         "name": "Escorting",
         "actions": [
           {
-            "name": "Escorting",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -60939,7 +60937,7 @@
         "name": "Proof of Existence",
         "actions": [
           {
-            "name": "Enlightenment",
+            "name": "Intro Skill: Enlightenment",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -61030,7 +61028,7 @@
             }
           },
           {
-            "name": "Discernment",
+            "name": "Intro Skill: Discernment",
             "type": "introSkill",
             "concerto": 20,
             "restoreEnergy": {
@@ -62055,7 +62053,7 @@
         "name": "Golden Grace",
         "actions": [
           {
-            "name": "Golden Grace",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -62097,12 +62095,12 @@
         "name": "Attentive Heart",
         "actions": [
           {
-            "name": "Attentive Heart",
+            "name": "Outro Skill",
             "tagged": "Absolution",
             "type": "outroSkill"
           },
           {
-            "name": "Attentive Heart",
+            "name": "Outro Skill",
             "tagged": "Confession",
             "type": "outroSkill"
           }
@@ -63235,7 +63233,7 @@
         "name": "Immediate Execution",
         "actions": [
           {
-            "name": "Immediate Execution",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -63302,7 +63300,7 @@
         "name": "Beacon For the Future",
         "actions": [
           {
-            "name": "Beacon For the Future",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "extraType": "spectroFrazzle",
@@ -64945,7 +64943,7 @@
         "name": "Reverberance - Return",
         "actions": [
           {
-            "name": "Reverberance - Return",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -64987,7 +64985,7 @@
         "name": "Unraveling - Law Zero",
         "actions": [
           {
-            "name": "Unraveling - Law Zero",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -66469,7 +66467,7 @@
         "name": "Time to Show Some Colors!",
         "actions": [
           {
-            "name": "Time to Show Some Colors!",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 22,
             "restoreEnergy": {
@@ -66515,7 +66513,7 @@
         "name": "Let's Hit the Road!",
         "actions": [
           {
-            "name": "Let's Hit the Road!",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -67742,7 +67740,7 @@
         "name": "Before Injection of Dawn",
         "actions": [
           {
-            "name": "Before Injection of Dawn",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -67785,7 +67783,7 @@
         "name": "Bow to the Last Light",
         "actions": [
           {
-            "name": "Bow to the Last Light",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -70307,7 +70305,7 @@
         "name": "Outdated Hallucination",
         "actions": [
           {
-            "name": "Outdated Hallucination",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -70373,7 +70371,7 @@
         "name": "Countermeasure Program",
         "actions": [
           {
-            "name": "Countermeasure Program",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -72631,7 +72629,7 @@
         "name": "Defense Formation",
         "actions": [
           {
-            "name": "Defense Formation",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -72673,7 +72671,7 @@
         "name": "Iron Will",
         "actions": [
           {
-            "name": "Iron Will",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -73602,7 +73600,7 @@
         "name": "Vindication",
         "actions": [
           {
-            "name": "Vindication",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -73645,7 +73643,7 @@
         "name": "Duality",
         "actions": [
           {
-            "name": "Duality",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -74529,7 +74527,7 @@
         "name": "Everblooming",
         "actions": [
           {
-            "name": "Everblooming",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -74571,7 +74569,7 @@
         "name": "Twining",
         "actions": [
           {
-            "name": "Twining",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
@@ -76388,7 +76386,7 @@
         "name": "Pero, Help",
         "actions": [
           {
-            "name": "Pero, Help",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -76430,7 +76428,7 @@
         "name": "Applause, Please!",
         "actions": [
           {
-            "name": "Applause, Please!",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -77460,7 +77458,7 @@
         "name": "Cruise",
         "actions": [
           {
-            "name": "Ripple",
+            "name": "Intro Skill: Ripple",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -77498,7 +77496,7 @@
             }
           },
           {
-            "name": "Tidal Surge",
+            "name": "Intro Skill: Tidal Surge",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -77565,7 +77563,7 @@
         "name": "Gentle Tentacles",
         "actions": [
           {
-            "name": "Gentle Tentacles",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -78723,7 +78721,7 @@
         "name": "Suite of Quietus",
         "actions": [
           {
-            "name": "Suite of Quietus",
+            "name": "Intro Skill: Suite of Quietus",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -78784,7 +78782,7 @@
             }
           },
           {
-            "name": "Suite of Immortality",
+            "name": "Intro Skill: Suite of Immortality",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -78827,7 +78825,7 @@
         "name": "Unfinished Piece",
         "actions": [
           {
-            "name": "Unfinished Piece",
+            "name": "Outro Skill",
             "type": "outroSkill"
           }
         ]
@@ -80896,7 +80894,7 @@
         "name": "Skybound Feather",
         "actions": [
           {
-            "name": "Skybound Feather",
+            "name": "Intro Skill",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -80943,7 +80941,7 @@
         "name": "As the Wind Wills",
         "actions": [
           {
-            "name": "As the Wind Wills",
+            "name": "Outro Skill",
             "type": "outroSkill",
             "damage": {
               "multipliers": [
