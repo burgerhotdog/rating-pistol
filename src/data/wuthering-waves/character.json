@@ -57261,6 +57261,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -57303,6 +57304,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "inflict": {
               "status": {
                 "spectroFrazzle": 6
@@ -57370,6 +57372,7 @@
           {
             "name": "Resonating Spin",
             "type": "resonanceSkill",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 10
             },
@@ -57447,7 +57450,7 @@
           {
             "name": "Resonating Echoes",
             "type": "resonanceSkill",
-            "concerto": 8,
+            "concerto": 16,
             "restoreEnergy": {
               "mv": 2.5
             },
@@ -57513,6 +57516,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -57705,6 +57709,20 @@
                 }
               ]
             }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "action": {
+            "concerto": 10
           }
         }
       },
@@ -58217,6 +58235,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 30,
             "restoreEnergy": {
               "mv": 15
             },
@@ -58284,6 +58303,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 175,
+            "concerto": 20,
             "damage": {
               "multipliers": [
                 {
@@ -58455,7 +58475,7 @@
           {
             "name": "Heavy Attack: Starflower Blooms",
             "type": "heavyAttack",
-            "concerto": 4.66,
+            "concerto": 16.66,
             "restoreEnergy": {
               "mv": 2.91
             },
@@ -58567,7 +58587,7 @@
           {
             "name": "Mid-air Attack: Starflower Blooms 1",
             "type": "mid-airAttack",
-            "concerto": 4.53,
+            "concerto": 16.53,
             "restoreEnergy": {
               "mv": 1.41
             },
@@ -58655,7 +58675,7 @@
           {
             "name": "Mid-air Attack: Starflower Blooms 2",
             "type": "mid-airAttack",
-            "concerto": 4.28,
+            "concerto": 16.28,
             "restoreEnergy": {
               "mv": 1.33
             },
@@ -58743,7 +58763,7 @@
           {
             "name": "Mid-air Attack: Starflower Blooms 3",
             "type": "mid-airAttack",
-            "concerto": 6.12,
+            "concerto": 18.12,
             "restoreEnergy": {
               "mv": 1.89
             },
@@ -58837,6 +58857,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -59591,6 +59612,7 @@
             "name": "Squeakie Express",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 14.4,
               "multipliers": [
@@ -59870,7 +59892,7 @@
           {
             "name": "Energized Pounce",
             "type": "resonanceSkill",
-            "concerto": 2.56,
+            "concerto": 14.56,
             "restoreEnergy": {
               "mv": 3.2
             },
@@ -59910,7 +59932,7 @@
           {
             "name": "Energized Rebound",
             "type": "resonanceSkill",
-            "concerto": 1.84,
+            "concerto": 13.84,
             "restoreEnergy": {
               "mv": 2.3
             },
@@ -59984,8 +60006,9 @@
         "name": "Special Delivery",
         "actions": [
           {
-            "name": "Special Delivery",
+            "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10.02
             },
@@ -61782,6 +61805,7 @@
             "type": "resonanceLiberation",
             "tagged": "Absolution",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -61817,6 +61841,7 @@
             "type": "resonanceLiberation",
             "tagged": "Confession",
             "energyCost": 125,
+            "concerto": 20,
             "inflict": {
               "status": {
                 "spectroFrazzle": 8
@@ -61860,6 +61885,7 @@
           {
             "name": "Absolution Litany",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -61901,6 +61927,7 @@
           {
             "name": "Utter Confession",
             "type": "resonanceSkill",
+            "concerto": 40,
             "restoreEnergy": {
               "mv": 18
             },
@@ -62030,6 +62057,7 @@
           {
             "name": "Golden Grace",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -62632,6 +62660,7 @@
           {
             "name": "Standard Defense Protocol",
             "type": "resonanceSkill",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 5.67
             },
@@ -62668,6 +62697,7 @@
           {
             "name": "Pinpoint Strike",
             "type": "resonanceSkill",
+            "concerto": 5,
             "restoreEnergy": {
               "mv": 2.93
             },
@@ -62728,7 +62758,7 @@
           {
             "name": "Targeted Action",
             "type": "resonanceSkill",
-            "concerto": 10,
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 5.79
             },
@@ -62815,7 +62845,7 @@
           {
             "name": "Forcible Riposte",
             "type": "resonanceSkill",
-            "concerto": 10,
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 5.79
             },
@@ -62907,6 +62937,7 @@
             "name": "Rekindle",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 6.72,
               "multipliers": [
@@ -62940,6 +62971,7 @@
           {
             "name": "The Last Stand",
             "type": "resonanceLiberation",
+            "concerto": 10,
             "damage": {
               "offTuneBuildup": 10.08,
               "multipliers": [
@@ -63205,6 +63237,7 @@
           {
             "name": "Immediate Execution",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -64311,6 +64344,7 @@
             "name": "Moment of Nihility",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 9.6,
               "multipliers": [
@@ -64760,7 +64794,7 @@
           {
             "name": "Sawring - Eradication",
             "type": "basicAttack",
-            "concerto": 4.8,
+            "concerto": 49.8,
             "restoreEnergy": {
               "mv": 22.4
             },
@@ -64913,6 +64947,7 @@
           {
             "name": "Reverberance - Return",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -66086,6 +66121,7 @@
             "name": "Prismatic Overblast",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -66435,7 +66471,7 @@
           {
             "name": "Time to Show Some Colors!",
             "type": "introSkill",
-            "concerto": 12,
+            "concerto": 22,
             "restoreEnergy": {
               "mv": 13.4
             },
@@ -67601,6 +67637,7 @@
             "name": "Rewritten in Winter's Margins",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "basicAttack",
               "offTuneBuildup": 6.72,
@@ -67665,6 +67702,7 @@
           {
             "name": "Gavel of Earthshaker",
             "type": "mid-airAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 6
             },
@@ -67706,6 +67744,7 @@
           {
             "name": "Before Injection of Dawn",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10.02
             },
@@ -69317,6 +69356,7 @@
           {
             "name": "Dual Threading",
             "type": "heavyAttack",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 3
             },
@@ -69450,6 +69490,7 @@
           {
             "name": "Multithreading",
             "type": "heavyAttack",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 3
             },
@@ -69865,6 +69906,7 @@
           {
             "name": "Pulse Interference",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 5
             },
@@ -69951,6 +69993,7 @@
           {
             "name": "Deadlock",
             "type": "resonanceSkill",
+            "concerto": 8,
             "restoreEnergy": {
               "mv": 10
             },
@@ -70021,7 +70064,8 @@
           {
             "name": "Netrunner",
             "type": "resonanceLiberation",
-            "energyCost": 125
+            "energyCost": 125,
+            "concerto": 20
           },
           {
             "name": "Spoofing Program: Ping",
@@ -70265,6 +70309,7 @@
           {
             "name": "Outdated Hallucination",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -70705,6 +70750,39 @@
         }
       },
       {
+        "ref": "inherent1_1",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "introSkill.1"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": 10
+          }
+        }
+      },
+      {
+        "ref": "inherent1_2",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "forteCircuit.4",
+                "forteCircuit.5"
+              ]
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": 15
+          }
+        }
+      },
+      {
         "ref": "intro_eternalBloomBuff",
         "buff": {
           "filter": {
@@ -71033,6 +71111,7 @@
           {
             "name": "Resonance Skill: Reverie Blend",
             "type": "resonanceSkill",
+            "concerto": 8,
             "damage": {
               "offTuneBuildup": 0.7736,
               "multipliers": [
@@ -71066,6 +71145,7 @@
           {
             "name": "Resonance Skill: Nightmare Blend",
             "type": "resonanceSkill",
+            "concerto": 8,
             "damage": {
               "offTuneBuildup": 0.7736,
               "multipliers": [
@@ -71104,7 +71184,8 @@
           {
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
-            "energyCost": 175
+            "energyCost": 175,
+            "concerto": 20
           },
           {
             "name": "Slumberland Healing",
@@ -71203,6 +71284,7 @@
           {
             "name": "Heavy Attack: Woven Fairytale",
             "type": "heavyAttack",
+            "concerto": 30,
             "restoreEnergy": {
               "mv": 15.6
             },
@@ -71318,6 +71400,7 @@
           {
             "name": "Heavy Attack: Woven Phantasm",
             "type": "heavyAttack",
+            "concerto": 30,
             "restoreEnergy": {
               "mv": 13.8
             },
@@ -71409,6 +71492,7 @@
           {
             "name": "Heavy Attack: Fairytale's Finale",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 20
             },
@@ -71446,6 +71530,7 @@
           {
             "name": "Heavy Attack: Phantasm's End",
             "type": "heavyAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 20
             },
@@ -71488,6 +71573,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 3.44
             },
@@ -71549,6 +71635,7 @@
           {
             "name": "Intro Skill: Eternal Bloom",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 3.42
             },
@@ -72124,6 +72211,7 @@
           {
             "name": "Fortified Defense",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 10
             },
@@ -72221,6 +72309,7 @@
             "name": "Unmovable",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 6.144,
               "attr": "def",
@@ -72544,6 +72633,7 @@
           {
             "name": "Defense Formation",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -73288,6 +73378,7 @@
             "name": "Crimson Bloom: Continuous",
             "type": "resonanceLiberation",
             "energyCost": 100,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 3.072,
               "multipliers": [
@@ -73360,6 +73451,7 @@
           {
             "name": "Chaoscleave",
             "type": "heavyAttack",
+            "concerto": 50,
             "restoreEnergy": {
               "mv": 14
             },
@@ -73433,6 +73525,7 @@
           {
             "name": "Chaoscleave: Full Charge",
             "type": "heavyAttack",
+            "concerto": 50,
             "restoreEnergy": {
               "mv": 14
             },
@@ -73511,6 +73604,7 @@
           {
             "name": "Vindication",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -73998,6 +74092,7 @@
           {
             "name": "Crimson Blossom",
             "type": "resonanceSkill",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 3.18
             },
@@ -74230,6 +74325,7 @@
           {
             "name": "Floral Ravage",
             "type": "resonanceSkill",
+            "concerto": 7,
             "restoreEnergy": {
               "mv": 3.7
             },
@@ -74353,6 +74449,7 @@
             "name": "Fervor Efflorescent",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 8.4,
               "multipliers": [
@@ -74391,6 +74488,7 @@
           {
             "name": "Ephemeral",
             "type": "resonanceSkill",
+            "concerto": -70,
             "restoreEnergy": {
               "mv": 12
             },
@@ -74433,6 +74531,7 @@
           {
             "name": "Everblooming",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -74958,6 +75057,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 12
             },
@@ -75001,6 +75101,7 @@
             "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 5.376,
               "multipliers": [
@@ -75492,6 +75593,7 @@
           {
             "name": "Lifetaker",
             "type": "resonanceSkill",
+            "concerto": 15,
             "restoreEnergy": {
               "mv": 12
             },
@@ -75560,6 +75662,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -75766,6 +75869,20 @@
           "stats": {
             "havocDmgAmp%": 0.2,
             "basicAttackDmgAmp%": 0.25
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "action": {
+            "concerto": 10
           }
         }
       }
@@ -76069,6 +76186,7 @@
           {
             "name": "Acrobatic Trick",
             "type": "resonanceSkill",
+            "concerto": 20,
             "restoreEnergy": {
               "mv": 14
             },
@@ -76112,6 +76230,7 @@
             "name": "Commedia Improvviso!",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "heavyAttack",
               "offTuneBuildup": 9.6,
@@ -76152,6 +76271,7 @@
           {
             "name": "Real Fantasy 1",
             "type": "basicAttack",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 8
             },
@@ -76189,6 +76309,7 @@
           {
             "name": "Real Fantasy 2",
             "type": "basicAttack",
+            "concerto": 16,
             "restoreEnergy": {
               "mv": 8
             },
@@ -76226,6 +76347,7 @@
           {
             "name": "Real Fantasy 3",
             "type": "basicAttack",
+            "concerto": 25,
             "restoreEnergy": {
               "mv": 1.2
             },
@@ -76268,6 +76390,7 @@
           {
             "name": "Pero, Help",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -76404,6 +76527,39 @@
           }
         },
         "maxStacks": 2
+      },
+      {
+        "ref": "forte_abyssalRebirth",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
+            }
+          },
+          "cooldown": 25000,
+          "duration": 25000,
+          "uses": 6
+        },
+        "use": {
+          "by": "$team",
+          "when": "use",
+          "filter": {
+            "action": {
+              "OR": [
+                {
+                  "type": "echoSkill"
+                },
+                {
+                  "extraType": "echoSkill"
+                }
+              ]
+            }
+          },
+          "action": {
+            "concerto": 6
+          }
+        }
       },
       {
         "ref": "outroApply",
@@ -76745,6 +76901,7 @@
           {
             "name": "Graceful Step",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 1.56
             },
@@ -76782,6 +76939,7 @@
           {
             "name": "Flickering Reverie",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 1.65
             },
@@ -76859,6 +77017,7 @@
             "type": "resonanceLiberation",
             "extraType": "echoSkill",
             "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "type": "basicAttack",
               "offTuneBuildup": 4.8,
@@ -77110,6 +77269,7 @@
           {
             "name": "Perception Drain",
             "type": "resonanceSkill",
+            "concerto": 12,
             "restoreEnergy": {
               "mv": 21.1
             },
@@ -77302,6 +77462,7 @@
           {
             "name": "Ripple",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -77339,6 +77500,7 @@
           {
             "name": "Tidal Surge",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -77912,6 +78074,7 @@
           {
             "name": "Scarlet Coda",
             "type": "heavyAttack",
+            "concerto": 40,
             "restoreEnergy": {
               "mv": 6.93
             },
@@ -78079,6 +78242,7 @@
           {
             "name": "Whispers in a Fleeting Dream",
             "type": "resonanceSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 13.34
             },
@@ -78120,7 +78284,8 @@
         "actions": [
           {
             "name": "Waltz of Forsaken Depths",
-            "type": "resonanceLiberation"
+            "type": "resonanceLiberation",
+            "concerto": 20
           },
           {
             "name": "Basic Attack 1",
@@ -78560,6 +78725,7 @@
           {
             "name": "Suite of Quietus",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -78620,6 +78786,7 @@
           {
             "name": "Suite of Immortality",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
@@ -79932,6 +80099,7 @@
             "name": "Hush of a Thousand Voices",
             "type": "resonanceLiberation",
             "energyCost": 125,
+            "concerto": 20,
             "inflict": {
               "status": {
                 "havocBane": 6
@@ -80730,6 +80898,7 @@
           {
             "name": "Skybound Feather",
             "type": "introSkill",
+            "concerto": 10,
             "restoreEnergy": {
               "mv": 10
             },
