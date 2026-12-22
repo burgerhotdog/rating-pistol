@@ -1,4 +1,4 @@
-import { WW } from '@/data';
+import { CHARACTER, WW } from '@/data';
 import { resolveSnapshot } from './snapshot';
 import { runTuneBreak } from './mechanics/tune-break';
 import { handleUnisonResponse } from './mechanics/unison';
@@ -60,9 +60,10 @@ function runCycle(ctx, order, appearances, init = false) {
     }
 
     if (gameId === WW) {
-      if (ctx.logsEnabled && !init) {
+      if (ctx.logsEnabled && !init &&ctx.saveSnapshots) {
         const concerto = ctx.states.concerto[memberId];
-        console.log('Outro check', { memberId, concerto, canOutro: concerto === 100 });
+        const { name } = CHARACTER[WW][memberId];
+        console.log(`Concerto: ${name}`, concerto);
       }
 
       tryOutro(ctx, memberId);

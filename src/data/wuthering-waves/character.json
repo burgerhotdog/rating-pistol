@@ -19434,6 +19434,7 @@
     "energy": 175,
     "effects": [
       {
+        "ref": "liberation_buff",
         "buff": {
           "filter": {
             "action": {
@@ -19459,36 +19460,49 @@
         }
       },
       {
-        "stores": "$team",
+        "ref": "liberation_highSyntonyField",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
+            },
+            "effectStacks": {
+              "HAS": "forte_syntonyField"
             }
           },
-          "duration": 25000
-        },
-        "buff": {
-          "stats": {
-            "def%": 0.2
-          }
-        }
-      },
-      {
-        "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "resonanceLiberation.0"
+          "duration": 25000,
+          "offset": 3000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "forte_syntonyField"
+            },
+            {
+              "type": "apply",
+              "ref": "forte_syntonyFieldOffTuneBuildupRate",
+              "spec": {
+                "duration": 25000
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "liberation_highSyntonyFieldDefBuff",
+              "spec": {
+                "duration": 25000
+              }
             }
-          },
-          "duration": 25000
+          ]
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "action": "forteCircuit.3"
         },
         "buff": {
           "filter": {
             "action": {
-              "ref": "forteCircuit.0"
+              "ref": "forteCircuit.3"
             }
           },
           "stats": {
@@ -19497,59 +19511,120 @@
         }
       },
       {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "forteCircuit.2",
-                "introSkill.0"
-              ]
-            }
-          },
-          "action": "forteCircuit.1"
+        "ref": "liberation_highSyntonyFieldDefBuff",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "stats": {
+            "def%": 0.2
+          }
         }
       },
       {
+        "ref": "forte_wideFieldObservationMode",
         "apply": {
-          "when": "hit",
+          "when": "end",
           "filter": {
             "action": {
               "ref": [
-                "forteCircuit.2",
+                "forteCircuit.0",
                 "introSkill.0"
               ]
             }
           },
-          "duration": 25000
+          "duration": 30000
+        },
+        "remove": {
+          "when": "swapOff"
+        }
+      },
+      {
+        "ref": "forte_syntonyField",
+        "apply": {
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": [
+                "forteCircuit.0",
+                "introSkill.0"
+              ]
+            }
+          },
+          "duration": 25000,
+          "offset": 3000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "liberation_highSyntonyField"
+            },
+            {
+              "type": "remove",
+              "ref": "liberation_highSyntonyFieldDefBuff"
+            },
+            {
+              "type": "apply",
+              "ref": "forte_syntonyFieldOffTuneBuildupRate",
+              "spec": {
+                "duration": 25000
+              }
+            },
+            {
+              "type": "use",
+              "ref": "forte_syntonyFieldDamage"
+            }
+          ]
         },
         "use": {
           "when": "interval",
           "cooldown": 3000,
-          "action": "forteCircuit.0"
+          "action": "forteCircuit.3"
         }
       },
       {
+        "ref": "forte_syntonyFieldDamage",
+        "use": {
+          "when": "command",
+          "action": "forteCircuit.2"
+        }
+      },
+      {
+        "ref": "forte_syntonyFieldOffTuneBuildupRate",
         "stores": "global",
         "apply": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "forteCircuit.2",
-                "introSkill.0"
-              ]
-            }
-          },
-          "duration": 25000
+          "when": "command"
         },
         "rule": "mornye_offTuneBuildupRate"
       },
       {
+        "ref": "forte_observationMarker",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.1"
+            }
+          },
+          "duration": 30000
+        },
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "commands": {
+            "type": "apply",
+            "ref": "forte_interferedMarker",
+            "spec": {
+              "duration": 8000
+            }
+          }
+        }
+      },
+      {
+        "ref": "forte_interferedMarker",
         "stores": "global",
         "apply": {
-          "when": "tuneBreak",
-          "duration": 8000
+          "when": "command"
         },
         "buff": {
           "filter": {
@@ -19574,6 +19649,7 @@
         }
       },
       {
+        "ref": "inherent1_buff",
         "buff": {
           "stats": {
             "energyRegen%": 0.1
@@ -19581,9 +19657,40 @@
         }
       },
       {
+        "ref": "inherent1_introConcerto",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": 20
+          }
+        }
+      },
+      {
+        "ref": "inherent1_basicConcerto",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.9"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": 20
+          }
+        }
+      },
+      {
+        "ref": "outro_buff",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "outroSkill"
@@ -19850,148 +19957,6 @@
             }
           },
           {
-            "name": "Basic Attack 1",
-            "type": "basicAttack",
-            "concerto": 1.4,
-            "restoreEnergy": {
-              "mv": 0.88
-            },
-            "tagged": "Wide Field Observation Mode",
-            "damage": {
-              "offTuneBuildup": 0.28,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.07,
-                    0.0758,
-                    0.0815,
-                    0.0896,
-                    0.0953,
-                    0.1019,
-                    0.1111,
-                    0.1203,
-                    0.1295,
-                    0.1392,
-                    0.1507,
-                    0.1622,
-                    0.1737,
-                    0.1851,
-                    0.1966,
-                    0.2081,
-                    0.2196,
-                    0.2311,
-                    0.2425,
-                    0.254
-                  ],
-                  "times": 4
-                }
-              ]
-            }
-          },
-          {
-            "name": "Basic Attack 2",
-            "type": "basicAttack",
-            "concerto": 2.56,
-            "restoreEnergy": {
-              "mv": 1.64
-            },
-            "tagged": "Wide Field Observation Mode",
-            "damage": {
-              "offTuneBuildup": 0.52,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.13,
-                    0.1407,
-                    0.1514,
-                    0.1663,
-                    0.177,
-                    0.1892,
-                    0.2063,
-                    0.2233,
-                    0.2404,
-                    0.2585,
-                    0.2798,
-                    0.3011,
-                    0.3225,
-                    0.3438,
-                    0.3651,
-                    0.3864,
-                    0.4077,
-                    0.4291,
-                    0.4504,
-                    0.4717
-                  ],
-                  "times": 4
-                }
-              ]
-            }
-          },
-          {
-            "name": "Basic Attack 3",
-            "type": "basicAttack",
-            "concerto": 2.56,
-            "restoreEnergy": {
-              "mv": 1.64
-            },
-            "tagged": "Wide Field Observation Mode",
-            "damage": {
-              "offTuneBuildup": 0.52,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.0468,
-                    0.0507,
-                    0.0545,
-                    0.0599,
-                    0.0637,
-                    0.0681,
-                    0.0743,
-                    0.0804,
-                    0.0866,
-                    0.0931,
-                    0.1008,
-                    0.1084,
-                    0.1161,
-                    0.1238,
-                    0.1315,
-                    0.1391,
-                    0.1468,
-                    0.1545,
-                    0.1622,
-                    0.1698
-                  ],
-                  "times": 4
-                },
-                {
-                  "mv": [
-                    0.1664,
-                    0.1801,
-                    0.1937,
-                    0.2128,
-                    0.2265,
-                    0.2422,
-                    0.264,
-                    0.2858,
-                    0.3077,
-                    0.3309,
-                    0.3582,
-                    0.3854,
-                    0.4127,
-                    0.44,
-                    0.4673,
-                    0.4946,
-                    0.5219,
-                    0.5492,
-                    0.5765,
-                    0.6038
-                  ],
-                  "times": 2
-                }
-              ]
-            }
-          },
-          {
             "name": "Heavy Attack",
             "type": "heavyAttack",
             "concerto": 2.5,
@@ -20151,13 +20116,151 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Basic Attack 1 (Wide Field Observation Mode)",
+            "type": "basicAttack",
+            "concerto": 1.4,
+            "restoreEnergy": {
+              "mv": 0.88
+            },
+            "damage": {
+              "offTuneBuildup": 0.28,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.07,
+                    0.0758,
+                    0.0815,
+                    0.0896,
+                    0.0953,
+                    0.1019,
+                    0.1111,
+                    0.1203,
+                    0.1295,
+                    0.1392,
+                    0.1507,
+                    0.1622,
+                    0.1737,
+                    0.1851,
+                    0.1966,
+                    0.2081,
+                    0.2196,
+                    0.2311,
+                    0.2425,
+                    0.254
+                  ],
+                  "times": 4
+                }
+              ]
+            }
+          },
+          {
+            "name": "Basic Attack 2 (Wide Field Observation Mode)",
+            "type": "basicAttack",
+            "concerto": 2.56,
+            "restoreEnergy": {
+              "mv": 1.64
+            },
+            "damage": {
+              "offTuneBuildup": 0.52,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.13,
+                    0.1407,
+                    0.1514,
+                    0.1663,
+                    0.177,
+                    0.1892,
+                    0.2063,
+                    0.2233,
+                    0.2404,
+                    0.2585,
+                    0.2798,
+                    0.3011,
+                    0.3225,
+                    0.3438,
+                    0.3651,
+                    0.3864,
+                    0.4077,
+                    0.4291,
+                    0.4504,
+                    0.4717
+                  ],
+                  "times": 4
+                }
+              ]
+            }
+          },
+          {
+            "name": "Basic Attack 3 (Wide Field Observation Mode)",
+            "type": "basicAttack",
+            "concerto": 2.56,
+            "restoreEnergy": {
+              "mv": 1.64
+            },
+            "damage": {
+              "offTuneBuildup": 0.52,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.0468,
+                    0.0507,
+                    0.0545,
+                    0.0599,
+                    0.0637,
+                    0.0681,
+                    0.0743,
+                    0.0804,
+                    0.0866,
+                    0.0931,
+                    0.1008,
+                    0.1084,
+                    0.1161,
+                    0.1238,
+                    0.1315,
+                    0.1391,
+                    0.1468,
+                    0.1545,
+                    0.1622,
+                    0.1698
+                  ],
+                  "times": 4
+                },
+                {
+                  "mv": [
+                    0.1664,
+                    0.1801,
+                    0.1937,
+                    0.2128,
+                    0.2265,
+                    0.2422,
+                    0.264,
+                    0.2858,
+                    0.3077,
+                    0.3309,
+                    0.3582,
+                    0.3854,
+                    0.4127,
+                    0.44,
+                    0.4673,
+                    0.4946,
+                    0.5219,
+                    0.5492,
+                    0.5765,
+                    0.6038
+                  ],
+                  "times": 2
+                }
+              ]
+            }
+          },
+          {
+            "name": "Dodge Counter (Wide Field Observation Mode)",
             "type": "dodgeCounter",
             "concerto": 2.56,
             "restoreEnergy": {
               "mv": 1.64
             },
-            "tagged": "Wide Field Observation Mode",
             "damage": {
               "offTuneBuildup": 0.52,
               "multipliers": [
@@ -20195,90 +20298,13 @@
         "name": "Resolution",
         "actions": [
           {
-            "name": "Distributed Array: Team Healing",
-            "healing": {
-              "targets": "$team",
-              "attr": "def",
-              "multipliers": [
-                {
-                  "flat": [
-                    225,
-                    252,
-                    281,
-                    315,
-                    355,
-                    393,
-                    400,
-                    409,
-                    416,
-                    427,
-                    462,
-                    498,
-                    533,
-                    568,
-                    603,
-                    639,
-                    674,
-                    709,
-                    744,
-                    780
-                  ],
-                  "mv": [
-                    0.54,
-                    0.5616,
-                    0.5832,
-                    0.6156,
-                    0.6588,
-                    0.702,
-                    0.783,
-                    0.8748,
-                    0.972,
-                    1.134,
-                    1.2275,
-                    1.321,
-                    1.4146,
-                    1.5081,
-                    1.6017,
-                    1.6952,
-                    1.7888,
-                    1.8823,
-                    1.9758,
-                    2.0694
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Expectation Error: Team Healing",
+            "name": "Resonance Skill: Expectation Error",
             "type": "resonanceSkill",
             "healing": {
               "targets": "$team",
               "attr": "def",
               "multipliers": [
                 {
-                  "flat": [
-                    49,
-                    55,
-                    61,
-                    69,
-                    78,
-                    86,
-                    88,
-                    90,
-                    91,
-                    94,
-                    101,
-                    109,
-                    117,
-                    125,
-                    132,
-                    140,
-                    148,
-                    156,
-                    163,
-                    171
-                  ],
                   "mv": [
                     0.1188,
                     0.1235,
@@ -20300,13 +20326,35 @@
                     0.4141,
                     0.4346,
                     0.4552
+                  ],
+                  "flat": [
+                    49,
+                    55,
+                    61,
+                    69,
+                    78,
+                    86,
+                    88,
+                    90,
+                    91,
+                    94,
+                    101,
+                    109,
+                    117,
+                    125,
+                    132,
+                    140,
+                    148,
+                    156,
+                    163,
+                    171
                   ]
                 }
               ]
             }
           },
           {
-            "name": "Optimal Solution",
+            "name": "Resonance Skill: Optimal Solution",
             "type": "resonanceSkill",
             "concerto": 9.04,
             "restoreEnergy": {
@@ -20378,6 +20426,58 @@
                   "times": 4
                 }
               ]
+            },
+            "healing": {
+              "targets": "$team",
+              "attr": "def",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.54,
+                    0.5616,
+                    0.5832,
+                    0.6156,
+                    0.6588,
+                    0.702,
+                    0.783,
+                    0.8748,
+                    0.972,
+                    1.134,
+                    1.2275,
+                    1.321,
+                    1.4146,
+                    1.5081,
+                    1.6017,
+                    1.6952,
+                    1.7888,
+                    1.8823,
+                    1.9758,
+                    2.0694
+                  ],
+                  "flat": [
+                    225,
+                    252,
+                    281,
+                    315,
+                    355,
+                    393,
+                    400,
+                    409,
+                    416,
+                    427,
+                    462,
+                    498,
+                    533,
+                    568,
+                    603,
+                    639,
+                    674,
+                    709,
+                    744,
+                    780
+                  ]
+                }
+              ]
             }
           }
         ]
@@ -20427,94 +20527,7 @@
         "name": "Mass-Energy Equivalence",
         "actions": [
           {
-            "name": "Syntony Field: Healing",
-            "healing": {
-              "attr": "def",
-              "multipliers": [
-                {
-                  "flat": [
-                    40,
-                    44,
-                    50,
-                    56,
-                    63,
-                    70,
-                    71,
-                    73,
-                    74,
-                    76,
-                    82,
-                    88,
-                    95,
-                    101,
-                    107,
-                    114,
-                    120,
-                    126,
-                    132,
-                    139
-                  ],
-                  "mv": [
-                    0.0963,
-                    0.1002,
-                    0.1041,
-                    0.1098,
-                    0.1175,
-                    0.1253,
-                    0.1397,
-                    0.1561,
-                    0.1735,
-                    0.2024,
-                    0.2191,
-                    0.2358,
-                    0.2525,
-                    0.2692,
-                    0.2859,
-                    0.3026,
-                    0.3193,
-                    0.3359,
-                    0.3526,
-                    0.3693
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Syntony Field",
-            "damage": {
-              "type": "resonanceLiberation",
-              "multipliers": [
-                {
-                  "mv": [
-                    0.2,
-                    0.2164,
-                    0.2328,
-                    0.2558,
-                    0.2722,
-                    0.2911,
-                    0.3173,
-                    0.3435,
-                    0.3698,
-                    0.3977,
-                    0.4305,
-                    0.4633,
-                    0.4961,
-                    0.5289,
-                    0.5617,
-                    0.5945,
-                    0.6273,
-                    0.6601,
-                    0.6929,
-                    0.7257
-                  ],
-                  "times": 5
-                }
-              ]
-            }
-          },
-          {
-            "name": "Geopotential Shift",
+            "name": "Heavy Attack: Geopotential Shift",
             "type": "heavyAttack",
             "concerto": 9.61,
             "restoreEnergy": {
@@ -20575,13 +20588,12 @@
             }
           },
           {
-            "name": "Inversion",
+            "name": "Heavy Attack: Inversion",
             "type": "heavyAttack",
             "concerto": 11.96,
             "restoreEnergy": {
               "mv": 3.25
             },
-            "tagged": "Wide Field Observation Mode",
             "damage": {
               "offTuneBuildup": 1.04,
               "multipliers": [
@@ -20613,7 +20625,95 @@
             }
           },
           {
-            "name": "Particle Jet",
+            "name": "Syntony Field",
+            "damage": {
+              "type": "resonanceLiberation",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.2,
+                    0.2164,
+                    0.2328,
+                    0.2558,
+                    0.2722,
+                    0.2911,
+                    0.3173,
+                    0.3435,
+                    0.3698,
+                    0.3977,
+                    0.4305,
+                    0.4633,
+                    0.4961,
+                    0.5289,
+                    0.5617,
+                    0.5945,
+                    0.6273,
+                    0.6601,
+                    0.6929,
+                    0.7257
+                  ],
+                  "times": 5
+                }
+              ]
+            }
+          },
+          {
+            "name": "Syntony Field Healing",
+            "healing": {
+              "targets": "$onField",
+              "attr": "def",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.0963,
+                    0.1002,
+                    0.1041,
+                    0.1098,
+                    0.1175,
+                    0.1253,
+                    0.1397,
+                    0.1561,
+                    0.1735,
+                    0.2024,
+                    0.2191,
+                    0.2358,
+                    0.2525,
+                    0.2692,
+                    0.2859,
+                    0.3026,
+                    0.3193,
+                    0.3359,
+                    0.3526,
+                    0.3693
+                  ],
+                  "flat": [
+                    40,
+                    44,
+                    50,
+                    56,
+                    63,
+                    70,
+                    71,
+                    73,
+                    74,
+                    76,
+                    82,
+                    88,
+                    95,
+                    101,
+                    107,
+                    114,
+                    120,
+                    126,
+                    132,
+                    139
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Tune Response: Particle Jet",
             "type": "tuneResponse",
             "damage": {
               "type": "tuneRupture",
@@ -20708,12 +20808,11 @@
       "mainEcho": 6000190,
       "rotation": [
         "introSkill.0",
-        "normalAttack.4",
-        "normalAttack.5",
-        "normalAttack.6",
-        "resonanceSkill.3",
-        "resonanceSkill.0",
-        "forteCircuit.3",
+        "normalAttack.7",
+        "normalAttack.8",
+        "normalAttack.9",
+        "resonanceSkill.2",
+        "forteCircuit.1",
         "resonanceLiberation.0"
       ]
     },
