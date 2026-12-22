@@ -7938,9 +7938,25 @@
     ],
     "effects": [
       {
-        "mode": "glacioChafe",
-        "apply": {
+        "ref": "skill_phantomFrame",
+        "use": {
           "when": "start",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.0",
+                "resonanceSkill.1"
+              ]
+            }
+          },
+          "action": "resonanceSkill.2"
+        }
+      },
+      {
+        "mode": "glacioChafe",
+        "ref": "liberation_buff",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -7956,8 +7972,9 @@
       },
       {
         "mode": "echo",
+        "ref": "liberation_buff",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -7973,18 +7990,30 @@
       },
       {
         "mode": "glacioChafe",
-        "ref": "filmRoll",
+        "ref": "forte_filmRoll",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
             }
           },
           "duration": 30000,
-          "uses": 10
+          "uses": 4
         },
         "use": {
+          "by": "$ally",
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "status": {
+                  "HAS": "glacioChafe"
+                }
+              }
+            }
+          },
+          "cooldown": 500,
           "action": {
             "inflict": {
               "status": {
@@ -7996,10 +8025,10 @@
       },
       {
         "mode": "echo",
-        "ref": "zoom",
+        "ref": "forte_zoom",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -8009,60 +8038,21 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "damage": {
-                    "type": "echoSkill"
-                  }
-                }
+            "field": "onField",
+            "action": {
+              "damage": {
+                "type": "echoSkill"
               }
-            ]
+            }
           },
           "stats": {
-            "critDmg%": 0.4
+            "critDmg%": 0.1
           }
-        }
-      },
-      {
-        "apply": {
-          "by": "$ally",
-          "when": "inflict",
-          "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "filmRoll"
-                }
-              },
-              {
-                "action": {
-                  "inflict": {
-                    "status": {
-                      "HAS": "glacioChafe"
-                    }
-                  }
-                }
-              }
-            ]
-          },
-          "cooldown": 500,
-          "uses": 1
         },
-        "use": {
-          "when": "interval",
-          "commands": [
-            {
-              "type": "use",
-              "ref": "filmRoll"
-            }
-          ]
-        }
+        "maxStacks": 4
       },
       {
+        "ref": "forte_oblivion",
         "apply": {
           "when": "start",
           "filter": {
@@ -8071,22 +8061,23 @@
             }
           },
           "uses": 3,
-          "offset": 500
+          "offset": 200
         },
         "use": {
           "when": "interval",
-          "cooldown": 1000,
+          "cooldown": 400,
           "action": "forteCircuit.0"
         }
       },
       {
         "mode": "glacioChafe",
+        "ref": "inherent1",
         "stores": "global",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "resonanceSkill.2"
+              "ref": "resonanceSkill.1"
             }
           },
           "duration": 30000
@@ -8099,12 +8090,13 @@
       },
       {
         "mode": "echo",
+        "ref": "inherent1",
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "resonanceSkill.2"
+              "ref": "resonanceSkill.1"
             }
           },
           "duration": 30000
@@ -8117,12 +8109,49 @@
       },
       {
         "mode": "glacioChafe",
-        "stores": "global",
-        "apply": {
-          "when": "start",
+        "ref": "inherent2",
+        "use": {
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "ref": "forteCircuit.0"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "forte_filmRoll",
+            "spec": {
+              "uses": 2,
+              "extend": true
+            }
+          }
+        }
+      },
+      {
+        "mode": "echo",
+        "ref": "inherent2",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "forte_zoom"
+          }
+        }
+      },
+      {
+        "mode": "glacioChafe",
+        "ref": "outro_buff",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -8135,7 +8164,7 @@
       },
       {
         "mode": "echo",
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -8150,7 +8179,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -8159,7 +8188,7 @@
       },
       {
         "mode": "echo",
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -8454,45 +8483,7 @@
         "name": "Phantom Frame",
         "actions": [
           {
-            "name": "Phantom Frame",
-            "type": "resonanceSkill",
-            "concerto": 2.07,
-            "restoreEnergy": {
-              "mv": 1.26
-            },
-            "damage": {
-              "offTuneBuildup": 0.4002,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.0667,
-                    0.0722,
-                    0.0776,
-                    0.0853,
-                    0.0908,
-                    0.0971,
-                    0.1058,
-                    0.1145,
-                    0.1233,
-                    0.1326,
-                    0.1435,
-                    0.1545,
-                    0.1654,
-                    0.1763,
-                    0.1873,
-                    0.1982,
-                    0.2091,
-                    0.2201,
-                    0.231,
-                    0.2419
-                  ],
-                  "times": 3
-                }
-              ]
-            }
-          },
-          {
-            "name": "Compensate",
+            "name": "Resonance Skill: Compensate",
             "type": "resonanceSkill",
             "concerto": 3.08,
             "restoreEnergy": {
@@ -8529,9 +8520,9 @@
             }
           },
           {
-            "name": "Spotlight",
+            "name": "Resonance Skill: Spotlight",
             "type": "resonanceSkill",
-            "concerto": 6.8,
+            "concerto": 26.8,
             "restoreEnergy": {
               "mv": 27.9
             },
@@ -8641,6 +8632,44 @@
                 }
               ]
             }
+          },
+          {
+            "name": "Phantom Frame",
+            "concerto": 2.07,
+            "restoreEnergy": {
+              "mv": 1.26
+            },
+            "damage": {
+              "type": "resonanceSkill",
+              "offTuneBuildup": 0.4002,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.0667,
+                    0.0722,
+                    0.0776,
+                    0.0853,
+                    0.0908,
+                    0.0971,
+                    0.1058,
+                    0.1145,
+                    0.1233,
+                    0.1326,
+                    0.1435,
+                    0.1545,
+                    0.1654,
+                    0.1763,
+                    0.1873,
+                    0.1982,
+                    0.2091,
+                    0.2201,
+                    0.231,
+                    0.2419
+                  ],
+                  "times": 3
+                }
+              ]
+            }
           }
         ]
       },
@@ -8692,7 +8721,6 @@
             "restoreEnergy": {
               "mv": 1.08
             },
-            "tagged": "Reminiscence",
             "damage": {
               "offTuneBuildup": 0.3425,
               "multipliers": [
@@ -8754,7 +8782,6 @@
             "restoreEnergy": {
               "mv": 2.1
             },
-            "tagged": "Reminiscence",
             "damage": {
               "offTuneBuildup": 0.668,
               "multipliers": [
@@ -8816,7 +8843,6 @@
             "restoreEnergy": {
               "mv": 5.84
             },
-            "tagged": "Reminiscence",
             "damage": {
               "offTuneBuildup": 1.864,
               "multipliers": [
@@ -8850,12 +8876,10 @@
           },
           {
             "name": "Letting It Go",
-            "type": "resonanceLiberation",
-            "concerto": 20,
+            "concerto": 27.88,
             "restoreEnergy": {
               "mv": 3.36
             },
-            "tagged": "Reminiscence",
             "damage": {
               "type": [
                 "basicAttack",
@@ -8916,13 +8940,12 @@
             }
           },
           {
-            "name": "Mid-air Attack",
+            "name": "Mid-air Attack (Reminiscence)",
             "type": "mid-airAttack",
             "concerto": 3.66,
             "restoreEnergy": {
               "mv": 1.55
             },
-            "tagged": "Reminiscence",
             "damage": {
               "offTuneBuildup": 0.496,
               "multipliers": [
@@ -8954,13 +8977,12 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Dodge Counter (Reminiscence)",
             "type": "dodgeCounter",
             "concerto": 8.47,
             "restoreEnergy": {
               "mv": 3.6
             },
-            "tagged": "Reminiscence",
             "damage": {
               "offTuneBuildup": 1.148,
               "multipliers": [
@@ -9170,8 +9192,7 @@
       "mainEcho": 6000195,
       "rotation": [
         "introSkill.0",
-        "resonanceSkill.0",
-        "resonanceSkill.2",
+        "resonanceSkill.1",
         "resonanceLiberation.0",
         "resonanceLiberation.1",
         "resonanceLiberation.2",
