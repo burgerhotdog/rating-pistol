@@ -52254,7 +52254,7 @@
           {
             "name": "Resonance Skill: Enhanced Arc Beyond the Edge",
             "type": "resonanceSkill",
-            "concerto": 10,
+            "concerto": 18,
             "restoreEnergy": {
               "mv": 9.36
             },
@@ -62763,7 +62763,7 @@
         "name": "Restless Watch",
         "actions": [
           {
-            "name": "Standard Defense Protocol",
+            "name": "Resonance Skill: Standard Defense Protocol",
             "type": "resonanceSkill",
             "concerto": 5,
             "restoreEnergy": {
@@ -63039,7 +63039,7 @@
         "name": "Between Dawn and Dusk",
         "actions": [
           {
-            "name": "Rekindle",
+            "name": "Resonance Liberation: Rekindle",
             "type": "resonanceLiberation",
             "energyCost": 125,
             "concerto": 20,
@@ -63074,7 +63074,7 @@
             }
           },
           {
-            "name": "The Last Stand",
+            "name": "Resonance Liberation: The Last Stand",
             "type": "resonanceLiberation",
             "concerto": 10,
             "damage": {
@@ -63139,10 +63139,14 @@
           {
             "name": "Basic Attack: Heavy Slash - Daybreak",
             "type": "basicAttack",
-            "tagged": "Inferno Mode",
+            "concerto": 4.2,
+            "restoreEnergy": {
+              "mv": 3.15
+            },
             "damage": {
               "type": "heavyAttack",
               "extraType": "spectroFrazzle",
+              "offTuneBuildup": 0.56,
               "multipliers": [
                 {
                   "mv": [
@@ -63174,10 +63178,14 @@
           {
             "name": "Basic Attack: Heavy Slash - Dawning",
             "type": "basicAttack",
-            "tagged": "Inferno Mode",
+            "concerto": 8.97,
+            "restoreEnergy": {
+              "mv": 6.78
+            },
             "damage": {
               "type": "heavyAttack",
               "extraType": "spectroFrazzle",
+              "offTuneBuildup": 1.1,
               "multipliers": [
                 {
                   "mv": [
@@ -63209,10 +63217,14 @@
           {
             "name": "Basic Attack: Heavy Slash - Nightfall",
             "type": "basicAttack",
-            "tagged": "Inferno Mode",
+            "concerto": 7.05,
+            "restoreEnergy": {
+              "mv": 5.49
+            },
             "damage": {
               "type": "heavyAttack",
               "extraType": "spectroFrazzle",
+              "offTuneBuildup": 1.12,
               "multipliers": [
                 {
                   "mv": [
@@ -63302,10 +63314,14 @@
           {
             "name": "Basic Attack: Heavy Slash - Lightsmash",
             "type": "basicAttack",
-            "tagged": "Inferno Mode",
+            "concerto": 8.97,
+            "restoreEnergy": {
+              "mv": 6.78
+            },
             "damage": {
               "type": "heavyAttack",
               "extraType": "spectroFrazzle",
+              "offTuneBuildup": 1.1,
               "multipliers": [
                 {
                   "mv": [
@@ -63429,8 +63445,6 @@
       "mainEcho": 6000104,
       "rotation": [
         "introSkill.0",
-        "resonanceSkill.0",
-        "normalAttack.2",
         "resonanceSkill.2",
         "resonanceLiberation.0",
         "forteCircuit.0",
@@ -63439,7 +63453,9 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "forteCircuit.2",
-        "resonanceLiberation.1"
+        "resonanceLiberation.1",
+        "resonanceSkill.0",
+        "normalAttack.2"
       ],
       "duration": 12640
     },
