@@ -61309,7 +61309,7 @@
         }
       },
       {
-        "ref": "liberation_absolutionBuff",
+        "ref": "liberation_absolution",
         "buff": {
           "filter": {
             "action": {
@@ -61325,7 +61325,7 @@
         }
       },
       {
-        "ref": "liberation_confessionBuff",
+        "ref": "liberation_confession",
         "use": {
           "when": "hit",
           "filter": {
@@ -61346,6 +61346,7 @@
         }
       },
       {
+        "ref": "forte_starflashAbsolution",
         "buff": {
           "filter": {
             "action": {
@@ -61355,6 +61356,9 @@
               "negativeStatuses": {
                 "HAS": "spectroFrazzle"
               }
+            },
+            "effectStacks": {
+              "HAS": "forte_absolution"
             }
           },
           "stats": {
@@ -61363,25 +61367,44 @@
         }
       },
       {
-        "apply": {
-          "when": "start",
+        "ref": "forte_starflashConfession",
+        "use": {
+          "when": "use",
           "filter": {
             "action": {
-              "ref": [
-                "forteCircuit.0",
-                "forteCircuit.1"
-              ]
+              "ref": "forteCircuit.2"
+            },
+            "effectStacks": {
+              "HAS": "forte_confession"
+            }
+          },
+          "action": {
+            "inflict": {
+              "status": {
+                "spectroFrazzle": 5
+              }
             }
           }
-        },
+        }
+      },
+      {
+        "ref": "inherent2",
         "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": [
+                "forte_absolution",
+                "forte_confession"
+              ]
+            }
+          },
           "stats": {
             "spectroDmgBonus%": 0.12
           }
         }
       },
       {
-        "ref": "outro_absolutionBuff",
+        "ref": "outro_absolution",
         "buff": {
           "filter": {
             "action": {
@@ -61399,7 +61422,7 @@
         }
       },
       {
-        "ref": "outro_confessionGlobalBuff",
+        "ref": "outro_confessionGlobal",
         "stores": "global",
         "apply": {
           "when": "use",
@@ -61420,7 +61443,7 @@
         }
       },
       {
-        "ref": "outro_confessionTeamBuff",
+        "ref": "outro_confessionTeam",
         "stores": "$team",
         "apply": {
           "when": "use",
@@ -61780,39 +61803,6 @@
             }
           },
           {
-            "name": "Refracted Holy Light",
-            "damage": {
-              "type": "basicAttack",
-              "multipliers": [
-                {
-                  "mv": [
-                    0.075,
-                    0.0812,
-                    0.0873,
-                    0.096,
-                    0.1021,
-                    0.1092,
-                    0.119,
-                    0.1289,
-                    0.1387,
-                    0.1492,
-                    0.1615,
-                    0.1738,
-                    0.1861,
-                    0.1984,
-                    0.2107,
-                    0.223,
-                    0.2353,
-                    0.2476,
-                    0.2599,
-                    0.2722
-                  ],
-                  "times": 2
-                }
-              ]
-            }
-          },
-          {
             "name": "Basic Attack 1 (Chamuel's Star)",
             "type": "basicAttack",
             "concerto": 1.99,
@@ -61921,6 +61911,39 @@
                     0.5279
                   ],
                   "times": 6
+                }
+              ]
+            }
+          },
+          {
+            "name": "Refracted Holy Light",
+            "damage": {
+              "type": "basicAttack",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.075,
+                    0.0812,
+                    0.0873,
+                    0.096,
+                    0.1021,
+                    0.1092,
+                    0.119,
+                    0.1289,
+                    0.1387,
+                    0.1492,
+                    0.1615,
+                    0.1738,
+                    0.1861,
+                    0.1984,
+                    0.2107,
+                    0.223,
+                    0.2353,
+                    0.2476,
+                    0.2599,
+                    0.2722
+                  ],
+                  "times": 2
                 }
               ]
             }
@@ -62055,56 +62078,11 @@
             }
           },
           {
-            "name": "Starflash",
+            "name": "Heavy Attack: Starflash",
             "type": "heavyAttack",
             "concerto": 4.14,
             "restoreEnergy": {
               "mv": 4.59
-            },
-            "tagged": "Absolution",
-            "damage": {
-              "offTuneBuildup": 1.9401,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.4159,
-                    0.45,
-                    0.4841,
-                    0.5319,
-                    0.566,
-                    0.6052,
-                    0.6598,
-                    0.7143,
-                    0.7689,
-                    0.8269,
-                    0.8951,
-                    0.9633,
-                    1.0315,
-                    1.0997,
-                    1.1679,
-                    1.2361,
-                    1.3043,
-                    1.3725,
-                    1.4407,
-                    1.5089
-                  ],
-                  "times": 3
-                }
-              ]
-            }
-          },
-          {
-            "name": "Starflash",
-            "type": "heavyAttack",
-            "concerto": 4.14,
-            "restoreEnergy": {
-              "mv": 4.59
-            },
-            "tagged": "Confession",
-            "inflict": {
-              "status": {
-                "spectroFrazzle": 5
-              }
             },
             "damage": {
               "offTuneBuildup": 1.9401,
@@ -62209,14 +62187,14 @@
         "resonanceSkill.0",
         "forteCircuit.1",
         "resonanceLiberation.0",
+        "resonanceSkill.1",
         "resonanceSkill.2",
         "resonanceSkill.3",
-        "resonanceSkill.4",
-        "forteCircuit.3",
+        "forteCircuit.2",
+        "resonanceSkill.1",
         "resonanceSkill.2",
         "resonanceSkill.3",
-        "resonanceSkill.4",
-        "forteCircuit.3"
+        "forteCircuit.2"
       ],
       "duration": 11600
     },
