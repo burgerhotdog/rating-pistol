@@ -51213,13 +51213,12 @@
         "name": "Moon Steps",
         "actions": [
           {
-            "name": "Moonring: Basic Attack 1",
+            "name": "Basic Attack 1",
             "type": "basicAttack",
             "concerto": 1.23,
             "restoreEnergy": {
               "mv": 1.23
             },
-            "tagged": "Half Moon",
             "damage": {
               "offTuneBuildup": 0.392,
               "multipliers": [
@@ -51251,13 +51250,12 @@
             }
           },
           {
-            "name": "Moonring: Basic Attack 2",
+            "name": "Basic Attack 2",
             "type": "basicAttack",
             "concerto": 1.97,
             "restoreEnergy": {
               "mv": 1.97
             },
-            "tagged": "Half Moon",
             "damage": {
               "offTuneBuildup": 0.6242,
               "multipliers": [
@@ -51314,13 +51312,12 @@
             }
           },
           {
-            "name": "Moonring: Basic Attack 3",
+            "name": "Basic Attack 3",
             "type": "basicAttack",
             "concerto": 3.73,
             "restoreEnergy": {
               "mv": 3.73
             },
-            "tagged": "Half Moon",
             "damage": {
               "offTuneBuildup": 1.1921,
               "multipliers": [
@@ -51415,13 +51412,12 @@
             }
           },
           {
-            "name": "Moonring: Dodge Counter",
+            "name": "Dodge Counter",
             "type": "dodgeCounter",
             "concerto": 3.97,
             "restoreEnergy": {
               "mv": 2
             },
-            "tagged": "Half Moon",
             "damage": {
               "offTuneBuildup": 0.6321,
               "multipliers": [
@@ -51478,13 +51474,12 @@
             }
           },
           {
-            "name": "Moonbow: Basic Attack 1",
+            "name": "Basic Attack 1 (Moonbow)",
             "type": "basicAttack",
             "concerto": 2.65,
             "restoreEnergy": {
               "mv": 2.33
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.424,
@@ -51517,13 +51512,12 @@
             }
           },
           {
-            "name": "Moonbow: Basic Attack 2",
+            "name": "Basic Attack 2 (Moonbow)",
             "type": "basicAttack",
             "concerto": 3.51,
             "restoreEnergy": {
               "mv": 3.27
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.5601,
@@ -51557,13 +51551,12 @@
             }
           },
           {
-            "name": "Moonbow: Basic Attack 3",
+            "name": "Basic Attack 3 (Moonbow)",
             "type": "basicAttack",
             "concerto": 7,
             "restoreEnergy": {
               "mv": 6
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.12,
@@ -51597,13 +51590,12 @@
             }
           },
           {
-            "name": "Moonbow: Dodge Counter",
+            "name": "Dodge Counter (Moonbow)",
             "type": "dodgeCounter",
             "concerto": 3.51,
             "restoreEnergy": {
               "mv": 1.77
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.5601,
@@ -51642,7 +51634,7 @@
         "name": "Foresight Fugue",
         "actions": [
           {
-            "name": "Pulse of Origins",
+            "name": "Resonance Skill: Pulse of Origins",
             "type": "resonanceSkill",
             "concerto": 6,
             "restoreEnergy": {
@@ -51704,7 +51696,7 @@
             }
           },
           {
-            "name": "Closing Refrain",
+            "name": "Resonance Skill: Closing Refrain",
             "type": "resonanceSkill",
             "concerto": 8,
             "restoreEnergy": {
@@ -51766,7 +51758,7 @@
             }
           },
           {
-            "name": "Unfinished Refrain",
+            "name": "Resonance Skill: Unfinished Refrain",
             "type": "resonanceSkill",
             "concerto": 8,
             "restoreEnergy": {
@@ -51828,7 +51820,7 @@
             }
           },
           {
-            "name": "Arc Beyond the Edge",
+            "name": "Resonance Skill: Arc Beyond the Edge",
             "type": "resonanceSkill",
             "concerto": 8,
             "restoreEnergy": {
@@ -51872,7 +51864,7 @@
         "name": "Beneath Lunar Tides",
         "actions": [
           {
-            "name": "Beneath Lunar Tides",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
             "concerto": 20,
@@ -51912,13 +51904,12 @@
         "name": "Ebb and Flow",
         "actions": [
           {
-            "name": "Flux: Moonbow",
+            "name": "Heavy Attack: Flux: Moonbow",
             "type": "heavyAttack",
             "concerto": 7,
             "restoreEnergy": {
               "mv": 3.5
             },
-            "tagged": "Half Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.12,
@@ -51951,13 +51942,12 @@
             }
           },
           {
-            "name": "Flux: Moonring",
+            "name": "Heavy Attack: Flux: Moonring",
             "type": "heavyAttack",
             "concerto": 8.88,
             "restoreEnergy": {
               "mv": 4.44
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.416,
@@ -51991,13 +51981,12 @@
             }
           },
           {
-            "name": "Enhanced Moonbow: Basic Attack 1",
+            "name": "Basic Attack 1 (Enhanced Moonbow)",
             "type": "basicAttack",
             "concerto": 6.65,
             "restoreEnergy": {
               "mv": 2.33
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.424,
@@ -52059,13 +52048,12 @@
             }
           },
           {
-            "name": "Enhanced Moonbow: Basic Attack 2",
+            "name": "Basic Attack 2 (Enhanced Moonbow)",
             "type": "basicAttack",
             "concerto": 9.51,
             "restoreEnergy": {
               "mv": 3.27
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.5601,
@@ -52128,13 +52116,12 @@
             }
           },
           {
-            "name": "Enhanced Moonbow: Basic Attack 3",
+            "name": "Basic Attack 3 (Enhanced Moonbow)",
             "type": "basicAttack",
             "concerto": 17,
             "restoreEnergy": {
               "mv": 6
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.12,
@@ -52197,13 +52184,12 @@
             }
           },
           {
-            "name": "Enhanced Moonbow: Dodge Counter",
+            "name": "Dodge Counter (Enhanced Moonbow)",
             "type": "dodgeCounter",
             "concerto": 11.51,
             "restoreEnergy": {
               "mv": 1.77
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.5601,
@@ -52266,13 +52252,12 @@
             }
           },
           {
-            "name": "Enhanced Arc Beyond the Edge",
+            "name": "Resonance Skill: Enhanced Arc Beyond the Edge",
             "type": "resonanceSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 9.36
             },
-            "tagged": "New Moon",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.072,
@@ -52335,7 +52320,7 @@
             }
           },
           {
-            "name": "Absolute Fullness",
+            "name": "Heavy Attack: Absolute Fullness",
             "type": "heavyAttack",
             "restoreEnergy": {
               "mv": 5
@@ -52401,7 +52386,7 @@
             }
           },
           {
-            "name": "Full Moon Domain: Healing",
+            "name": "Full Moon Domain Healing",
             "healing": {
               "multipliers": [
                 {
@@ -52526,12 +52511,14 @@
       "mainEcho": 6000160,
       "rotation": [
         "introSkill.0",
+        "resonanceSkill.1",
         "resonanceLiberation.0",
         "forteCircuit.0",
         "forteCircuit.2",
         "forteCircuit.3",
-        "forteCircuit.4",
         "forteCircuit.6",
+        "forteCircuit.2",
+        "forteCircuit.3",
         "forteCircuit.6",
         "forteCircuit.7"
       ],
