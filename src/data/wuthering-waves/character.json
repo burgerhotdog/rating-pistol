@@ -76401,14 +76401,199 @@
     "energy": 125,
     "effects": [
       {
+        "ref": "forte_crimsonPistils",
         "apply": {
-          "when": "start",
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "introSkill.0",
+                "forteCircuit.0"
+              ]
+            }
+          },
+          "uses": 33,
+          "commands": {
+            "type": "apply",
+            "ref": "forte_consumedPistils"
+          }
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "category": [
+                "normalAttack",
+                "resonanceSkill"
+              ]
+            }
+          },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "forte_consumedPistils",
+              "spec": {
+                "stacks": 3
+              }
+            },
+            {
+              "type": "use",
+              "ref": "forte_consume10Pistils",
+              "filter": {
+                "effectStacks": {
+                  "forte_consumedPistils": {
+                    ">=": 10
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "forte_pistilsMoreRestoreEnergy",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "introSkill.0",
+                "forteCircuit.0"
+              ]
+            }
+          }
+        },
+        "rule": "camellya_pistilsMoreRestoreEnergy"
+      },
+      {
+        "ref": "forte_consumedPistils",
+        "apply": {
+          "when": "command"
+        },
+        "maxStacks": 12
+      },
+      {
+        "ref": "forte_crimsonBuds",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.0"
             }
           },
-          "duration": 15000
+          "commands": {
+            "type": "apply",
+            "ref": "forte_buddingModeExtraBuff"
+          }
+        },
+        "maxStacks": 10
+      },
+      {
+        "ref": "forte_consume10Pistils",
+        "use": {
+          "when": "command",
+          "action": {
+            "concerto": 4
+          },
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "forte_consumedPistils",
+              "spec": {
+                "stacks": 10
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "forte_crimsonBuds",
+              "filter": {
+                "effectStacks": {
+                  "NOT_HAS": "forte_buddingMode"
+                }
+              },
+              "spec": {
+                "duration": 15000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "forte_pistilsMoreRestoreEnergy",
+              "filter": {
+                "effectStacks": {
+                  "forte_crimsonBuds": 10
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "forte_buddingMode",
+              "filter": {
+                "effectStacks": {
+                  "forte_crimsonBuds": 10
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "forte_buddingModeExtraBuff",
+              "filter": {
+                "effectStacks": {
+                  "forte_crimsonBuds": 10
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "forte_buddingNoRestoreEnergy",
+              "filter": {
+                "effectStacks": {
+                  "forte_crimsonBuds": 10
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "forte_buddingMode",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          }
+        },
+        "remove": {
+          "when": "swapOff",
+          "commands": {
+            "type": "remove",
+            "ref": "forte_buddingNoRestoreEnergy"
+          }
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "category": [
+                "normalAttack",
+                "resonanceSkill"
+              ]
+            }
+          },
+          "stats": {
+            "damageMv%": 0.5
+          }
+        }
+      },
+      {
+        "ref": "forte_buddingModeExtraBuff",
+        "apply": {
+          "when": "command"
         },
         "remove": {
           "when": "swapOff"
@@ -76416,32 +76601,33 @@
         "buff": {
           "filter": {
             "action": {
-              "ref": [
-                "normalAttack.0",
-                "normalAttack.1",
-                "normalAttack.2",
-                "normalAttack.3",
-                "normalAttack.4",
-                "normalAttack.6",
-                "normalAttack.7",
-                "resonanceSkill.1",
-                "resonanceSkill.2",
-                "resonanceSkill.3",
-                "resonanceSkill.4",
-                "resonanceSkill.5",
-                "resonanceSkill.7",
-                "resonanceSkill.8",
-                "resonanceSkill.0",
-                "resonanceSkill.6"
+              "category": [
+                "normalAttack",
+                "resonanceSkill"
               ]
             }
           },
           "stats": {
-            "damageMv%": 1
+            "damageMv%": 0.05
           }
-        }
+        },
+        "maxStacks": 10
       },
       {
+        "ref": "forte_buddingNoRestoreEnergy",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          }
+        },
+        "rule": "camellya_buddingNoRestoreEnergy"
+      },
+      {
+        "ref": "inherent1",
         "buff": {
           "stats": {
             "havocDmgBonus%": 0.15
@@ -76449,6 +76635,7 @@
         }
       },
       {
+        "ref": "inherent2",
         "buff": {
           "stats": {
             "basicAttackDmgBonus%": 0.15
@@ -76456,8 +76643,9 @@
         }
       },
       {
+        "ref": "outro_buff",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "forteCircuit.0"
@@ -76793,7 +76981,7 @@
         "name": "Valse of Bloom and Blight",
         "actions": [
           {
-            "name": "Crimson Blossom",
+            "name": "Resonance Skill: Crimson Blossom",
             "type": "resonanceSkill",
             "concerto": 7,
             "restoreEnergy": {
@@ -76832,13 +77020,12 @@
             }
           },
           {
-            "name": "Vining Waltz 1",
+            "name": "Basic Attack: Vining Waltz 1",
             "type": "basicAttack",
             "concerto": 2.85,
             "restoreEnergy": {
               "mv": 1.43
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 0.456,
               "multipliers": [
@@ -76870,13 +77057,12 @@
             }
           },
           {
-            "name": "Vining Waltz 2",
+            "name": "Basic Attack: Vining Waltz 2",
             "type": "basicAttack",
             "concerto": 2.7,
             "restoreEnergy": {
               "mv": 1.36
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 0.432,
               "multipliers": [
@@ -76909,13 +77095,12 @@
             }
           },
           {
-            "name": "Vining Waltz 3",
+            "name": "Basic Attack: Vining Waltz 3",
             "type": "basicAttack",
             "concerto": 2.88,
             "restoreEnergy": {
               "mv": 1.44
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 0.4608,
               "multipliers": [
@@ -76948,13 +77133,12 @@
             }
           },
           {
-            "name": "Vining Waltz 4",
+            "name": "Basic Attack: Vining Waltz 4",
             "type": "basicAttack",
             "concerto": 6,
             "restoreEnergy": {
               "mv": 3
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 0.96,
               "multipliers": [
@@ -76987,13 +77171,12 @@
             }
           },
           {
-            "name": "Blazing Waltz",
+            "name": "Basic Attack: Blazing Waltz",
             "type": "basicAttack",
             "concerto": 9.12,
             "restoreEnergy": {
               "mv": 4.56
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 1.4592,
               "multipliers": [
@@ -77026,13 +77209,12 @@
             }
           },
           {
-            "name": "Floral Ravage",
+            "name": "Resonance Skill: Floral Ravage",
             "type": "resonanceSkill",
             "concerto": 7,
             "restoreEnergy": {
               "mv": 3.7
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "type": "basicAttack",
               "offTuneBuildup": 1.176,
@@ -77066,13 +77248,12 @@
             }
           },
           {
-            "name": "Vining Ronde",
+            "name": "Basic Attack: Vining Ronde",
             "type": "basicAttack",
             "concerto": 4.71,
             "restoreEnergy": {
               "mv": 2.37
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 0.7521,
               "multipliers": [
@@ -77105,13 +77286,12 @@
             }
           },
           {
-            "name": "Atonement",
+            "name": "Dodge Counter: Atonement",
             "type": "dodgeCounter",
             "concerto": 2.7,
             "restoreEnergy": {
               "mv": 1.36
             },
-            "tagged": "Blossom Mode",
             "damage": {
               "offTuneBuildup": 0.432,
               "multipliers": [
@@ -77149,7 +77329,7 @@
         "name": "Fervor Efflorescent",
         "actions": [
           {
-            "name": "Fervor Efflorescent",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
             "concerto": 20,
@@ -77189,7 +77369,7 @@
         "name": "Vegetative Universe",
         "actions": [
           {
-            "name": "Ephemeral",
+            "name": "Resonance Skill: Ephemeral",
             "type": "resonanceSkill",
             "concerto": -70,
             "restoreEnergy": {

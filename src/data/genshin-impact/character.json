@@ -18737,18 +18737,12 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": "chargedAttack"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "paramitaPapilio"
-                }
-              }
-            ]
+            "action": {
+              "type": "chargedAttack"
+            },
+            "effectStacks": {
+              "HAS": "paramitaPapilio"
+            }
           },
           "uses": 2,
           "offset": 4000
@@ -18764,18 +18758,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "health": {
-                    ">": 0.5
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "health": {
+                ">": 0.5
+              }
             },
             "cooldown": 15000,
             "action": "elementalBurst.1"
@@ -18783,18 +18771,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "health": {
-                    "<=": 0.5
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "health": {
+                "<=": 0.5
+              }
             },
             "cooldown": 15000,
             "action": "elementalBurst.2"
@@ -19398,14 +19380,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "pyro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "pyro"
             }
           },
           "duration": 8000
@@ -19426,14 +19402,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "electro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "electro"
             }
           },
           "duration": 8000
@@ -19454,14 +19424,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "cryo"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "cryo"
             }
           },
           "duration": 8000
@@ -19482,14 +19446,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "hydro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "hydro"
             }
           },
           "duration": 8000
@@ -20076,20 +20034,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "scarletSeal"
-                    }
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "NOT_HAS": "scarletSeal"
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.4"
@@ -20097,18 +20047,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 1
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 1
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.5",
@@ -20120,18 +20064,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 2
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 2
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.6",
@@ -20143,18 +20081,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 3
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 3
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.7",
@@ -20166,18 +20098,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 4
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 4
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.8",

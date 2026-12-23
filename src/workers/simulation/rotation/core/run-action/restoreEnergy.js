@@ -8,6 +8,21 @@ export function handleRestoreEnergy(ctx, action) {
   const { onFieldId, runtime, energy: energyStore } = ctx.states;
   const { targets, mv, flat } = action.restoreEnergy;
 
+  if (gameId === WW) {
+    if (
+      action.ownerId === 1603 &&
+      (action.category === 'normalAttack' || action.category === 'resonanceSkill') &&
+      ctx.hasRule('camellya_buddingNoRestoreEnergy')
+    ) return;
+  }
+
+  const isCamellyaPistils = (
+    gameId === WW &&
+    action.ownerId === 1603 &&
+    (action.category === 'normalAttack' || action.category === 'resonanceSkill') &&
+    ctx.hasRule('camellya_pistilsMoreRestoreEnergy')
+  );
+
   const handleTarget = (targetId) => {
     if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) return;
 
@@ -27,19 +42,20 @@ export function handleRestoreEnergy(ctx, action) {
     }
 
     if (mv) {
+      const adjustedMv = isCamellyaPistils ? mv * 1.5 : mv;
       const prev = energyStore[targetId];
 
       const { buffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
       const statMap = toStatMap(gameId, ctx.buildMaps[targetId], buffMap);
       const energyRate = getEnergyLevel(gameId, statMap);
 
-      energyStore[targetId] = Math.min(maxEnergy, prev + mv * energyRate);
+      energyStore[targetId] = Math.min(maxEnergy, prev + adjustedMv * energyRate);
 
       if (ctx.saveSnapshots) {
         ctx.energyRecord[targetId].push({
           runtime,
           type: 'mv',
-          value: mv,
+          value: adjustedMv,
           energyRate,
         });
       }
@@ -54,13 +70,13 @@ export function handleRestoreEnergy(ctx, action) {
           const statMap = toStatMap(gameId, ctx.buildMaps[memberId], buffMap);
           const energyRate = getEnergyLevel(gameId, statMap);
 
-          energyStore[memberId] = Math.min(offFieldMaxEnergy, energyStore[memberId] + 0.5 * mv * energyRate);
+          energyStore[memberId] = Math.min(offFieldMaxEnergy, energyStore[memberId] + 0.5 * adjustedMv * energyRate);
 
           if (ctx.saveSnapshots) {
             ctx.energyRecord[memberId].push({
               runtime,
               type: 'mv',
-              value: 0.5 * mv,
+              value: 0.5 * adjustedMv,
               energyRate,
             });
           }

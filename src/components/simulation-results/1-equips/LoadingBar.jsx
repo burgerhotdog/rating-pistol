@@ -2,8 +2,11 @@ import { LinearProgress, Stack, Typography } from '@mui/material';
 import { useAccent } from '@/hooks';
 
 const LoadingBar = ({ results }) => {
-  const { disabled, title, message, progressDay } = results;
+  const { disabled, title, progressDay } = results;
   const accent = useAccent();
+
+  const day = Math.min(60, progressDay ?? 0);
+  const percent = day / 60 * 100;
 
   return (
     <Stack
@@ -25,7 +28,7 @@ const LoadingBar = ({ results }) => {
 
         <LinearProgress
           variant="determinate"
-          value={progressDay ?? 0}
+          value={percent}
           sx={{
             visibility: disabled ? 'hidden' : 'visible',
             backgroundColor: 'action.hover',
@@ -39,7 +42,7 @@ const LoadingBar = ({ results }) => {
           color="textSecondary"
           sx={{ height: '1.5em' }}
         >
-          {message}
+          {`Day ${day}`}
         </Typography>
       </Stack>
     </Stack>
