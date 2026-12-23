@@ -73,9 +73,11 @@ export function runAction(ctx, rawAction, options = {}) {
 
         const stacks = action.energyCost * resolveRatio * c1Ratio;
 
+        const resolveKey = ctx.cache.member[10000052].effectKeys['burst_resolve'];
+
         ctx.runCommands([{
           type: 'apply',
-          key: '10000052.10000052:effect6',
+          key: resolveKey,
           spec: { uses: 1, stacks },
         }], 10000052, action.ownerId);
       }

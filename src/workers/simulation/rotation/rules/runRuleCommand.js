@@ -9,10 +9,12 @@ import { applyUnisonBoon } from '../mechanics/unison';
 const ruleHandlers = {
   venti_restoreEnergy(ctx, _, __, state) {
     if (!state.absorbElement) return;
+    const { memberIds } = ctx.cache;
 
-    const targets = ctx.cache.memberIds.filter((memberId) =>
-      CHARACTER[GI][memberId].element === state.absorbElement
-    );
+    const targets = memberIds.filter((memberId) => {
+      const { element } = CHARACTER[GI][memberId];
+      return element === state.absorbElement;
+    });
 
     ctx.runAction({
       restoreEnergy: {

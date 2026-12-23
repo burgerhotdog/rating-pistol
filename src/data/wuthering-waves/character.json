@@ -63738,7 +63738,7 @@
         "rule": "heliacalEmber"
       },
       {
-        "ref": "blaze",
+        "ref": "forte_blaze",
         "apply": {
           "when": "command"
         },

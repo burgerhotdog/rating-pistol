@@ -18,7 +18,8 @@ const handlers = {
 
   mavuika_a4(ctx) {
     const { memberEffects } = ctx.states;
-    const { stacks = 0 } = memberEffects[10000106]['10000106.10000106:effect16'] ?? {};
+    const key = ctx.cache.member[10000106].effectKeys['a4_strength'];
+    const stacks = memberEffects[10000106][key]?.stacks ?? 0;
     return stacks / 20;
   },
 

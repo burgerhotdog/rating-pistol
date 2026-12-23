@@ -140,6 +140,8 @@ export function normalizeAction(gameId, rawAction, spec) {
       normalizeGauge(action, spec.weaponType);
       normalizeIcd(action, spec.weaponType);
     }
+  } else if (action.type && !action.hitOffsets) {
+    action.hitOffsets = [Math.round(action.duration * 0.65)];
   }
 
   if (action.healing) {

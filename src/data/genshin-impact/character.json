@@ -16063,13 +16063,7 @@
     },
     "teamPreset": [
       10000102,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalBurst.0",
-          "elementalSkill.0"
-        ]
-      },
+      10000106,
       10000041,
       10000043
     ]
@@ -55168,13 +55162,7 @@
     },
     "teamPreset": [
       10000101,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalBurst.0",
-          "elementalSkill.0"
-        ]
-      },
+      10000106,
       10000099,
       10000032
     ]
@@ -56252,13 +56240,7 @@
     },
     "teamPreset": [
       10000101,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalBurst.0",
-          "elementalSkill.0"
-        ]
-      },
+      10000106,
       10000099,
       10000032
     ]
@@ -56782,13 +56764,7 @@
     },
     "teamPreset": [
       10000102,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalBurst.0",
-          "elementalSkill.0"
-        ]
-      },
+      10000106,
       10000103,
       10000043
     ]
@@ -60600,9 +60576,7 @@
                 "ref": "elementalSkill.2"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_crucibleOfDeathAndLife"
-                }
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
               }
             },
             "action": {
@@ -60624,9 +60598,7 @@
                 ]
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_crucibleOfDeathAndLife"
-                }
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
               }
             },
             "action": {
@@ -60642,9 +60614,7 @@
                 "ref": "elementalSkill.9"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_crucibleOfDeathAndLife"
-                }
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
               }
             },
             "action": {
@@ -60663,9 +60633,7 @@
                 ]
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_crucibleOfDeathAndLife"
-                }
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
               }
             },
             "action": {
@@ -60713,16 +60681,34 @@
           "commands": [
             {
               "type": "apply",
+              "ref": "burst_nightsoul",
+              "spec": {
+                "uses": 1
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestrider"
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestriderDrain",
+              "spec": {
+                "offset": 111
+              }
+            },
+            {
+              "type": "apply",
               "ref": "burst_crucibleOfDeathAndLife",
               "spec": {
-                "duration": 8300
+                "duration": 8000
               }
             },
             {
               "type": "apply",
               "ref": "a4",
               "spec": {
-                "duration": 21300
+                "duration": 21000
               }
             },
             {
@@ -60737,6 +60723,24 @@
         "maxStacks": 200
       },
       {
+        "ref": "burst_nightsoul",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "action": {
+            "nightsoul": {
+              "value": 10
+            }
+          },
+          "commands": {
+            "type": "use",
+            "ref": "blessing_enter"
+          }
+        }
+      },
+      {
         "ref": "burst",
         "use": {
           "when": "use",
@@ -60748,16 +60752,7 @@
               "HAS": "burst_crucibleOfDeathAndLife"
             }
           },
-          "action": {
-            "nightsoul": {
-              "value": 10
-            }
-          },
           "commands": [
-            {
-              "type": "use",
-              "ref": "blessing_enter"
-            },
             {
               "type": "remove",
               "ref": "skill_ringDrain"
@@ -61508,7 +61503,8 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "duration": 1500
           },
           {
             "name": "Sunfell Slice",
@@ -61627,21 +61623,27 @@
       },
       "rotation": [
         "elementalBurst.0",
-        "elementalSkill.9",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.10",
-        "elementalSkill.11",
         "elementalSkill.0"
       ]
     },
     "teamPreset": [
-      10000106,
+      {
+        "id": 10000106,
+        "rotation": [
+          "elementalBurst.0",
+          "elementalSkill.9",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.11",
+          "elementalSkill.0"
+        ]
+      },
       10000032,
       10000107,
       10000103
@@ -64650,13 +64652,7 @@
     },
     "teamPreset": [
       10000111,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalBurst.0",
-          "elementalSkill.0"
-        ]
-      },
+      10000106,
       10000110,
       10000090
     ]
@@ -65357,13 +65353,7 @@
     },
     "teamPreset": [
       10000111,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalBurst.0",
-          "elementalSkill.0"
-        ]
-      },
+      10000106,
       10000110,
       10000090
     ]
@@ -68551,7 +68541,6 @@
     "element": "electro",
     "type": "polearm",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12613,
       "baseAtk": 330,
@@ -69027,7 +69016,6 @@
     "element": "dendro",
     "type": "catalyst",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 10654,
       "baseAtk": 255,
@@ -69804,7 +69792,6 @@
     "element": "electro",
     "type": "polearm",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12491,
       "baseAtk": 352,
@@ -71084,7 +71071,6 @@
     "element": "dendro",
     "type": "catalyst",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12704,
       "baseAtk": 344,
@@ -74275,7 +74261,6 @@
     "element": "geo",
     "type": "sword",
     "region": "liyue",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12919,
       "baseAtk": 225,
@@ -78509,7 +78494,6 @@
     },
     "energy": 60,
     "moonsign": true,
-    "vision": "moonWheel",
     "effects": [
       {
         "ref": "skill_lumiSuper",
@@ -80441,7 +80425,6 @@
     "element": "cryo",
     "type": "claymore",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 13226,
       "baseAtk": 342,
@@ -81225,7 +81208,6 @@
     "element": "electro",
     "type": "catalyst",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 11634,
       "baseAtk": 263,
@@ -83794,7 +83776,6 @@
     "element": "anemo",
     "type": "sword",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 13262,
       "baseAtk": 354,
@@ -88799,7 +88780,6 @@
     "element": "cryo",
     "type": "sword",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 12981,
       "baseAtk": 335,

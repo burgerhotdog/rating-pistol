@@ -16,6 +16,17 @@ import {
   cacheTuneResponses,
 } from './game-specific/wuthering-waves';
 
+function buildEffectKeys(effects) {
+  const lookup = {};
+
+  for (const effectKey in effects) {
+    const { ref } = effects[effectKey];
+    if (ref) lookup[ref] = effectKey;
+  }
+
+  return lookup;
+}
+
 function buildCacheMember(cache, member) {
   const { gameId, memberIds, counts } = cache;
   const mCache = { ...member };
@@ -48,6 +59,8 @@ function buildCacheMember(cache, member) {
   mCache.charEffectDefs = charEffectDefs;
   mCache.weapEffectDefs = weapEffectDefs;
   mCache.setEffectDefs = setEffectDefs;
+
+  mCache.effectKeys = buildEffectKeys(charEffectDefs);
 
   const effectDefs = {
     ...charEffectDefs,
