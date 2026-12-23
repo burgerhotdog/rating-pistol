@@ -3,7 +3,6 @@
     "name": "Woodpecker Electro",
     "version": 1.0,
     "id": 31000,
-    "icon": "zenless-zone-zero/set/31000.webp",
     "bonuses": [
       2,
       4
@@ -81,7 +80,6 @@
     "name": "Puffer Electro",
     "version": 1.0,
     "id": 31100,
-    "icon": "zenless-zone-zero/set/31100.webp",
     "bonuses": [
       2,
       4
@@ -127,7 +125,6 @@
     "name": "Shockstar Disco",
     "version": 1.0,
     "id": 31200,
-    "icon": "zenless-zone-zero/set/31200.webp",
     "bonuses": [
       2,
       4
@@ -168,7 +165,6 @@
     "name": "Freedom Blues",
     "version": 1.0,
     "id": 31300,
-    "icon": "zenless-zone-zero/set/31300.webp",
     "bonuses": [
       2,
       4
@@ -189,7 +185,6 @@
     "name": "Hormone Punk",
     "version": 1.0,
     "id": 31400,
-    "icon": "zenless-zone-zero/set/31400.webp",
     "bonuses": [
       2,
       4
@@ -223,7 +218,6 @@
     "name": "Soul Rock",
     "version": 1.0,
     "id": 31500,
-    "icon": "zenless-zone-zero/set/31500.webp",
     "bonuses": [
       2,
       4
@@ -244,7 +238,6 @@
     "name": "Swing Jazz",
     "version": 1.0,
     "id": 31600,
-    "icon": "zenless-zone-zero/set/31600.webp",
     "bonuses": [
       2,
       4
@@ -287,7 +280,6 @@
     "name": "Chaos Jazz",
     "version": 1.2,
     "id": 31800,
-    "icon": "zenless-zone-zero/set/31800.webp",
     "bonuses": [
       2,
       4
@@ -350,7 +342,6 @@
     "name": "Proto Punk",
     "version": 1.2,
     "id": 31900,
-    "icon": "zenless-zone-zero/set/31900.webp",
     "bonuses": [
       2,
       4
@@ -393,7 +384,6 @@
     "name": "Inferno Metal",
     "version": 1.0,
     "id": 32200,
-    "icon": "zenless-zone-zero/set/32200.webp",
     "bonuses": [
       2,
       4
@@ -432,7 +422,6 @@
     "name": "Chaotic Metal",
     "version": 1.0,
     "id": 32300,
-    "icon": "zenless-zone-zero/set/32300.webp",
     "bonuses": [
       2,
       4
@@ -470,7 +459,6 @@
     "name": "Thunder Metal",
     "version": 1.0,
     "id": 32400,
-    "icon": "zenless-zone-zero/set/32400.webp",
     "bonuses": [
       2,
       4
@@ -500,7 +488,6 @@
     "name": "Polar Metal",
     "version": 1.0,
     "id": 32500,
-    "icon": "zenless-zone-zero/set/32500.webp",
     "bonuses": [
       2,
       4
@@ -539,7 +526,6 @@
     "name": "Fanged Metal",
     "version": 1.0,
     "id": 32600,
-    "icon": "zenless-zone-zero/set/32600.webp",
     "bonuses": [
       2,
       4
@@ -579,7 +565,6 @@
     "name": "Branch & Blade Song",
     "version": 1.4,
     "id": 32700,
-    "icon": "zenless-zone-zero/set/32700.webp",
     "bonuses": [
       2,
       4
@@ -624,7 +609,6 @@
     "name": "Astral Voice",
     "version": 1.4,
     "id": 32800,
-    "icon": "zenless-zone-zero/set/32800.webp",
     "bonuses": [
       2,
       4
@@ -655,7 +639,6 @@
     "name": "Shadow Harmony",
     "version": 1.6,
     "id": 32900,
-    "icon": "zenless-zone-zero/set/32900.webp",
     "bonuses": [
       2,
       4
@@ -701,7 +684,6 @@
     "name": "Phaethon's Melody",
     "version": 1.6,
     "id": 33000,
-    "icon": "zenless-zone-zero/set/33000.webp",
     "bonuses": [
       2,
       4
@@ -759,7 +741,6 @@
     "name": "Yunkui Tales",
     "version": 2.0,
     "id": 33100,
-    "icon": "zenless-zone-zero/set/33100.webp",
     "bonuses": [
       2,
       4
@@ -810,7 +791,6 @@
     "name": "King of the Summit",
     "version": 2.0,
     "id": 33200,
-    "icon": "zenless-zone-zero/set/33200.webp",
     "bonuses": [
       2,
       4
@@ -891,7 +871,6 @@
     "name": "Dawn's Bloom",
     "version": 2.2,
     "id": 33300,
-    "icon": "zenless-zone-zero/set/33300.webp",
     "bonuses": [
       2,
       4
@@ -945,7 +924,6 @@
     "name": "Moonlight Lullaby",
     "version": 2.2,
     "id": 33400,
-    "icon": "zenless-zone-zero/set/33400.webp",
     "bonuses": [
       2,
       4
@@ -993,7 +971,6 @@
     "name": "White Water Ballad",
     "version": 2.5,
     "id": 33500,
-    "icon": "zenless-zone-zero/set/33500.webp",
     "bonuses": [
       2,
       4
@@ -1024,7 +1001,6 @@
     "name": "Shining Aria",
     "version": 2.5,
     "id": 33600,
-    "icon": "zenless-zone-zero/set/33600.webp",
     "bonuses": [
       2,
       4
@@ -1073,7 +1049,6 @@
     "name": "Bunny in Wonderland",
     "version": 2.7,
     "id": 33700,
-    "icon": "zenless-zone-zero/set/33700.webp",
     "bonuses": [
       2,
       4
@@ -1114,7 +1089,6 @@
     "name": "Notes From the Chained",
     "version": 2.7,
     "id": 33800,
-    "icon": "zenless-zone-zero/set/33800.webp",
     "bonuses": [
       2,
       4
@@ -1136,7 +1110,6 @@
     "name": "Wuthering Salon",
     "version": 3.0,
     "id": 33900,
-    "icon": "zenless-zone-zero/set/33900.webp",
     "bonuses": [
       2,
       4
@@ -1184,7 +1157,6 @@
     "name": "The Sky Ablaze",
     "version": 3.0,
     "id": 34000,
-    "icon": "zenless-zone-zero/set/34000.webp",
     "bonuses": [
       2,
       4
@@ -1239,7 +1211,6 @@
     "name": "Feathered Fate",
     "version": 3.1,
     "id": 34100,
-    "icon": "zenless-zone-zero/set/34100.webp",
     "bonuses": [
       2,
       4
@@ -1252,7 +1223,6 @@
     "name": "Thorned Rose",
     "version": 3.1,
     "id": 34200,
-    "icon": "zenless-zone-zero/set/34200.webp",
     "bonuses": [
       2,
       4
@@ -1265,7 +1235,6 @@
     "name": "Monument of the Star",
     "version": 3.4,
     "id": 34300,
-    "icon": "zenless-zone-zero/set/34300.webp",
     "bonuses": [
       2,
       4
@@ -1278,7 +1247,6 @@
     "name": "Bloodwing Nocturne",
     "version": 3.4,
     "id": 34400,
-    "icon": "zenless-zone-zero/set/34400.webp",
     "bonuses": [
       2,
       4

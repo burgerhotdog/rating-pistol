@@ -4,9 +4,9 @@ import { readJson, writeJson } from './utils/io.js';
 import { fetchJson } from './utils/fetch.js';
 import { getVersion } from './utils/getVersion.js';
 
-const gameId = 'wuthering-waves';
+const gameId = 'zenless-zone-zero';
 const gameUrl = 'ww';
-const dataType = 'character';
+const dataType = 'weapon';
 
 const categories = [
   {

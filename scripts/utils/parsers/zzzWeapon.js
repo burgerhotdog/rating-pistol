@@ -24,7 +24,6 @@ export function zzzWeapon(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `zenless-zone-zero/weapon/${id}.webp`,
     quality: Number(data.rarity) + 1,
     type: wt,
     stats: {

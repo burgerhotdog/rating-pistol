@@ -238,7 +238,6 @@ export function wwCharacter(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `wuthering-waves/character/${id}.webp`,
     quality: Number(data.rarity),
     element: elements[Number(data.element) - 1],
     type: types[Number(data.weapon) - 1],

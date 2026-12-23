@@ -44,7 +44,6 @@ export function wwEcho(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `wuthering-waves/echo/${id}.webp`,
     sets: Object.keys(data.group).map(Number),
     cost: pick({ 0: 1, 1: 3, 2: 4, 3: 4 }, data.intensity_code),
     effects: [],

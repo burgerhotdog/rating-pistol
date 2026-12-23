@@ -182,7 +182,6 @@ export function giCharacter(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `genshin-impact/character/${id}.webp`,
     quality: data.rarity === 'QUALITY_PURPLE' ? 4 : 5,
     element: data.element.toLowerCase(),
     type: pick(types, data.weapon),

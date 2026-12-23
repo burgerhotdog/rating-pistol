@@ -342,7 +342,6 @@ export function zzzCharacter(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `zenless-zone-zero/character/${id}.webp`,
     quality: Number(data.rarity) + 1,
     element: Object.values(data.element_type)[0].toLowerCase(),
     type: Object.values(data.weapon_type)[0].toLowerCase(),
