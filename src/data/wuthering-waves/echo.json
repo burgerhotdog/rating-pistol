@@ -3410,6 +3410,775 @@
       "type": "echoSkill"
     }
   },
+  "6000226": {
+    "disabled": true,
+    "name": "Deep Digger",
+    "version": 4.0,
+    "id": 6000226,
+    "icon": "wuthering-waves/echo/6000226.webp",
+    "sets": [
+      40
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Deep Digger",
+        "type": "echoSkill",
+        "damage": {
+          "element": "glacio",
+          "multipliers": [
+            {
+              "mv": 2.052
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6000227": {
+    "disabled": true,
+    "name": "Mirabelle MBD-01",
+    "version": 4.0,
+    "id": 6000227,
+    "icon": "wuthering-waves/echo/6000227.webp",
+    "sets": [
+      39
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Mirabelle MBD-01",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.3852
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Mirabelle MBD-01",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.2889
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000228": {
+    "disabled": true,
+    "name": "Scavenging Miner",
+    "version": 4.0,
+    "id": 6000228,
+    "icon": "wuthering-waves/echo/6000228.webp",
+    "sets": [
+      40
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Scavenging Miner",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 1.296
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000229": {
+    "disabled": true,
+    "name": "Scavenging Miner: Fractured",
+    "version": 4.0,
+    "id": 6000229,
+    "icon": "wuthering-waves/echo/6000229.webp",
+    "sets": [
+      39
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Scavenging Miner: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 0.4104
+            }
+          ]
+        }
+      },
+      {
+        "name": "Echo Skill: Scavenging Miner: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 1.6416
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6000230": {
+    "disabled": true,
+    "name": "R8-DIO LDR600",
+    "version": 4.0,
+    "id": 6000230,
+    "icon": "wuthering-waves/echo/6000230.webp",
+    "sets": [
+      40
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: R8-DIO LDR600",
+        "type": "echoSkill",
+        "damage": {
+          "element": "electro",
+          "multipliers": [
+            {
+              "mv": 1.026
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6000231": {
+    "disabled": true,
+    "name": "R8-DIO LDR600: Fractured",
+    "version": 4.0,
+    "id": 6000231,
+    "icon": "wuthering-waves/echo/6000231.webp",
+    "sets": [
+      39
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: R8-DIO LDR600: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "electro",
+          "multipliers": [
+            {
+              "mv": 0.5184
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: R8-DIO LDR600: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "electro",
+          "multipliers": [
+            {
+              "mv": 0.7776
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000232": {
+    "disabled": true,
+    "name": "Boomie Zoomie",
+    "version": 4.0,
+    "id": 6000232,
+    "icon": "wuthering-waves/echo/6000232.webp",
+    "sets": [
+      39
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Boomie Zoomie",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 1.2326
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Boomie Zoomie",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.1155
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000233": {
+    "disabled": true,
+    "name": "Boomie Zoomie: Fractured",
+    "version": 4.0,
+    "id": 6000233,
+    "icon": "wuthering-waves/echo/6000233.webp",
+    "sets": [
+      40
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Boomie Zoomie: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 1.2326
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Boomie Zoomie: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.1155
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000234": {
+    "disabled": true,
+    "name": "Wreckborn Siren",
+    "version": 4.0,
+    "id": 6000234,
+    "icon": "wuthering-waves/echo/6000234.webp",
+    "sets": [
+      39
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Wreckborn Siren",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 2.1888
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Wreckborn Siren",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 0.5472
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000235": {
+    "disabled": true,
+    "name": "Wreckborn Siren: Fractured",
+    "version": 4.0,
+    "id": 6000235,
+    "icon": "wuthering-waves/echo/6000235.webp",
+    "sets": [
+      40
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Wreckborn Siren: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 2.1888
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Wreckborn Siren: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "aero",
+          "multipliers": [
+            {
+              "mv": 0.5472
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000236": {
+    "disabled": true,
+    "name": "Wreck Shark",
+    "version": 4.0,
+    "id": 6000236,
+    "icon": "wuthering-waves/echo/6000236.webp",
+    "sets": [
+      40
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Wreck Shark",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.2406
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Wreck Shark",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.4501
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000237": {
+    "disabled": true,
+    "name": "Wreck Shark: Blast",
+    "version": 4.0,
+    "id": 6000237,
+    "icon": "wuthering-waves/echo/6000237.webp",
+    "sets": [
+      39
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Wreck Shark: Blast",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.2406
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000238": {
+    "disabled": true,
+    "name": "Wreck Shark: Swift",
+    "version": 4.0,
+    "id": 6000238,
+    "icon": "wuthering-waves/echo/6000238.webp",
+    "sets": [
+      39
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Wreck Shark: Swift",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 1.0728
+            }
+          ]
+        }
+      },
+      {
+        "name": "Echo Skill: Wreck Shark: Swift",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.5364
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6000239": {
+    "disabled": true,
+    "name": "Iron Roar",
+    "version": 4.0,
+    "id": 6000239,
+    "icon": "wuthering-waves/echo/6000239.webp",
+    "sets": [
+      39
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Iron Roar",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.7704
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Iron Roar",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 1.1556
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000240": {
+    "disabled": true,
+    "name": "Iron Roar: Fractured",
+    "version": 4.0,
+    "id": 6000240,
+    "icon": "wuthering-waves/echo/6000240.webp",
+    "sets": [
+      40
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Iron Roar: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 2.682
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6000241": {
+    "disabled": true,
+    "name": "Ibar V2: Laser",
+    "version": 4.0,
+    "id": 6000241,
+    "icon": "wuthering-waves/echo/6000241.webp",
+    "sets": [
+      40
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Ibar V2: Laser",
+        "type": "echoSkill",
+        "damage": {
+          "element": "electro",
+          "multipliers": [
+            {
+              "mv": 2.376
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000242": {
+    "disabled": true,
+    "name": "Ibar V2: Blast",
+    "version": 4.0,
+    "id": 6000242,
+    "icon": "wuthering-waves/echo/6000242.webp",
+    "sets": [
+      39
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Ibar V2: Blast",
+        "type": "echoSkill",
+        "damage": {
+          "element": "electro",
+          "multipliers": [
+            {
+              "mv": 2.376
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000243": {
+    "disabled": true,
+    "name": "Ceto",
+    "version": 4.0,
+    "id": 6000243,
+    "icon": "wuthering-waves/echo/6000243.webp",
+    "sets": [
+      40
+    ],
+    "cost": 4,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Ceto",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 2.736
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000244": {
+    "disabled": true,
+    "name": "Polemos",
+    "version": 4.0,
+    "id": 6000244,
+    "icon": "wuthering-waves/echo/6000244.webp",
+    "sets": [
+      39
+    ],
+    "cost": 4,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Polemos",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.4104
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Polemos",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 0.0912
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Polemos",
+        "type": "echoSkill",
+        "damage": {
+          "element": "fusion",
+          "multipliers": [
+            {
+              "mv": 1.7784
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000245": {
+    "disabled": true,
+    "name": "Reminiscence: Satoris",
+    "version": 4.0,
+    "id": 6000245,
+    "icon": "wuthering-waves/echo/6000245.webp",
+    "sets": [
+      40
+    ],
+    "cost": 4,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Reminiscence: Satoris",
+        "type": "echoSkill",
+        "attr": "hp",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.094
+            }
+          ]
+        }
+      },
+      {
+        "name": "Echo Skill: Reminiscence: Satoris",
+        "type": "echoSkill",
+        "attr": "hp",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.0128
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "6000246": {
+    "disabled": true,
+    "name": "Mirabelle MBD-01: Fractured",
+    "version": 4.0,
+    "id": 6000246,
+    "icon": "wuthering-waves/echo/6000246.webp",
+    "sets": [
+      39
+    ],
+    "cost": 1,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Mirabelle MBD-01: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.3852
+            }
+          ]
+        },
+        "duration": 0
+      },
+      {
+        "name": "Echo Skill: Mirabelle MBD-01: Fractured",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 0.2889
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
+  "6000252": {
+    "disabled": true,
+    "name": "Spiny Saucer",
+    "version": 4.0,
+    "id": 6000252,
+    "icon": "wuthering-waves/echo/6000252.webp",
+    "sets": [
+      40
+    ],
+    "cost": 3,
+    "effects": [],
+    "action": [
+      {
+        "name": "Echo Skill: Spiny Saucer",
+        "type": "echoSkill",
+        "damage": {
+          "element": "spectro",
+          "multipliers": [
+            {
+              "mv": 1.926
+            }
+          ]
+        },
+        "duration": 0
+      }
+    ]
+  },
   "390070051": {
     "name": "Vanguard Junrock",
     "version": 1.0,

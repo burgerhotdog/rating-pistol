@@ -1264,6 +1264,20 @@
       }
     ]
   },
+  "21010114": {
+    "disabled": true,
+    "name": "Old Fang",
+    "version": 4.0,
+    "id": 21010114,
+    "icon": "wuthering-waves/weapon/21010114.webp",
+    "quality": 4,
+    "type": "broadblade",
+    "stats": {
+      "baseAtk": 462,
+      "critRate%": 0.1215
+    },
+    "effects": []
+  },
   "21020011": {
     "name": "Training Sword",
     "version": 1.0,
@@ -3892,6 +3906,20 @@
         }
       }
     ]
+  },
+  "21030086": {
+    "disabled": true,
+    "name": "Meow",
+    "version": 4.0,
+    "id": 21030086,
+    "icon": "wuthering-waves/weapon/21030086.webp",
+    "quality": 5,
+    "type": "pistols",
+    "stats": {
+      "baseAtk": 412,
+      "energyRegen%": 0.7704
+    },
+    "effects": []
   },
   "21030094": {
     "name": "Romance in Farewell",
@@ -6523,5 +6551,19 @@
         }
       }
     ]
+  },
+  "21050126": {
+    "disabled": true,
+    "name": "Nightmare's Desire",
+    "version": 4.0,
+    "id": 21050126,
+    "icon": "wuthering-waves/weapon/21050126.webp",
+    "quality": 5,
+    "type": "rectifier",
+    "stats": {
+      "baseAtk": 587,
+      "critRate%": 0.243
+    },
+    "effects": []
   }
 }

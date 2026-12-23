@@ -176,7 +176,7 @@ function parseSkills(data) {
     for (const { format, name, param } of Object.values(level)) {
       if (!param[0][0].includes('%')) continue;
 
-      const attr = parseAttr(format);
+      const attr = parseAttr(format ?? '');
       const concertoSum = parseConcerto(damageDataLookup, param[0][0]);
       const energyMv = parseEnergy(damageDataLookup, param[0][0]);
       const offTuneBuildup = parseOffTuneBuildup(damageDataLookup, param[0][0]);

@@ -12,6 +12,9 @@ Characters:
         No golden rule concerto
     Mornye
         No Ranks
+    Phoebe
+        No Outro Frazzle extension
+        No Ranks
     Rover Electro
         No consume 60 concerto
     Sanhua

@@ -2100,5 +2100,29 @@
         }
       }
     ]
+  },
+  "39": {
+    "name": "Thorns of Ambition",
+    "version": 4.0,
+    "id": 39,
+    "icon": "wuthering-waves/set/39.webp",
+    "bonuses": [
+      2,
+      5
+    ],
+    "halfStat": "fusionDmgBonus%",
+    "effects": []
+  },
+  "40": {
+    "name": "Vow for Tomorrow",
+    "version": 4.0,
+    "id": 40,
+    "icon": "wuthering-waves/set/40.webp",
+    "bonuses": [
+      2,
+      5
+    ],
+    "halfStat": "healingBonus%",
+    "effects": []
   }
 }
