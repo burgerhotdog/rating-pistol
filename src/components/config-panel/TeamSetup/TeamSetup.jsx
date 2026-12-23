@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { Avatar, IconButton, Stack, Typography } from '@mui/material';
-import { useData } from '@/hooks';
+import { useData, usePageParams } from '@/hooks';
+import { getIdIcon } from '@/utils';
 import TeamSetupDialog from './TeamSetupDialog';
 
 const TeamSetup = ({ team, setTeam }) => {
+  const { gameId } = usePageParams();
   const [open, setOpen] = useState(false);
   const charData = useData('character');
 
   const renderAvatar = ({ id }, index) => (
     <Avatar
       key={index}
-      src={charData[id]?.icon}
+      src={getIdIcon(gameId, 'character', id)}
       alt={charData[id]?.name}
     />
   );

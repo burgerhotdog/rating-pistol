@@ -13,10 +13,11 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material';
-import { useData } from '@/hooks';
-import { formatStr } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { formatStr, getIdIcon } from '@/utils';
 
 const CharacterPickerDialog = ({ open, onClose, onSelect, allyIds }) => {
+  const { gameId } = usePageParams();
   const characters = useData('character');
   const elements = useData('element');
   const types = useData('type');
@@ -114,7 +115,7 @@ const CharacterPickerDialog = ({ open, onClose, onSelect, allyIds }) => {
             gap: 1,
           }}
         >
-          {options.map(({ disabled, id, name, icon }) => {
+          {options.map(({ disabled, id, name }) => {
             const isDisabled = disabled || allyIds.includes(id);
 
             return (
@@ -128,7 +129,7 @@ const CharacterPickerDialog = ({ open, onClose, onSelect, allyIds }) => {
                 >
                   <CardMedia
                     component="img"
-                    src={icon}
+                    src={getIdIcon(gameId, 'character', id)}
                     alt={name}
                     loading="lazy"
                     sx={{

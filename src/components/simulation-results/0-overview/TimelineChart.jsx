@@ -10,13 +10,13 @@ import {
   YAxis,
 } from 'recharts';
 import { useData, usePageParams } from '@/hooks';
-import { formatDmg, formatNum, formatStr } from '@/utils';
+import { formatDmg, formatNum, formatStr, getIdIcon } from '@/utils';
 
 function buildAreaStack(memberIds, snapshots, gameId, charDatas, elemDatas) {
   const areaStack = memberIds.map((memberId) => {
-    const { name, element, icon } = charDatas[memberId];
+    const { name, element } = charDatas[memberId];
     const { color } = elemDatas[element];
-    return { dataKey: memberId, name, color, icon };
+    return { dataKey: memberId, name, color, icon: getIdIcon(gameId, 'character', memberId) };
   });
 
   const systemDamageTypes = {};

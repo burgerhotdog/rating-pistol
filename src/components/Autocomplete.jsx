@@ -62,6 +62,7 @@ export const MultiAutocomplete = ({
   label,
   onChange,
   getOptionKey = (option) => option.id,
+  getChipLabel = (option) => option.bonus,
   ...props
 }) => {
   return (
@@ -69,7 +70,7 @@ export const MultiAutocomplete = ({
       {...props}
       multiple
       options={options}
-      getOptionLabel={(option) => option.name}
+      getOptionLabel={(option) => option?.name ?? ''}
       isOptionEqualToValue={(option, val) => getOptionKey(option) === getOptionKey(val)}
       value={value}
       onChange={(_, newValue) => onChange(newValue)}
@@ -80,7 +81,7 @@ export const MultiAutocomplete = ({
           <Chip
             key={key}
             avatar={<Avatar src={option.icon} />}
-            label={option.bonus}
+            label={getChipLabel(option)}
             {...tagProps}
           />
         );

@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useBuilds, useData, usePageParams } from '@/hooks';
-import { initMember } from '@/utils';
+import { initMember, getIdIcon } from '@/utils';
 import CharacterPickerDialog from './CharacterPickerDialog';
 
 const CharacterPicker = ({ member, setMember, allyIds }) => {
@@ -40,7 +40,7 @@ const CharacterPicker = ({ member, setMember, allyIds }) => {
           <Card sx={{ width: 80 }}>
             <CardActionArea onClick={() => setOpen(true)} disabled={disabled}>
               <CardMedia
-                image={memberData?.icon}
+                image={getIdIcon(gameId, 'character', member.id)}
                 title={memberData?.name ?? null}
                 sx={{ width: 80, height: 80 }}
               />

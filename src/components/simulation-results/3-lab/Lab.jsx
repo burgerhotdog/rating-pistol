@@ -18,6 +18,8 @@ import {
 import { HSR } from '@/data';
 import { Switch, Tabs } from '@/components/Colored';
 import { useAccent, useData } from '@/hooks';
+import { getIdIcon } from '@/utils';
+import { MultiAutocomplete } from '../../Autocomplete';
 import SetCounts from '../../config-panel/TeamSetup/MemberCard/SetCounts';
 import WeaponsDialog from './WeaponsDialog';
 import SetsDialog from './SetsDialog';
@@ -45,8 +47,9 @@ const Lab = ({ results }) => {
       weapon.type === characters[userMember.id].type &&
       weapon.id !== userMember.weaponId
     )
-    .sort((a, b) => b.quality - a.quality || b.version - a.version || b.id - a.id),
-  [weapons, characters, userMember]);
+    .sort((a, b) => b.quality - a.quality || b.version - a.version || b.id - a.id)
+    .map((data) => ({ ...data, icon: getIdIcon(gameId, 'weapon', data.id) })),
+  [gameId, weapons, characters, userMember]);
 
   useEffect(() => () => {
     workerRef.current?.terminate();
@@ -122,19 +125,17 @@ const Lab = ({ results }) => {
         <Box sx={{ flex: 1, minWidth: 0, minHeight: 0, overflowY: 'auto', px: 2, pb: 2 }}>
           {tab === 0 ? (
             <Stack spacing={2}>
-              <Autocomplete
-                multiple
+              <MultiAutocomplete
                 options={weaponOptions}
                 value={weaponOptions.filter((weapon) => weaponIds.includes(weapon.id))}
-                onChange={(_, value) => {
+                onChange={(value) => {
                   setWeaponIds(value.map((weapon) => weapon.id));
                   clearResults('weapons');
                 }}
-                getOptionLabel={(weapon) => weapon.name}
-                isOptionEqualToValue={(option, value) => option.id === value.id}
                 groupBy={(weapon) => `${weapon.quality}-Star`}
+                getChipLabel={(option) => option?.name ?? ''}
                 disabled={running}
-                renderInput={(params) => <TextField {...params} label="Weapons to compare" />}
+                label="Weapons to compare"
               />
               <FormControlLabel
                 label="Normalize crit ratio & energy"

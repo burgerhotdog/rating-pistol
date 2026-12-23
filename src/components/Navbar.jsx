@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Avatar, Tab, Tabs } from '@mui/material';
 import { useSortedBuilds, useData, usePageParams } from '@/hooks';
+import { getIdIcon } from '@/utils';
 
 const Navbar = () => {
   const { gameId, charId } = usePageParams();
@@ -22,13 +23,13 @@ const Navbar = () => {
       slotProps={{ indicator: { style: { display: 'none' } } }}
     >
       {sortedKeys.map(({ id }) => {
-        const { name, icon } = charDatas[id];
+        const { name } = charDatas[id];
         return (
           <Tab
             key={id}
             value={id}
             title={name}
-            icon={<Avatar src={icon} alt={name} />}
+            icon={<Avatar src={getIdIcon(gameId, 'character', id)} alt={name} />}
             sx={{
               minWidth: 0,
               '&:hover': { backgroundColor: 'action.hover' },

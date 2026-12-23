@@ -14,6 +14,7 @@ import {
 import { useBuild } from '@/contexts';
 import { ZZZ } from '@/data';
 import { useData } from '@/hooks';
+import { getIdIcon } from '@/utils';
 import { parseEnka } from './parseEnka';
 
 const SelectDialog = ({ open, onClose, charEnkas }) => {
@@ -72,7 +73,7 @@ const SelectDialog = ({ open, onClose, charEnkas }) => {
       >
         {charEnkas.map((charEnka) => {
           const id = charEnka.avatarId;
-          const { name, icon } = charDatas[id];
+          const { name } = charDatas[id];
           const isSelected = selectedIds.has(id);
 
           return (
@@ -90,7 +91,7 @@ const SelectDialog = ({ open, onClose, charEnkas }) => {
               <CardActionArea onClick={() => toggleSelected(id)}>
                 <CardMedia
                   component="img"
-                  src={icon}
+                  src={getIdIcon(gameId, 'character', id)}
                   alt={name}
                   loading="lazy"
                   sx={{

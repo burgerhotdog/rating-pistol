@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { useParams } from 'react-router-dom';
 import { Paper, Stack, Typography } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import {
@@ -11,8 +10,8 @@ import {
   YAxis,
 } from 'recharts';
 import { ECHO, SET } from '@/data';
-import { useAccent, useData } from '@/hooks';
-import { formatDmg, formatNum } from '@/utils';
+import { useAccent, usePageParams } from '@/hooks';
+import { formatDmg, formatNum, getIdIcon } from '@/utils';
 
 // Trailing `|<echoId>` encodes the main echo that produced the result, if any
 function splitComboKey(comboKey) {
@@ -30,9 +29,9 @@ function toComboKey(setCounts, echoId) {
   return echoId != null ? `${setKey}|${echoId}` : setKey;
 }
 
-function getComboIcons(comboKey, setDatas) {
+function getComboIcons(gameId, comboKey) {
   const { setKey, echoId } = splitComboKey(comboKey);
-  const icons = setKey.split('+').map((partStr) => setDatas[partStr.split('_')[0]]?.icon);
+  const icons = setKey.split('+').map((partStr) => getIdIcon(gameId, 'set', partStr.split('_')[0]));
   if (echoId != null) icons.push(ECHO[echoId]?.icon);
   return icons.filter(Boolean);
 }
@@ -119,10 +118,9 @@ const renderTooltip = ({ gameId, payload }) => {
 };
 
 const SetsDialog = ({ userMember, userDps, setResults }) => {
-  const { gameId } = useParams();
+  const { gameId } = usePageParams();
   const { palette } = useTheme();
   const accent = useAccent();
-  const setDatas = useData('set');
 
   const data = buildData(setResults, userDps, userMember.setCounts, userMember.mainEcho);
 
@@ -162,7 +160,7 @@ const SetsDialog = ({ userMember, userDps, setResults }) => {
             const ix = x + 8;
             const iy = y + (height - size) / 2;
 
-            const icons = getComboIcons(entry.comboKey, setDatas).toReversed();
+            const icons = getComboIcons(gameId, entry.comboKey).toReversed();
 
             return (
               <g>

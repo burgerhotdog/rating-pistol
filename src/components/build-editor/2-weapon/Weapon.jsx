@@ -1,26 +1,28 @@
 import { useMemo } from 'react';
 import { Stack, TextField } from '@mui/material';
 import { Autocomplete } from '@/components/Autocomplete';
-import { useData } from '@/hooks';
-import { inRange } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { inRange, getIdIcon } from '@/utils';
 
 const Weapon = ({ draft, setDraft }) => {
+  const { gameId } = usePageParams();
   const weapons = useData('weapon');
   const miscData = useData('misc');
 
   const typeLock = useData('character')[draft?.id]?.type;
   const options = useMemo(
     () => Object.values(weapons)
-      .filter((weapon) =>
-        !typeLock ||
-        weapon.type === typeLock
-      )
+      .filter((weapon) => !typeLock || weapon.type === typeLock)
       .sort((a, b) =>
         b.quality - a.quality ||
         b.version - a.version ||
         b.id - a.id
-      ),
-    [weapons, typeLock],
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'weapon', data.id),
+      })),
+    [gameId, weapons, typeLock],
   );
 
   return (

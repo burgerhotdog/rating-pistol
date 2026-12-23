@@ -10,8 +10,8 @@ import {
   YAxis,
   matchByDataKey,
 } from 'recharts';
-import { useData } from '@/hooks';
-import { formatDmg, formatNum } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { formatDmg, formatNum, getIdIcon } from '@/utils';
 
 const renderTooltip = ({ payload, label }) => {
   const { empty, dps = 0, pct = 0, isUser } = payload?.[0]?.payload ?? {};
@@ -45,6 +45,7 @@ const renderTooltip = ({ payload, label }) => {
 };
 
 const WeaponsDialog = ({ userMember, userDps, weaponResults, normalize }) => {
+  const { gameId } = usePageParams();
   const { palette, qualityColors } = useTheme();
   const weapDatas = useData('weapon');
   const userWeaponId = userMember.weaponId;
@@ -62,14 +63,14 @@ const WeaponsDialog = ({ userMember, userDps, weaponResults, normalize }) => {
     .map((result) => {
       const { weaponId, weaponRank } = result;
       const dps = getDps(result);
-      const { name, icon, quality } = weapDatas[weaponId];
+      const { name, quality } = weapDatas[weaponId];
       const isUser = weaponId === userWeaponId;
 
       return {
         weaponId,
         weaponRank,
         name: `${name} R${weaponRank}${isUser ? ' (Current)' : ''}`,
-        icon,
+        icon: getIdIcon(gameId, 'weapon', weaponId),
         dps,
         pct: (dps / userDps) * 100,
         isUser,

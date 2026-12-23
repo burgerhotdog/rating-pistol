@@ -1,5 +1,7 @@
+import { WW } from '@/data';
 import { useEffect, useMemo } from 'react';
 import { useData } from '@/hooks';
+import { getIdIcon } from '@/utils';
 import { Autocomplete } from '../../../Autocomplete';
 
 const MainEcho = ({ memberId, setCounts = {}, mainEcho, onChange }) => {
@@ -8,7 +10,8 @@ const MainEcho = ({ memberId, setCounts = {}, mainEcho, onChange }) => {
   const options = useMemo(
     () => Object.values(echoData)
       .filter((echo) => echo.sets.some((set) => set in setCounts))
-      .sort((a, b) => b.cost - a.cost || a.name.localeCompare(b.name)),
+      .sort((a, b) => b.cost - a.cost || a.name.localeCompare(b.name))
+      .map((data) => ({ ...data, icon: getIdIcon(WW, 'echo', data.id) })),
     [echoData, setCounts],
   );
 

@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { Stack, TextField } from '@mui/material';
 import { Autocomplete } from '@/components/Autocomplete';
-import { useData } from '@/hooks';
-import { inRange } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { inRange, getIdIcon } from '@/utils';
 
 const Character = ({ draft, setDraft, edit }) => {
+  const { gameId } = usePageParams();
   const characters = useData('character');
   const miscData = useData('misc');
 
@@ -13,8 +14,12 @@ const Character = ({ draft, setDraft, edit }) => {
       .sort((a, b) =>
         b.version - a.version ||
         b.id - a.id
-      ),
-    [characters],
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'character', data.id),
+      })),
+    [gameId, characters],
   );
 
   return (

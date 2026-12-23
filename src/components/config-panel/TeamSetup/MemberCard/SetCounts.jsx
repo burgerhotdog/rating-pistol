@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
-import { useData } from '@/hooks';
+import { useData, usePageParams } from '@/hooks';
+import { getIdIcon } from '@/utils';
 import { MultiAutocomplete } from '../../../Autocomplete';
 
 const SetCounts = ({ memberId, setCounts = {}, onChange, disabled = false, excludeDisabled = false }) => {
+  const { gameId } = usePageParams();
   const setDatas = useData('set');
   const { maxEquips } = useData('misc');
 
@@ -20,21 +22,26 @@ const SetCounts = ({ memberId, setCounts = {}, onChange, disabled = false, exclu
       }
     }
 
-    return options.sort((a, b) =>
-      b.bonus - a.bonus ||
-      b.version - a.version ||
-      b.id - a.id
-    );
-  }, [setDatas, maxBonus, excludeDisabled]);
+    return options
+      .sort((a, b) =>
+        b.bonus - a.bonus ||
+        b.version - a.version ||
+        b.id - a.id
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'set', data.id),
+      }));
+  }, [gameId, setDatas, maxBonus, excludeDisabled]);
 
   const value = useMemo(
     () => Object.entries(setCounts)
       .map(([id, bonus]) => ({ id, bonus,
         name: setDatas[id].name,
-        icon: setDatas[id].icon,
+        icon: getIdIcon(gameId, 'set', id),
       }))
       .sort((a, b) => Number(b.id) - Number(a.id)),
-    [setDatas, setCounts],
+    [gameId, setDatas, setCounts],
   );
 
   const handleChange = (newValue) => {

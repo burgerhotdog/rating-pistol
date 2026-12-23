@@ -106,15 +106,11 @@ async function main() {
   const file = path.join(root, 'src/data', gameId, `${dataType}.json`);
   const data = await readJson(file);
 
-  const version = await getVersion(gameUrl);
-  const base = `https://static.nanoka.cc/${gameUrl}/${version}/en/${dataType}/`;
+  //const version = await getVersion(gameUrl);
+  //const base = `https://static.nanoka.cc/${gameUrl}/${version}/en/${dataType}/`;
 
   for (const charData of Object.values(data)) {
-    const { id, name } = charData;
-    console.log(`Modifying ${name}`);
-
-    const scraped = await fetchJson(`${base}${id}.json`);
-    editSkills(name, charData.skills, scraped);
+    delete charData.icon;
   }
 
   await writeJson(file, data);
