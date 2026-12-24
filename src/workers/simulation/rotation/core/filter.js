@@ -152,18 +152,6 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
         (special.at(-1) === '2' && damageElement === onFieldElement)
       );
     }
-
-    case 'consumeConcerto': {
-      const isCamellyaForte =
-        event.action.ownerId === 1603 &&
-        event.action.ref === 'forteCircuit.1';
-
-      const isSuomingForte =
-        event.action.ownerId === 1312 &&
-        event.action.ref === 'resonanceSkill.0';
-
-      return isCamellyaForte || isSuomingForte;
-    }
   }
 }
 

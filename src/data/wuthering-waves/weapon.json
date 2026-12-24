@@ -1644,7 +1644,11 @@
         "apply": {
           "when": "use",
           "filter": {
-            "special": "consumeConcerto"
+            "action": {
+              "concerto": {
+                "<": 0
+              }
+            }
           },
           "cooldown": 1000,
           "duration": 10000
@@ -2764,7 +2768,11 @@
           {
             "when": "use",
             "filter": {
-              "special": "consumeConcerto"
+              "action": {
+                "concerto": {
+                  "<": 0
+                }
+              }
             },
             "commands": [
               {

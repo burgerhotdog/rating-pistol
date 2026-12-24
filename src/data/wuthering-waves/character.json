@@ -42815,7 +42815,7 @@
     "unisonResponse": true,
     "effects": [
       {
-        "ref": "ult_blightRainMiasmicThunder",
+        "ref": "liberation_blightRainMiasmicThunder",
         "apply": {
           "when": "use",
           "filter": {
@@ -42838,7 +42838,7 @@
           "cooldown": 1000,
           "commands": {
             "type": "apply",
-            "ref": "ult_thunderCrest",
+            "ref": "liberation_thunderCrest",
             "spec": {
               "duration": 3000
             }
@@ -42846,7 +42846,7 @@
         }
       },
       {
-        "ref": "ult_thunderCrest",
+        "ref": "liberation_thunderCrest",
         "apply": {
           "when": "command"
         },
@@ -42861,7 +42861,7 @@
             },
             {
               "type": "remove",
-              "ref": "ult_blightRainMiasmicThunder",
+              "ref": "liberation_blightRainMiasmicThunder",
               "filter": {
                 "effectStacks": {
                   "ult_thunderCrestLimit": 6
@@ -42870,7 +42870,7 @@
             },
             {
               "type": "remove",
-              "ref": "ult_thunderCrest",
+              "ref": "liberation_thunderCrest",
               "filter": {
                 "effectStacks": {
                   "ult_thunderCrestLimit": 6
@@ -42895,6 +42895,208 @@
           "when": "command"
         },
         "maxStacks": 6
+      },
+      {
+        "ref": "inherent1_buff",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
+            }
+          },
+          "duration": 15000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "electroDmgBonus%": 0.5
+          }
+        }
+      },
+      {
+        "ref": "inherent1_concerto",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "introSkill.2",
+                "introSkill.3"
+              ]
+            }
+          },
+          "cooldown": 25000,
+          "action": {
+            "concerto": 10
+          }
+        }
+      },
+      {
+        "ref": "inherent2_alignedSeals",
+        "apply": {
+          "when": "start",
+          "filter": {
+            "unison": true,
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "duration": 30000,
+          "commands": {
+            "type": "remove",
+            "ref": "inherent2_sealMaster"
+          }
+        }
+      },
+      {
+        "ref": "inherent2_1",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "forteCircuit.2",
+                "forteCircuit.3"
+              ]
+            }
+          },
+          "duration": 8000
+        },
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            },
+            "effectStacks": {
+              "HAS": "inherent2_alignedSeals"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "inherent2_applyOutroBuff",
+            "spec": {
+              "uses": 1
+            }
+          }
+        }
+      },
+      {
+        "ref": "inherent2_applyOutroBuff",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "by": "$ally",
+          "when": "swapOn",
+          "commands": {
+            "type": "apply",
+            "ref": "inherent2_outroBuff",
+            "spec": {
+              "duration": 8000
+            }
+          }
+        }
+      },
+      {
+        "ref": "inherent2_outroBuff",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "electroDmgBonus%": 0.3
+          }
+        }
+      },
+      {
+        "ref": "inherent2_applySealMaster",
+        "use": {
+          "when": "use",
+          "filter": {
+            "unison": true,
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "action": {
+            "unison": 0,
+            "concerto": -20
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "inherent2_sealMaster",
+            "filter": {
+              "effectStacks": {
+                "NOT_HAS": "inherent2_alignedSeals"
+              }
+            },
+            "spec": {
+              "duration": 12000
+            }
+          }
+        }
+      },
+      {
+        "ref": "inherent2_sealMaster",
+        "apply": {
+          "when": "command"
+        },
+        "remove": [
+          {
+            "when": "swapOff"
+          },
+          {
+            "when": "unisonUpdate",
+            "filter": {
+              "unison": true
+            }
+          }
+        ],
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.3",
+                "normalAttack.4",
+                "normalAttack.5",
+                "normalAttack.6",
+                "normalAttack.7",
+                "normalAttack.8"
+              ]
+            }
+          },
+          "action": {
+            "concerto": 5
+          }
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.3",
+                "normalAttack.4",
+                "normalAttack.5",
+                "normalAttack.6",
+                "normalAttack.7",
+                "normalAttack.8"
+              ]
+            }
+          },
+          "stats": {
+            "damageMv%": 1,
+            "critDmg%": 1
+          }
+        }
       },
       {
         "ref": "outro_apply",
@@ -42940,18 +43142,6 @@
         "buff": [
           {
             "filter": {
-              "NOT": {
-                "unisonBoon": {
-                  ">=": 1
-                }
-              }
-            },
-            "stats": {
-              "electroDmgAmp%": 0.2
-            }
-          },
-          {
-            "filter": {
               "unisonBoon": {
                 ">=": 1
               }
@@ -42960,191 +43150,13 @@
               "electroDmgAmp%": 0.2,
               "resonanceSkillDmgAmp%": 0.25
             }
+          },
+          {
+            "stats": {
+              "electroDmgAmp%": 0.2
+            }
           }
         ]
-      },
-      {
-        "ref": "inherent1",
-        "apply": {
-          "when": "use",
-          "filter": {
-            "action": {
-              "type": "introSkill"
-            }
-          },
-          "duration": 15000
-        },
-        "remove": {
-          "when": "swapOff"
-        },
-        "buff": {
-          "stats": {
-            "electroDmgBonus%": 0.5
-          }
-        }
-      },
-      {
-        "ref": "inherent1_concerto",
-        "use": {
-          "when": "use",
-          "filter": {
-            "action": {
-              "ref": [
-                "introSkill.2",
-                "introSkill.3"
-              ]
-            }
-          },
-          "cooldown": 25000,
-          "action": {
-            "concerto": 10
-          }
-        }
-      },
-      {
-        "ref": "alignedSeals",
-        "apply": {
-          "when": "start",
-          "filter": {
-            "unison": true,
-            "action": {
-              "type": "outroSkill"
-            }
-          },
-          "duration": 30000,
-          "commands": {
-            "type": "remove",
-            "ref": "sealMaster"
-          }
-        }
-      },
-      {
-        "ref": "inherent2_1",
-        "apply": {
-          "when": "use",
-          "filter": {
-            "action": {
-              "ref": [
-                "resonanceLiberation.0",
-                "forteCircuit.2",
-                "forteCircuit.3"
-              ]
-            }
-          },
-          "duration": 8000
-        },
-        "use": {
-          "when": "use",
-          "filter": {
-            "action": {
-              "type": "outroSkill"
-            },
-            "effectStacks": {
-              "HAS": "alignedSeals"
-            }
-          },
-          "commands": {
-            "type": "apply",
-            "ref": "forte_applyOutroBuff",
-            "spec": {
-              "uses": 1
-            }
-          }
-        }
-      },
-      {
-        "ref": "forte_applyOutroBuff",
-        "apply": {
-          "when": "command"
-        },
-        "use": {
-          "by": "$ally",
-          "when": "swapOn",
-          "commands": {
-            "type": "apply",
-            "ref": "forte_outroBuff",
-            "spec": {
-              "duration": 8000
-            }
-          }
-        }
-      },
-      {
-        "ref": "forte_outroBuff",
-        "stores": "$applier",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "swapOff"
-        },
-        "buff": {
-          "stats": {
-            "electroDmgBonus%": 0.3
-          }
-        }
-      },
-      {
-        "ref": "inherent2_3",
-        "use": {
-          "when": "use",
-          "filter": {
-            "unison": true,
-            "action": {
-              "ref": "resonanceSkill.0"
-            }
-          },
-          "action": {
-            "unison": 0
-          },
-          "commands": {
-            "type": "apply",
-            "ref": "sealMaster",
-            "filter": {
-              "effectStacks": {
-                "NOT_HAS": "alignedSeals"
-              }
-            },
-            "spec": {
-              "duration": 12000
-            }
-          }
-        }
-      },
-      {
-        "ref": "sealMaster",
-        "apply": {
-          "when": "command"
-        },
-        "remove": [
-          {
-            "when": "swapOff"
-          },
-          {
-            "when": "unisonUpdate",
-            "filter": {
-              "unison": true
-            }
-          }
-        ],
-        "buff": {
-          "filter": {
-            "action": {
-              "ref": [
-                "normalAttack.3",
-                "normalAttack.4",
-                "normalAttack.5",
-                "normalAttack.6",
-                "normalAttack.7",
-                "normalAttack.8"
-              ]
-            }
-          },
-          "stats": {
-            "damageMv%": 1,
-            "critDmg%": 1
-          }
-        }
       },
       {
         "rank": 1,
