@@ -22892,15 +22892,123 @@
     ],
     "effects": [
       {
-        "ref": "darkCore",
+        "ref": "liberation_breakdownForm",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": [
-                "introSkill.0",
-                "introSkill.1"
-              ]
+              "ref": "resonanceLiberation.0"
+            }
+          }
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.1"
+            }
+          }
+        }
+      },
+      {
+        "ref": "liberation_entropyShiftBreakdownForm",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 12000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "liberation_entropyShiftStagecraftForm"
+            },
+            {
+              "type": "apply",
+              "ref": "forte_applyDarkCore",
+              "spec": {
+                "duration": 12000,
+                "offset": 12000
+              }
+            }
+          ]
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.3
+          }
+        }
+      },
+      {
+        "ref": "liberation_entropyShiftStagecraftForm",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.1"
+            }
+          },
+          "duration": 30000,
+          "offset": 1000,
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "liberation_entropyShiftBreakdownForm"
+            },
+            {
+              "type": "apply",
+              "ref": "forte_applyDarkCore",
+              "spec": {
+                "duration": 30000,
+                "offset": 12000
+              }
+            }
+          ]
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "commands": {
+            "type": "apply",
+            "ref": "forte_voidParticle"
+          }
+        }
+      },
+      {
+        "ref": "forte_erosionField",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.1"
+            }
+          },
+          "duration": 30000,
+          "offset": 4000
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.1"
+            }
+          }
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 4000,
+          "action": "forteCircuit.0"
+        }
+      },
+      {
+        "ref": "forte_darkCore",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "introSkill"
             }
           }
         },
@@ -22917,94 +23025,109 @@
         "maxStacks": 3
       },
       {
-        "ref": "entropyShiftBreakdownForm",
+        "ref": "forte_applyDarkCore",
         "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "resonanceLiberation.0"
-            }
-          },
-          "duration": 12000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "generateDarkCore",
-              "spec": {
-                "duration": 12000
-              }
-            }
-          ]
-        },
-        "remove": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "resonanceLiberation.1"
-            }
-          }
-        },
-        "buff": {
-          "stats": {
-            "atk%": 0.3
-          }
-        }
-      },
-      {
-        "ref": "generateDarkCore",
-        "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "resonanceLiberation.1"
-            }
-          },
-          "duration": 30000
+          "when": "command"
         },
         "use": {
           "when": "interval",
           "cooldown": 12000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "darkCore"
-            }
-          ]
+          "commands": {
+            "type": "apply",
+            "ref": "forte_darkCore"
+          }
         }
       },
       {
-        "ref": "erosionField",
-        "apply": {
+        "ref": "forte_voidParticle",
+        "apply": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "introSkill.0",
+                  "introSkill.1",
+                  "resonanceSkill.0"
+                ]
+              }
+            },
+            "stacks": 25
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "normalAttack.3"
+              }
+            },
+            "stacks": 50
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "category": "normalAttack"
+              },
+              "effectStacks": {
+                "NOT_HAS": "liberation_breakdownForm"
+              }
+            },
+            "stacks": 10
+          }
+        ],
+        "remove": {
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "resonanceLiberation.1"
+              "category": "normalAttack"
+            },
+            "effectStacks": {
+              "HAS": "liberation_breakdownForm"
             }
           },
-          "duration": 30000
+          "stacks": 25
         },
-        "use": {
-          "when": "interval",
-          "cooldown": 4000,
-          "action": "forteCircuit.0"
-        }
+        "maxStacks": 100
       },
       {
-        "ref": "voidParticle",
+        "ref": "forte_voidParticleBuff",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "category": "normalAttack"
+            },
+            "effectStacks": {
+              "AND": [
+                {
+                  "HAS": "forte_voidParticle"
+                },
+                {
+                  "HAS": "liberation_breakdownForm"
+                }
+              ]
+            }
+          },
+          "spec": {
+            "damage": {
+              "type": "resonanceLiberation"
+            }
+          }
+        },
         "buff": {
           "filter": {
             "action": {
-              "ref": [
-                "normalAttack.7",
-                "normalAttack.8",
-                "normalAttack.9",
-                "normalAttack.10",
-                "normalAttack.11",
-                "normalAttack.12",
-                "normalAttack.13",
-                "normalAttack.14",
-                "normalAttack.15",
-                "normalAttack.16",
-                "normalAttack.17"
+              "category": "normalAttack"
+            },
+            "effectStacks": {
+              "AND": [
+                {
+                  "HAS": "forte_voidParticle"
+                },
+                {
+                  "HAS": "liberation_breakdownForm"
+                }
               ]
             }
           },
@@ -23014,9 +23137,32 @@
         }
       },
       {
+        "ref": "inherent1",
+        "use": {
+          "by": "$any",
+          "when": "enterCombat",
+          "commands": {
+            "type": "apply",
+            "ref": "forte_darkCore",
+            "spec": {
+              "stacks": 2
+            }
+          }
+        }
+      },
+      {
         "mode": "fusionBurst",
+        "ref": "inherent2",
         "stores": "$team",
         "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": [
+                "liberation_entropyShiftBreakdownForm",
+                "liberation_entropyShiftStagecraftForm"
+              ]
+            }
+          },
           "stats": {
             "fusionDmgBonus%": 0.3
           }
@@ -23024,8 +23170,17 @@
       },
       {
         "mode": "tuneStrain",
+        "ref": "inherent2",
         "stores": "$team",
         "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": [
+                "liberation_entropyShiftBreakdownForm",
+                "liberation_entropyShiftStagecraftForm"
+              ]
+            }
+          },
           "stats": {
             "tuneBreakBoost": 10
           }
@@ -23033,21 +23188,32 @@
       },
       {
         "mode": "tuneStrain",
+        "ref": "inherent2_pt2",
         "stores": "$team",
         "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": [
+                "liberation_entropyShiftBreakdownForm",
+                "liberation_entropyShiftStagecraftForm"
+              ]
+            }
+          },
           "stats": {
-            "tuneBreakBoost": 40
-          }
+            "tuneBreakBoost": 8
+          },
+          "rule": "denia_tuneBreakBoost"
         }
       },
       {
         "mode": "fusionBurst",
+        "ref": "outro_buff",
         "stores": "global",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -23117,21 +23283,16 @@
           {
             "filter": {
               "effectStacks": {
-                "NOT_HAS": "outro_enhance"
-              }
-            },
-            "stats": {
-              "dmgAmp%": 0.15
-            }
-          },
-          {
-            "filter": {
-              "effectStacks": {
                 "HAS": "outro_enhance"
               }
             },
             "stats": {
               "dmgAmp%": 0.4
+            }
+          },
+          {
+            "stats": {
+              "dmgAmp%": 0.15
             }
           }
         ],
@@ -23175,7 +23336,6 @@
             "restoreEnergy": {
               "mv": 0.69
             },
-            "tagged": "Stagecraft Form",
             "damage": {
               "offTuneBuildup": 0.2192,
               "multipliers": [
@@ -23213,7 +23373,6 @@
             "restoreEnergy": {
               "mv": 1.28
             },
-            "tagged": "Stagecraft Form",
             "damage": {
               "offTuneBuildup": 0.4048,
               "multipliers": [
@@ -23252,7 +23411,6 @@
             "restoreEnergy": {
               "mv": 1.62
             },
-            "tagged": "Stagecraft Form",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -23297,7 +23455,6 @@
             "restoreEnergy": {
               "mv": 0.69
             },
-            "tagged": "Stagecraft Form",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -23341,7 +23498,6 @@
             "restoreEnergy": {
               "mv": 3.4
             },
-            "tagged": "Stagecraft Form",
             "damage": {
               "offTuneBuildup": 1.0832,
               "multipliers": [
@@ -23380,7 +23536,6 @@
             "restoreEnergy": {
               "mv": 1.55
             },
-            "tagged": "Stagecraft Form",
             "damage": {
               "offTuneBuildup": 0.496,
               "multipliers": [
@@ -23442,7 +23597,6 @@
             "restoreEnergy": {
               "mv": 3.12
             },
-            "tagged": "Stagecraft Form",
             "damage": {
               "offTuneBuildup": 0.513,
               "multipliers": [
@@ -23475,13 +23629,12 @@
             }
           },
           {
-            "name": "Basic Attack 1",
+            "name": "Basic Attack 1 (Breakdown Form)",
             "type": "basicAttack",
             "concerto": 1.53,
             "restoreEnergy": {
               "mv": 0.77
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.2448,
               "multipliers": [
@@ -23513,13 +23666,12 @@
             }
           },
           {
-            "name": "Basic Attack 2",
+            "name": "Basic Attack 2 (Breakdown Form)",
             "type": "basicAttack",
             "concerto": 3.94,
             "restoreEnergy": {
               "mv": 1.99
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.6292,
               "multipliers": [
@@ -23576,13 +23728,12 @@
             }
           },
           {
-            "name": "Basic Attack 3",
+            "name": "Basic Attack 3 (Breakdown Form)",
             "type": "basicAttack",
             "concerto": 2.62,
             "restoreEnergy": {
               "mv": 1.31
             },
-            "tagged": "Breakdown Form",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -23620,13 +23771,12 @@
             }
           },
           {
-            "name": "Basic Attack 4",
+            "name": "Basic Attack 4 (Breakdown Form)",
             "type": "basicAttack",
             "concerto": 4.97,
             "restoreEnergy": {
               "mv": 2.49
             },
-            "tagged": "Breakdown Form",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -23688,13 +23838,12 @@
             }
           },
           {
-            "name": "Heavy Attack",
+            "name": "Heavy Attack (Breakdown Form)",
             "type": "heavyAttack",
             "concerto": 5.75,
             "restoreEnergy": {
               "mv": 2.88
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.9192,
               "multipliers": [
@@ -23726,13 +23875,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 1",
+            "name": "Mid-air Attack 1 (Breakdown Form)",
             "type": "mid-airAttack",
             "concerto": 1.53,
             "restoreEnergy": {
               "mv": 0.77
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.2448,
               "multipliers": [
@@ -23764,13 +23912,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 2",
+            "name": "Mid-air Attack 2 (Breakdown Form)",
             "type": "mid-airAttack",
             "concerto": 3.94,
             "restoreEnergy": {
               "mv": 1.99
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.6292,
               "multipliers": [
@@ -23827,13 +23974,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 3",
+            "name": "Mid-air Attack 3 (Breakdown Form)",
             "type": "mid-airAttack",
             "concerto": 2.62,
             "restoreEnergy": {
               "mv": 1.31
             },
-            "tagged": "Breakdown Form",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -23872,13 +24018,12 @@
             }
           },
           {
-            "name": "Mid-air Attack 4",
+            "name": "Mid-air Attack 4 (Breakdown Form)",
             "type": "mid-airAttack",
             "concerto": 4.97,
             "restoreEnergy": {
               "mv": 2.49
             },
-            "tagged": "Breakdown Form",
             "inflict": {
               "status": {
                 "$mode": 1
@@ -23941,13 +24086,12 @@
             }
           },
           {
-            "name": "Mid-air Heavy Attack",
+            "name": "Mid-air Heavy Attack (Breakdown Form)",
             "type": "mid-airAttack",
             "concerto": 3.1,
             "restoreEnergy": {
               "mv": 1.55
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "type": "heavyAttack",
               "offTuneBuildup": 0.496,
@@ -24004,13 +24148,12 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Dodge Counter (Breakdown Form)",
             "type": "dodgeCounter",
             "concerto": 4.53,
             "restoreEnergy": {
               "mv": 2.27
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.2448,
               "multipliers": [
@@ -24047,13 +24190,12 @@
         "name": "Bubbles and Baits",
         "actions": [
           {
-            "name": "Phantom Bubble",
+            "name": "Resonance Skill: Phantom Bubble",
             "type": "resonanceSkill",
             "concerto": 24.4,
             "restoreEnergy": {
               "mv": 0.22
             },
-            "tagged": "Stagecraft Form",
             "damage": {
               "offTuneBuildup": 0.7008,
               "multipliers": [
@@ -24110,13 +24252,12 @@
             }
           },
           {
-            "name": "Beckon",
+            "name": "Resonance Skill: Beckon",
             "type": "resonanceSkill",
             "concerto": 4.36,
             "restoreEnergy": {
               "mv": 2.21
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "offTuneBuildup": 0.6956,
               "multipliers": [
@@ -24173,13 +24314,12 @@
             }
           },
           {
-            "name": "Banish 1",
+            "name": "Resonance Skill: Banish 1",
             "type": "resonanceSkill",
             "concerto": 4.38,
             "restoreEnergy": {
               "mv": 2.19
             },
-            "tagged": "Breakdown Form",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.6978,
@@ -24213,11 +24353,15 @@
             }
           },
           {
-            "name": "Banish 2",
+            "name": "Resonance Skill: Banish 2",
             "type": "resonanceSkill",
-            "tagged": "Breakdown Form",
+            "concerto": 14.7,
+            "restoreEnergy": {
+              "mv": 2.35
+            },
             "damage": {
               "type": "resonanceLiberation",
+              "offTuneBuildup": 0.751,
               "multipliers": [
                 {
                   "mv": [
@@ -24252,7 +24396,7 @@
         "name": "Final Act",
         "actions": [
           {
-            "name": "Resonance Liberation (Stagecraft Form)",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
             "energyCost": 125,
             "concerto": 20,

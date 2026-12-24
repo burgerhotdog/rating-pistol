@@ -4,6 +4,8 @@ Characters:
         No S5
     Ciaccona
         No swap mode ult
+    Denia
+        No conformal charge
     Lily
         Sillage no 20s cd
         Wish of Praying Dream permanent uptime

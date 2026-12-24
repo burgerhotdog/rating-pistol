@@ -53,6 +53,10 @@ const handlers = {
     const { interfered, interferedStacks } = ctx.states.tune;
     return interfered === 'tuneStrain' ? interferedStacks : 0;
   },
+
+  denia_tuneBreakBoost(ctx) {
+    return ctx.hasRule('mornye_offTuneBuildupRate') ? 5 : 0;
+  },
 };
 
 export function getBuffRuleMult(ctx, rule, memberId) {
