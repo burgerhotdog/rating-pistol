@@ -19707,6 +19707,35 @@
             "dmgAmp%": 0.25
           }
         }
+      },
+      {
+        "ref": "tune_rupture",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneRupture"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.4"
+        }
+      },
+      {
+        "ref": "tune_strain",
+        "buff": {
+          "specs": {
+            "vuln%": {
+              "attr": "tuneBreakBoost",
+              "step": 1,
+              "value": 0.0012
+            }
+          },
+          "rule": "tuneStrain"
+        }
       }
     ],
     "skills": {
@@ -20864,11 +20893,12 @@
         "ref": "rupturousTrail",
         "apply": {
           "by": "$team",
-          "when": "tuneResponse",
+          "when": "use",
           "filter": {
-            "states": {
-              "tune": {
-                "interfered": "tuneRupture"
+            "action": {
+              "type": "tuneResponse",
+              "damage": {
+                "type": "tuneRupture"
               }
             }
           },
@@ -20991,17 +21021,49 @@
       },
       {
         "mode": "tuneRupture",
-        "ref": "betweenTheStars",
+        "ref": "inherent2_applyStack",
+        "stores": "$team",
         "apply": {
-          "by": "$team",
-          "when": "tuneResponse",
-          "filter": {
-            "states": {
-              "tune": {
-                "interfered": "tuneRupture"
+          "by": "$any",
+          "when": "enterCombat",
+          "uses": 1
+        },
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "inflict": {
+                  "shifting": "tuneRupture"
+                }
               }
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "inherent2_buff"
+            }
+          },
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": "tuneRupture"
+                }
+              }
+            },
+            "commands": {
+              "type": "apply",
+              "ref": "inherent2_buff"
             }
           }
+        ]
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "inherent2_buff",
+        "apply": {
+          "when": "command"
         },
         "buff": {
           "stats": {
@@ -21012,20 +21074,15 @@
       },
       {
         "mode": "tuneRupture",
+        "ref": "inherent2_liberationBuff",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "betweenTheStars": 3
-                }
-              },
-              {
-                "action": {
-                  "ref": "resonanceLiberation.1"
-                }
-              }
-            ]
+            "action": {
+              "ref": "resonanceLiberation.1"
+            },
+            "effectStacks": {
+              "inherent2_buff": 3
+            }
           },
           "stats": {
             "dmgAmp%": 0.25
@@ -21047,6 +21104,22 @@
           "stats": {
             "dmgAmp%": 0.2
           }
+        }
+      },
+      {
+        "ref": "tune_rupture",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneRupture"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.2"
         }
       }
     ],
@@ -23074,6 +23147,20 @@
         "ref": "outro_enhance",
         "apply": {
           "when": "command"
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "tune_strain",
+        "buff": {
+          "specs": {
+            "vuln%": {
+              "attr": "tuneBreakBoost",
+              "step": 1,
+              "value": 0.0012
+            }
+          },
+          "rule": "tuneStrain"
         }
       }
     ],
@@ -35560,6 +35647,22 @@
             "dmgAmp%": 0.15,
             "heavyAttackDmgAmp%": 0.35
           }
+        }
+      },
+      {
+        "ref": "tune_hack",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "hack"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.0"
         }
       }
     ],
@@ -57036,6 +57139,42 @@
             "damageMv%": 1
           }
         }
+      },
+      {
+        "ref": "inherent1",
+        "apply": {
+          "by": "$any",
+          "when": "enterCombat",
+          "uses": 1
+        },
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneStrain"
+              }
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "qingxiao_tuneStrainStack"
+          }
+        }
+      },
+      {
+        "ref": "tune_strain",
+        "buff": {
+          "specs": {
+            "vuln%": {
+              "attr": "tuneBreakBoost",
+              "step": 1,
+              "value": 0.0012
+            }
+          },
+          "rule": "tuneStrain"
+        }
       }
     ],
     "skills": {
@@ -66622,8 +66761,9 @@
         }
       },
       {
+        "ref": "inherent2",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "introSkill.0"
@@ -66638,7 +66778,7 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -66653,7 +66793,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -66661,7 +66801,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -66674,6 +66814,35 @@
             "dmgAmp%": 0.15,
             "resonanceLiberationDmgAmp%": 0.25
           }
+        }
+      },
+      {
+        "ref": "tune_rupture",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneRupture"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.5"
+        }
+      },
+      {
+        "ref": "tune_strain",
+        "buff": {
+          "specs": {
+            "vuln%": {
+              "attr": "tuneBreakBoost",
+              "step": 1,
+              "value": 0.0012
+            }
+          },
+          "rule": "tuneStrain"
         }
       }
     ],
@@ -68197,6 +68366,37 @@
             "atk%": 0.25
           }
         }
+      },
+      {
+        "ref": "inherent1",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneStrain"
+              }
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "luuk_tuneStrainStacks"
+          }
+        }
+      },
+      {
+        "ref": "tune_strain",
+        "buff": {
+          "specs": {
+            "vuln%": {
+              "attr": "tuneBreakBoost",
+              "step": 1,
+              "value": 0.0012
+            }
+          },
+          "rule": "tuneStrain"
+        }
       }
     ],
     "skills": {
@@ -69561,6 +69761,22 @@
           "stats": {
             "dmgAmp%": 0.2
           }
+        }
+      },
+      {
+        "ref": "tune_hack",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "hack"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.0"
         }
       },
       {

@@ -1,5 +1,4 @@
 import { toMergedObj } from '@/utils';
-import { runApplyEffect } from '../../states/effects';
 import { runTuneFormula } from '../../formula/tuneFormula';
 
 const tuneBreakAction = {
@@ -36,38 +35,10 @@ function recordTuneBreak(ctx) {
   if (ctx.saveSnapshots) {
     ctx.snapshots.push(buildSnapshot());
   }
-
-  // Tune response
-  const { shifting } = ctx.states.tune;
-  if (shifting !== 'tuneRupture' && shifting !== 'hack') return;
-
-  for (const responseOwnerId in ctx.cache.member) {
-    const { [`${shifting}Response`]: tuneResponse } = ctx.cache.member[responseOwnerId];
-    if (!tuneResponse) continue;
-
-    if (ctx.saveSnapshots) {
-      const snapshot = buildSnapshot(tuneResponse);
-      ctx.snapshots.push(snapshot);
-    }
-
-    // Aemeath rupturousTrail & betweenTheStars
-    if (!ctx.cache.memberIds.includes(1210)) continue;
-    const aemeathEffDefs = ctx.cache.member[1210].effects;
-    for (const effectKey in aemeathEffDefs) {
-      const effect = aemeathEffDefs[effectKey];
-      if (!effect.apply) continue;
-
-      for (const apply of effect.apply) {
-        if (apply.when === 'tuneResponse') {
-          runApplyEffect(ctx, effect, apply, { applier: responseOwnerId });
-        };
-      }
-    }
-  }
 }
 
 export function runTuneBreak(ctx) {
-  const { onFieldId, tune } = ctx.states;
+  const { onFieldId, tune: tuneState } = ctx.states;
 
   recordTuneBreak(ctx);
 
@@ -76,26 +47,33 @@ export function runTuneBreak(ctx) {
     action: { key: 'system:tuneBreak' },
   });
 
-  tune.offTune = 0;
-  tune.offTuneCooldown = 6000;
+  tuneState.offTune = 0;
+  tuneState.offTuneCooldown = 4000;
+  if (!tuneState.shifting) return;
 
-  // Early exit if not inflicting tune interfered
-  if (!tune.shifting) return;
+  if (tuneState.shifting !== tuneState.interfered) {
+    tuneState.interfered = tuneState.shifting;
+    tuneState.interferedStacks = 0;
+  }
 
-  tune.interfered = tune.shifting;
-  switch (tune.shifting) {
+  tuneState.shifting = null;
+  tuneState.shiftingTimeLeft = 0;
+
+  switch (tuneState.interfered) {
     case 'tuneRupture':
     case 'hack':
-      tune.interferedTimeLeft = 8000;
+      tuneState.interferedTimeLeft = 8000;
+      tuneState.interferedStacks = 1;
+      tuneState.ruleStacks = 0;
       break;
-    case 'tuneStrain':
-      tune.interferedTimeLeft = 30000;
-      tune.interferedStacks = tune.strainAppliers.size;
-      delete tune.strainAppliers;
+
+    case 'tuneStrain': {
+      const { tuneStrainMaxStacks } = ctx.cache;
+
+      tuneState.interferedTimeLeft = 30000;
+      tuneState.interferedStacks = Math.min(tuneStrainMaxStacks, tuneState.interferedStacks + 1 + tuneState.ruleStacks);
+      tuneState.ruleStacks = 0;
       break;
+    }
   }
-  if (ctx.cache.member['1510']) tune.interferedStacks += 2;
-  if (ctx.cache.member['1413']) tune.interferedStacks += 1;
-  delete tune.shifting;
-  delete tune.shiftingTimeLeft;
 }

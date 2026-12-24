@@ -32,10 +32,7 @@ export const initStates = (gameId, memberIds) => {
       particles: [],
       aura: {},
       icd: initPerMember(),
-      sourcewaterDroplets: {
-        count: 0,
-        timers: [],
-      },
+      sourcewaterDroplets: { count: 0, timers: [] },
       bondOfLife: initPerMember(() => 0),
       nightsoul: initPerMember(() => ({
         blessing: false,
@@ -47,6 +44,13 @@ export const initStates = (gameId, memberIds) => {
       negativeStatuses: {},
       tune: {
         offTune: 0,
+        offTuneCooldown: 0,
+        shifting: null,
+        shiftingTimeLeft: 0,
+        interfered: null,
+        interferedTimeLeft: 0,
+        interferedStacks: 0,
+        ruleStacks: 0,
       },
       unison: initPerMember(() => ({
         timeLeft: 0,

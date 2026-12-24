@@ -48,6 +48,11 @@ const handlers = {
   haloOfStarryRadiance_offTuneBuildupRate(ctx) {
     return ctx.hasRule('mornye_offTuneBuildupRate') ? 1.25 : 1;
   },
+
+  tuneStrain(ctx) {
+    const { interfered, interferedStacks } = ctx.states.tune;
+    return interfered === 'tuneStrain' ? interferedStacks : 0;
+  },
 };
 
 export function getBuffRuleMult(ctx, rule, memberId) {

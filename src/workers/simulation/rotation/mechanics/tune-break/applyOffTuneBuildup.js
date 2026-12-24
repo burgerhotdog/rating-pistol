@@ -1,21 +1,14 @@
-function getOffTuneBuildupRate(ctx) {
-  let rate = 1;
-
-  if (ctx.hasRule('mornye_offTuneBuildupRate')) {
-    rate += 0.5;
-  }
-
-  return rate;
-}
+const MAX_OFF_TUNE = 36;
 
 export function applyOffTuneBuildup(ctx, action) {
-  if (!Object.hasOwn(action, 'damage')) return;
-  if (!Object.hasOwn(action.damage, 'offTuneBuildup')) return;
+  const tuneState = ctx.states.tune;
+  if (tuneState.offTuneCooldown || tuneState.offTune === MAX_OFF_TUNE) return;
 
-  const { tune } = ctx.states;
-  if (tune.offTune === 36 || tune.offTuneCooldown) return;
+  const offTuneBuildup = action?.damage?.offTuneBuildup;
+  if (!offTuneBuildup) return;
 
-  const buildup = action.damage.offTuneBuildup * getOffTuneBuildupRate(ctx);
+  const offTuneBuildupRate = ctx.hasRule('mornye_offTuneBuildupRate') ? 1.5 : 1;
+  const buildup = offTuneBuildup * offTuneBuildupRate;
 
-  tune.offTune = Math.min(36, tune.offTune + buildup);
+  tuneState.offTune = Math.min(MAX_OFF_TUNE, tuneState.offTune + buildup);
 }

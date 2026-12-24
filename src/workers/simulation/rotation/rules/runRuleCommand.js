@@ -176,6 +176,14 @@ const ruleHandlers = {
   hsin_extraBoonS6(ctx) {
     applyUnisonBoon(ctx, 'hsin_extraBoonS6');
   },
+
+  luuk_tuneStrainStacks(ctx) {
+    ctx.states.tune.ruleStacks += 2;
+  },
+
+  qingxiao_tuneStrainStack(ctx) {
+    ctx.states.tune.ruleStacks++;
+  },
 };
 
 export function runRuleCommand(ctx, rule, effect, spec, state) {

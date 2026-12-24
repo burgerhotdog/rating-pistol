@@ -1,12 +1,8 @@
 export function inflictTuneShifting(ctx, action) {
-  if (!action.inflict?.shifting) return;
-  const { tune } = ctx.states;
+  const tuneState = ctx.states.tune;
+  const shiftingType = action?.inflict?.shifting;
+  if (!shiftingType) return;
 
-  tune.shifting = action.inflict.shifting;
-  tune.shiftingTimeLeft = 25000;
-
-  if (action.inflict.shifting === 'tuneStrain') {
-    tune.strainAppliers ??= new Set();
-    tune.strainAppliers.add(action.ownerId);
-  }
+  tuneState.shifting = shiftingType;
+  tuneState.shiftingTimeLeft = 25000;
 }

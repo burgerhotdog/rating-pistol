@@ -1,12 +1,11 @@
 import { GI, WW } from '@/data';
-import { getAttr, toMergedObj, toStatMap, resolveSpecs } from '@/utils';
+import { toStatMap, resolveSpecs } from '@/utils';
 import { getBuffRuleMult } from '../rules';
 
 export const getBuffMap = (ctx, options = {}) => {
   // snapshot: 'frozen' skips buffs flagged `snapshot: false`; 'live' includes only those
   const { memberId, action = {}, ignoreSpecs, resolveNow, snapshot } = options;
   const { gameId } = ctx.cache;
-  const buildMap = ctx.buildMaps[memberId] ?? {};
   const buffMap = {};
   const buffSpecs = [];
 
@@ -103,13 +102,6 @@ export const getBuffMap = (ctx, options = {}) => {
       if (havocBane) {
         const { stacks } = havocBane;
         buffMap['defReduction%'] = (buffMap['defReduction%'] ?? 0) + 0.02 * stacks;
-      }
-
-      const tuneStrainStacks = ctx.states.tune.interferedStacks;
-      if (tuneStrainStacks) {
-        const tuneBreakBoost = getAttr('tuneBreakBoost', toMergedObj(buildMap, buffMap));
-
-        buffMap['vuln%'] = (buffMap['vuln%'] ?? 0) + tuneStrainStacks * tuneBreakBoost * 0.0012;
       }
 
       if (memberId) {

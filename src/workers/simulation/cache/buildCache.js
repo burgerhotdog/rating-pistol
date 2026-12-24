@@ -13,7 +13,7 @@ import {
   cacheTeamResonance,
 } from './game-specific/genshin-impact';
 import {
-  cacheTuneResponses,
+  cacheTuneStrainMaxStacks,
 } from './game-specific/wuthering-waves';
 
 function buildEffectKeys(effects) {
@@ -122,7 +122,7 @@ export const buildCache = ({ gameId, charId, team }) => {
   }
 
   if (gameId === WW) {
-    cacheTuneResponses(cache);
+    cacheTuneStrainMaxStacks(cache);
   }
 
   return cache;

@@ -8,29 +8,26 @@ export function getTuneBoundary(ctx) {
 }
 
 export function advanceTuneTimers(ctx, elapsed) {
-  const { tune } = ctx.states;
+  const tuneState = ctx.states.tune;
 
-  if (tune.offTuneCooldown) {
-    tune.offTuneCooldown -= elapsed;
-    if (tune.offTuneCooldown <= 0)
-      delete tune.offTuneCooldown;
+  if (tuneState.offTuneCooldown) {
+    tuneState.offTuneCooldown = Math.max(0, tuneState.offTuneCooldown - elapsed);
   }
 
-  if (tune.shiftingTimeLeft) {
-    tune.shiftingTimeLeft -= elapsed;
-    if (tune.shiftingTimeLeft <= 0) {
-      delete tune.shifting;
-      delete tune.shiftingTimeLeft;
-      delete tune.strainAppliers;
+  if (tuneState.shiftingTimeLeft) {
+    tuneState.shiftingTimeLeft = Math.max(0, tuneState.shiftingTimeLeft - elapsed);
+
+    if (!tuneState.shiftingTimeLeft) {
+      tuneState.shifting = null;
     }
   }
 
-  if (tune.interferedTimeLeft) {
-    tune.interferedTimeLeft -= elapsed;
-    if (tune.interferedTimeLeft <= 0) {
-      delete tune.interfered;
-      delete tune.interferedTimeLeft;
-      delete tune.interferedStacks;
+  if (tuneState.interferedTimeLeft) {
+    tuneState.interferedTimeLeft = Math.max(0, tuneState.interferedTimeLeft - elapsed);
+
+    if (!tuneState.interferedTimeLeft) {
+      tuneState.interfered = null;
+      tuneState.interferedStacks = 0;
     }
   }
 }
