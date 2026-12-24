@@ -26134,15 +26134,21 @@
       "baseAtk": 375,
       "baseDef": 1197,
       "atk%": 0.12,
-      "critRate%": 0.08
+      "critRate%": 0.08,
+      "tuneBreakBoost": 10
     },
+    "modes": [
+      "tuneRupture",
+      "tuneConcord"
+    ],
+    "energy": 125,
     "effects": [],
     "skills": {
       "normalAttack": {
         "name": "Crimson Banquet",
         "actions": [
           {
-            "name": "Basic Attack - Thornrose Prelude Stage 1 DMG",
+            "name": "Basic Attack: Thornrose Prelude 1",
             "type": "basicAttack",
             "concerto": 1.61,
             "restoreEnergy": {
@@ -26179,7 +26185,7 @@
             }
           },
           {
-            "name": "Basic Attack - Thornrose Prelude Stage 2 DMG",
+            "name": "Basic Attack: Thornrose Prelude 2",
             "type": "basicAttack",
             "concerto": 4.97,
             "restoreEnergy": {
@@ -26241,7 +26247,7 @@
             }
           },
           {
-            "name": "Basic Attack - Thornrose Prelude Stage 3 DMG",
+            "name": "Basic Attack: Thornrose Prelude 3",
             "type": "basicAttack",
             "concerto": 15,
             "restoreEnergy": {
@@ -26279,7 +26285,7 @@
             }
           },
           {
-            "name": "Basic Attack - Thornrose Prelude: Efflorescent DMG",
+            "name": "Basic Attack: Thornrose Prelude: Efflorescent",
             "type": "basicAttack",
             "concerto": 6.12,
             "restoreEnergy": {
@@ -26341,7 +26347,7 @@
             }
           },
           {
-            "name": "Basic Attack - Crescent Moon Waltz Stage 1 DMG",
+            "name": "Basic Attack: Crescent Moon Waltz 1",
             "type": "basicAttack",
             "concerto": 2.48,
             "restoreEnergy": {
@@ -26378,7 +26384,7 @@
             }
           },
           {
-            "name": "Basic Attack - Crescent Moon Waltz Stage 2 DMG",
+            "name": "Basic Attack: Crescent Moon Waltz 2",
             "type": "basicAttack",
             "concerto": 2.44,
             "restoreEnergy": {
@@ -26464,7 +26470,7 @@
             }
           },
           {
-            "name": "Basic Attack - Crescent Moon Waltz Stage 3 DMG",
+            "name": "Basic Attack: Crescent Moon Waltz 3",
             "type": "basicAttack",
             "concerto": 3.6,
             "restoreEnergy": {
@@ -26597,7 +26603,7 @@
             }
           },
           {
-            "name": "Basic Attack - Crescent Moon Waltz Stage 4 DMG",
+            "name": "Basic Attack: Crescent Moon Waltz 4",
             "type": "basicAttack",
             "concerto": 4.06,
             "restoreEnergy": {
@@ -26659,7 +26665,7 @@
             }
           },
           {
-            "name": "Basic Attack - Crescent Moon Waltz: Overture DMG",
+            "name": "Basic Attack: Crescent Moon Waltz: Overture",
             "type": "basicAttack",
             "concerto": 5.49,
             "restoreEnergy": {
@@ -26721,7 +26727,7 @@
             }
           },
           {
-            "name": "Basic Attack - Crescent Moon Waltz: Finale DMG",
+            "name": "Basic Attack: Crescent Moon Waltz: Finale",
             "type": "basicAttack",
             "concerto": 6.26,
             "restoreEnergy": {
@@ -26806,8 +26812,8 @@
             }
           },
           {
-            "name": "Mid-air Attack - Rosed Silverthorn DMG",
-            "type": "basicAttack",
+            "name": "Mid-air Attack: Rosed Silverthorn",
+            "type": "mid-airAttack",
             "concerto": 4.26,
             "restoreEnergy": {
               "mv": 2.13
@@ -26843,8 +26849,8 @@
             }
           },
           {
-            "name": "Dodge Counter - Rosed Silverthorn DMG",
-            "type": "basicAttack",
+            "name": "Dodge Counter: Rosed Silverthorn",
+            "type": "dodgeCounter",
             "concerto": 4.97,
             "restoreEnergy": {
               "mv": 2.5
@@ -26905,8 +26911,8 @@
             }
           },
           {
-            "name": "Mid-air Attack - Eclipse Phantom DMG",
-            "type": "basicAttack",
+            "name": "Mid-air Attack: Eclipse Phantom",
+            "type": "mid-airAttack",
             "concerto": 5.61,
             "restoreEnergy": {
               "mv": 2.81
@@ -26942,8 +26948,8 @@
             }
           },
           {
-            "name": "Dodge Counter - Eclipse Phantom DMG",
-            "type": "basicAttack",
+            "name": "Dodge Counter: Eclipse Phantom",
+            "type": "dodgeCounter",
             "concerto": 5.44,
             "restoreEnergy": {
               "mv": 2.74
@@ -27033,7 +27039,7 @@
         "name": "Rosette Voracity",
         "actions": [
           {
-            "name": "Resonance Skill - Rosette Voracity DMG",
+            "name": "Resonance Skill: Rosette Voracity",
             "type": "resonanceSkill",
             "concerto": 4.89,
             "restoreEnergy": {
@@ -27094,7 +27100,7 @@
             }
           },
           {
-            "name": "Resonance Skill - Voracity: Thorncage DMG",
+            "name": "Resonance Skill: Voracity: Thorncage",
             "type": "resonanceSkill",
             "concerto": 9.59,
             "restoreEnergy": {
@@ -27161,8 +27167,10 @@
         "name": "Moonlit Kiss",
         "actions": [
           {
-            "name": "Skill DMG",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 125,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -27199,9 +27207,10 @@
         "name": "Bloodmoon Elegy",
         "actions": [
           {
-            "name": "Tune Concord Response - Bloom of Voracity DMG",
-            "type": "forteCircuit",
+            "name": "Tune Concord Response: Bloom of Voracity",
+            "type": "tuneResponse",
             "damage": {
+              "type": "tuneConcord",
               "attr": "tuneAmp",
               "multipliers": [
                 {
@@ -27232,9 +27241,10 @@
             }
           },
           {
-            "name": "Tune Rupture Response - Bloom of Voracity DMG",
-            "type": "forteCircuit",
+            "name": "Tune Rupture Response: Bloom of Voracity",
+            "type": "tuneResponse",
             "damage": {
+              "type": "tuneRupture",
               "attr": "tuneAmp",
               "multipliers": [
                 {
@@ -27265,8 +27275,8 @@
             }
           },
           {
-            "name": "Resonance Skill - Pyre of Desire DMG",
-            "type": "forteCircuit",
+            "name": "Resonance Skill: Pyre of Desire",
+            "type": "resonanceSkill",
             "concerto": 24.05,
             "restoreEnergy": {
               "mv": 15.04
@@ -27351,8 +27361,8 @@
             }
           },
           {
-            "name": "Resonance Skill - Voracity: Eclipse DMG",
-            "type": "forteCircuit",
+            "name": "Resonance Skill: Voracity: Eclipse",
+            "type": "resonanceSkill",
             "concerto": 20,
             "restoreEnergy": {
               "mv": 20
@@ -27438,8 +27448,8 @@
             }
           },
           {
-            "name": "Resonance Skill - Voracity: Evernight DMG",
-            "type": "forteCircuit",
+            "name": "Resonance Skill: Voracity: Evernight",
+            "type": "resonanceSkill",
             "concerto": 20,
             "restoreEnergy": {
               "mv": 20
@@ -27530,9 +27540,9 @@
         "name": "Thornrose Bloodrite",
         "actions": [
           {
-            "name": "Skill DMG",
+            "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 5.65,
+            "concerto": 15.65,
             "restoreEnergy": {
               "mv": 2.85
             },
@@ -27603,7 +27613,13 @@
         ]
       }
     },
-    "memberPreset": {}
+    "memberPreset": {
+      "weaponId": 21050126,
+      "setCounts": {
+        "39": 5
+      },
+      "mainEcho": 6000244
+    }
   },
   "1301": {
     "name": "Calcharo",
@@ -73230,15 +73246,17 @@
       "baseAtk": 287,
       "baseDef": 1099,
       "hp%": 0.12,
-      "healingBonus%": 0.12
+      "healingBonus%": 0.12,
+      "tuneBreakBoost": 10
     },
+    "energy": 175,
     "effects": [],
     "skills": {
       "normalAttack": {
         "name": "Take the Bait",
         "actions": [
           {
-            "name": "Basic Attack - Rod Technique Stage 1 DMG",
+            "name": "Basic Attack 1",
             "type": "basicAttack",
             "concerto": 4.51,
             "restoreEnergy": {
@@ -73300,7 +73318,7 @@
             }
           },
           {
-            "name": "Basic Attack - Rod Technique Stage 2 DMG",
+            "name": "Basic Attack 2",
             "type": "basicAttack",
             "concerto": 6.36,
             "restoreEnergy": {
@@ -73409,7 +73427,7 @@
             }
           },
           {
-            "name": "Basic Attack - Rod Technique Stage 3 DMG",
+            "name": "Basic Attack 3",
             "type": "basicAttack",
             "concerto": 7.83,
             "restoreEnergy": {
@@ -73468,11 +73486,63 @@
                   ]
                 }
               ]
+            },
+            "healing": {
+              "targets": "$team",
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.0027,
+                    0.0028,
+                    0.0029,
+                    0.003,
+                    0.0033,
+                    0.0035,
+                    0.0039,
+                    0.0043,
+                    0.0048,
+                    0.0057,
+                    0.0061,
+                    0.0066,
+                    0.0071,
+                    0.0075,
+                    0.008,
+                    0.0085,
+                    0.0089,
+                    0.0094,
+                    0.0099,
+                    0.0104
+                  ],
+                  "flat": [
+                    55,
+                    61,
+                    68,
+                    77,
+                    86,
+                    96,
+                    97,
+                    100,
+                    101,
+                    104,
+                    113,
+                    121,
+                    130,
+                    139,
+                    147,
+                    156,
+                    164,
+                    173,
+                    182,
+                    190
+                  ]
+                }
+              ]
             }
           },
           {
-            "name": "Quick Draw - Flash DMG",
-            "type": "basicAttack",
+            "name": "Heavy Attack: Quick Draw - Flash",
+            "type": "heavyAttack",
             "concerto": 7.04,
             "restoreEnergy": {
               "mv": 2.2
@@ -73508,8 +73578,8 @@
             }
           },
           {
-            "name": "Quick Draw - Perfect DMG",
-            "type": "basicAttack",
+            "name": "Heavy Attack: Quick Draw - Perfect",
+            "type": "heavyAttack",
             "concerto": 17.64,
             "restoreEnergy": {
               "mv": 5.5
@@ -73570,8 +73640,8 @@
             }
           },
           {
-            "name": "Quick Draw - Overcharge DMG",
-            "type": "basicAttack",
+            "name": "Heavy Attack: Quick Draw - Overcharge",
+            "type": "heavyAttack",
             "concerto": 17.64,
             "restoreEnergy": {
               "mv": 5.5
@@ -73632,8 +73702,8 @@
             }
           },
           {
-            "name": "Mid-air Attack - Rod Technique DMG",
-            "type": "basicAttack",
+            "name": "Mid-air Attack",
+            "type": "mid-airAttack",
             "concerto": 5.11,
             "restoreEnergy": {
               "mv": 1.6
@@ -73669,8 +73739,8 @@
             }
           },
           {
-            "name": "Dodge Counter - Rod Technique DMG",
-            "type": "basicAttack",
+            "name": "Dodge Counter",
+            "type": "dodgeCounter",
             "concerto": 11.16,
             "restoreEnergy": {
               "mv": 3.52
@@ -73776,63 +73846,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "Basic Attack - Rod Technique Stage 3 Healing",
-            "type": "basicAttack",
-            "damage": {
-              "attr": "hp",
-              "multipliers": [
-                {
-                  "flat": [
-                    55,
-                    61,
-                    68,
-                    77,
-                    86,
-                    96,
-                    97,
-                    100,
-                    101,
-                    104,
-                    113,
-                    121,
-                    130,
-                    139,
-                    147,
-                    156,
-                    164,
-                    173,
-                    182,
-                    190
-                  ]
-                },
-                {
-                  "mv": [
-                    0.0027,
-                    0.0028,
-                    0.0029,
-                    0.003,
-                    0.0033,
-                    0.0035,
-                    0.0039,
-                    0.0043,
-                    0.0048,
-                    0.0057,
-                    0.0061,
-                    0.0066,
-                    0.0071,
-                    0.0075,
-                    0.008,
-                    0.0085,
-                    0.0089,
-                    0.0094,
-                    0.0099,
-                    0.0104
-                  ]
-                }
-              ]
-            }
           }
         ]
       },
@@ -73840,9 +73853,9 @@
         "name": "Duel Technique",
         "actions": [
           {
-            "name": "Resonance Skill - Rod Technique DMG",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
-            "concerto": 18.89,
+            "concerto": 28.89,
             "restoreEnergy": {
               "mv": 20.52
             },
@@ -73899,38 +73912,11 @@
                   ]
                 }
               ]
-            }
-          },
-          {
-            "name": "Resonance Skill - Rod Technique Healing",
-            "type": "resonanceSkill",
-            "damage": {
+            },
+            "healing": {
+              "targets": "$team",
               "attr": "hp",
               "multipliers": [
-                {
-                  "flat": [
-                    605,
-                    677,
-                    756,
-                    847,
-                    956,
-                    1059,
-                    1077,
-                    1101,
-                    1119,
-                    1149,
-                    1244,
-                    1339,
-                    1434,
-                    1529,
-                    1624,
-                    1718,
-                    1813,
-                    1908,
-                    2003,
-                    2098
-                  ]
-                },
                 {
                   "mv": [
                     0.0298,
@@ -73953,6 +73939,28 @@
                     0.1041,
                     0.1093,
                     0.1144
+                  ],
+                  "flat": [
+                    605,
+                    677,
+                    756,
+                    847,
+                    956,
+                    1059,
+                    1077,
+                    1101,
+                    1119,
+                    1149,
+                    1244,
+                    1339,
+                    1434,
+                    1529,
+                    1624,
+                    1718,
+                    1813,
+                    1908,
+                    2003,
+                    2098
                   ]
                 }
               ]
@@ -73964,8 +73972,10 @@
         "name": "Reel in the Big One",
         "actions": [
           {
-            "name": "Skill DMG",
+            "name": "Resonance Liberation",
             "type": "resonanceLiberation",
+            "energyCost": 175,
+            "concerto": 20,
             "damage": {
               "offTuneBuildup": 7.2,
               "attr": "hp",
@@ -74028,8 +74038,8 @@
         "name": "Stormfront",
         "actions": [
           {
-            "name": "Basic Attack - Wave Chaser Stage 1 DMG",
-            "type": "forteCircuit",
+            "name": "Basic Attack: Wave Chaser 1",
+            "type": "basicAttack",
             "concerto": 5.98,
             "restoreEnergy": {
               "mv": 1.89
@@ -74091,8 +74101,8 @@
             }
           },
           {
-            "name": "Basic Attack - Wave Chaser Stage 2 DMG",
-            "type": "forteCircuit",
+            "name": "Basic Attack: Wave Chaser 2",
+            "type": "basicAttack",
             "concerto": 7.8,
             "restoreEnergy": {
               "mv": 2.45
@@ -74130,8 +74140,8 @@
             }
           },
           {
-            "name": "Basic Attack - Wave Chaser Stage 3 DMG",
-            "type": "forteCircuit",
+            "name": "Basic Attack: Wave Chaser 3",
+            "type": "basicAttack",
             "concerto": 14.06,
             "restoreEnergy": {
               "mv": 4.39
@@ -74193,8 +74203,8 @@
             }
           },
           {
-            "name": "Basic Attack - Moby Jr.'s Shock DMG",
-            "type": "forteCircuit",
+            "name": "Basic Attack: Moby Jr.'s Shock",
+            "type": "basicAttack",
             "concerto": 4,
             "restoreEnergy": {
               "mv": 1.25
@@ -74231,8 +74241,8 @@
             }
           },
           {
-            "name": "Moby Jr. Coordinated Attack DMG",
-            "type": "forteCircuit",
+            "name": "Moby Jr. Coordinated Attack",
+            "type": "coordinatedAttack",
             "damage": {
               "multipliers": [
                 {
@@ -74263,9 +74273,10 @@
             }
           },
           {
-            "name": "Tune Rupture Response - Chambered Round DMG",
-            "type": "forteCircuit",
+            "name": "Tune Rupture Response: Chambered Round",
+            "type": "tuneResponse",
             "damage": {
+              "type": "tuneRupture",
               "attr": "tuneAmp",
               "multipliers": [
                 {
@@ -74296,9 +74307,10 @@
             }
           },
           {
-            "name": "Tune Concord Response - Chambered Round DMG",
-            "type": "forteCircuit",
+            "name": "Tune Concord Response: Chambered Round",
+            "type": "tuneResponse",
             "damage": {
+              "type": "tuneConcord",
               "attr": "tuneAmp",
               "multipliers": [
                 {
@@ -74334,9 +74346,9 @@
         "name": "High Noon",
         "actions": [
           {
-            "name": "Skill DMG",
+            "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 5.96,
+            "concerto": 17.96,
             "restoreEnergy": {
               "mv": 10
             },
@@ -74407,7 +74419,13 @@
         ]
       }
     },
-    "memberPreset": {}
+    "memberPreset": {
+      "weaponId": 21030086,
+      "setCounts": {
+        "40": 5
+      },
+      "mainEcho": 6000245
+    }
   },
   "1601": {
     "name": "Taoqi",
