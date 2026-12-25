@@ -922,15 +922,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Silversnow",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -1951,15 +1942,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Rejuvinating Flow",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -3077,15 +3059,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Frosty Marks",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -3576,6 +3549,43 @@
               "mv": 7.92
             },
             "damage": {
+              "offTuneBuildup": 0.4737,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.495,
+                    0.5356,
+                    0.5762,
+                    0.6331,
+                    0.6736,
+                    0.7203,
+                    0.7853,
+                    0.8502,
+                    0.9152,
+                    0.9842,
+                    1.0653,
+                    1.1465,
+                    1.2277,
+                    1.3089,
+                    1.3901,
+                    1.4712,
+                    1.5524,
+                    1.6336,
+                    1.7148
+                  ],
+                  "times": 3
+                }
+              ]
+            }
+          },
+          {
+            "name": "Resonance Skill (Hold)",
+            "type": "resonanceSkill",
+            "concerto": 8,
+            "restoreEnergy": {
+              "mv": 7.92
+            },
+            "damage": {
               "offTuneBuildup": 0.5307,
               "multipliers": [
                 {
@@ -3700,7 +3710,7 @@
             },
             "damage": {
               "type": "basicAttack",
-              "offTuneBuildup": 0.7464,
+              "offTuneBuildup": 0.7736,
               "multipliers": [
                 {
                   "mv": [
@@ -3807,15 +3817,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Carve and Draw",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -4980,15 +4981,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Timeless Classics",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -6174,15 +6166,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Closing Remark",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -7892,15 +7875,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Snowlight Blessing",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -9111,7 +9085,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 10,
+            "concerto": 14.13,
             "restoreEnergy": {
               "mv": 11.75
             },
@@ -9153,7 +9127,7 @@
           {
             "name": "Intro Skill: Hard Cut",
             "type": "introSkill",
-            "concerto": 10,
+            "concerto": 14.93,
             "restoreEnergy": {
               "mv": 12.09
             },
@@ -9191,15 +9165,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Montage",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -9874,7 +9839,7 @@
           {
             "name": "Resonance Skill",
             "type": "resonanceSkill",
-            "concerto": 7.5,
+            "concerto": 7.2,
             "restoreEnergy": {
               "mv": 2.28
             },
@@ -9912,7 +9877,7 @@
           {
             "name": "Resonance Skill: Awakening Spring",
             "type": "resonanceSkill",
-            "concerto": 10,
+            "concerto": 9.6,
             "restoreEnergy": {
               "mv": 5
             },
@@ -9955,7 +9920,7 @@
           {
             "name": "Drizzle Stance: Resonance Skill",
             "type": "resonanceSkill",
-            "concerto": 7.5,
+            "concerto": 7.2,
             "restoreEnergy": {
               "mv": 2.27
             },
@@ -10151,7 +10116,7 @@
           {
             "name": "Drizzle Stance: Basic Attack 1",
             "type": "basicAttack",
-            "concerto": 4,
+            "concerto": 3.96,
             "restoreEnergy": {
               "mv": 1.24
             },
@@ -10214,12 +10179,12 @@
           {
             "name": "Drizzle Stance: Basic Attack 2",
             "type": "basicAttack",
-            "concerto": 6,
+            "concerto": 8,
             "restoreEnergy": {
-              "mv": 1.75
+              "mv": 2.5
             },
             "damage": {
-              "offTuneBuildup": 0.56,
+              "offTuneBuildup": 0.8,
               "multipliers": [
                 {
                   "mv": [
@@ -10349,7 +10314,7 @@
           {
             "name": "Drizzle Stance: Basic Attack 3",
             "type": "basicAttack",
-            "concerto": 8.5,
+            "concerto": 8.4,
             "restoreEnergy": {
               "mv": 2.64
             },
@@ -10645,7 +10610,7 @@
           {
             "name": "Intro Skill",
             "type": "introSkill",
-            "concerto": 20,
+            "concerto": 19.6,
             "restoreEnergy": {
               "mv": 10
             },
@@ -10684,15 +10649,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Rippling Waters",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -11421,15 +11377,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Leaping Flames",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -12430,15 +12377,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Thermal Field",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -13307,15 +13245,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Rage Transposition",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -14345,15 +14274,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Strategy of Duality",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -15937,15 +15857,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "The Course is Set!",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -16805,7 +16716,7 @@
           {
             "name": "Mid-air Attack 3",
             "type": "mid-airAttack",
-            "concerto": 10,
+            "concerto": 1.7,
             "restoreEnergy": {
               "mv": 0.86
             },
@@ -17651,15 +17562,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Stand by Me, Warrior",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -19427,15 +19329,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Ashen Pursuit",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -20870,15 +20763,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Recursion",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -22879,15 +22763,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Silent Protection",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -24666,15 +24541,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Unfinished Lies",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -26376,15 +26242,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Rising Fortune and Ebbing Evil",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -27897,15 +27754,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Lingering Scent",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -29179,15 +29027,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Shadowy Raid",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -29910,15 +29749,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Strategist",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -31181,15 +31011,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Lightning Manipulation",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -32548,15 +32369,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Temporal Bender",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -33531,15 +33343,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Chain Rule",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -34763,15 +34566,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Battlesong of the Unyielding",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -35568,15 +35362,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Exorcism Spell",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -37897,15 +37682,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Preem Choom",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -40143,15 +39919,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Rumbling Thunders",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -43092,15 +42859,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Herself a Thousand Lanterns",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -45072,15 +44830,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Canopy Rumble",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -45818,15 +45567,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Whispering Breeze",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -46579,15 +46319,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Dissolving Mist",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -47489,15 +47220,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Discipline",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -48736,15 +48458,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Transcendence",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -49903,15 +49616,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Storm's Echo",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -50679,15 +50383,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Windcalling Tune",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -52819,15 +52514,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Wind's Divine Blessing",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -54311,15 +53997,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "From Gloom to Gleam",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -55751,15 +55428,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Strike Before Ready",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -57229,15 +56897,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "In This Very Moment",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -58697,15 +58356,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Lingering Song",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -59547,15 +59197,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Instant",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -60901,15 +60542,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Blossom",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -62052,15 +61684,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Escorting",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -63129,15 +62752,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Binary Butterfly",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -64078,15 +63692,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Attentive Heart",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -65316,15 +64921,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Beacon For the Future",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -66994,15 +66590,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Unraveling - Law Zero",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -68572,15 +68159,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Let's Hit the Road!",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -69884,15 +69462,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Bow to the Last Light",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -72482,15 +72051,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Countermeasure Program",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -73784,15 +73344,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Blooming Fragrance",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -74991,15 +74542,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Justice Calls",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -75974,15 +75516,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Iron Will",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -76943,15 +76476,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Duality",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -78071,15 +77595,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Twining",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -79194,15 +78709,6 @@
             }
           }
         ]
-      },
-      "outroSkill": {
-        "name": "Soundweaver",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
-          }
-        ]
       }
     },
     "memberPreset": {
@@ -79919,15 +79425,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Applause, Please!",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -81053,15 +80550,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Gentle Tentacles",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -82314,15 +81802,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "Unfinished Piece",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }
@@ -84444,15 +83923,6 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      "outroSkill": {
-        "name": "As the Wind Wills",
-        "actions": [
-          {
-            "name": "Outro Skill",
-            "type": "outroSkill"
           }
         ]
       }

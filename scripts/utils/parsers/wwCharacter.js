@@ -197,11 +197,6 @@ function parseSkills(data) {
     result[category] = { name, actions };
   }
 
-  result.outroSkill = {
-    name: data.skill_trees[8].skill.name,
-    actions: [{ name: 'Outro Skill', type: 'outroSkill' }],
-  };
-
   return result;
 }
 

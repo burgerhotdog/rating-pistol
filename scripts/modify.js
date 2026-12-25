@@ -4,9 +4,9 @@ import { readJson, writeJson } from './utils/io.js';
 import { fetchJson } from './utils/fetch.js';
 import { getVersion } from './utils/getVersion.js';
 
-const gameId = 'zenless-zone-zero';
+const gameId = 'wuthering-waves';
 const gameUrl = 'ww';
-const dataType = 'weapon';
+const dataType = 'character';
 
 const categories = [
   {
@@ -56,49 +56,35 @@ function editSkills(name, skills, scraped) {
     const { damage } = scraped.skill_trees[key].skill;
     const damageDataLookup = createDamageDataLookup(damage);
 
-    for (let j = 0; j < actions.length; j++) {
-      const action = actions[j];
-
-      if (!action.damage) continue;
-      const { multipliers } = action.damage;
-
-      if (!multipliers) continue;
-      if (!Array.isArray(multipliers[0].mv)) continue;
+    for (let i = 0; i < actions.length; i++) {
+      const action = actions[i];
 
       let concertoSum = 0;
       let energySum = 0;
       let offTuneBuildupSum = 0;
-      for (const { mv, times = 1 } of multipliers) {
+      for (const { mv, times = 1 } of action.damage?.multipliers ?? []) {
+        if (!mv || typeof mv === 'number') continue; 
         const { concerto = 0, energy = 0, offTuneBuildup = 0 } = damageDataLookup[String(mv[0])] ?? {};
         concertoSum += concerto * times;
         energySum += energy * times;
         offTuneBuildupSum += offTuneBuildup * times;
       }
 
-      const { restoreEnergy, concerto, ...rest } = action;
+      const roundedConcerto = Math.round(concertoSum * 100) / 100;
+      if (roundedConcerto !== (action.concerto ?? 0))
+        console.log(`Concerto: ${name} ${category} ${i}: ${roundedConcerto} vs ${action.concerto}`);
 
-      actions[j] = {
-        name: action.name,
-        type: action.type,
-        ...(concertoSum && { concerto: Math.round(concertoSum * 100) / 100 }),
-        ...((restoreEnergy || energySum) && {
-          restoreEnergy: {
-            ...restoreEnergy,
-            mv: Math.round(energySum * 100) / 100,
-          },
-        }),
-        ...rest,
-      };
+      const roundedEnergy = Math.round(energySum * 100) / 100;
+      if (roundedEnergy !== (action.restoreEnergy?.mv ?? 0))
+        console.log(`Energy: ${name} ${category} ${i}: ${roundedEnergy} vs ${action.restoreEnergy?.mv}`);
 
-      const { type, offTuneBuildup, ...restDamage } = actions[j].damage;
-
-      actions[j].damage = {
-        ...(type && { type }),
-        ...(offTuneBuildupSum && { offTuneBuildup: Math.round(offTuneBuildupSum * 10000) / 10000 }),
-        ...restDamage,
-      };
+      const roundedBuildup = Math.round(offTuneBuildupSum * 10000) / 10000;
+      if (roundedBuildup !== (action.damage?.offTuneBuildup ?? 0))
+        console.log(`OffTuneBuildup: ${name} ${category} ${i}: ${roundedBuildup} vs ${action.damage?.offTuneBuildup}`);
     }
   }
+
+  console.log();
 }
 
 async function main() {
@@ -106,14 +92,15 @@ async function main() {
   const file = path.join(root, 'src/data', gameId, `${dataType}.json`);
   const data = await readJson(file);
 
-  //const version = await getVersion(gameUrl);
-  //const base = `https://static.nanoka.cc/${gameUrl}/${version}/en/${dataType}/`;
+  const version = await getVersion(gameUrl);
+  const base = `https://static.nanoka.cc/${gameUrl}/${version}/en/${dataType}/`;
 
   for (const charData of Object.values(data)) {
-    delete charData.icon;
-  }
+    const { id, name } = charData;
 
-  await writeJson(file, data);
+    const scraped = await fetchJson(`${base}${id}.json`);
+    editSkills(name, charData.skills, scraped);
+  }
 }
 
 await main();
