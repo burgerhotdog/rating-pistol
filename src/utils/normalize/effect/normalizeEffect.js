@@ -96,6 +96,7 @@ export function normalizeEffect(gameId, rawEffect, spec) {
             category: effect.category,
             index: i,
             memberIds,
+            charElement: spec.sourceType === 'character' ? CHARACTER[gameId][sourceId].element : 'physical',
             weaponRank: spec.weaponRank,
             mode: spec.memberMode,
           });

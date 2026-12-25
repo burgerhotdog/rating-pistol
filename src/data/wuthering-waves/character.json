@@ -2152,6 +2152,27 @@
         }
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 5.8794
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "rank": 2,
         "use": {
           "when": "use",
@@ -2193,7 +2214,7 @@
           "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -3062,14 +3083,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 5.8794
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -5091,6 +5105,27 @@
             "defIgnore%": 0.18
           }
         }
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 7.942
+                }
+              ]
+            }
+          }
+        }
       }
     ],
     "skills": {
@@ -6147,14 +6182,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 7.942
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -9261,7 +9289,7 @@
           "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             },
             "effectStacks": {
               "HAS": "liberation_ceaselessLandscape"
@@ -9433,9 +9461,13 @@
           "when": "use",
           "filter": {
             "action": {
-              "ref": [
-                "outroSkill.0",
-                "resonanceLiberation.1"
+              "OR": [
+                {
+                  "ref": "resonanceLiberation.1"
+                },
+                {
+                  "type": "outroSkill"
+                }
               ]
             },
             "effectStacks": {
@@ -10751,6 +10783,27 @@
         "maxStacks": 30
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 5.3
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "rank": 1,
         "buff": {
           "filter": {
@@ -11376,14 +11429,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 5.3
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -17668,12 +17714,7 @@
           }
         },
         "remove": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "outroSkill.0"
-            }
-          }
+          "when": "swapOff"
         }
       },
       {
@@ -17694,6 +17735,9 @@
             }
           },
           "stacks": 8
+        },
+        "remove": {
+          "when": "swapOff"
         },
         "buff": {
           "filter": {
@@ -17725,14 +17769,6 @@
           },
           "stats": {
             "dmgBonus%": 0.015
-          }
-        },
-        "remove": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "outroSkill.0"
-            }
           }
         },
         "maxStacks": 40
@@ -17811,6 +17847,31 @@
           }
         },
         "maxStacks": 4
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 0.795,
+                  "times": 3
+                },
+                {
+                  "mv": 5.565
+                }
+              ]
+            }
+          }
+        }
       }
     ],
     "skills": {
@@ -19372,18 +19433,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 0.795,
-                  "times": 3
-                },
-                {
-                  "mv": 5.565
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -21095,7 +21145,7 @@
           "when": "start",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 20000
@@ -24805,6 +24855,27 @@
             }
           }
         }
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 7.95
+                }
+              ]
+            }
+          }
+        }
       }
     ],
     "skills": {
@@ -26311,14 +26382,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 7.95
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -27898,6 +27962,30 @@
         }
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 1.9598
+                },
+                {
+                  "mv": 3.9196
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "rank": 1,
         "use": {
           "when": "hit",
@@ -29097,17 +29185,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 1.9598
-                },
-                {
-                  "mv": 3.9196
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -40270,6 +40348,27 @@
         }
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "rank": 6,
         "mode": "unison",
         "ref": "s6",
@@ -42999,14 +43098,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 1
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -48778,10 +48870,10 @@
       {
         "ref": "aeolianRealm",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -50674,18 +50766,12 @@
         "apply": {
           "when": "end",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "normalAttack.8"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "swordOfDivinitysShadow"
-                }
-              }
-            ]
+            "action": {
+              "ref": "normalAttack.8"
+            },
+            "effectStacks": {
+              "HAS": "swordOfDivinitysShadow"
+            }
           }
         },
         "buff": {
@@ -50839,10 +50925,10 @@
       {
         "stores": "$ally",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 20000
@@ -52890,7 +52976,28 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -52905,7 +53012,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -52913,7 +53020,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -54210,14 +54317,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 1
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -54396,7 +54496,28 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "echoSkill",
+              "multipliers": [
+                {
+                  "mv": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -54411,7 +54532,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -54419,7 +54540,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -55638,15 +55759,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "type": "echoSkill",
-              "multipliers": [
-                {
-                  "mv": 1
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -55801,16 +55914,37 @@
       {
         "ref": "encapsulated",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "cooldown": 30000,
           "stacks": 2
         },
         "maxStacks": 2
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 7.95
+                }
+              ]
+            }
+          }
+        }
       }
     ],
     "skills": {
@@ -57101,14 +57235,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 7.95
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -57304,6 +57431,30 @@
           "commands": {
             "type": "rule",
             "rule": "qingxiao_tuneStrainStack"
+          }
+        }
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            },
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 8
+                }
+              ]
+            }
           }
         }
       },
@@ -58552,17 +58703,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "inflict": {
-              "shifting": "tuneStrain"
-            },
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 8
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -59481,16 +59622,22 @@
       {
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": [
-                "forteCircuit.0",
-                "forteCircuit.1",
-                "forteCircuit.2",
-                "forteCircuit.3",
-                "resonanceLiberation.0",
-                "outroSkill.0"
+              "OR": [
+                {
+                  "ref": [
+                    "forteCircuit.0",
+                    "forteCircuit.1",
+                    "forteCircuit.2",
+                    "forteCircuit.3",
+                    "resonanceLiberation.0"
+                  ]
+                },
+                {
+                  "type": "outroSkill"
+                }
               ]
             }
           },
@@ -59549,7 +59696,7 @@
           "when": "start",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 30000
@@ -59599,16 +59746,22 @@
         "rank": 4,
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": [
-                "forteCircuit.0",
-                "forteCircuit.1",
-                "forteCircuit.2",
-                "forteCircuit.3",
-                "resonanceLiberation.0",
-                "outroSkill.0"
+              "OR": [
+                {
+                  "ref": [
+                    "forteCircuit.0",
+                    "forteCircuit.1",
+                    "forteCircuit.2",
+                    "forteCircuit.3",
+                    "resonanceLiberation.0"
+                  ]
+                },
+                {
+                  "type": "outroSkill"
+                }
               ]
             }
           },
@@ -60802,7 +60955,7 @@
           "when": "start",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "uses": 1
@@ -63152,6 +63305,27 @@
         }
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 5.2841
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "ref": "outro_absolution",
         "buff": {
           "filter": {
@@ -63912,14 +64086,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 5.2841
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -64087,7 +64254,7 @@
           "when": "end",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "action": {
@@ -64103,7 +64270,9 @@
         "buff": {
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "damage": {
+                "type": "outroSkill"
+              }
             }
           },
           "stats": {
@@ -64115,10 +64284,10 @@
       {
         "stores": "$ally",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 20000
@@ -64133,6 +64302,28 @@
           },
           "stats": {
             "spectroDmgAmp%": 0.2
+          }
+        }
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "extraType": "spectroFrazzle",
+              "multipliers": [
+                {
+                  "mv": 1.5
+                }
+              ]
+            }
           }
         }
       }
@@ -65133,15 +65324,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "extraType": "spectroFrazzle",
-              "multipliers": [
-                {
-                  "mv": 1.5
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -66922,6 +67105,27 @@
         }
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "ref": "outro_apply",
         "apply": {
           "when": "use",
@@ -68374,14 +68578,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 1
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -68526,6 +68723,27 @@
           "commands": {
             "type": "rule",
             "rule": "luuk_tuneStrainStacks"
+          }
+        }
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 5
+                }
+              ]
+            }
           }
         }
       },
@@ -69674,14 +69892,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 5
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -77033,6 +77244,27 @@
         }
       },
       {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 3.2924
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
         "ref": "outro_buff",
         "apply": {
           "when": "use",
@@ -77845,14 +78077,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 3.2924
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }
@@ -77929,10 +78154,10 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "duration": 6000
@@ -81172,10 +81397,10 @@
       },
       {
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "outroSkill.0"
+              "type": "outroSkill"
             }
           },
           "action": [
@@ -82455,22 +82680,16 @@
           "by": "$ally",
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "tonalSwitch"
-                }
-              },
-              {
-                "action": {
-                  "inflict": {
-                    "status": {
-                      "HAS": "havocBane"
-                    }
-                  }
+            "action": {
+              "inflict": {
+                "status": {
+                  "HAS": "havocBane"
                 }
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "tonalSwitch"
+            }
           }
         },
         "remove": {
@@ -82484,6 +82703,27 @@
         "buff": {
           "stats": {
             "havocDmgAmp%": 0.2
+          }
+        }
+      },
+      {
+        "ref": "outro",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "action": {
+            "damage": {
+              "type": "outroSkill",
+              "multipliers": [
+                {
+                  "mv": 3
+                }
+              ]
+            }
           }
         }
       }
@@ -84212,14 +84452,7 @@
         "actions": [
           {
             "name": "Outro Skill",
-            "type": "outroSkill",
-            "damage": {
-              "multipliers": [
-                {
-                  "mv": 3
-                }
-              ]
-            }
+            "type": "outroSkill"
           }
         ]
       }

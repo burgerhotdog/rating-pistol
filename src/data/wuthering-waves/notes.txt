@@ -2,6 +2,8 @@ Characters:
     Baizhi
         Euphonia goes to $first when swapOn
         No S5
+    Carlotta
+        No ranks
     Ciaccona
         No swap mode ult
     Denia
@@ -13,10 +15,10 @@ Characters:
     Luuk Herssen
         No golden rule concerto
     Mornye
-        No Ranks
+        No ranks
     Phoebe
         No Outro Frazzle extension
-        No Ranks
+        No ranks
     Rover Electro
         No consume 60 concerto
     Sanhua
