@@ -12497,9 +12497,9 @@
     "energy": 125,
     "effects": [
       {
-        "ref": "basicCoord",
+        "ref": "liberation_burningRhapsody",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -12507,65 +12507,50 @@
           },
           "duration": 10000
         },
-        "use": {
-          "by": "$team",
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
+        "use": [
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "field": "onField",
+              "action": {
+                "damage": {
                   "type": "basicAttack"
                 }
-              },
-              {
-                "field": "onField"
               }
-            ]
+            },
+            "cooldown": 350,
+            "action": "resonanceLiberation.1"
           },
-          "cooldown": 350,
-          "action": "resonanceLiberation.1"
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "field": "onField",
+              "action": {
+                "damage": {
+                  "type": "heavyAttack"
+                }
+              }
+            },
+            "cooldown": 350,
+            "action": [
+              "resonanceLiberation.1",
+              "resonanceLiberation.1"
+            ]
+          }
+        ],
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "inherent2"
+          }
         }
       },
       {
-        "ref": "heavyCoord",
+        "ref": "inherent1",
         "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "resonanceLiberation.0"
-            }
-          },
-          "duration": 10000
-        },
-        "use": {
-          "by": "$team",
-          "when": "hit",
-          "filter": {
-            "OR": [
-              {
-                "AND": [
-                  {
-                    "action": {
-                      "type": "heavyAttack"
-                    }
-                  },
-                  {
-                    "field": "onField"
-                  }
-                ]
-              }
-            ]
-          },
-          "cooldown": 350,
-          "action": [
-            "resonanceLiberation.1",
-            "resonanceLiberation.1"
-          ]
-        }
-      },
-      {
-        "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceSkill.0"
@@ -12585,16 +12570,18 @@
         }
       },
       {
-        "ref": "coordBuff",
+        "ref": "inherent2",
         "apply": {
           "when": "hit",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.1"
+            },
+            "effectStacks": {
+              "HAS": "liberation_burningRhapsody"
             }
           },
-          "cooldown": 350,
-          "duration": 10000
+          "cooldown": 350
         },
         "buff": {
           "filter": {
@@ -12609,7 +12596,7 @@
         "maxStacks": 50
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -12624,7 +12611,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -12632,7 +12619,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -12648,27 +12635,37 @@
       },
       {
         "rank": 1,
-        "modify": {
-          "type": "effect",
-          "ref": "heavyCoord",
-          "spec": {
-            "use": {
-              "filter": {
-                "OR": [
-                  {
-                    "AND": [
-                      {
-                        "action": {
-                          "type": "resonanceSkill"
-                        }
-                      },
-                      {
-                        "field": "onField"
-                      }
-                    ]
-                  }
-                ]
-              }
+        "use": {
+          "by": "$team",
+          "when": "use",
+          "filter": {
+            "field": "onField",
+            "action": {
+              "type": "resonanceSkill"
+            },
+            "effectStacks": {
+              "HAS": "liberation_burningRhapsody"
+            }
+          },
+          "action": [
+            "resonanceLiberation.1",
+            "resonanceLiberation.1"
+          ]
+        }
+      },
+      {
+        "rank": 2,
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "echoSkill"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "restoreEnergy": {
+              "flat": 10
             }
           }
         }
@@ -12679,6 +12676,9 @@
           "filter": {
             "action": {
               "ref": "resonanceLiberation.1"
+            },
+            "effectStacks": {
+              "HAS": "liberation_burningRhapsody"
             }
           },
           "stats": {
@@ -12690,31 +12690,7 @@
         "rank": 4,
         "modify": {
           "type": "effect",
-          "ref": "basicCoord",
-          "spec": {
-            "apply": {
-              "duration": 7000
-            }
-          }
-        }
-      },
-      {
-        "rank": 4,
-        "modify": {
-          "type": "effect",
-          "ref": "heavyCoord",
-          "spec": {
-            "apply": {
-              "duration": 7000
-            }
-          }
-        }
-      },
-      {
-        "rank": 4,
-        "modify": {
-          "type": "effect",
-          "ref": "coordBuff",
+          "ref": "liberation_burningRhapsody",
           "spec": {
             "apply": {
               "duration": 7000
@@ -12725,7 +12701,7 @@
       {
         "rank": 5,
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -12734,15 +12710,17 @@
               ]
             }
           },
-          "action": "resonanceLiberation.1"
-        },
-        "times": 4
+          "action": [
+            "resonanceLiberation.1",
+            "resonanceLiberation.1"
+          ]
+        }
       },
       {
         "rank": 6,
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceLiberation.0"
@@ -12936,7 +12914,7 @@
             }
           },
           {
-            "name": "Aimed Shot",
+            "name": "Heavy Attack",
             "type": "heavyAttack",
             "concerto": 4.49,
             "restoreEnergy": {
@@ -12972,7 +12950,7 @@
             }
           },
           {
-            "name": "Aimed Shot: Full Charge",
+            "name": "Heavy Attack: Full Charge",
             "type": "heavyAttack",
             "concerto": 7.68,
             "restoreEnergy": {
