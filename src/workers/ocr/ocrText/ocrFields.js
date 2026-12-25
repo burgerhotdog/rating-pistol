@@ -164,8 +164,8 @@ export async function ocrSubstat(imageBitmap, ocrWorker, index, lineIndex) {
 const skillLevelRegions = {
   'normalAttack': { x: 1066, y: 187, w: 87, h: 22 },
   'resonanceSkill': { x: 840, y: 343, w: 87, h: 22 },
-  'resonanceLiberation': { x: 1266, y: 343, w: 87, h: 22 },
   'forteCircuit': { x: 1186, y: 589, w: 87, h: 22 },
+  'resonanceLiberation': { x: 1266, y: 343, w: 87, h: 22 },
   'introSkill': { x: 920, y: 589, w: 87, h: 22 },
 };
 

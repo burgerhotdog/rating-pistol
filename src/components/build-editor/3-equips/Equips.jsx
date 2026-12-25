@@ -45,8 +45,12 @@ const Equips = ({ draft, setDraft }) => {
         b.cost - a.cost ||
         b.version - a.version ||
         b.id - a.id
-      ),
-    [echoData, equip],
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'echo', data.id),
+      })),
+    [gameId, echoData, equip],
   );
 
   const mainstatData = useData('mainstat');

@@ -67,8 +67,8 @@ self.onmessage = async ({ data }) => {
     const skillLevels = build.skillLevels;
     skillLevels.normalAttack = await ocrSkillLevel(imageBitmap, ocrWorker, 'normalAttack');
     skillLevels.resonanceSkill = await ocrSkillLevel(imageBitmap, ocrWorker, 'resonanceSkill');
-    skillLevels.resonanceLiberation = await ocrSkillLevel(imageBitmap, ocrWorker, 'resonanceLiberation');
     skillLevels.forteCircuit = await ocrSkillLevel(imageBitmap, ocrWorker, 'forteCircuit');
+    skillLevels.resonanceLiberation = await ocrSkillLevel(imageBitmap, ocrWorker, 'resonanceLiberation');
     skillLevels.introSkill = await ocrSkillLevel(imageBitmap, ocrWorker, 'introSkill');
 
     self.postMessage({ success: true, entry: build });

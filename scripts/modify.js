@@ -18,12 +18,12 @@ const categories = [
     category: 'resonanceSkill',
   },
   {
-    key: 3,
-    category: 'resonanceLiberation',
-  },
-  {
     key: 7,
     category: 'forteCircuit',
+  },
+  {
+    key: 3,
+    category: 'resonanceLiberation',
   },
   {
     key: 6,
@@ -101,6 +101,8 @@ async function main() {
     const scraped = await fetchJson(`${base}${id}.json`);
     editSkills(name, charData.skills, scraped);
   }
+
+  // await writeJson(file, data);
 }
 
 await main();

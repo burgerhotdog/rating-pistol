@@ -87,12 +87,12 @@ const categories = [
     category: 'resonanceSkill',
   },
   {
-    key: 3,
-    category: 'resonanceLiberation',
-  },
-  {
     key: 7,
     category: 'forteCircuit',
+  },
+  {
+    key: 3,
+    category: 'resonanceLiberation',
   },
   {
     key: 6,
