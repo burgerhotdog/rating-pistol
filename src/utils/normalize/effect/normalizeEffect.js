@@ -98,7 +98,6 @@ export function normalizeEffect(gameId, rawEffect, spec) {
             memberIds,
             charElement: spec.sourceType === 'character' ? CHARACTER[gameId][sourceId].element : 'physical',
             weaponRank: spec.weaponRank,
-            mode: spec.memberMode,
           });
         });
       }

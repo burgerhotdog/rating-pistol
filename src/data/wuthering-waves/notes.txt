@@ -33,11 +33,9 @@ Characters:
 
 Weapons:
     Broadblade#41
-        user hp above 80%
+        Threshold hardcoded at R5
     Emerald Sentence
         some stacking rules are loosened
-    Frostburn
-        unsure if this is done correctly
     Gauntlets#21D
         does not include dashes
     Hollow Mirage
@@ -52,8 +50,6 @@ Weapons:
         assume resonator never takes damage
     Rectifier#25
         user hp above 60%
-    Red Spring
-        concerto energy consumed action is hardcoded
     Sword#18
         user hp below 40%
     Thunderflare Dominion
@@ -64,8 +60,6 @@ Weapons:
         unsure about extension rules
 
 Sets:
-    Lingering Tunes
-        ramp up time might not be accurate
     Empyrean Anthem
         no crit needed
     Crown of Valor

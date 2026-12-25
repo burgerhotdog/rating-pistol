@@ -20,7 +20,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": [
@@ -61,7 +61,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -98,7 +98,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "heavyAttack"
@@ -115,7 +115,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -152,7 +152,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "introSkill"
@@ -189,7 +189,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "introSkill"
@@ -226,7 +226,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": [
@@ -361,12 +361,9 @@
       },
       {
         "bonus": 5,
+        "ref": "buff",
         "apply": {
-          "when": "start",
-          "filter": {
-            "field": "onField"
-          },
-          "cooldown": 1500
+          "when": "command"
         },
         "remove": {
           "when": "swapOff"
@@ -377,6 +374,25 @@
           }
         },
         "maxStacks": 4
+      },
+      {
+        "bonus": 5,
+        "apply": {
+          "when": "swapOn",
+          "uses": 4,
+          "offset": 1500
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1500,
+          "commands": {
+            "type": "apply",
+            "ref": "buff"
+          }
+        }
       },
       {
         "bonus": 5,
@@ -416,7 +432,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceSkill"
@@ -434,7 +450,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceLiberation"
@@ -495,24 +511,18 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "spectroFrazzle": {
-                      "stacks": {
-                        ">=": 10
-                      }
-                    }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "spectroFrazzle": {
+                  "stacks": {
+                    ">=": 10
                   }
                 }
               }
-            ]
+            }
           },
           "duration": 15000
         },
@@ -785,20 +795,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "aeroErosion"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "aeroErosion"
               }
-            ]
+            }
           },
           "duration": 10000
         },
@@ -833,7 +837,7 @@
         "bonus": 5,
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceLiberation"
@@ -850,7 +854,7 @@
       {
         "bonus": 5,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "resonanceLiberation"
@@ -931,7 +935,7 @@
       {
         "bonus": 3,
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "OR": [
@@ -956,7 +960,7 @@
         "bonus": 3,
         "stores": "$team",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "OR": [
@@ -1247,18 +1251,12 @@
         "bonus": 5,
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": "resonanceLiberation"
-                }
-              },
-              {
-                "effectStacks": {
-                  "spectroDmgIncreased": 3
-                }
-              }
-            ]
+            "action": {
+              "type": "resonanceLiberation"
+            },
+            "effectStacks": {
+              "spectroDmgIncreased": 3
+            }
           },
           "stats": {
             "basicAttackDmgBonus%": 0.4
@@ -1291,20 +1289,18 @@
           "when": "inflict",
           "filter": {
             "action": {
-              "OR": [
-                {
-                  "inflict": {
+              "inflict": {
+                "OR": [
+                  {
                     "status": {
                       "HAS": "fusionBurst"
                     }
-                  }
-                },
-                {
-                  "inflict": {
+                  },
+                  {
                     "shifting": "tuneRupture"
                   }
-                }
-              ]
+                ]
+              }
             }
           },
           "duration": 8000

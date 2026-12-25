@@ -2,12 +2,6 @@ import { buildSnapshot } from './buildSnapshot';
 
 const getAeroMaxTimer = (ctx) => ctx.hasRule('mandateOfDivinity') ? 1500 : 3000;
 
-function tickSnapshot(ctx, state) {
-  if (ctx.saveSnapshots) {
-    ctx.snapshots.push(buildSnapshot(ctx, state));
-  }
-}
-
 function fireFusionBurst(ctx, state) {
   if (state.timeLeft > 0) return;
 
@@ -25,7 +19,9 @@ function fireFusionBurst(ctx, state) {
 function fireElectroFlare(ctx, state) {
   if (state.timer > 0) return;
 
-  tickSnapshot(ctx, state);
+  if (ctx.saveSnapshots) {
+    ctx.snapshots.push(buildSnapshot(ctx, state));
+  }
 
   state.stacks = Math.floor(state.stacks / 2);
   state.timer = 5000;
@@ -37,7 +33,9 @@ function fireElectroFlare(ctx, state) {
 
 function fireAeroErosion(ctx, state) {
   if (state.timer <= 0) {
-    tickSnapshot(ctx, state);
+    if (ctx.saveSnapshots) {
+      ctx.snapshots.push(buildSnapshot(ctx, state));
+    }
     state.timer = getAeroMaxTimer(ctx);
   }
 
@@ -52,7 +50,9 @@ function fireSpectroFrazzle(ctx, state) {
   const heliacalEmberEnabled = ctx.hasRule('heliacalEmber');
 
   if (!heliacalEmberEnabled) {
-    tickSnapshot(ctx, state);
+    if (ctx.saveSnapshots) {
+      ctx.snapshots.push(buildSnapshot(ctx, state));
+    }
   }
 
   state.timer = heliacalEmberEnabled ? 6000 : 3000;

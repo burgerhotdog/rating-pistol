@@ -309,11 +309,43 @@
     "effects": [
       {
         "buff": {
+          "filter": {
+            "health": {
+              ">": 0.8
+            }
+          },
           "stats": {
             "atk%": [
               0.12,
               0.24
             ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": [
+                  "basicAttack",
+                  "heavyAttack"
+                ]
+              }
+            },
+            "health": {
+              "<": 0.8
+            }
+          },
+          "cooldown": 8000,
+          "action": {
+            "health": {
+              "value": [
+                0.05,
+                0.1
+              ]
+            }
           }
         }
       }
@@ -369,20 +401,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "heavyAttack"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "resonanceLiberationDmgIncreased"
-                }
+            "action": {
+              "damage": {
+                "type": "heavyAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "resonanceLiberationDmgIncreased"
+            }
           },
           "duration": 30000,
           "commands": [
@@ -501,20 +527,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "tune": {
-                    "interfered": "tuneStrain"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "tune": {
+                "interfered": "tuneStrain"
               }
-            ]
+            }
           },
           "duration": 3000
         },
@@ -699,20 +719,14 @@
           "when": "inflict",
           "field": "*",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "resonanceLiberationDmgIncreased": 3
-                }
-              },
-              {
-                "action": {
-                  "inflict": {
-                    "HAS": "status"
-                  }
-                }
+            "action": {
+              "inflict": {
+                "HAS": "status"
               }
-            ]
+            },
+            "effectStacks": {
+              "resonanceLiberationDmgIncreased": 3
+            }
           },
           "duration": 15000
         },
@@ -979,20 +993,14 @@
         "ref": "naturesOrderMax",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "naturesOrder": 6
-                }
-              },
-              {
-                "action": {
-                  "damage": {
-                    "type": "heavyAttack"
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": "heavyAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "naturesOrder": 6
+            }
           },
           "stats": {
             "critRate%": [
@@ -1026,18 +1034,12 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "cradleOfLife"
-                }
-              },
-              {
-                "action": {
-                  "type": "heavyAttack"
-                }
-              }
-            ]
+            "action": {
+              "type": "heavyAttack"
+            },
+            "effectStacks": {
+              "HAS": "cradleOfLife"
+            }
           },
           "duration": 2000,
           "commands": [
@@ -1067,18 +1069,12 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "cradleOfLife"
-                }
-              },
-              {
-                "action": {
-                  "type": "heavyAttack"
-                }
-              }
-            ]
+            "action": {
+              "type": "heavyAttack"
+            },
+            "effectStacks": {
+              "HAS": "cradleOfLife"
+            }
           },
           "duration": 2000,
           "commands": [
@@ -1174,20 +1170,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "*"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "*"
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "duration": 10000
@@ -1871,20 +1861,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "tune": {
-                    "interfered": "tuneStrain"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "tune": {
+                "interfered": "tuneStrain"
               }
-            ]
+            }
           },
           "duration": 3000
         },
@@ -2123,25 +2107,19 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "bambooCleaverReady"
+            "action": {
+              "OR": [
+                {
+                  "type": "echoSkill"
+                },
+                {
+                  "extraType": "echoSkill"
                 }
-              },
-              {
-                "action": {
-                  "OR": [
-                    {
-                      "type": "echoSkill"
-                    },
-                    {
-                      "extraType": "echoSkill"
-                    }
-                  ]
-                }
-              }
-            ]
+              ]
+            },
+            "effectStacks": {
+              "HAS": "bambooCleaverReady"
+            }
           },
           "duration": 12000
         },
@@ -2243,20 +2221,18 @@
           "when": "inflict",
           "filter": {
             "action": {
-              "OR": [
-                {
-                  "inflict": {
+              "inflict": {
+                "OR": [
+                  {
                     "shifting": "tuneRupture"
-                  }
-                },
-                {
-                  "inflict": {
+                  },
+                  {
                     "status": {
                       "HAS": "fusionBurst"
                     }
                   }
-                }
-              ]
+                ]
+              }
             }
           },
           "duration": 8000
@@ -2367,8 +2343,7 @@
                 }
               }
             }
-          },
-          "duration": 6000
+          }
         },
         "buff": {
           "stats": {
@@ -2390,8 +2365,7 @@
                 }
               }
             }
-          },
-          "duration": 6000
+          }
         },
         "buff": {
           "filter": {
@@ -2410,14 +2384,24 @@
         }
       },
       {
+        "use": {
+          "when": "interval",
+          "field": "onField",
+          "cooldown": 100,
+          "commands": {
+            "type": "apply",
+            "ref": "buff",
+            "spec": {
+              "duration": 6000
+            }
+          }
+        }
+      },
+      {
+        "ref": "buff",
         "stores": "global",
         "apply": {
-          "when": "start",
-          "filter": {
-            "field": "onField"
-          },
-          "cooldown": 100,
-          "duration": 6000
+          "when": "command"
         },
         "buff": {
           "stats": {
@@ -2446,20 +2430,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "*"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "*"
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "duration": 10000
@@ -2618,22 +2596,16 @@
         "use": {
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "aeroBonus": {
-                    ">=": 4
-                  }
-                }
-              },
-              {
-                "action": {
-                  "inflict": {
-                    "shifting": "tuneStrain"
-                  }
-                }
+            "action": {
+              "inflict": {
+                "shifting": "tuneStrain"
               }
-            ]
+            },
+            "effectStacks": {
+              "aeroBonus": {
+                ">=": 4
+              }
+            }
           },
           "commands": [
             {
@@ -2649,20 +2621,14 @@
       {
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "aeroBonus": 5
-                }
-              },
-              {
-                "action": {
-                  "damage": {
-                    "element": "aero"
-                  }
-                }
+            "action": {
+              "damage": {
+                "element": "aero"
               }
-            ]
+            },
+            "effectStacks": {
+              "aeroBonus": 5
+            }
           },
           "stats": {
             "defIgnore%": [
@@ -3092,20 +3058,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "aeroErosion"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "aeroErosion"
               }
-            ]
+            }
           },
           "duration": 20000
         },
@@ -3391,19 +3351,13 @@
           "when": "inflict",
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "inflict": {
-                    "shifting": [
-                      "tuneRupture",
-                      "tuneStrain"
-                    ]
-                  }
-                },
-                {
-                  "type": "basicAttack"
-                }
-              ]
+              "type": "basicAttack",
+              "inflict": {
+                "shifting": [
+                  "tuneRupture",
+                  "tuneStrain"
+                ]
+              }
             }
           },
           "duration": 30000
@@ -3870,20 +3824,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "*"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "*"
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "duration": 10000
@@ -4478,20 +4426,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "tune": {
-                    "interfered": "tuneStrain"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "tune": {
+                "interfered": "tuneStrain"
               }
-            ]
+            }
           },
           "cooldown": 500,
           "duration": 3000
@@ -4909,20 +4851,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "*"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "*"
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "duration": 10000
@@ -5304,18 +5240,12 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "basicAttackDmgIncreased": 3
-                }
-              },
-              {
-                "action": {
-                  "type": "outroSkill"
-                }
-              }
-            ]
+            "action": {
+              "type": "outroSkill"
+            },
+            "effectStacks": {
+              "basicAttackDmgIncreased": 3
+            }
           },
           "duration": 27000,
           "commands": [
@@ -5354,20 +5284,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "spectroFrazzle"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "spectroFrazzle"
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "duration": 6000
@@ -5461,14 +5385,8 @@
           "when": "start",
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "type": "resonanceSkill"
-                },
-                {
-                  "HAS": "healing"
-                }
-              ]
+              "HAS": "healing",
+              "type": "resonanceSkill"
             }
           },
           "duration": 30000
@@ -5620,20 +5538,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "spectroFrazzle"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "spectroFrazzle"
               }
-            ]
+            }
           },
           "duration": 6000
         },
@@ -5741,25 +5653,19 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "gentleDreamReady"
+            "action": {
+              "OR": [
+                {
+                  "type": "echoSkill"
+                },
+                {
+                  "extraType": "echoSkill"
                 }
-              },
-              {
-                "action": {
-                  "OR": [
-                    {
-                      "type": "echoSkill"
-                    },
-                    {
-                      "extraType": "echoSkill"
-                    }
-                  ]
-                }
-              }
-            ]
+              ]
+            },
+            "effectStacks": {
+              "HAS": "gentleDreamReady"
+            }
           },
           "duration": 10000
         },
@@ -5950,20 +5856,18 @@
           "when": "inflict",
           "filter": {
             "action": {
-              "OR": [
-                {
-                  "inflict": {
+              "inflict": {
+                "OR": [
+                  {
                     "status": {
                       "HAS": "fusionBurst"
                     }
-                  }
-                },
-                {
-                  "inflict": {
+                  },
+                  {
                     "shifting": "tuneStrain"
                   }
-                }
-              ]
+                ]
+              }
             }
           },
           "duration": 5000
@@ -5983,31 +5887,23 @@
           "by": "$team",
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "OR": [
-                    {
-                      "inflict": {
-                        "status": {
-                          "HAS": "fusionBurst"
-                        }
-                      }
-                    },
-                    {
-                      "inflict": {
-                        "shifting": "tuneStrain"
-                      }
+            "action": {
+              "inflict": {
+                "OR": [
+                  {
+                    "status": {
+                      "HAS": "fusionBurst"
                     }
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "resonanceLiberationDmgIncreased"
-                }
+                  },
+                  {
+                    "shifting": "tuneStrain"
+                  }
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "resonanceLiberationDmgIncreased"
+            }
           },
           "duration": 15000
         },
@@ -6160,20 +6056,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "*"
-                  }
-                }
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "*"
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "duration": 10000

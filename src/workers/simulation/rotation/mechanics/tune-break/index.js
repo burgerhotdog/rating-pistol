@@ -1,4 +1,4 @@
 export * from './advanceTune';
-export * from './inflictTuneShifting';
 export * from './applyOffTuneBuildup';
+export * from './inflictTuneShifting';
 export * from './runTuneBreak';

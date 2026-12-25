@@ -44,7 +44,6 @@ export const getActionDefs = (gameId, member, memberIds, baseMap) => {
       mvIndex,
       charElement,
       weaponType,
-      mode: member.mode,
       baseMap,
     };
 

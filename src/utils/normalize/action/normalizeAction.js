@@ -1,4 +1,4 @@
-import { CHARACTER, GI, WW } from '@/data';
+import { GI, WW } from '@/data';
 import { toArray, lerp } from '@/utils';
 import { normalizeActionBuff } from './buff';
 import { normalizeGauge } from './gauge';
@@ -97,11 +97,6 @@ export function normalizeAction(gameId, rawAction, spec) {
       }
     }
 
-    if (gameId === WW && Array.isArray(damage.type)) {
-      const modeIndex = CHARACTER[WW][spec.ownerId].modes.indexOf(spec.mode);
-      damage.type = damage.type[modeIndex];
-    }
-
     const isGiPhysNa =
       gameId === GI &&
       category === 'normalAttack' &&
@@ -181,59 +176,6 @@ export function normalizeAction(gameId, rawAction, spec) {
       daze.attr,
       { index: spec.mvIndex, weaponRank: spec.weaponRank },
     );
-  }
-
-  // Resolve inflict status $mode
-  if (action.inflict?.status) {
-    action.inflict = { ...action.inflict };
-
-    const shiftMode = spec.mode;
-    const isValid = (
-      shiftMode === 'glacioChafe' ||
-      shiftMode === 'fusionBurst' ||
-      shiftMode === 'electroFlare' ||
-      shiftMode === 'aeroErosion' ||
-      shiftMode === 'spectroFrazzle' ||
-      shiftMode === 'havocBane'
-    );
-
-    const resolveMode = (statusId) => {
-      if (statusId !== '$mode') {
-        return statusId;
-      }
-
-      if (isValid) {
-        return shiftMode;
-      }
-    };
-
-    const resolved = {};
-    for (const status in action.inflict.status) {
-      const resolvedStatus = resolveMode(status);
-      if (!resolvedStatus) continue;
-      resolved[resolvedStatus] = action.inflict.status[status];
-    }
-
-    if (Object.keys(resolved).length) {
-      action.inflict.status = resolved;
-    } else {
-      delete action.inflict.status;
-    }
-  }
-
-  // Resolve inflict shifting $mode
-  if (action.inflict?.shifting === '$mode') {
-    action.inflict = { ...action.inflict };
-
-    if (
-      spec.mode === 'tuneRupture' ||
-      spec.mode === 'tuneStrain' ||
-      spec.mode === 'hack'
-    ) {
-      action.inflict.shifting = spec.mode;
-    } else {
-      delete action.inflict.shifting;
-    }
   }
 
   if (action.health) {

@@ -184,6 +184,13 @@ const ruleHandlers = {
   qingxiao_tuneStrainStack(ctx) {
     ctx.states.tune.ruleStacks++;
   },
+
+  denia_resetStrainTimeLeft(ctx) {
+    const tuneState = ctx.states.tune;
+    if (tuneState.interfered === 'tuneStrain') {
+      tuneState.interferedTimeLeft = 30000;
+    }
+  },
 };
 
 export function runRuleCommand(ctx, rule, effect, spec, state) {

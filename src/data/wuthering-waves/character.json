@@ -7948,6 +7948,45 @@
       },
       {
         "mode": "glacioChafe",
+        "ref": "skill_spotlightModify",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.1"
+            }
+          },
+          "spec": {
+            "inflict": {
+              "status": {
+                "glacioChafe": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "glacioChafe",
+        "ref": "liberation_modify",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "resonanceLiberation.4"
+              ]
+            }
+          },
+          "spec": {
+            "damage": {
+              "type": "basicAttack"
+            }
+          }
+        }
+      },
+      {
+        "mode": "glacioChafe",
         "ref": "liberation_buff",
         "apply": {
           "when": "use",
@@ -7961,6 +8000,26 @@
         "buff": {
           "stats": {
             "basicAttackDmgBonus%": 0.3
+          }
+        }
+      },
+      {
+        "mode": "echo",
+        "ref": "liberation_modify",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceLiberation.0",
+                "resonanceLiberation.4"
+              ]
+            }
+          },
+          "spec": {
+            "damage": {
+              "type": "echoSkill"
+            }
           }
         }
       },
@@ -8061,6 +8120,46 @@
           "when": "interval",
           "cooldown": 400,
           "action": "forteCircuit.0"
+        }
+      },
+      {
+        "mode": "glacioChafe",
+        "ref": "forte_oblivionModify",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "spec": {
+            "inflict": {
+              "status": {
+                "glacioChafe": 1
+              }
+            },
+            "damage": {
+              "type": "basicAttack"
+            }
+          }
+        }
+      },
+      {
+        "mode": "echo",
+        "ref": "forte_oblivionModify",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "spec": {
+            "extraType": "echoSkill",
+            "damage": {
+              "type": "echoSkill"
+            }
+          }
         }
       },
       {
@@ -8520,11 +8619,6 @@
             "restoreEnergy": {
               "mv": 27.9
             },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              }
-            },
             "damage": {
               "offTuneBuildup": 0.9205,
               "multipliers": [
@@ -8675,10 +8769,6 @@
             "type": "resonanceLiberation",
             "concerto": 20,
             "damage": {
-              "type": [
-                "basicAttack",
-                "echoSkill"
-              ],
               "offTuneBuildup": 3.84,
               "multipliers": [
                 {
@@ -8875,10 +8965,6 @@
               "mv": 3.36
             },
             "damage": {
-              "type": [
-                "basicAttack",
-                "echoSkill"
-              ],
               "offTuneBuildup": 3.6514,
               "multipliers": [
                 {
@@ -9038,16 +9124,7 @@
         "actions": [
           {
             "name": "Oblivion",
-            "inflict": {
-              "status": {
-                "$mode": 1
-              }
-            },
             "damage": {
-              "type": [
-                "basicAttack",
-                "echoSkill"
-              ],
               "offTuneBuildup": 0.96,
               "multipliers": [
                 {
@@ -9465,7 +9542,6 @@
             "restoreEnergy": {
               "mv": 1
             },
-            "tagged": "Zepher Stance",
             "damage": {
               "offTuneBuildup": 0.3176,
               "multipliers": [
@@ -9503,7 +9579,6 @@
             "restoreEnergy": {
               "mv": 1.92
             },
-            "tagged": "Zepher Stance",
             "damage": {
               "offTuneBuildup": 0.6136,
               "multipliers": [
@@ -9565,7 +9640,6 @@
             "restoreEnergy": {
               "mv": 2.2
             },
-            "tagged": "Zepher Stance",
             "damage": {
               "offTuneBuildup": 0.701,
               "multipliers": [
@@ -9651,7 +9725,6 @@
             "restoreEnergy": {
               "mv": 2.5
             },
-            "tagged": "Zepher Stance",
             "damage": {
               "offTuneBuildup": 0.8,
               "multipliers": [
@@ -9714,7 +9787,6 @@
             "restoreEnergy": {
               "mv": 1.86
             },
-            "tagged": "Zepher Stance",
             "damage": {
               "offTuneBuildup": 0.5928,
               "multipliers": [
@@ -9752,7 +9824,6 @@
             "restoreEnergy": {
               "mv": 2.7
             },
-            "tagged": "Zepher Stance",
             "damage": {
               "offTuneBuildup": 0.8586,
               "multipliers": [
@@ -9918,7 +9989,7 @@
             }
           },
           {
-            "name": "Drizzle Stance: Resonance Skill",
+            "name": "Resonance Skill (Drizzle Stance)",
             "type": "resonanceSkill",
             "concerto": 7.2,
             "restoreEnergy": {
@@ -20689,7 +20760,7 @@
             }
           },
           {
-            "name": "Tune Response: Particle Jet",
+            "name": "Tune Rupture Response: Particle Jet",
             "type": "tuneResponse",
             "damage": {
               "type": "tuneRupture",
@@ -20879,6 +20950,246 @@
           }
         },
         "maxStacks": 30
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_inflictBasic",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.2",
+                "normalAttack.3"
+              ]
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictBasic",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.2",
+                "normalAttack.3"
+              ]
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_inflictBasicMech",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.4",
+                "resonanceSkill.5"
+              ]
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictBasicMech",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "resonanceSkill.4",
+                "resonanceSkill.5"
+              ]
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_inflictSyncStrike",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictSyncStrike",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_inflictSyncStrikeMech",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.1"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictSyncStrikeMech",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.1"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_inflictIntro",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictIntro",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_inflictIntroMech",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.1"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictIntroMech",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.1"
+            }
+          },
+          "cooldown": 3000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
       },
       {
         "mode": "tuneRupture",
@@ -21190,12 +21501,6 @@
             "restoreEnergy": {
               "mv": 1.69
             },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "offTuneBuildup": 0.5355,
               "multipliers": [
@@ -21281,12 +21586,6 @@
             "concerto": 4.88,
             "restoreEnergy": {
               "mv": 2.47
-            },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.7737,
@@ -21597,17 +21896,11 @@
         "name": "Shared Voyage",
         "actions": [
           {
-            "name": "Sync Strike: Armament Merge",
+            "name": "Resonance Skill: Sync Strike: Armament Merge",
             "type": "resonanceSkill",
             "concerto": 4.85,
             "restoreEnergy": {
               "mv": 2.43
-            },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.7737,
@@ -21688,18 +21981,11 @@
             }
           },
           {
-            "name": "Sync Strike: Call of Dawn",
+            "name": "Resonance Skill: Sync Strike: Call of Dawn (Mech)",
             "type": "resonanceSkill",
             "concerto": 5.88,
             "restoreEnergy": {
               "mv": 2.96
-            },
-            "tagged": "Mech",
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.9386,
@@ -21757,13 +22043,12 @@
             }
           },
           {
-            "name": "Basic Attack 1",
+            "name": "Basic Attack 1 (Mech)",
             "type": "basicAttack",
             "concerto": 2.52,
             "restoreEnergy": {
               "mv": 1.26
             },
-            "tagged": "Mech",
             "damage": {
               "offTuneBuildup": 0.4002,
               "multipliers": [
@@ -21796,13 +22081,12 @@
             }
           },
           {
-            "name": "Basic Attack 2",
+            "name": "Basic Attack 2 (Mech)",
             "type": "basicAttack",
             "concerto": 3.34,
             "restoreEnergy": {
               "mv": 1.68
             },
-            "tagged": "Mech",
             "damage": {
               "offTuneBuildup": 0.5337,
               "multipliers": [
@@ -21858,18 +22142,11 @@
             }
           },
           {
-            "name": "Basic Attack 3",
+            "name": "Basic Attack 3 (Mech)",
             "type": "basicAttack",
             "concerto": 4.19,
             "restoreEnergy": {
               "mv": 2.1
-            },
-            "tagged": "Mech",
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.6702,
@@ -21951,18 +22228,11 @@
             }
           },
           {
-            "name": "Basic Attack 4",
+            "name": "Basic Attack 4 (Mech)",
             "type": "basicAttack",
             "concerto": 4.85,
             "restoreEnergy": {
               "mv": 2.43
-            },
-            "tagged": "Mech",
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.7737,
@@ -22019,13 +22289,12 @@
             }
           },
           {
-            "name": "Heavy Attack: Charged I",
+            "name": "Heavy Attack: Charged I (Mech)",
             "type": "heavyAttack",
             "concerto": 3.34,
             "restoreEnergy": {
               "mv": 1.67
             },
-            "tagged": "Mech",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 0.5336,
@@ -22058,13 +22327,12 @@
             }
           },
           {
-            "name": "Heavy Attack: Charged II",
+            "name": "Heavy Attack: Charged II (Mech)",
             "type": "heavyAttack",
             "concerto": 8.34,
             "restoreEnergy": {
               "mv": 4.17
             },
-            "tagged": "Mech",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.3336,
@@ -22097,13 +22365,12 @@
             }
           },
           {
-            "name": "Mid-air Attack",
+            "name": "Mid-air Attack (Mech)",
             "type": "mid-airAttack",
             "concerto": 3.12,
             "restoreEnergy": {
               "mv": 1.56
             },
-            "tagged": "Mech",
             "damage": {
               "offTuneBuildup": 0.496,
               "multipliers": [
@@ -22160,13 +22427,12 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Dodge Counter (Mech)",
             "type": "dodgeCounter",
             "concerto": 7.19,
             "restoreEnergy": {
               "mv": 3.6
             },
-            "tagged": "Mech",
             "damage": {
               "offTuneBuildup": 1.1502,
               "multipliers": [
@@ -22354,7 +22620,7 @@
         "name": "To Sculpt the Silence",
         "actions": [
           {
-            "name": "Seraphic Duet: Overture",
+            "name": "Resonance Skill: Seraphic Duet: Overture",
             "type": "resonanceSkill",
             "concerto": 10.04,
             "restoreEnergy": {
@@ -22467,13 +22733,12 @@
             }
           },
           {
-            "name": "Seraphic Duet: Encore",
+            "name": "Resonance Skill: Seraphic Duet: Encore (Mech)",
             "type": "resonanceSkill",
             "concerto": 8.5,
             "restoreEnergy": {
               "mv": 4.25
             },
-            "tagged": "Mech",
             "damage": {
               "type": "resonanceLiberation",
               "offTuneBuildup": 1.36,
@@ -22556,7 +22821,7 @@
             }
           },
           {
-            "name": "Starburst",
+            "name": "Tune Rupture Response: Starburst",
             "type": "tuneResponse",
             "damage": {
               "type": "tuneRupture",
@@ -22634,12 +22899,6 @@
             "restoreEnergy": {
               "mv": 10
             },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "offTuneBuildup": 0.7737,
               "multipliers": [
@@ -22696,17 +22955,11 @@
             }
           },
           {
-            "name": "Intro Skill: Debut of Meteoric Radiance",
+            "name": "Intro Skill: Debut of Meteoric Radiance (Mech)",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 10
-            },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.9385,
@@ -22925,6 +23178,468 @@
           "when": "interval",
           "cooldown": 4000,
           "action": "forteCircuit.0"
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictIntro",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictIntroBreakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.1"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictLiberation",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictLiberationBreakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.1"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictErosion",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictBasic3",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.2"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictBasic4",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.3"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictBasic3Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.9"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictBasic4Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.10"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictMidAir3Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.14"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "fusionBurst",
+        "ref": "forte_inflictMidAir4Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.15"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "status": {
+                "fusionBurst": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictIntro",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictIntroBreakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "introSkill.1"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictLiberation",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictLiberationBreakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.1"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictErosion",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictBasic3",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.2"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictBasic4",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.3"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictBasic3Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.9"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictBasic4Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.10"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictMidAir3Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.14"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_inflictMidAir4Breakdown",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "normalAttack.15"
+            }
+          },
+          "cooldown": 2000,
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          },
+          "commands": {
+            "type": "rule",
+            "rule": "denia_resetStrainTimeLeft"
+          }
         }
       },
       {
@@ -23336,12 +24051,6 @@
             "restoreEnergy": {
               "mv": 1.62
             },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "offTuneBuildup": 0.513,
               "multipliers": [
@@ -23379,12 +24088,6 @@
             "concerto": 5.37,
             "restoreEnergy": {
               "mv": 0.69
-            },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.8584,
@@ -23659,12 +24362,6 @@
             "restoreEnergy": {
               "mv": 1.31
             },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "offTuneBuildup": 0.4184,
               "multipliers": [
@@ -23701,12 +24398,6 @@
             "concerto": 4.97,
             "restoreEnergy": {
               "mv": 2.49
-            },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.7945,
@@ -23905,12 +24596,6 @@
             "restoreEnergy": {
               "mv": 1.31
             },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "type": "basicAttack",
               "offTuneBuildup": 0.4184,
@@ -23948,12 +24633,6 @@
             "concerto": 4.97,
             "restoreEnergy": {
               "mv": 2.49
-            },
-            "inflict": {
-              "status": {
-                "$mode": 1
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "type": "basicAttack",
@@ -24325,12 +25004,6 @@
             "type": "resonanceLiberation",
             "energyCost": 125,
             "concerto": 20,
-            "inflict": {
-              "status": {
-                "$mode": 2
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "offTuneBuildup": 4.8,
               "multipliers": [
@@ -24367,12 +25040,6 @@
             "concerto": 20,
             "restoreEnergy": {
               "mv": 30
-            },
-            "inflict": {
-              "status": {
-                "$mode": 2
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 5.2528,
@@ -24412,12 +25079,6 @@
         "actions": [
           {
             "name": "Erosion Field Tick",
-            "inflict": {
-              "status": {
-                "$mode": 2
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "type": "resonanceLiberation",
               "multipliers": [
@@ -24460,12 +25121,6 @@
             "restoreEnergy": {
               "mv": 10
             },
-            "inflict": {
-              "status": {
-                "$mode": 2
-              },
-              "shifting": "$mode"
-            },
             "damage": {
               "offTuneBuildup": 0.7016,
               "multipliers": [
@@ -24497,17 +25152,11 @@
             }
           },
           {
-            "name": "Intro Skill: Knock Knock",
+            "name": "Intro Skill: Knock Knock (Breakdown Form)",
             "type": "introSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 10.02
-            },
-            "inflict": {
-              "status": {
-                "$mode": 2
-              },
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 1.041,
@@ -30555,13 +31204,12 @@
             }
           },
           {
-            "name": "Basic Attack 1",
+            "name": "Basic Attack 1 (Lightning Infused)",
             "type": "basicAttack",
             "concerto": 2.46,
             "restoreEnergy": {
               "mv": 0.77
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.248,
               "attr": "def",
@@ -30594,13 +31242,12 @@
             }
           },
           {
-            "name": "Basic Attack 2",
+            "name": "Basic Attack 2 (Lightning Infused)",
             "type": "basicAttack",
             "concerto": 5.2,
             "restoreEnergy": {
               "mv": 1.62
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.52,
               "attr": "def",
@@ -30634,13 +31281,12 @@
             }
           },
           {
-            "name": "Basic Attack 3",
+            "name": "Basic Attack 3 (Lightning Infused)",
             "type": "basicAttack",
             "concerto": 5.46,
             "restoreEnergy": {
               "mv": 1.7
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.5504,
               "attr": "def",
@@ -30699,13 +31345,12 @@
             }
           },
           {
-            "name": "Basic Attack 4",
+            "name": "Basic Attack 4 (Lightning Infused)",
             "type": "basicAttack",
             "concerto": 5.75,
             "restoreEnergy": {
               "mv": 1.8
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.576,
               "attr": "def",
@@ -30739,13 +31384,12 @@
             }
           },
           {
-            "name": "Basic Attack 5",
+            "name": "Basic Attack 5 (Lightning Infused)",
             "type": "basicAttack",
             "concerto": 8.21,
             "restoreEnergy": {
               "mv": 2.55
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.824,
               "attr": "def",
@@ -30803,13 +31447,12 @@
             }
           },
           {
-            "name": "Heavy Attack",
+            "name": "Heavy Attack (Lightning Infused)",
             "type": "heavyAttack",
             "concerto": 3.12,
             "restoreEnergy": {
               "mv": 0.97
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.312,
               "attr": "def",
@@ -30842,13 +31485,12 @@
             }
           },
           {
-            "name": "Thunderweaver",
+            "name": "Basic Attack: Thunderweaver (Lightning Infused)",
             "type": "basicAttack",
             "concerto": 7.28,
             "restoreEnergy": {
               "mv": 2.27
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.728,
               "attr": "def",
@@ -30906,13 +31548,12 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Dodge Counter (Lightning Infused)",
             "type": "dodgeCounter",
             "concerto": 8.8,
             "restoreEnergy": {
               "mv": 4.24
             },
-            "tagged": "Lightning Infused",
             "damage": {
               "offTuneBuildup": 0.88,
               "attr": "def",
@@ -31751,13 +32392,12 @@
         "name": "Luminal Synthesis",
         "actions": [
           {
-            "name": "Basic Attack 1",
+            "name": "Basic Attack 1 (Incarnation)",
             "type": "basicAttack",
             "concerto": 1.24,
             "restoreEnergy": {
               "mv": 1.24
             },
-            "tagged": "Incarnation",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.396,
@@ -31789,13 +32429,12 @@
             }
           },
           {
-            "name": "Basic Attack 2",
+            "name": "Basic Attack 2 (Incarnation)",
             "type": "basicAttack",
             "concerto": 1.83,
             "restoreEnergy": {
               "mv": 1.83
             },
-            "tagged": "Incarnation",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.5809,
@@ -31873,13 +32512,12 @@
             }
           },
           {
-            "name": "Basic Attack 3",
+            "name": "Basic Attack 3 (Incarnation)",
             "type": "basicAttack",
             "concerto": 2.32,
             "restoreEnergy": {
               "mv": 2.32
             },
-            "tagged": "Incarnation",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.7409,
@@ -31934,13 +32572,12 @@
             }
           },
           {
-            "name": "Basic Attack 4",
+            "name": "Basic Attack 4 (Incarnation)",
             "type": "basicAttack",
             "concerto": 2.67,
             "restoreEnergy": {
               "mv": 2.67
             },
-            "tagged": "Incarnation",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 0.8348,
@@ -31996,13 +32633,12 @@
             }
           },
           {
-            "name": "Heavy Attack",
+            "name": "Heavy Attack (Incarnation)",
             "type": "heavyAttack",
             "concerto": 2,
             "restoreEnergy": {
               "mv": 2
             },
-            "tagged": "Incarnation",
             "damage": {
               "offTuneBuildup": 0.64,
               "multipliers": [
@@ -32056,10 +32692,9 @@
             }
           },
           {
-            "name": "Dodge Counter",
+            "name": "Dodge Counter (Incarnation)",
             "type": "dodgeCounter",
             "concerto": 3.08,
-            "tagged": "Incarnation",
             "damage": {
               "offTuneBuildup": 0.981,
               "multipliers": [
@@ -32137,13 +32772,12 @@
             }
           },
           {
-            "name": "Crescent Divinity",
+            "name": "Resonance Skill: Crescent Divinity (Incarnation)",
             "type": "resonanceSkill",
             "concerto": 8,
             "restoreEnergy": {
               "mv": 3.19
             },
-            "tagged": "Incarnation",
             "damage": {
               "offTuneBuildup": 1.0138,
               "multipliers": [
@@ -32221,13 +32855,12 @@
             }
           },
           {
-            "name": "Solar Flare",
+            "name": "Resonance Skill: Solar Flare (Illuminous Epiphany)",
             "type": "resonanceSkill",
             "concerto": 20,
             "restoreEnergy": {
               "mv": 1.98
             },
-            "tagged": "Illuminous Epiphany",
             "damage": {
               "offTuneBuildup": 1.44,
               "multipliers": [
@@ -32259,11 +32892,10 @@
             }
           },
           {
-            "name": "Stella Glamor",
+            "name": "Stella Glamor (Illuminous Epiphany)",
             "restoreEnergy": {
               "mv": 5.67
             },
-            "tagged": "Illuminous Epiphany",
             "damage": {
               "type": "resonanceSkill",
               "offTuneBuildup": 4.2002,
@@ -32296,7 +32928,6 @@
           },
           {
             "name": "Additional multiplier per Incandescence",
-            "tagged": "Illuminous Epiphany",
             "damage": {
               "type": "resonanceSkill",
               "multipliers": [
@@ -35427,12 +36058,12 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
-                "forteCircuit.1",
-                "forteCircuit.2"
+                "forteCircuit.0",
+                "forteCircuit.1"
               ]
             }
           },
@@ -35669,7 +36300,7 @@
             }
           },
           "cooldown": 8000,
-          "action": "forteCircuit.0"
+          "action": "forteCircuit.2"
         }
       }
     ],
@@ -37095,40 +37726,6 @@
         "name": "Gloves Are Comin' Off!",
         "actions": [
           {
-            "name": "Meltdown",
-            "type": "tuneResponse",
-            "damage": {
-              "type": "hack",
-              "attr": "tuneAmp",
-              "multipliers": [
-                {
-                  "mv": [
-                    11.865,
-                    12.838,
-                    13.8109,
-                    15.173,
-                    16.1459,
-                    17.2648,
-                    18.8215,
-                    20.3782,
-                    21.9349,
-                    23.5889,
-                    25.5347,
-                    27.4806,
-                    29.4264,
-                    31.3723,
-                    33.3182,
-                    35.264,
-                    37.2099,
-                    39.1557,
-                    41.1016,
-                    43.0475
-                  ]
-                }
-              ]
-            }
-          },
-          {
             "name": "Rat-tat-tat!",
             "type": "heavyAttack",
             "concerto": 20,
@@ -37303,6 +37900,40 @@
                     4.6202,
                     4.8498,
                     5.0794
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Hack Response: Meltdown",
+            "type": "tuneResponse",
+            "damage": {
+              "type": "hack",
+              "attr": "tuneAmp",
+              "multipliers": [
+                {
+                  "mv": [
+                    11.865,
+                    12.838,
+                    13.8109,
+                    15.173,
+                    16.1459,
+                    17.2648,
+                    18.8215,
+                    20.3782,
+                    21.9349,
+                    23.5889,
+                    25.5347,
+                    27.4806,
+                    29.4264,
+                    31.3723,
+                    33.3182,
+                    35.264,
+                    37.2099,
+                    39.1557,
+                    41.1016,
+                    43.0475
                   ]
                 }
               ]
@@ -37698,7 +38329,7 @@
         "normalAttack.10",
         "normalAttack.11",
         "resonanceSkill.1",
-        "forteCircuit.1",
+        "forteCircuit.0",
         "resonanceLiberation.0",
         "resonanceLiberation.1",
         "resonanceLiberation.1",
@@ -48542,17 +49173,6 @@
         }
       },
       {
-        "use": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "type": "outroSkill"
-            }
-          },
-          "action": "forteCircuit.3"
-        }
-      },
-      {
         "apply": {
           "when": "start",
           "filter": {
@@ -49633,7 +50253,8 @@
         "forteCircuit.0",
         "forteCircuit.1",
         "normalAttack.6",
-        "forteCircuit.2"
+        "forteCircuit.2",
+        "forteCircuit.3"
       ],
       "duration": 5960
     },
@@ -66675,6 +67296,54 @@
         }
       },
       {
+        "mode": "tuneRupture",
+        "ref": "forte_photochromicFlux",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "forteCircuit.0",
+                "forteCircuit.1",
+                "forteCircuit.2",
+                "forteCircuit.3",
+                "forteCircuit.4",
+                "introSkill.0"
+              ]
+            }
+          },
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneStrain",
+        "ref": "forte_photochromicFlux",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "forteCircuit.0",
+                "forteCircuit.1",
+                "forteCircuit.2",
+                "forteCircuit.3",
+                "forteCircuit.4",
+                "introSkill.0"
+              ]
+            }
+          },
+          "action": {
+            "inflict": {
+              "shifting": "tuneStrain"
+            }
+          }
+        }
+      },
+      {
         "ref": "inherent2",
         "apply": {
           "when": "use",
@@ -67871,15 +68540,11 @@
         "name": "Chromaticity Modeling",
         "actions": [
           {
-            "name": "Polychrome Leap 1",
+            "name": "Basic Attack: Polychrome Leap 1",
             "type": "basicAttack",
             "concerto": 5.4,
             "restoreEnergy": {
               "mv": 2.25
-            },
-            "tagged": "Kaleidoscopic Parade",
-            "inflict": {
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.48,
@@ -67913,15 +68578,11 @@
             }
           },
           {
-            "name": "Polychrome Leap 2",
+            "name": "Basic Attack: Polychrome Leap 2",
             "type": "basicAttack",
             "concerto": 5.4,
             "restoreEnergy": {
               "mv": 2.28
-            },
-            "tagged": "Kaleidoscopic Parade",
-            "inflict": {
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.48,
@@ -67955,15 +68616,11 @@
             }
           },
           {
-            "name": "Polychrome Leap 3",
+            "name": "Basic Attack: Polychrome Leap 3",
             "type": "basicAttack",
             "concerto": 5.6,
             "restoreEnergy": {
               "mv": 2.4
-            },
-            "tagged": "Kaleidoscopic Parade",
-            "inflict": {
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.496,
@@ -67997,15 +68654,11 @@
             }
           },
           {
-            "name": "Iridescent Splash",
+            "name": "Basic Attack: Iridescent Splash",
             "type": "basicAttack",
             "concerto": 7.65,
             "restoreEnergy": {
               "mv": 8.13
-            },
-            "tagged": "Kaleidoscopic Parade",
-            "inflict": {
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 0.68,
@@ -68038,15 +68691,11 @@
             }
           },
           {
-            "name": "Visual Impact",
+            "name": "Basic Attack: Visual Impact",
             "type": "basicAttack",
             "concerto": 14.58,
             "restoreEnergy": {
               "mv": 14.05
-            },
-            "tagged": "Kaleidoscopic Parade",
-            "inflict": {
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 6.096,
@@ -68079,7 +68728,7 @@
             }
           },
           {
-            "name": "Spectral Analysis",
+            "name": "Tune Rupture Response: Spectral Analysis",
             "type": "tuneResponse",
             "damage": {
               "type": "tuneRupture",
@@ -68123,9 +68772,6 @@
             "concerto": 22,
             "restoreEnergy": {
               "mv": 13.4
-            },
-            "inflict": {
-              "shifting": "$mode"
             },
             "damage": {
               "offTuneBuildup": 1.064,
@@ -71926,7 +72572,7 @@
         "name": "Depths of Blackwall",
         "actions": [
           {
-            "name": "Data Crash",
+            "name": "Hack Response: Data Crash",
             "type": "tuneResponse",
             "damage": {
               "type": "hack",
