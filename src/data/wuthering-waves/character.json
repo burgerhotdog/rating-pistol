@@ -618,6 +618,7 @@
               "mv": 3
             },
             "damage": {
+              "type": "heavyAttack",
               "offTuneBuildup": 0.96,
               "multipliers": [
                 {
@@ -697,7 +698,7 @@
           {
             "name": "Heavy Attack: Detonate",
             "type": "heavyAttack",
-            "concerto": 15,
+            "concerto": 30,
             "restoreEnergy": {
               "mv": 4.68
             },
@@ -4403,8 +4404,8 @@
             }
           },
           {
-            "name": "Basic Attack: Chime",
-            "type": "basicAttack",
+            "name": "Resonance Skill: Chime",
+            "type": "resonanceSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 5
@@ -4489,8 +4490,8 @@
             }
           },
           {
-            "name": "Basic Attack: Ruyi",
-            "type": "basicAttack",
+            "name": "Resonance Skill: Ruyi",
+            "type": "resonanceSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 5
@@ -4550,8 +4551,8 @@
             }
           },
           {
-            "name": "Basic Attack: Ding",
-            "type": "basicAttack",
+            "name": "Resonance Skill: Ding",
+            "type": "resonanceSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 5
@@ -4612,8 +4613,8 @@
             }
           },
           {
-            "name": "Basic Attack: Mask",
-            "type": "basicAttack",
+            "name": "Resonance Skill: Mask",
+            "type": "resonanceSkill",
             "concerto": 10,
             "restoreEnergy": {
               "mv": 5.01
@@ -10113,7 +10114,7 @@
         "name": "Lambent Gold",
         "actions": [
           {
-            "name": "Drizzle Stance: Basic Attack 1",
+            "name": "Basic Attack 1 (Drizzle Stance)",
             "type": "basicAttack",
             "concerto": 3.96,
             "restoreEnergy": {
@@ -10176,7 +10177,7 @@
             }
           },
           {
-            "name": "Drizzle Stance: Basic Attack 2",
+            "name": "Basic Attack 2 (Drizzle Stance)",
             "type": "basicAttack",
             "concerto": 8,
             "restoreEnergy": {
@@ -10311,7 +10312,7 @@
             }
           },
           {
-            "name": "Drizzle Stance: Basic Attack 3",
+            "name": "Basic Attack 3 (Drizzle Stance)",
             "type": "basicAttack",
             "concerto": 8.4,
             "restoreEnergy": {
@@ -10424,7 +10425,7 @@
             }
           },
           {
-            "name": "Drizzle Stance: Basic Attack 4",
+            "name": "Basic Attack 4 (Drizzle Stance)",
             "type": "basicAttack",
             "concerto": 8,
             "restoreEnergy": {
@@ -10466,7 +10467,7 @@
             }
           },
           {
-            "name": "Drizzle Stance: Heavy Attack",
+            "name": "Heavy Attack (Drizzle Stance)",
             "type": "heavyAttack",
             "concerto": 12,
             "restoreEnergy": {
@@ -10528,8 +10529,8 @@
             }
           },
           {
-            "name": "Drizzle Stance: Heavy Attack: Illuminating Dew",
-            "type": "heavyAttack",
+            "name": "Mid-air Attack: Illuminating Dew (Drizzle Stance)",
+            "type": "mid-airAttack",
             "concerto": 8.8,
             "restoreEnergy": {
               "mv": 2.75
@@ -10565,7 +10566,7 @@
             }
           },
           {
-            "name": "Drizzle Stance: Mid-air Attack: Swallow's Cut",
+            "name": "Mid-air Attack: Swallow's Cut (Drizzle Stance)",
             "type": "mid-airAttack",
             "concerto": 9.03,
             "restoreEnergy": {
@@ -16824,7 +16825,7 @@
             }
           },
           {
-            "name": "Firestrike",
+            "name": "Mid-air Attack: Firestrike",
             "type": "mid-airAttack",
             "concerto": 10,
             "restoreEnergy": {
@@ -19261,7 +19262,6 @@
           {
             "name": "Hellstride",
             "damage": {
-              "type": "basicAttack",
               "multipliers": [
                 {
                   "flat": 666
@@ -28554,8 +28554,28 @@
             }
           },
           "action": [
-            "forteCircuit.2",
-            "forteCircuit.2"
+            {
+              "type": "coordinatedAttack",
+              "damage": {
+                "type": "resonanceLiberation",
+                "multipliers": [
+                  {
+                    "mv": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "coordinatedAttack",
+              "damage": {
+                "type": "resonanceLiberation",
+                "multipliers": [
+                  {
+                    "mv": 1
+                  }
+                ]
+              }
+            }
           ]
         }
       }
@@ -28605,12 +28625,12 @@
           {
             "name": "Basic Attack 2",
             "type": "basicAttack",
-            "concerto": 2,
+            "concerto": 2.5,
             "restoreEnergy": {
-              "mv": 1
+              "mv": 1.25
             },
             "damage": {
-              "offTuneBuildup": 0.32,
+              "offTuneBuildup": 0.4,
               "multipliers": [
                 {
                   "mv": [
@@ -29197,18 +29217,6 @@
                 }
               ]
             }
-          },
-          {
-            "name": "Phantom (S6)",
-            "type": "coordinatedAttack",
-            "damage": {
-              "type": "resonanceLiberation",
-              "multipliers": [
-                {
-                  "mv": 1
-                }
-              ]
-            }
           }
         ]
       },
@@ -29477,6 +29485,7 @@
             },
             "needsState": "liberation_deathbladeGear",
             "damage": {
+              "type": "resonanceLiberation",
               "offTuneBuildup": 1.032,
               "multipliers": [
                 {
@@ -32556,6 +32565,7 @@
               "mv": 2
             },
             "damage": {
+              "type": "basicAttack",
               "offTuneBuildup": 0.64,
               "multipliers": [
                 {
@@ -40394,6 +40404,7 @@
           {
             "name": "Thunder Bane",
             "damage": {
+              "type": "resonanceSkill",
               "multipliers": [
                 {
                   "mv": [
@@ -40641,6 +40652,106 @@
             "type": "rule",
             "rule": "hsin_extraBoon"
           }
+        }
+      },
+      {
+        "ref": "liberation_edict",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 45000,
+          "stacks": 21,
+          "commands": {
+            "type": "apply",
+            "ref": "liberation_applyEdict3s"
+          }
+        },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "liberation_applyEdict3s"
+            },
+            {
+              "type": "remove",
+              "ref": "liberation_edict3s"
+            }
+          ]
+        },
+        "maxStacks": 21
+      },
+      {
+        "ref": "liberation_applyEdict3s",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "by": "$team",
+          "when": "hit",
+          "filter": {
+            "field": "onField",
+            "action": {
+              "HAS": "damage"
+            },
+            "NOT": {
+              "character": {
+                "id": 1311
+              },
+              "action": {
+                "ref": "resonanceLiberation.2"
+              }
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "liberation_edict3s",
+            "spec": {
+              "duration": 3000,
+              "offset": 1000
+            }
+          }
+        }
+      },
+      {
+        "ref": "liberation_edict3s",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 1000,
+          "action": "resonanceLiberation.2",
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "liberation_edict",
+              "spec": {
+                "stacks": 1
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "liberation_applyEdict3s",
+              "filter": {
+                "effectStacks": {
+                  "NOT_HAS": "liberation_edict"
+                }
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "liberation_edict3s",
+              "filter": {
+                "effectStacks": {
+                  "NOT_HAS": "liberation_edict"
+                }
+              }
+            }
+          ]
         }
       },
       {
@@ -42813,6 +42924,7 @@
             "name": "Soaring Pillar",
             "type": "coordinatedAttack",
             "damage": {
+              "type": "resonanceLiberation",
               "multipliers": [
                 {
                   "mv": [
@@ -45868,6 +45980,7 @@
               "mv": 2.72
             },
             "damage": {
+              "type": "heavyAttack",
               "offTuneBuildup": 0.4,
               "multipliers": [
                 {
@@ -59469,6 +59582,7 @@
               "mv": 2.62
             },
             "damage": {
+              "type": "heavyAttack",
               "offTuneBuildup": 0.36,
               "multipliers": [
                 {
@@ -65606,7 +65720,7 @@
       {
         "ref": "resonantThreadOfClosure",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "type": "outroSkill"
@@ -65621,18 +65735,12 @@
           "by": "$team",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "resonantThreadOfClosure"
-                }
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "damage"
+            },
+            "effectStacks": {
+              "HAS": "resonantThreadOfClosure"
+            }
           },
           "duration": 15000
         },
@@ -65645,20 +65753,14 @@
           "by": "$team",
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "resonantThreadOfClosure"
-                }
-              },
-              {
-                "action": {
-                  "inflict": {
-                    "HAS": "status"
-                  }
-                }
+            "action": {
+              "inflict": {
+                "HAS": "status"
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "resonantThreadOfClosure"
+            }
           },
           "duration": 15000
         },
@@ -65670,7 +65772,7 @@
       },
       {
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": [
@@ -67023,11 +67125,10 @@
           },
           {
             "name": "Bonus DMG Multiplier per Ring of Chainsaw",
-            "damage": {
-              "type": "buff",
+            "buff": {
               "multipliers": [
                 {
-                  "mv": [
+                  "flat": [
                     0.013,
                     0.0142,
                     0.0152,
@@ -75463,7 +75564,12 @@
           {
             "name": "Basic Attack 3",
             "type": "basicAttack",
+            "concerto": 13,
+            "restoreEnergy": {
+              "mv": 5.6
+            },
             "damage": {
+              "offTuneBuildup": 0.56,
               "multipliers": [
                 {
                   "mv": [
@@ -83985,6 +84091,7 @@
             },
             "tagged": "Feather Sword Stance",
             "damage": {
+              "type": "heavyAttack",
               "offTuneBuildup": 0.4962,
               "multipliers": [
                 {

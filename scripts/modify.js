@@ -8,7 +8,7 @@ const gameId = 'wuthering-waves';
 const gameUrl = 'ww';
 const dataType = 'character';
 
-const categories = [
+const CATEGORIES = [
   {
     key: 1,
     category: 'normalAttack',
@@ -31,15 +31,28 @@ const categories = [
   },
 ];
 
-function createDamageDataLookup(damage) {
+const TYPE_CONVERSION = {
+  0: 'basicAttack',
+  1: 'heavyAttack',
+  2: 'resonanceLiberation',
+  3: 'introSkill',
+  4: 'resonanceSkill',
+  5: 'echoSkill',
+  12: 'tuneRupture',
+  14: 'hack',
+  15: 'tuneConcord',
+};
+
+function normalizeDamageData(rawDamageData) {
   const lookup = {};
 
-  for (const { rate_lv, element_power = 0, energy = 0, weakness_lvl = 0 } of Object.values(damage)) {
+  for (const { rate_lv, element_power = 0, energy = 0, weakness_lvl = 0, type } of Object.values(rawDamageData)) {
     const termKey = String(rate_lv[0] / 10000);
 
     if (lookup[termKey]) continue;
 
     lookup[termKey] = {
+      type: TYPE_CONVERSION[type],
       concerto: element_power / 100,
       energy: energy / 100,
       offTuneBuildup: weakness_lvl / 10000,
@@ -50,41 +63,73 @@ function createDamageDataLookup(damage) {
 }
 
 function editSkills(name, skills, scraped) {
-  for (const { key, category } of categories) {
+  let disputed = false;
+
+  function logDispute(message) {
+    if (!disputed) {
+      disputed = true;
+      console.log(name);
+    };
+
+    console.log(message);
+  }
+
+  for (const { key, category } of CATEGORIES) {
     const { actions } = skills[category];
 
-    const { damage } = scraped.skill_trees[key].skill;
-    const damageDataLookup = createDamageDataLookup(damage);
+    const rawDamageData = scraped.skill_trees[key].skill.damage;
+    const damageData = normalizeDamageData(rawDamageData);
 
-    for (let i = 0; i < actions.length; i++) {
-      const action = actions[i];
-
+    for (const [index, action] of actions.entries()) {
+      let firstType;
       let concertoSum = 0;
       let energySum = 0;
       let offTuneBuildupSum = 0;
       for (const { mv, times = 1 } of action.damage?.multipliers ?? []) {
-        if (!mv || typeof mv === 'number') continue; 
-        const { concerto = 0, energy = 0, offTuneBuildup = 0 } = damageDataLookup[String(mv[0])] ?? {};
+        if (!mv || typeof mv === 'number') continue;
+        const { type, concerto = 0, energy = 0, offTuneBuildup = 0 } = damageData[String(mv[0])] ?? {};
+        firstType ??= type;
         concertoSum += concerto * times;
         energySum += energy * times;
         offTuneBuildupSum += offTuneBuildup * times;
       }
 
       const roundedConcerto = Math.round(concertoSum * 100) / 100;
-      if (roundedConcerto !== (action.concerto ?? 0))
-        console.log(`Concerto: ${name} ${category} ${i}: ${roundedConcerto} vs ${action.concerto}`);
-
       const roundedEnergy = Math.round(energySum * 100) / 100;
-      if (roundedEnergy !== (action.restoreEnergy?.mv ?? 0))
-        console.log(`Energy: ${name} ${category} ${i}: ${roundedEnergy} vs ${action.restoreEnergy?.mv}`);
-
       const roundedBuildup = Math.round(offTuneBuildupSum * 10000) / 10000;
-      if (roundedBuildup !== (action.damage?.offTuneBuildup ?? 0))
-        console.log(`OffTuneBuildup: ${name} ${category} ${i}: ${roundedBuildup} vs ${action.damage?.offTuneBuildup}`);
+
+      const storedConcerto = action.concerto ?? 0;
+      const storedEnergy = action.restoreEnergy?.mv ?? 0;
+      const storedBuildup = action.damage?.offTuneBuildup ?? 0;
+
+      let manuallyAddedConcerto = 0;
+      if (category === 'resonanceLiberation' && action.type === 'resonanceLiberation') manuallyAddedConcerto = 20;
+      if (category === 'introSkill' && action.type === 'introSkill') manuallyAddedConcerto = 10;
+
+      if (roundedConcerto !== (storedConcerto - manuallyAddedConcerto)) {
+        //logDispute(`${category}.${index}: Concerto: ${roundedConcerto} (Scraped) vs ${storedConcerto} (Stored), Difference: ${(storedConcerto - roundedConcerto).toFixed(2)}`);
+      }
+
+      if (roundedEnergy !== storedEnergy) {
+        //logDispute(`${category}.${index}: Energy: ${roundedEnergy} (Scraped) vs ${storedEnergy} (Stored), Difference: ${(storedEnergy - roundedEnergy).toFixed(2)}`);
+      }
+
+      if (roundedBuildup !== storedBuildup) {
+        //logDispute(`${category}.${index}: OffTuneBuildup: ${roundedBuildup} (Scraped) vs ${storedBuildup} (Stored), Difference: ${(storedBuildup - roundedBuildup).toFixed(2)}`);
+      }
+
+      let damageType = action.damage?.type ?? action.type;
+      if (damageType === 'mid-airAttack' || damageType === 'dodgeCounter') damageType = 'basicAttack';
+      if (!action.damage?.multipliers) damageType = undefined;
+      if (firstType !== damageType) {
+        logDispute(`${category}.${index}: Type: ${firstType} (Scraped) vs ${damageType} (Stored)`);
+      }
     }
   }
 
-  console.log();
+  if (disputed) {
+    console.log();
+  }
 }
 
 async function main() {
