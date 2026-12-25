@@ -5,6 +5,7 @@ import { decayBuffUses, runApplyEffect, runUseEffect, updateHealth } from '../st
 import { updateBondOfLife } from '../mechanics/bond-of-life';
 import { countGeoConstructs } from '../mechanics/geo-constructs';
 import { applyUnisonBoon } from '../mechanics/unison';
+import { inflictStatus } from '../mechanics/negative-status';
 
 const ruleHandlers = {
   venti_restoreEnergy(ctx, _, __, state) {
@@ -189,6 +190,18 @@ const ruleHandlers = {
     const tuneState = ctx.states.tune;
     if (tuneState.interfered === 'tuneStrain') {
       tuneState.interferedTimeLeft = 30000;
+    }
+  },
+
+  roverAero_skill(ctx) {
+    const negativeStatusStore = ctx.states.negativeStatuses;
+  
+    for (const statusKey in negativeStatusStore) {
+      if (statusKey === 'aeroErosion') continue;
+      const { stacks } = negativeStatusStore[statusKey];
+      delete negativeStatusStore[statusKey];
+  
+      inflictStatus(ctx, 'aeroErosion', stacks);
     }
   },
 };

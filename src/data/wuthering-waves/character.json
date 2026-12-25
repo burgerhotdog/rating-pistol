@@ -49152,32 +49152,27 @@
     "energy": 150,
     "effects": [
       {
+        "ref": "skill_skyfallSeverance",
         "use": {
-          "when": "inflict",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "resonanceSkill.1"
             }
           },
-          "action": {
-            "replace": {
-              "status": {
-                "glacioChafe": "aeroErosion",
-                "fusionBurst": "aeroErosion",
-                "electroFlare": "aeroErosion",
-                "spectroFrazzle": "aeroErosion",
-                "havocBane": "aeroErosion"
-              }
-            }
+          "commands": {
+            "type": "rule",
+            "rule": "roverAero_skill"
           }
         }
       },
       {
+        "ref": "inherent1",
         "apply": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
-              "ref": "introSkill.0"
+              "type": "introSkill"
             }
           },
           "duration": 10000
@@ -49189,6 +49184,7 @@
         }
       },
       {
+        "ref": "inherent2",
         "buff": {
           "filter": {
             "action": {
@@ -49201,7 +49197,7 @@
         }
       },
       {
-        "ref": "aeolianRealm",
+        "ref": "outro_aeolianRealm",
         "apply": {
           "when": "use",
           "filter": {
@@ -49210,30 +49206,31 @@
             }
           },
           "duration": 30000
+        },
+        "use": {
+          "by": "$team",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "HAS": "damage"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "outro_rule",
+            "spec": {
+              "duration": 10000
+            }
+          }
         }
       },
       {
+        "ref": "outro_rule",
         "stores": "global",
         "apply": {
-          "by": "$team",
-          "when": "start",
-          "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "aeolianRealm"
-                }
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
-          },
-          "duration": 10000
+          "when": "command"
         },
-        "rule": "roverAero2"
+        "rule": "roverAero_outro"
       },
       {
         "rank": 2,
@@ -49700,7 +49697,7 @@
         "name": "Illusion Breaker",
         "actions": [
           {
-            "name": "Awakening Gale",
+            "name": "Resonance Skill: Awakening Gale",
             "type": "resonanceSkill",
             "concerto": 10,
             "restoreEnergy": {
@@ -49761,7 +49758,7 @@
             }
           },
           {
-            "name": "Skyfall Severance",
+            "name": "Resonance Skill: Skyfall Severance",
             "type": "resonanceSkill",
             "concerto": 5,
             "restoreEnergy": {
@@ -49919,7 +49916,7 @@
         "name": "Cycle of Wind",
         "actions": [
           {
-            "name": "Cloudburst Dance 1",
+            "name": "Mid-air Attack: Cloudburst Dance 1",
             "type": "mid-airAttack",
             "concerto": 2.93,
             "restoreEnergy": {
@@ -50007,7 +50004,7 @@
             }
           },
           {
-            "name": "Cloudburst Dance 2",
+            "name": "Mid-air Attack: Cloudburst Dance 2",
             "type": "mid-airAttack",
             "concerto": 3.22,
             "restoreEnergy": {
@@ -50095,7 +50092,7 @@
             }
           },
           {
-            "name": "Unbound Flow 1",
+            "name": "Resonance Skill: Unbound Flow 1",
             "type": "resonanceSkill",
             "concerto": 20,
             "restoreEnergy": {
@@ -50133,13 +50130,13 @@
             }
           },
           {
-            "name": "Unbound Flow 2",
+            "name": "Resonance Skill: Unbound Flow 2",
+            "type": "resonanceSkill",
             "concerto": 20,
             "restoreEnergy": {
               "mv": 20
             },
             "damage": {
-              "type": "resonanceSkill",
               "offTuneBuildup": 2.8288,
               "multipliers": [
                 {
@@ -50167,7 +50164,8 @@
                   ]
                 }
               ]
-            }
+            },
+            "duration": 0
           }
         ]
       },

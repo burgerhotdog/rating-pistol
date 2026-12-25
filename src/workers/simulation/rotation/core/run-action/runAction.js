@@ -9,7 +9,6 @@ import { handleConcerto } from '../../mechanics/concerto';
 import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
-  replaceNegativeStatuses,
 } from '../../mechanics/negative-status';
 import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
@@ -139,7 +138,6 @@ export function runAction(ctx, rawAction, options = {}) {
     handleConcerto(ctx, action);
     consumeNegativeStatuses(ctx, action);
     inflictNegativeStatuses(ctx, action);
-    replaceNegativeStatuses(ctx, action);
     inflictTuneShifting(ctx, action);
   }
 
