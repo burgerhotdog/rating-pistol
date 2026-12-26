@@ -207,8 +207,7 @@ Characters:
     Wanderer
         No constellations
     Wriothesley
-        Rebuke vaulting fist no particle
-        No constellations
+        No C4, C6
     Xianyun
         Storm Pinion stuck at 1 stack
         No constellations

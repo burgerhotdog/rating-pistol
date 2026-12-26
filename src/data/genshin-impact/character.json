@@ -45409,28 +45409,7 @@
     "arkhe": true,
     "effects": [
       {
-        "ref": "skill_particles",
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "type": "normalAttack"
-            },
-            "health": {
-              ">": 0.5
-            },
-            "effectStacks": {
-              "HAS": "chillingPenalty"
-            }
-          },
-          "cooldown": 2000,
-          "action": {
-            "particles": 1
-          }
-        }
-      },
-      {
-        "ref": "chillingPenalty",
+        "ref": "skill_chillingPenalty",
         "apply": {
           "when": "use",
           "filter": {
@@ -45446,24 +45425,12 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.0",
-                    "normalAttack.1",
-                    "normalAttack.2",
-                    "normalAttack.3",
-                    "normalAttack.4"
-                  ]
-                }
-              },
-              {
-                "health": {
-                  ">": 0.5
-                }
-              }
-            ]
+            "action": {
+              "type": "normalAttack"
+            },
+            "health": {
+              ">": 0.5
+            }
           },
           "cooldown": 100,
           "action": {
@@ -45474,24 +45441,12 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.0",
-                    "normalAttack.1",
-                    "normalAttack.2",
-                    "normalAttack.3",
-                    "normalAttack.4"
-                  ]
-                }
-              },
-              {
-                "health": {
-                  ">": 0.5
-                }
-              }
-            ]
+            "action": {
+              "type": "normalAttack"
+            },
+            "health": {
+              ">": 0.5
+            }
           },
           "statRefs": {
             "damageMv%": "elementalSkill.1"
@@ -45504,6 +45459,42 @@
           }
         },
         "maxExtensions": 1
+      },
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "OR": [
+              {
+                "action": {
+                  "type": "normalAttack"
+                },
+                "health": {
+                  ">": 0.5
+                },
+                "effectStacks": {
+                  "HAS": "skill_chillingPenalty"
+                }
+              },
+              {
+                "action": {
+                  "ref": "normalAttack.5"
+                },
+                "effectStacks": {
+                  "HAS": [
+                    "a1_graciousRebuke",
+                    "witchsRevelation_graciousRebukeUnveiling"
+                  ]
+                }
+              }
+            ]
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
       },
       {
         "ref": "surgingBlade",
@@ -45519,92 +45510,76 @@
         }
       },
       {
-        "ref": "a1",
+        "rank": -1,
+        "ref": "a1_applyGraciousRebuke",
         "use": {
           "when": "interval",
           "filter": {
-            "AND": [
-              {
-                "NOT": {
-                  "radiance": "stellarConduct"
-                }
-              },
-              {
-                "health": {
-                  "<": 0.6
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": [
-                      "graciousRebukeBuff",
-                      "graciousRebukeHealth"
-                    ]
-                  }
-                }
-              }
-            ]
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "health": {
+              "<": 0.6
+            },
+            "effectStacks": {
+              "NOT_HAS": "a1_graciousRebuke"
+            }
           },
           "cooldown": 5000,
           "commands": {
             "type": "apply",
-            "ref": "graciousRebuke",
-            "spec": {
-              "uses": 1
-            }
+            "ref": "a1_graciousRebuke"
           }
         }
       },
       {
-        "ref": "graciousRebuke",
+        "ref": "a1_graciousRebuke",
         "apply": {
           "when": "command"
-        },
+        }
+      },
+      {
+        "ref": "a1_rebukeVaultingFist",
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "NOT": {
-                  "radiance": "stellarConduct"
-                }
-              },
-              {
-                "action": {
-                  "ref": "normalAttack.5"
-                }
-              }
-            ]
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "a1_graciousRebuke"
+            }
           },
           "action": {
             "health": {
               "value": 0.3
             }
-          }
-        }
-      },
-      {
-        "ref": "rebukeVaultingFist",
+          },
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "a1_graciousRebuke"
+            },
+            {
+              "type": "use",
+              "ref": "c1_extendChillingPenalty"
+            }
+          ]
+        },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "NOT": {
-                  "radiance": "stellarConduct"
-                }
-              },
-              {
-                "action": {
-                  "ref": "normalAttack.5"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "graciousRebuke"
-                }
-              }
-            ]
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "a1_graciousRebuke"
+            }
           },
           "stats": {
             "dmgBonus%": 0.5
@@ -45617,7 +45592,7 @@
           "when": "healthUpdate",
           "filter": {
             "effectStacks": {
-              "HAS": "chillingPenalty"
+              "HAS": "skill_chillingPenalty"
             }
           }
         },
@@ -45632,112 +45607,181 @@
         "maxStacks": 5
       },
       {
-        "ref": "p4_1",
+        "ref": "witchsRevelation_applyGraciousRebukeUnveiling",
+        "use": {
+          "when": "interval",
+          "filter": {
+            "radiance": "stellarConduct",
+            "health": {
+              "<": 0.6
+            },
+            "effectStacks": {
+              "NOT_HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "witchsRevelation_graciousRebukeUnveiling"
+          }
+        }
+      },
+      {
+        "ref": "witchsRevelation_graciousRebukeUnveiling",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "ref": "witchsRevelation_lusterVaultingFist",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "commands": [
+            {
+              "type": "use",
+              "ref": "witchsRevelation_lusterVaultingFistHealing",
+              "spec": {
+                "respectCooldown": true
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "witchsRevelation_graciousRebukeUnveiling"
+            },
+            {
+              "type": "apply",
+              "ref": "c1_hit5Buff",
+              "spec": {
+                "duration": 5000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "use",
+              "ref": "c1_extendChillingPenalty"
+            }
+          ]
+        },
         "modify": {
           "type": "action",
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarConduct"
-              },
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.2",
-                    "normalAttack.4",
-                    "normalAttack.5"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "chillingPenalty"
-                }
-              }
-            ]
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
           },
           "spec": {
             "damage": {
               "type": "stellarConduct"
             }
           }
-        },
+        }
+      },
+      {
+        "ref": "witchsRevelation_lusterVaultingFistHealing",
         "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "radiance": "stellarConduct"
-              },
-              {
-                "health": {
-                  "<": 0.6
-                }
-              },
-              {
-                "action": {
-                  "ref": "normalAttack.5"
-                }
-              }
-            ]
-          },
+          "when": "command",
           "cooldown": 2000,
           "action": {
             "health": {
               "value": 0.3
             }
           }
-        },
+        }
+      },
+      {
+        "ref": "witchsRevelation_normalDamageType",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": [
+                "normalAttack.2",
+                "normalAttack.4"
+              ]
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty"
+            }
+          },
+          "spec": {
+            "damage": {
+              "type": "stellarConduct"
+            }
+          }
+        }
+      },
+      {
+        "rank": -2,
+        "ref": "witchsRevelation_normalDamageMultiplier",
         "buff": [
           {
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.2"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "chillingPenalty"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.2"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
             },
-            "stats": {
-              "damageMv": -0.4
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": -0.4
+              }
             }
           },
           {
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.4"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "chillingPenalty"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
             },
-            "stats": {
-              "damageMv": -0.2
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": -0.2
+              }
             }
           }
         ]
       },
       {
-        "ref": "p4_2",
+        "ref": "witchsRevelation_buff",
         "buff": {
+          "filter": {
+            "radiance": "stellarConduct"
+          },
           "stats": {
             "stellarConductReactionBonus%": 0.3
           }
@@ -45745,57 +45789,356 @@
       },
       {
         "rank": 1,
+        "ref": "a1_applyGraciousRebuke",
+        "use": {
+          "when": "interval",
+          "filter": {
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "health": {
+              "<": 0.6
+            },
+            "effectStacks": {
+              "NOT_HAS": [
+                "a1_graciousRebuke",
+                "c1_graciousRebukeCooldown"
+              ]
+            }
+          },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "a1_graciousRebuke"
+            },
+            {
+              "type": "apply",
+              "ref": "c1_graciousRebukeCooldown",
+              "spec": {
+                "duration": 2500
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_applyGraciousRebukeHit5",
         "use": {
           "when": "hit",
           "filter": {
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
             "action": {
-              "ref": "normalAttack.5"
+              "ref": "normalAttack.4"
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty",
+              "NOT_HAS": "c1_graciousRebukeCooldown"
             }
           },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "a1_graciousRebuke"
+            },
+            {
+              "type": "apply",
+              "ref": "c1_graciousRebukeCooldown",
+              "spec": {
+                "duration": 2500
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_graciousRebukeCooldown",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "rank": 1,
+        "modify": {
+          "type": "effect",
+          "ref": "a1_rebukeVaultingFist",
+          "spec": {
+            "buff": {
+              "stats": {
+                "dmgBonus%": 1.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_hit5Buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.4"
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty"
+            }
+          },
+          "stats": {
+            "stellarConductReactionBonus%": 0.5
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_lusterVaultingFistBuff",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.4"
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty"
+            }
+          },
+          "duration": 5000
+        },
+        "buff": {
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "stats": {
+            "stellarConductReactionBonus%": 0.5
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_extendChillingPenalty",
+        "use": {
+          "when": "command",
           "commands": {
             "type": "apply",
-            "ref": "chillingPenalty",
+            "ref": "skill_chillingPenalty",
             "spec": {
               "duration": 4000,
               "extend": true
             }
           }
-        },
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_burstBuff",
         "buff": [
           {
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.5"
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 5
+              }
             },
             "stats": {
-              "dmgBonus%": 1.5
+              "dmgBonus%": 2
             }
           },
           {
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.5"
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 4
+              }
             },
             "stats": {
-              "stellarConductReactionBonus%": 0.5
+              "dmgBonus%": 1.6
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 3
+              }
+            },
+            "stats": {
+              "dmgBonus%": 1.2
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 2
+              }
+            },
+            "stats": {
+              "dmgBonus%": 0.8
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 1
+              }
+            },
+            "stats": {
+              "dmgBonus%": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "ref": "witchsRevelation_normalDamageMultiplier",
+        "buff": [
+          {
+            "filter": {
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.2"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": -0.1
+              }
+            }
+          },
+          {
+            "filter": {
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": 0.2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "ref": "c2_lusterVaultingFistDamageMultiplier",
+        "buff": {
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "specs": {
+            "damageMv%": {
+              "attr": "damageMv%",
+              "step": 1,
+              "offset": -1,
+              "value": 0.5
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_nonStellarDamageMultiplier",
+        "buff": [
+          {
+            "filter": {
+              "NOT": {
+                "radiance": "stellarConduct"
+              },
+              "action": {
+                "damage": {
+                  "type": "normalAttack"
+                }
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 5
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": 0.25
+              }
+            }
+          },
+          {
+            "filter": {
+              "NOT": {
+                "radiance": "stellarConduct"
+              },
+              "action": {
+                "damage": {
+                  "type": "chargedAttack"
+                }
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 5
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": 0.3
+              }
             }
           }
         ]
