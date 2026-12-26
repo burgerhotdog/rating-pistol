@@ -10,3 +10,5 @@ to improve:
     stale mvIndex for indexed restoreEnergy.flat
     rotation ability cooldowns
     fill out needsState
+    anomaly incomplete
+    

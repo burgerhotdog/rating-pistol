@@ -13,6 +13,7 @@ import {
 import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
 import { calcStunMult } from '../../mechanics/daze';
+import { applyAnomaly } from '../../mechanics/anomaly';
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './modifyAction';
 import { handleHealing } from './healing';
@@ -154,6 +155,7 @@ export function runAction(ctx, rawAction, options = {}) {
       rxnScaleFlat = scaleFlat;
     }
     if (gameId === ZZZ) {
+      applyAnomaly(ctx, action);
       rxnScaleMult = calcStunMult(ctx, action);
     }
 

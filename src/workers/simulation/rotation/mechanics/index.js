@@ -9,4 +9,5 @@ export * from './negative-status';
 export * from './tune-break';
 export * from './unison';
 
+export * from './anomaly';
 export * from './daze';

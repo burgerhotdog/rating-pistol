@@ -62,6 +62,9 @@ export const initStates = (gameId, memberIds) => {
         stunned: false,
         gauge: 0,
       },
+      anomaly: {
+        buildup: {},
+      },
     }),
   };
 };
