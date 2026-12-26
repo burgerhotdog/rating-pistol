@@ -24,9 +24,7 @@ const toCamelCase = (str) => {
 };
 
 function arithmetic(expr, lvl) {
-  const tokens = expr.match(
-    /(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|lvl|\*\*|\/\/|[()+*/%-]/g,
-  ) ?? [];
+  const tokens = expr.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|lvl|\*\*|\/\/|[()+*/%-]/g) ?? [];
 
   if (tokens.join('') !== expr.replace(/\s+/g, '')) {
     throw new Error(`Unsupported CAL expression: ${expr}`);
@@ -185,8 +183,8 @@ const cleanName = (str) => {
   };
 };
 
-export function skills(data) {
-  const result = {};
+export function parseSkills(data) {
+  const skills = {};
 
   for (const propId of Object.keys(categories)) {
     const skillName = categories[propId].name;
@@ -254,23 +252,25 @@ export function skills(data) {
         }
 
         const multipliers = [];
-
+        let anomalySum = 0;
         for (const { skillId, n } of terms) {
           const data = propSubEntry.param[skillId];
           if (!data) continue;
 
           const { main, growth, attribute_infliction } = data;
 
+          if (part === 'damage' && attribute_infliction > 0) {
+            anomalySum += attribute_infliction / n;
+          }
+
           multipliers.push({
             mv: Array.from({ length: 16 }, (_, i) =>
               round((main + growth * i) / n / 10000, 4)
             ),
-            ...((part === 'damage' && attribute_infliction > 0) && {
-              anomaly: round(attribute_infliction / n / 10000, 4),
-            }),
             ...(n > 1 && { times: n }),
           });
         }
+        anomalySum = round(anomalySum / 10000, 4);
 
         if (!multipliers.length) continue;
 
@@ -285,6 +285,10 @@ export function skills(data) {
           entries.push(action);
         }
 
+        if (anomalySum) {
+          action.anomaly = anomalySum;
+        }
+
         action[part] = { multipliers };
       }
 
@@ -293,13 +297,13 @@ export function skills(data) {
       }
     }
 
-    result[skillType] = {
+    skills[skillType] = {
       name: skillName,
       actions,
     };
   }
 
-  return result;
+  return skills;
 }
 
 export function zzzCharacter(id, data) {
@@ -347,7 +351,7 @@ export function zzzCharacter(id, data) {
     type: Object.values(data.weapon_type)[0].toLowerCase(),
     stats: s,
     effects: [],
-    skills: skills(data),
+    skills: parseSkills(data),
     memberPreset: {},
   };
 }
