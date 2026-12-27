@@ -96,8 +96,8 @@ export function normalizeEffect(gameId, rawEffect, spec) {
             category: effect.category,
             index: i,
             memberIds,
+            charElement: spec.sourceType === 'character' ? CHARACTER[gameId][sourceId].element : 'physical',
             weaponRank: spec.weaponRank,
-            mode: spec.memberMode,
           });
         });
       }
@@ -149,6 +149,11 @@ export function normalizeEffect(gameId, rawEffect, spec) {
 
   effect.maxStacks ??= 1;
 
+  // Unconditional, always-fully-stacked effects are folded directly into a
+  // member's build map instead of being tracked as live state. For ZZZ, this
+  // also marks them as the attribute's out-of-combat (pre-combat) value: any
+  // other (non-static) buff to atk/hp/def/impact/anomalyMastery is treated as
+  // received in combat and scales off this static baseline (see toStatMap).
   if (
     effect.buff?.length &&
     effect.buff.every((buff) => buff.stats && !buff.filter) &&

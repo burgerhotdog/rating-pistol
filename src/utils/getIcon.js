@@ -6,3 +6,7 @@ export function getStatIcon(gameId, stat) {
 
   return `${gameId}/stat/${kebab}.webp`;
 }
+
+export function getIdIcon(gameId, type, id) {
+  return `${gameId}/${type}/${id}.webp`;
+}

@@ -1,12 +1,11 @@
 import { GI, WW } from '@/data';
-import { getAttr, toMergedObj, resolveSpecs } from '@/utils';
+import { toStatMap, resolveSpecs } from '@/utils';
 import { getBuffRuleMult } from '../rules';
 
 export const getBuffMap = (ctx, options = {}) => {
   // snapshot: 'frozen' skips buffs flagged `snapshot: false`; 'live' includes only those
   const { memberId, action = {}, ignoreSpecs, resolveNow, snapshot } = options;
   const { gameId } = ctx.cache;
-  const buildMap = ctx.buildMaps[memberId] ?? {};
   const buffMap = {};
   const buffSpecs = [];
 
@@ -17,9 +16,9 @@ export const getBuffMap = (ctx, options = {}) => {
   };
 
   function getSpecsSourceMap(memberId) {
-    const buildMap = ctx.buildMaps[memberId];
+    const sourceBuildMap = ctx.buildMaps[memberId];
     const { buffMap } = getBuffMap(ctx, { memberId, ignoreSpecs: true });
-    return toMergedObj(buildMap, buffMap);
+    return { buildMap: sourceBuildMap, statMap: toStatMap(gameId, sourceBuildMap, buffMap) };
   }
 
   function processState(state) {
@@ -42,11 +41,11 @@ export const getBuffMap = (ctx, options = {}) => {
         if (candidate.field !== ownerField) return false;
       }
 
-      return ctx.eventFilter(candidate.filter, effect.ownerId, { action }, memberId);
+      return ctx.runFilter(candidate.filter, effect.ownerId, { action }, memberId);
     });
     if (!buff) return;
 
-    const buffMult = stacks * (effect.chance ?? 1) * (getBuffRuleMult(ctx, buff.rule) ?? 1);
+    const buffMult = stacks * (effect.chance ?? 1) * (getBuffRuleMult(ctx, buff.rule, memberId) ?? 1);
 
     if (buff.stats) {
       for (const stat in buff.stats) {
@@ -64,7 +63,8 @@ export const getBuffMap = (ctx, options = {}) => {
         return;
       }
 
-      const resolvedStatMap = resolveSpecs(buff.specs, getSpecsSourceMap(specsOwnerId));
+      const specsSource = getSpecsSourceMap(specsOwnerId);
+      const resolvedStatMap = resolveSpecs(buff.specs, specsSource.statMap, specsSource.buildMap);
 
       for (const stat in resolvedStatMap) {
         buffMap[stat] = (buffMap[stat] ?? 0) + resolvedStatMap[stat] * buffMult;
@@ -102,13 +102,6 @@ export const getBuffMap = (ctx, options = {}) => {
       if (havocBane) {
         const { stacks } = havocBane;
         buffMap['defReduction%'] = (buffMap['defReduction%'] ?? 0) + 0.02 * stacks;
-      }
-
-      const tuneStrainStacks = ctx.states.tune.interferedStacks;
-      if (tuneStrainStacks) {
-        const tuneBreakBoost = getAttr('tuneBreakBoost', toMergedObj(buildMap, buffMap));
-
-        buffMap['vuln%'] = (buffMap['vuln%'] ?? 0) + tuneStrainStacks * tuneBreakBoost * 0.0012;
       }
 
       if (memberId) {

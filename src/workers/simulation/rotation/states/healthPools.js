@@ -1,4 +1,4 @@
-import { clamp, toMergedObj, getAttr } from '@/utils';
+import { clamp, toStatMap, getAttr } from '@/utils';
 
 function getLowest(healthStore) {
   let lowest;
@@ -43,16 +43,20 @@ export function updateHealth(ctx, targetId, spec, action) {
     const c2Mult = isC2 ? 3.5 : 1;
     const stacks = Math.round(Math.abs(diff) * 100 * c2Mult);
 
+    const fanfareKey = ctx.cache.member[10000089].effectKeys['burst_fanfare'];
+
     if (!isC2) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect13',
+        key: fanfareKey,
         spec: { stacks },
       }], 10000089, action.ownerId);
       return;
     }
 
-    const currentStacks = ctx.states.memberEffects[10000089]['10000089.10000089:effect13']?.stacks ?? 0;
+    const fanfareOverflowKey = ctx.cache.member[10000089].effectKeys['c2_fanfareOverflow'];
+
+    const currentStacks = ctx.states.memberEffects[10000089][fanfareKey]?.stacks ?? 0;
     const roomLeft = 400 - currentStacks;
     const toFanfare = Math.min(stacks, roomLeft);
     const toOverflow = stacks - toFanfare;
@@ -60,7 +64,7 @@ export function updateHealth(ctx, targetId, spec, action) {
     if (toFanfare > 0) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect13',
+        key: fanfareKey,
         spec: { stacks: toFanfare },
       }], 10000089, action.ownerId);
     }
@@ -68,7 +72,7 @@ export function updateHealth(ctx, targetId, spec, action) {
     if (toOverflow > 0) {
       ctx.runCommands([{
         type: 'apply',
-        key: '10000089.10000089:effect19',
+        key: fanfareOverflowKey,
         spec: { stacks: toOverflow },
       }], 10000089, action.ownerId);
     }
@@ -81,16 +85,17 @@ export function updateHealth(ctx, targetId, spec, action) {
 }
 
 export function convertHealingToValue(ctx, healingSnapshot, targetId) {
+  const { gameId } = ctx.cache;
   const { action, buffMap, formula } = healingSnapshot.unresolved;
 
   const statMapOwnerId = action.ownerId;
   const statMapOwnerIdBuildMap = ctx.buildMaps[statMapOwnerId];
 
-  const healingStatMap = toMergedObj(statMapOwnerIdBuildMap, buffMap);
+  const healingStatMap = toStatMap(gameId, statMapOwnerIdBuildMap, buffMap);
   const healingValue = formula(healingStatMap);
 
   const { buffMap: targetBuffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
-  const targetStatMap = toMergedObj(ctx.buildMaps[targetId], targetBuffMap);
+  const targetStatMap = toStatMap(gameId, ctx.buildMaps[targetId], targetBuffMap);
   const maxHp = getAttr('hp', targetStatMap);
   const healingReceivedMultiplier = 1 + getAttr('healingReceived%', targetStatMap);
 

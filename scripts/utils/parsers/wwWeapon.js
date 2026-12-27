@@ -50,7 +50,6 @@ export function wwWeapon(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `wuthering-waves/weapon/${id}.webp`,
     quality: Number(data.rarity),
     type: types[Number(data.type) - 1],
     stats: {

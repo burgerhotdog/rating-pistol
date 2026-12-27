@@ -19,22 +19,7 @@ export function absorbElement(ctx, state) {
     effect.ref === 'burst_dotAbsorption' &&
     ctx.hasRule('sucrose_c6')
   ) {
-    let key;
-    switch (auraElement) {
-      case 'pyro':
-        key = '10000043.10000043:effect12';
-        break;
-      case 'hydro':
-        key = '10000043.10000043:effect13';
-        break;
-      case 'electro':
-        key = '10000043.10000043:effect14';
-        break;
-      case 'cryo':
-        key = '10000043.10000043:effect15';
-        break;
-    }
-
+    const key = ctx.cache.member[10000043].effectKeys[`c6_${auraElement}`];
     ctx.runCommands([{ type: 'apply', key }], 10000043, 10000043);
   }
 }

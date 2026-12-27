@@ -1,4 +1,4 @@
-import { getAttr, toMergedObj } from '@/utils';
+import { getAttr, toStatMap } from '@/utils';
 
 const DAZE_GAUGE = 6000;
 const STUN_DURATION = 12000;
@@ -37,8 +37,9 @@ export function advanceDaze(ctx, elapsed) {
 export function calcStunMult(ctx, action) {
   if (!ctx.states.daze.stunned) return 1;
 
+  const { gameId } = ctx.cache;
   const { buffMap } = ctx.getBuffMap({ memberId: action.ownerId, resolveNow: true });
-  const statMap = toMergedObj(ctx.buildMaps[action.ownerId], buffMap);
+  const statMap = toStatMap(gameId, ctx.buildMaps[action.ownerId], buffMap);
 
   return 1 + STUN_MULTIPLIER + getAttr('stunMultiplier%', statMap);
 }

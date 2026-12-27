@@ -8,7 +8,9 @@ const gameCodeToId = {
   zzz: 'zenless-zone-zero',
 };
 
-export const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
+export async function readJson(path) {
+  return JSON.parse(await readFile(path, 'utf8'));
+}
 
 export async function writeJson(p, data) {
   const temp = `${p}.tmp`;

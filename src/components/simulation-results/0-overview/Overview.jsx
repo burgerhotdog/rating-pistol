@@ -15,7 +15,6 @@ const Overview = ({ results }) => {
           <SummaryCard
             userDps={results.userDps}
             benchmarkDps={results.benchmarkDps}
-            dpsCeiling={results.dpsCeiling}
           />
         </Card>
       </Stack>

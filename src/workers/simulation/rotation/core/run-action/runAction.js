@@ -1,4 +1,4 @@
-import { GI, WW, ZZZ } from '@/data';
+import { CHARACTER, GI, WW, ZZZ } from '@/data';
 import { advanceStates, decayBuffUses } from '../../states';
 import { generateParticles } from '../../mechanics/particles';
 import { applyGauge, getVerdantDewMult } from '../../mechanics/reactions';
@@ -9,11 +9,11 @@ import { handleConcerto } from '../../mechanics/concerto';
 import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
-  replaceNegativeStatuses,
 } from '../../mechanics/negative-status';
 import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
 import { calcStunMult } from '../../mechanics/daze';
+import { applyAnomaly } from '../../mechanics/anomaly';
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './modifyAction';
 import { handleHealing } from './healing';
@@ -57,6 +57,30 @@ export function runAction(ctx, rawAction, options = {}) {
         type: 'cost',
         value: action.energyCost,
       });
+    }
+
+    if (ctx.hasRule('raiden_resolve')) {
+      if (
+        action.ownerId !== 10000052 &&
+        action.category === 'elementalBurst'
+      ) {
+        const resolveRatio = ctx.cache.member[10000052].actions['elementalBurst.10'].buff.value;
+        const c1Ratio = !ctx.hasRule('raiden_c1')
+          ? 1
+          : CHARACTER[GI][action.ownerId].element === 'electro'
+            ? 1.8
+            : 1.2;
+
+        const stacks = action.energyCost * resolveRatio * c1Ratio;
+
+        const resolveKey = ctx.cache.member[10000052].effectKeys['burst_resolve'];
+
+        ctx.runCommands([{
+          type: 'apply',
+          key: resolveKey,
+          spec: { uses: 1, stacks },
+        }], 10000052, action.ownerId);
+      }
     }
   }
 
@@ -115,7 +139,6 @@ export function runAction(ctx, rawAction, options = {}) {
     handleConcerto(ctx, action);
     consumeNegativeStatuses(ctx, action);
     inflictNegativeStatuses(ctx, action);
-    replaceNegativeStatuses(ctx, action);
     inflictTuneShifting(ctx, action);
   }
 
@@ -132,6 +155,7 @@ export function runAction(ctx, rawAction, options = {}) {
       rxnScaleFlat = scaleFlat;
     }
     if (gameId === ZZZ) {
+      applyAnomaly(ctx, action);
       rxnScaleMult = calcStunMult(ctx, action);
     }
 

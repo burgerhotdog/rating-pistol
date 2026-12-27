@@ -56,14 +56,15 @@ it('adds the user build when the same set uses a different main echo', () => {
   expect(data.find(({ comboKey }) => comboKey === '1_5|11')).toMatchObject({ isUser: true, dps: 100 });
 });
 
-it('recognizes an equivalent set with the same main echo without adding a duplicate', () => {
+it('keeps the current build as the baseline even when an equivalent set is tested', () => {
   const data = chartData(
     { setCounts: { 2: 2 }, mainEcho: 11 },
     [{ comboKey: '3_2|11', dps: 110 }, { comboKey: 'none', dps: 80 }],
   );
 
-  expect(data).toHaveLength(2);
-  expect(data.find(({ comboKey }) => comboKey === '3_2|11').isUser).toBe(true);
+  expect(data).toHaveLength(3);
+  expect(data.find(({ comboKey }) => comboKey === '3_2|11').isUser).toBe(false);
+  expect(data.find(({ comboKey }) => comboKey === '2_2|11')).toMatchObject({ isUser: true, dps: 100 });
 });
 
 it('distinguishes a no-set build with an echo from the no-echo baseline', () => {
@@ -86,13 +87,16 @@ it('adds a no-echo user build when the tested set has an echo', () => {
   expect(data.find(({ comboKey }) => comboKey === '1_5')).toMatchObject({ isUser: true, dps: 100 });
 });
 
-it('matches sets without an echo for other games', () => {
+it('keeps the current DPS when the same set is tested for other games', () => {
   vi.mocked(useParams).mockReturnValue({ gameId: 'genshin-impact' });
   const data = chartData(
     { setCounts: { 1: 4 } },
     [{ comboKey: '1_4', dps: 110 }, { comboKey: 'none', dps: 80 }],
   );
 
-  expect(data).toHaveLength(2);
-  expect(data.find(({ comboKey }) => comboKey === '1_4').isUser).toBe(true);
+  expect(data).toHaveLength(3);
+  expect(data.filter(({ comboKey }) => comboKey === '1_4')).toEqual([
+    expect.objectContaining({ isUser: false, dps: 110 }),
+    expect.objectContaining({ isUser: true, dps: 100 }),
+  ]);
 });

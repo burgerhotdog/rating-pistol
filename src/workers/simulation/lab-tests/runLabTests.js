@@ -1,14 +1,15 @@
 import { runWeaponTests } from './weapon';
 import { runSetBonusTests } from './runSetBonusTests';
 
-export function runLabTests(cache, equipMaps) {
+export function runLabTests(cache, equipMaps, type, selections) {
   const { charId } = cache;
 
-  const weaponResults = runWeaponTests(cache, equipMaps, charId);
-  const setResults = runSetBonusTests(cache, equipMaps, charId);
+  if (type === 'weapons') {
+    return runWeaponTests(cache, equipMaps, charId, selections);
+  }
+  if (type === 'sets') {
+    return runSetBonusTests(cache, equipMaps, charId, selections);
+  }
 
-  return {
-    weaponResults,
-    setResults,
-  };
+  throw new Error(`Unknown lab comparison type: ${type}`);
 }

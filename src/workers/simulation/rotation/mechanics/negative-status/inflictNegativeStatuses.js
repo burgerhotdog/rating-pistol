@@ -156,9 +156,11 @@ export function inflictNegativeStatuses(ctx, action) {
       statusKey === 'spectroFrazzle' &&
       ctx.hasRule('heliacalEmber')
     ) {
+
+      const blazeKey = ctx.cache.member[1507].effectKeys['forte_blaze'];
       ctx.runCommands([{
         type: 'apply',
-        key: '1507.1507:effect4',
+        key: blazeKey,
         spec: { stacks: stacks * 5 },
       }], 1507, action.ownerId);
     }

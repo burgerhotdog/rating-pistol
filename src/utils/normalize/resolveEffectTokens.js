@@ -26,7 +26,7 @@ export const resolveEffectTokens = (normalized) => {
    *
    * Refs only appear where the context is `effectStacks`:
    *   { effectStacks: { a4_1: { ">=": 1 } } }              -> object keys
-   *   { effectStacks: { HAS: ["a4_1"] } }                  -> HAS targets
+   *   { effectStacks: { HAS: ["a4_1"] } }                  -> HAS / NOT_HAS targets
    *   { effectStacks: { SUM: ["a4_1", "a4_2"], ">=": 2 } } -> string operands / right sides
    *
    * Elsewhere (e.g. `counts`), strings are plain paths and are left alone.
@@ -63,9 +63,9 @@ export const resolveEffectTokens = (normalized) => {
 
     // Regular node: every key is an independent filter (implicit AND)
     for (const [key, value] of Object.entries(node)) {
-      if (key === 'HAS') {
+      if (key === 'HAS' || key === 'NOT_HAS') {
         if (inEffectStacks) {
-          node.HAS = Array.isArray(value)
+          node[key] = Array.isArray(value)
             ? value.map(toKey)
             : value === '*' ? value : toKey(value);
         }

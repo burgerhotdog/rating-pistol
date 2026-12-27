@@ -2,6 +2,12 @@
 
 Character rating and simulation tool for Genshin Impact, Honkai Star Rail, Wuthering Waves, and Zenless Zone Zero.
 
+## Lab comparisons
+
+The Lab runs comparisons only when requested. Select weapons and choose **Compare weapons**, or select set bonuses and piece counts, add each configuration, and choose **Compare sets**. Results are compared with the current build's DPS; alternative weapons use their default rank. Weapon comparisons can also normalize crit and energy stats.
+
+Wuthering Waves set comparisons test eligible main echoes and show the best result. Set comparisons are not currently available for Honkai Star Rail.
+
 ## Rotation benchmark
 
 Run the same default team setup as `npm run rotation`, using a game abbreviation (`gi`, `hsr`, `ww`, or `zzz`) and character names:

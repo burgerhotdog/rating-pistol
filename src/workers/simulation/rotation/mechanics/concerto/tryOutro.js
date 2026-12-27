@@ -1,10 +1,16 @@
+const outroAction = {
+  name: 'Outro Skill',
+  type: 'outroSkill',
+};
+
 export function tryOutro(ctx, memberId) {
   const canOutro = ctx.states.concerto[memberId] === 100;
 
-  ctx.states.concerto[memberId] = 0;
+  if (!ctx.states.unison[memberId].timeLeft) {
+    ctx.states.concerto[memberId] = 0;
+  }
 
   if (canOutro) {
-    const action = ctx.cache.member[memberId].actions['outroSkill.0'];
-    ctx.runAction(action);
+    ctx.runAction({ ...outroAction, ownerId: memberId });
   }
 }

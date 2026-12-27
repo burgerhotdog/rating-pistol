@@ -3,7 +3,6 @@
     "name": "Kamisato Ayaka",
     "version": 2.0,
     "id": 10000002,
-    "icon": "genshin-impact/character/10000002.webp",
     "quality": 5,
     "element": "cryo",
     "type": "sword",
@@ -201,22 +200,14 @@
         "rank": 6,
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "chargedAttack"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "caBuffCd"
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": "chargedAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "NOT_HAS": "caBuffCd"
+            }
           },
           "stats": {
             "damageMv": 2.98
@@ -670,7 +661,6 @@
     "name": "Jean",
     "version": 1.0,
     "id": 10000003,
-    "icon": "genshin-impact/character/10000003.webp",
     "quality": 5,
     "element": "anemo",
     "type": "sword",
@@ -1196,13 +1186,18 @@
         "elementalSkill.0",
         "elementalBurst.0"
       ]
-    }
+    },
+    "teamPreset": [
+      10000052,
+      10000089,
+      10000060,
+      10000003
+    ]
   },
   "10000006": {
     "name": "Lisa",
     "version": 1.0,
     "id": 10000006,
-    "icon": "genshin-impact/character/10000006.webp",
     "quality": 4,
     "element": "electro",
     "type": "catalyst",
@@ -1236,20 +1231,12 @@
           {
             "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalSkill.1"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "conductive"
-                    }
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalSkill.1"
+              },
+              "effectStacks": {
+                "NOT_HAS": "conductive"
+              }
             },
             "action": "elementalSkill.2"
           },
@@ -1774,7 +1761,6 @@
     "name": "Barbara",
     "version": 1.0,
     "id": 10000014,
-    "icon": "genshin-impact/character/10000014.webp",
     "quality": 4,
     "element": "hydro",
     "type": "catalyst",
@@ -2329,8 +2315,7 @@
         "14004": 4
       },
       "rotation": [
-        "elementalSkill.0",
-        "elementalBurst.0"
+        "elementalSkill.0"
       ]
     },
     "teamPreset": [
@@ -2344,7 +2329,6 @@
     "name": "Kaeya",
     "version": 1.0,
     "id": 10000015,
-    "icon": "genshin-impact/character/10000015.webp",
     "quality": 4,
     "element": "cryo",
     "type": "sword",
@@ -2811,7 +2795,6 @@
     "name": "Diluc",
     "version": 1.0,
     "id": 10000016,
-    "icon": "genshin-impact/character/10000016.webp",
     "quality": 5,
     "element": "pyro",
     "type": "claymore",
@@ -3315,7 +3298,6 @@
     "name": "Razor",
     "version": 1.0,
     "id": 10000020,
-    "icon": "genshin-impact/character/10000020.webp",
     "quality": 4,
     "element": "electro",
     "type": "claymore",
@@ -3339,9 +3321,7 @@
                 "ref": "elementalSkill.0"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_soulCompanion"
-                }
+                "NOT_HAS": "burst_soulCompanion"
               }
             },
             "action": {
@@ -3355,9 +3335,7 @@
                 "ref": "elementalSkill.1"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "burst_soulCompanion"
-                }
+                "NOT_HAS": "burst_soulCompanion"
               }
             },
             "action": {
@@ -3622,16 +3600,8 @@
               "ref": "witchsEveRite_2",
               "filter": {
                 "effectStacks": {
-                  "AND": [
-                    {
-                      "HAS": "electroSigil"
-                    },
-                    {
-                      "NOT": {
-                        "HAS": "burst_soulCompanion"
-                      }
-                    }
-                  ]
+                  "HAS": "electroSigil",
+                  "NOT_HAS": "burst_soulCompanion"
                 }
               },
               "spec": {
@@ -3643,9 +3613,7 @@
               "ref": "electroSigil",
               "filter": {
                 "effectStacks": {
-                  "NOT": {
-                    "HAS": "burst_soulCompanion"
-                  }
+                  "NOT_HAS": "burst_soulCompanion"
                 }
               },
               "spec": {
@@ -4206,7 +4174,6 @@
     "name": "Amber",
     "version": 1.0,
     "id": 10000021,
-    "icon": "genshin-impact/character/10000021.webp",
     "quality": 4,
     "element": "pyro",
     "type": "bow",
@@ -4721,7 +4688,6 @@
     "name": "Venti",
     "version": 1.0,
     "id": 10000022,
-    "icon": "genshin-impact/character/10000022.webp",
     "quality": 5,
     "element": "anemo",
     "type": "bow",
@@ -5418,7 +5384,6 @@
     "name": "Xiangling",
     "version": 1.0,
     "id": 10000023,
-    "icon": "genshin-impact/character/10000023.webp",
     "quality": 4,
     "element": "pyro",
     "type": "polearm",
@@ -5943,7 +5908,6 @@
     "name": "Beidou",
     "version": 1.0,
     "id": 10000024,
-    "icon": "genshin-impact/character/10000024.webp",
     "quality": 4,
     "element": "electro",
     "type": "claymore",
@@ -6520,7 +6484,6 @@
     "name": "Xingqiu",
     "version": 1.0,
     "id": 10000025,
-    "icon": "genshin-impact/character/10000025.webp",
     "quality": 4,
     "element": "hydro",
     "type": "sword",
@@ -7049,7 +7012,6 @@
     "name": "Xiao",
     "version": 1.3,
     "id": 10000026,
-    "icon": "genshin-impact/character/10000026.webp",
     "quality": 5,
     "element": "anemo",
     "type": "polearm",
@@ -7072,9 +7034,7 @@
               "ref": "elementalSkill.0"
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "yakshasMask"
-              }
+              "NOT_HAS": "yakshasMask"
             }
           },
           "action": {
@@ -7156,9 +7116,7 @@
           "when": "start",
           "filter": {
             "effectStacks": {
-              "NOT": {
-                "HAS": "yakshasMask"
-              }
+              "NOT_HAS": "yakshasMask"
             }
           }
         },
@@ -7604,7 +7562,6 @@
     "name": "Ningguang",
     "version": 1.0,
     "id": 10000027,
-    "icon": "genshin-impact/character/10000027.webp",
     "quality": 4,
     "element": "geo",
     "type": "catalyst",
@@ -7642,9 +7599,7 @@
               "ref": "normalAttack.0"
             },
             "effectStacks": {
-              "NOT": {
-                "HAS": "c6_starJade"
-              }
+              "NOT_HAS": "c6_starJade"
             }
           },
           "uses": 1
@@ -7686,9 +7641,7 @@
                 "ref": "elementalBurst.0"
               },
               "effectStacks": {
-                "NOT": {
-                  "HAS": "jadeScreen"
-                }
+                "NOT_HAS": "jadeScreen"
               }
             },
             "uses": 1,
@@ -8002,7 +7955,6 @@
     "name": "Klee",
     "version": 1.0,
     "id": 10000029,
-    "icon": "genshin-impact/character/10000029.webp",
     "quality": 5,
     "element": "pyro",
     "type": "catalyst",
@@ -8476,7 +8428,6 @@
     "name": "Zhongli",
     "version": 1.1,
     "id": 10000030,
-    "icon": "genshin-impact/character/10000030.webp",
     "quality": 5,
     "element": "geo",
     "type": "polearm",
@@ -9063,7 +9014,6 @@
     "name": "Fischl",
     "version": 1.0,
     "id": 10000031,
-    "icon": "genshin-impact/character/10000031.webp",
     "quality": 4,
     "element": "electro",
     "type": "bow",
@@ -9150,27 +9100,19 @@
         "buff": [
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "doubleHexBuff"
-                    }
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "NOT_HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "atk%": 0.225
@@ -9178,25 +9120,19 @@
           },
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "HAS": "doubleHexBuff"
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "atk%": 0.45
@@ -9229,27 +9165,19 @@
         "buff": [
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "doubleHexBuff"
-                    }
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "NOT_HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "elementalMastery": 90
@@ -9257,25 +9185,19 @@
           },
           {
             "filter": {
-              "AND": [
+              "OR": [
                 {
-                  "OR": [
-                    {
-                      "character": {
-                        "id": 10000031
-                      }
-                    },
-                    {
-                      "field": "onField"
-                    }
-                  ]
+                  "character": {
+                    "id": 10000031
+                  }
                 },
                 {
-                  "effectStacks": {
-                    "HAS": "doubleHexBuff"
-                  }
+                  "field": "onField"
                 }
-              ]
+              ],
+              "effectStacks": {
+                "HAS": "doubleHexBuff"
+              }
             },
             "stats": {
               "elementalMastery": 180
@@ -9731,7 +9653,6 @@
     "name": "Bennett",
     "version": 1.0,
     "id": 10000032,
-    "icon": "genshin-impact/character/10000032.webp",
     "quality": 4,
     "element": "pyro",
     "type": "sword",
@@ -10474,7 +10395,6 @@
     "name": "Tartaglia",
     "version": 1.1,
     "id": 10000033,
-    "icon": "genshin-impact/character/10000033.webp",
     "quality": 5,
     "element": "hydro",
     "type": "bow",
@@ -11327,7 +11247,6 @@
     "name": "Noelle",
     "version": 1.0,
     "id": 10000034,
-    "icon": "genshin-impact/character/10000034.webp",
     "quality": 4,
     "element": "geo",
     "type": "claymore",
@@ -11963,7 +11882,6 @@
     "name": "Qiqi",
     "version": 1.0,
     "id": 10000035,
-    "icon": "genshin-impact/character/10000035.webp",
     "quality": 5,
     "element": "cryo",
     "type": "sword",
@@ -12198,25 +12116,17 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
+              "radiance": "stellarConduct",
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              }
             },
-            "cooldown": 30000,
+            "cooldown": 15000,
             "commands": {
               "type": "apply",
               "ref": "talisman",
@@ -12228,23 +12138,16 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "damage": {
-                      "type": [
-                        "normalAttack",
-                        "chargedAttack"
-                      ]
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              ]
+              }
             },
-            "cooldown": 15000,
+            "cooldown": 30000,
             "commands": {
               "type": "apply",
               "ref": "talisman",
@@ -12428,35 +12331,21 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "character": {
-                  "NOT": {
-                    "id": 10000035
-                  }
-                }
-              },
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "AND": [
-                    {
-                      "HAS": "ownerId"
-                    },
-                    {
-                      "damage": {
-                        "type": [
-                          "stellarConduct",
-                          "stellarSwirl"
-                        ]
-                      }
-                    }
-                  ]
-                }
+            "character": {
+              "NOT": {
+                "id": 10000035
               }
-            ]
+            },
+            "field": "onField",
+            "action": {
+              "HAS": "ownerId",
+              "damage": {
+                "type": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              }
+            }
           },
           "specs": {
             "stellarGlimmerFlat": {
@@ -13029,7 +12918,6 @@
     "name": "Chongyun",
     "version": 1.0,
     "id": 10000036,
-    "icon": "genshin-impact/character/10000036.webp",
     "quality": 4,
     "element": "cryo",
     "type": "claymore",
@@ -13592,7 +13480,6 @@
     "name": "Ganyu",
     "version": 1.2,
     "id": 10000037,
-    "icon": "genshin-impact/character/10000037.webp",
     "quality": 5,
     "element": "cryo",
     "type": "bow",
@@ -14110,7 +13997,6 @@
     "name": "Albedo",
     "version": 1.2,
     "id": 10000038,
-    "icon": "genshin-impact/character/10000038.webp",
     "quality": 5,
     "element": "geo",
     "type": "sword",
@@ -14537,7 +14423,6 @@
     "name": "Diona",
     "version": 1.1,
     "id": 10000039,
-    "icon": "genshin-impact/character/10000039.webp",
     "quality": 4,
     "element": "cryo",
     "type": "bow",
@@ -15333,7 +15218,6 @@
     "name": "Mona",
     "version": 1.0,
     "id": 10000041,
-    "icon": "genshin-impact/character/10000041.webp",
     "quality": 5,
     "element": "hydro",
     "type": "catalyst",
@@ -15348,7 +15232,7 @@
     "hexerei": true,
     "effects": [
       {
-        "ref": "skill_Phantom",
+        "ref": "skill_phantomTicks",
         "apply": {
           "when": "use",
           "filter": {
@@ -15366,7 +15250,7 @@
         }
       },
       {
-        "ref": "skill_PhantomExplosion",
+        "ref": "skill_phantomExplosion",
         "apply": {
           "when": "use",
           "filter": {
@@ -15383,7 +15267,7 @@
         }
       },
       {
-        "ref": "illusoryBubble",
+        "ref": "burst_illusoryBubble",
         "apply": {
           "when": "use",
           "filter": {
@@ -15403,45 +15287,31 @@
             },
             "states": {
               "aura": {
-                "NOT": {
-                  "HAS": "frozen"
-                }
+                "NOT_HAS": "frozen"
               }
             }
           },
-          "action": "elementalBurst.1",
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "omen",
-              "spec": {
-                "duration": 5000
-              }
-            },
-            {
-              "type": "use",
-              "ref": "witchsEveRite_unpoppedExtension"
-            }
-          ]
+          "commands": {
+            "type": "use",
+            "ref": "burst_illusoryBubbleExplosion"
+          }
         },
         "expire": {
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "omen",
-              "spec": {
-                "duration": 5000
-              }
-            },
-            {
-              "type": "use",
-              "ref": "witchsEveRite_unpoppedExtension"
-            }
-          ]
+          "commands": {
+            "type": "use",
+            "ref": "burst_illusoryBubbleExplosion"
+          }
         }
       },
       {
-        "ref": "omen",
+        "ref": "burst_illusoryBubbleExplosion",
+        "use": {
+          "when": "command",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_omenUnpopped",
         "stores": "global",
         "apply": {
           "when": "use",
@@ -15451,6 +15321,32 @@
             }
           }
         },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          }
+        },
+        "buff": {
+          "statRefs": {
+            "dmgBonus%": "elementalBurst.2"
+          }
+        }
+      },
+      {
+        "ref": "burst_omen",
+        "stores": "global",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
+          "durationRef": "elementalBurst.3"
+        },
         "buff": {
           "statRefs": {
             "dmgBonus%": "elementalBurst.2"
@@ -15459,7 +15355,7 @@
         "expire": {
           "commands": {
             "type": "remove",
-            "ref": "witchsEveRite_3"
+            "ref": "witchsEveRite_extendOmen"
           }
         }
       },
@@ -15479,7 +15375,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchsEveRite_1",
+        "ref": "witchsEveRite_astralGlowOfMercury",
         "stores": "$ally",
         "apply": {
           "when": "hit",
@@ -15507,7 +15403,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchsEveRite_2",
+        "ref": "witchsEveRite_consumeAstralGlowOfMercury",
         "use": {
           "by": "$ally",
           "when": "reaction",
@@ -15518,7 +15414,7 @@
           },
           "commands": {
             "type": "remove",
-            "ref": "witchsEveRite_1"
+            "ref": "witchsEveRite_astralGlowOfMercury"
           }
         }
       },
@@ -15526,7 +15422,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchsEveRite_3",
+        "ref": "witchsEveRite_extendOmen",
         "apply": {
           "when": "use",
           "filter": {
@@ -15536,50 +15432,51 @@
           },
           "uses": 4
         },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "damage": {
-                "type": [
-                  "normalAttack",
-                  "chargedAttack"
-                ]
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
+                }
+              },
+              "effectStacks": {
+                "HAS": "burst_omen"
+              }
+            },
+            "cooldown": 500,
+            "commands": {
+              "type": "apply",
+              "ref": "burst_omen",
+              "spec": {
+                "duration": 2000,
+                "extend": true
               }
             }
           },
-          "cooldown": 500,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "witchsEveRite_unpoppedExtension",
-              "filter": {
-                "effectStacks": {
-                  "HAS": "illusoryBubble"
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              },
-              "spec": {
-                "duration": 2000,
-                "extend": true
               }
             },
-            {
+            "cooldown": 500,
+            "commands": {
               "type": "apply",
-              "ref": "omen",
-              "filter": {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "illusoryBubble"
-                  }
-                }
-              },
-              "spec": {
-                "duration": 2000,
-                "extend": true
-              }
+              "ref": "witchsEveRite_unpoppedExtension"
             }
-          ]
-        }
+          }
+        ]
       },
       {
         "enable": {
@@ -15590,10 +15487,15 @@
           "when": "command"
         },
         "use": {
-          "when": "command",
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
           "commands": {
             "type": "apply",
-            "ref": "omen",
+            "ref": "burst_omen",
             "spec": {
               "duration": 2000,
               "extend": true
@@ -15613,7 +15515,10 @@
               "HAS": "damage"
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "duration": 8000
@@ -15622,20 +15527,10 @@
           {
             "filter": {
               "action": {
-                "AND": [
-                  {
-                    "damage": {
-                      "type": "swirl",
-                      "element": "hydro"
-                    }
-                  },
-                  {
-                    "NOT": {
-                      "ownerId": 10000041,
-                      "ref": "elementalBurst.1"
-                    }
-                  }
-                ]
+                "damage": {
+                  "type": "swirl",
+                  "element": "hydro"
+                }
               }
             },
             "stats": {
@@ -15662,7 +15557,6 @@
       },
       {
         "rank": 1,
-        "ref": "c1Enhancement",
         "stores": "global",
         "apply": {
           "by": "$team",
@@ -15673,7 +15567,10 @@
               "HAS": "damage"
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "duration": 8000
@@ -15682,20 +15579,10 @@
           {
             "filter": {
               "action": {
-                "AND": [
-                  {
-                    "damage": {
-                      "type": "swirl",
-                      "element": "hydro"
-                    }
-                  },
-                  {
-                    "NOT": {
-                      "ownerId": 10000041,
-                      "ref": "elementalBurst.1"
-                    }
-                  }
-                ]
+                "damage": {
+                  "type": "swirl",
+                  "element": "hydro"
+                }
               }
             },
             "stats": {
@@ -15722,6 +15609,7 @@
       },
       {
         "rank": 2,
+        "ref": "c2_chargedAttackAfterBurst",
         "apply": {
           "when": "use",
           "filter": {
@@ -15743,7 +15631,7 @@
           },
           "commands": {
             "type": "apply",
-            "ref": "triggeredCa",
+            "ref": "c2_chargedAttack",
             "spec": {
               "uses": 1,
               "offset": 500
@@ -15753,7 +15641,7 @@
       },
       {
         "rank": 2,
-        "ref": "triggeredCa",
+        "ref": "c2_chargedAttack",
         "apply": {
           "when": "command"
         },
@@ -15788,7 +15676,10 @@
         "buff": {
           "filter": {
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "stats": {
@@ -15805,7 +15696,10 @@
               "HAS": "hexerei"
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "stats": {
@@ -15823,7 +15717,10 @@
               }
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "stats": {
@@ -16147,21 +16044,21 @@
               "multipliers": [
                 {
                   "flat": [
-                    4,
-                    4,
-                    4,
-                    4.5,
-                    4.5,
-                    4.5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5
+                    4000,
+                    4000,
+                    4000,
+                    4500,
+                    4500,
+                    4500,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000
                   ]
                 }
               ]
@@ -16185,13 +16082,7 @@
     },
     "teamPreset": [
       10000102,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
-        ]
-      },
+      10000106,
       10000041,
       10000043
     ]
@@ -16200,7 +16091,6 @@
     "name": "Keqing",
     "version": 1.0,
     "id": 10000042,
-    "icon": "genshin-impact/character/10000042.webp",
     "quality": 5,
     "element": "electro",
     "type": "sword",
@@ -16913,7 +16803,6 @@
     "name": "Sucrose",
     "version": 1.0,
     "id": 10000043,
-    "icon": "genshin-impact/character/10000043.webp",
     "quality": 4,
     "element": "anemo",
     "type": "catalyst",
@@ -17586,7 +17475,6 @@
     "name": "Xinyan",
     "version": 1.1,
     "id": 10000044,
-    "icon": "genshin-impact/character/10000044.webp",
     "quality": 4,
     "element": "pyro",
     "type": "claymore",
@@ -18271,7 +18159,6 @@
     "name": "Rosaria",
     "version": 1.4,
     "id": 10000045,
-    "icon": "genshin-impact/character/10000045.webp",
     "quality": 4,
     "element": "cryo",
     "type": "polearm",
@@ -18779,7 +18666,6 @@
     "name": "Hu Tao",
     "version": 1.3,
     "id": 10000046,
-    "icon": "genshin-impact/character/10000046.webp",
     "quality": 5,
     "element": "pyro",
     "type": "polearm",
@@ -18870,18 +18756,12 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": "chargedAttack"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "paramitaPapilio"
-                }
-              }
-            ]
+            "action": {
+              "type": "chargedAttack"
+            },
+            "effectStacks": {
+              "HAS": "paramitaPapilio"
+            }
           },
           "uses": 2,
           "offset": 4000
@@ -18897,18 +18777,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "health": {
-                    ">": 0.5
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "health": {
+                ">": 0.5
+              }
             },
             "cooldown": 15000,
             "action": "elementalBurst.1"
@@ -18916,18 +18790,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "health": {
-                    "<=": 0.5
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "health": {
+                "<=": 0.5
+              }
             },
             "cooldown": 15000,
             "action": "elementalBurst.2"
@@ -19411,7 +19279,6 @@
     "name": "Kaedehara Kazuha",
     "version": 1.6,
     "id": 10000047,
-    "icon": "genshin-impact/character/10000047.webp",
     "quality": 5,
     "element": "anemo",
     "type": "sword",
@@ -19532,14 +19399,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "pyro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "pyro"
             }
           },
           "duration": 8000
@@ -19560,14 +19421,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "electro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "electro"
             }
           },
           "duration": 8000
@@ -19588,14 +19443,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "cryo"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "cryo"
             }
           },
           "duration": 8000
@@ -19616,14 +19465,8 @@
           "when": "reaction",
           "filter": {
             "reaction": {
-              "AND": [
-                {
-                  "reaction": "swirl"
-                },
-                {
-                  "elements": "hydro"
-                }
-              ]
+              "reaction": "swirl",
+              "elements": "hydro"
             }
           },
           "duration": 8000
@@ -20160,7 +20003,6 @@
     "name": "Yanfei",
     "version": 1.5,
     "id": 10000048,
-    "icon": "genshin-impact/character/10000048.webp",
     "quality": 4,
     "element": "pyro",
     "type": "catalyst",
@@ -20211,20 +20053,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "scarletSeal"
-                    }
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "NOT_HAS": "scarletSeal"
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.4"
@@ -20232,18 +20066,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 1
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 1
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.5",
@@ -20255,18 +20083,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 2
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 2
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.6",
@@ -20278,18 +20100,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 3
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 3
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.7",
@@ -20301,18 +20117,12 @@
           {
             "when": "hit",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.3"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "scarletSeal": 4
-                  }
-                }
-              ]
+              "action": {
+                "ref": "normalAttack.3"
+              },
+              "effectStacks": {
+                "scarletSeal": 4
+              }
             },
             "cooldown": 1,
             "action": "normalAttack.8",
@@ -20853,7 +20663,6 @@
     "name": "Yoimiya",
     "version": 2.0,
     "id": 10000049,
-    "icon": "genshin-impact/character/10000049.webp",
     "quality": 5,
     "element": "pyro",
     "type": "bow",
@@ -21361,7 +21170,6 @@
     "name": "Thoma",
     "version": 2.2,
     "id": 10000050,
-    "icon": "genshin-impact/character/10000050.webp",
     "quality": 4,
     "element": "pyro",
     "type": "polearm",
@@ -21884,7 +21692,6 @@
     "name": "Eula",
     "version": 1.5,
     "id": 10000051,
-    "icon": "genshin-impact/character/10000051.webp",
     "quality": 5,
     "element": "cryo",
     "type": "claymore",
@@ -22577,7 +22384,6 @@
     "name": "Raiden Shogun",
     "version": 2.1,
     "id": 10000052,
-    "icon": "genshin-impact/character/10000052.webp",
     "quality": 5,
     "element": "electro",
     "type": "polearm",
@@ -22591,50 +22397,126 @@
     "energy": 90,
     "effects": [
       {
-        "ref": "eyeOfStormJudgment",
+        "stores": "global",
+        "rule": "raiden_resolve"
+      },
+      {
+        "ref": "skill_eyeAttack",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 25000,
-          "commands": {
-            "type": "apply",
-            "ref": "burstBuff",
-            "spec": {
-              "duration": 25000
-            }
-          }
+          "duration": 25000
         },
-        "use": {
-          "by": "$team",
-          "when": "hit",
-          "filter": {
-            "action": {
-              "HAS": "damage"
-            }
+        "use": [
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "field": "onField",
+              "action": {
+                "HAS": "damage"
+              }
+            },
+            "cooldown": 900,
+            "action": "elementalSkill.1"
           },
-          "cooldown": 900,
-          "action": "elementalSkill.1"
-        }
+          {
+            "by": "$team",
+            "when": "hit",
+            "filter": {
+              "action": {
+                "HAS": "damage"
+              }
+            },
+            "cooldown": 900,
+            "action": "elementalSkill.2"
+          }
+        ]
       },
       {
-        "ref": "burstBuff",
+        "ref": "skill_eyeOfStormyJudgment",
         "stores": "$team",
         "apply": {
-          "when": "command"
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 25000
         },
         "buff": {
+          "statRefs": {
+            "elementalBurstDmgBonus%": "elementalSkill.3"
+          },
+          "rule": "raiden_eyeOfStormyJudgment",
+          "snapshot": false
+        }
+      },
+      {
+        "ref": "skill_eyeCoordinatedDebuff",
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.2"
+            }
+          },
           "stats": {
-            "elementalBurstDmgBonus%": 0.24
+            "damageMv%": -0.8
           }
         }
       },
       {
+        "ref": "burst_musouIsshin",
         "apply": {
-          "when": "hit",
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "duration": 7000
+        },
+        "remove": {
+          "when": "swapOff",
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "burst_resolveBuff"
+            },
+            {
+              "type": "apply",
+              "ref": "c4",
+              "spec": {
+                "duration": 10000
+              }
+            }
+          ]
+        },
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "burst_resolveBuff"
+            },
+            {
+              "type": "apply",
+              "ref": "c4",
+              "spec": {
+                "duration": 10000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "burst_restoreEnergy",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -22642,6 +22524,9 @@
           },
           "duration": 7000,
           "uses": 5
+        },
+        "remove": {
+          "when": "swapOff"
         },
         "use": {
           "when": "hit",
@@ -22654,42 +22539,78 @@
                 "elementalBurst.4",
                 "elementalBurst.5",
                 "elementalBurst.6",
-                "elementalBurst.7",
-                "elementalBurst.8",
-                "elementalBurst.9"
+                "elementalBurst.7"
               ]
             }
           },
           "cooldown": 1000,
-          "action": {
-            "restoreEnergy": {
-              "targets": "$team",
-              "flat": 2.5
-            }
+          "commands": {
+            "type": "rule",
+            "rule": "raiden_restoreEnergy"
           }
         }
       },
       {
+        "ref": "burst_resolve",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "burst_resolveBuff"
+          }
+        },
+        "maxStacks": 60
+      },
+      {
+        "ref": "burst_resolveBuffInitial",
         "buff": {
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalBurst.0",
+                "elementalBurst.1",
+                "elementalBurst.2",
+                "elementalBurst.3",
+                "elementalBurst.4",
+                "elementalBurst.5",
+                "elementalBurst.6",
+                "elementalBurst.7"
+              ]
+            }
+          },
           "statRefs": {
             "damageMv": "elementalBurst.8"
           }
         }
       },
       {
-        "ref": "resolve",
+        "ref": "burst_resolveBuff",
         "apply": {
-          "by": "$ally",
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "elementalBurst.0"
-            }
-          },
-          "uses": 1,
-          "stacks": 15
+          "when": "command"
         },
         "buff": {
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalBurst.0",
+                "elementalBurst.1",
+                "elementalBurst.2",
+                "elementalBurst.3",
+                "elementalBurst.4",
+                "elementalBurst.5",
+                "elementalBurst.6",
+                "elementalBurst.7"
+              ]
+            }
+          },
           "statRefs": {
             "damageMv": "elementalBurst.9"
           }
@@ -22697,13 +22618,14 @@
         "maxStacks": 60
       },
       {
+        "ref": "a1",
         "use": {
           "by": "$team",
           "when": "collectParticles",
           "cooldown": 3000,
           "commands": {
             "type": "apply",
-            "ref": "resolve",
+            "ref": "burst_resolve",
             "spec": {
               "uses": 1,
               "stacks": 2
@@ -22712,6 +22634,7 @@
         }
       },
       {
+        "ref": "a4",
         "buff": {
           "specs": {
             "electroDmgBonus%": {
@@ -22744,6 +22667,19 @@
           },
           "stats": {
             "defIgnore%": 0.6
+          }
+        }
+      },
+      {
+        "rank": 4,
+        "ref": "c4",
+        "stores": "$ally",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.3
           }
         }
       }
@@ -22996,6 +22932,36 @@
           },
           {
             "name": "Coordinated ATK",
+            "particles": 0.5,
+            "damage": {
+              "type": "elementalSkill",
+              "gauge": 1,
+              "icd": "Elemental Skill",
+              "multipliers": [
+                {
+                  "mv": [
+                    0.42,
+                    0.4515,
+                    0.483,
+                    0.525,
+                    0.5565,
+                    0.588,
+                    0.63,
+                    0.672,
+                    0.714,
+                    0.756,
+                    0.798,
+                    0.84,
+                    0.8925,
+                    0.945,
+                    0.9975
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Coordinated ATK (Weak)",
             "particles": 0.5,
             "damage": {
               "type": "elementalSkill",
@@ -23412,27 +23378,24 @@
           },
           {
             "name": "Musou Isshin Energy Restoration",
-            "buff": {
-              "multipliers": [
-                {
-                  "flat": [
-                    1.6,
-                    1.7,
-                    1.8,
-                    1.9,
-                    2,
-                    2.1,
-                    2.2,
-                    2.3,
-                    2.4,
-                    2.5,
-                    2.5,
-                    2.5,
-                    2.5,
-                    2.5,
-                    2.5
-                  ]
-                }
+            "restoreEnergy": {
+              "targets": "$team",
+              "flat": [
+                1.6,
+                1.7,
+                1.8,
+                1.9,
+                2,
+                2.1,
+                2.2,
+                2.3,
+                2.4,
+                2.5,
+                2.5,
+                2.5,
+                2.5,
+                2.5,
+                2.5
               ]
             }
           }
@@ -23464,6 +23427,9 @@
         "elementalBurst.4",
         "elementalSkill.0"
       ],
+      "rotationInit": [
+        "elementalSkill.0"
+      ],
       "duration": 8500
     },
     "teamPreset": [
@@ -23477,7 +23443,6 @@
     "name": "Sayu",
     "version": 2.0,
     "id": 10000053,
-    "icon": "genshin-impact/character/10000053.webp",
     "quality": 4,
     "element": "anemo",
     "type": "claymore",
@@ -24194,7 +24159,6 @@
     "name": "Sangonomiya Kokomi",
     "version": 2.1,
     "id": 10000054,
-    "icon": "genshin-impact/character/10000054.webp",
     "quality": 5,
     "element": "hydro",
     "type": "catalyst",
@@ -24849,7 +24813,6 @@
     "name": "Gorou",
     "version": 2.3,
     "id": 10000055,
-    "icon": "genshin-impact/character/10000055.webp",
     "quality": 4,
     "element": "geo",
     "type": "bow",
@@ -25537,7 +25500,6 @@
     "name": "Kujou Sara",
     "version": 2.1,
     "id": 10000056,
-    "icon": "genshin-impact/character/10000056.webp",
     "quality": 4,
     "element": "electro",
     "type": "bow",
@@ -26092,7 +26054,6 @@
     "name": "Arataki Itto",
     "version": 2.3,
     "id": 10000057,
-    "icon": "genshin-impact/character/10000057.webp",
     "quality": 5,
     "element": "geo",
     "type": "claymore",
@@ -26553,7 +26514,6 @@
     "name": "Yae Miko",
     "version": 2.5,
     "id": 10000058,
-    "icon": "genshin-impact/character/10000058.webp",
     "quality": 5,
     "element": "electro",
     "type": "catalyst",
@@ -26567,336 +26527,178 @@
     "energy": 90,
     "effects": [
       {
-        "ref": "turretGuard",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "ref": "elementalSkill.0"
-            }
-          }
-        }
-      },
-      {
-        "ref": "prevTurret",
+        "ref": "skill_nextTurret",
         "apply": {
           "when": "command"
         },
         "maxStacks": 2
       },
       {
-        "rank": -2,
-        "ref": "turret1",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
+        "ref": "skill_applyTurret",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "skill_nextTurret": 2
+              }
+            },
+            "commands": [
               {
-                "action": {
-                  "ref": "elementalSkill.0"
+                "type": "apply",
+                "ref": "skill_turret1",
+                "spec": {
+                  "duration": 24000,
+                  "offset": 2000
                 }
               },
               {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": [
-                      "turretGuard",
-                      "prevTurret"
-                    ]
-                  }
-                }
+                "type": "remove",
+                "ref": "skill_nextTurret"
               }
             ]
           },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
-            }
-          ]
-        },
-        "use": [
           {
-            "when": "interval",
+            "when": "use",
             "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
               "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret2",
-                    "turret3"
-                  ]
+                "skill_nextTurret": 1
+              }
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "skill_turret2",
+                "spec": {
+                  "duration": 24000,
+                  "offset": 2000
                 }
+              },
+              {
+                "type": "apply",
+                "ref": "skill_nextTurret"
               }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.1"
+            ]
           },
           {
-            "when": "interval",
+            "when": "use",
             "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret2",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret2"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
+              "action": {
+                "ref": "elementalSkill.0"
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret2"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "skill_turret3",
+                "spec": {
+                  "duration": 24000,
+                  "offset": 2000
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "skill_nextTurret"
               }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
+            ]
           }
         ]
       },
       {
         "rank": -2,
-        "ref": "turret2",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "turretGuard"
-                      }
-                    },
-                    {
-                      "prevTurret": 1
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
-            }
-          ]
-        },
+        "ref": "skill_useTurret",
         "use": [
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret3"
-                  ]
-                }
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.1"
+            "action": "elementalSkill.3"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 2
               }
             },
-            "cooldown": 3000,
             "action": "elementalSkill.2"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 1
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
+            "action": "elementalSkill.1"
           }
         ]
       },
       {
-        "rank": -2,
-        "ref": "turret3",
+        "ref": "skill_turret1",
         "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "turretGuard"
-                      }
-                    },
-                    {
-                      "prevTurret": 2
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "remove",
-              "ref": "prevTurret"
-            }
-          ]
+          "when": "command"
         },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret2"
-                  ]
-                }
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.1"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret2"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret2"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret2"
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "skill_useTurret"
           }
-        ]
+        }
+      },
+      {
+        "ref": "skill_turret2",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "skill_useTurret"
+          }
+        }
+      },
+      {
+        "ref": "skill_turret3",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "skill_useTurret"
+          }
+        }
       },
       {
         "ref": "skill_particles",
@@ -26919,137 +26721,101 @@
         }
       },
       {
-        "ref": "tenkoThunderbolt",
+        "ref": "burst_tenkoThunderbolt",
         "apply": [
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "SUM": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ],
-                    "==": 1
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 1
+              }
             },
             "uses": 1,
-            "offset": 2000,
+            "offset": 1000,
             "commands": [
               {
                 "type": "remove",
-                "ref": "turret1"
+                "ref": "skill_turret1"
               },
               {
                 "type": "remove",
-                "ref": "turret2"
+                "ref": "skill_turret2"
               },
               {
                 "type": "remove",
-                "ref": "turret3"
+                "ref": "skill_turret3"
               }
             ]
           },
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "SUM": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ],
-                    "==": 2
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 2
+              }
             },
             "uses": 2,
-            "offset": 2000,
+            "offset": 1000,
             "commands": [
               {
                 "type": "remove",
-                "ref": "turret1"
+                "ref": "skill_turret1"
               },
               {
                 "type": "remove",
-                "ref": "turret2"
+                "ref": "skill_turret2"
               },
               {
                 "type": "remove",
-                "ref": "turret3"
+                "ref": "skill_turret3"
               }
             ]
           },
           {
-            "when": "start",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "elementalBurst.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "SUM": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ],
-                    "==": 3
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
+              }
             },
             "uses": 3,
-            "offset": 2000,
+            "offset": 1000,
             "commands": [
               {
                 "type": "remove",
-                "ref": "turret1"
+                "ref": "skill_turret1"
               },
               {
                 "type": "remove",
-                "ref": "turret2"
+                "ref": "skill_turret2"
               },
               {
                 "type": "remove",
-                "ref": "turret3"
+                "ref": "skill_turret3"
               }
             ]
           }
@@ -27061,78 +26827,23 @@
         }
       },
       {
-        "ref": "additionalLightningStrike",
+        "ref": "a1",
         "use": [
           {
-            "when": "hit",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "AND": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "action": {
-              "damage": {
-                "type": "elementalSkill",
-                "multipliers": [
-                  {
-                    "mv": 0.4
-                  }
-                ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
               }
-            }
-          },
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "elementalSkill.0"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "AND": [
-                      {
-                        "HAS": "turret1"
-                      },
-                      {
-                        "HAS": "turret2"
-                      },
-                      {
-                        "HAS": "turret3"
-                      }
-                    ]
-                  }
-                }
-              ]
             },
             "action": {
               "damage": {
@@ -27144,10 +26855,37 @@
                 ]
               }
             }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
+              }
+            },
+            "action": {
+              "damage": {
+                "type": "elementalSkill",
+                "multipliers": [
+                  {
+                    "mv": 0.4
+                  }
+                ]
+              }
+            }
           }
         ]
       },
       {
+        "ref": "a4",
         "buff": {
           "filter": {
             "action": {
@@ -27169,6 +26907,7 @@
         }
       },
       {
+        "ref": "witchsRevelation",
         "apply": {
           "by": "$team",
           "when": "reaction",
@@ -27180,13 +26919,25 @@
               ]
             }
           },
-          "cooldown": 2500,
-          "uses": 1,
+          "cooldown": 2500
+        },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "elementalSkill.1",
+                "elementalSkill.2",
+                "elementalSkill.3",
+                "elementalSkill.4"
+              ]
+            }
+          },
           "commands": {
-            "type": "apply",
-            "ref": "radianceExtraTurretStrike",
-            "spec": {
-              "uses": 1
+            "type": "use",
+            "ref": "witchsRevelation_radiance",
+            "filter": {
+              "radiance": "stellarConduct"
             }
           }
         },
@@ -27207,69 +26958,25 @@
         }
       },
       {
-        "ref": "radianceExtraTurretStrike",
-        "apply": {
-          "when": "command"
-        },
-        "use": [
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
+        "ref": "witchsRevelation_radiance",
+        "use": {
+          "when": "command",
+          "action": {
+            "damage": {
+              "type": "stellarConduct",
+              "multipliers": [
                 {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "ref": [
-                      "elementalSkill.1",
-                      "elementalSkill.2",
-                      "elementalSkill.3",
-                      "elementalSkill.4"
-                    ]
-                  }
+                  "mv": 2
                 }
               ]
-            }
-          },
-          {
-            "when": "hit",
-            "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": [
-                      "elementalSkill.1",
-                      "elementalSkill.2",
-                      "elementalSkill.3",
-                      "elementalSkill.4"
-                    ]
-                  }
-                }
-              ]
-            },
-            "action": {
-              "damage": {
-                "type": "stellarConduct",
-                "multipliers": [
-                  {
-                    "mv": 2
-                  }
-                ]
-              }
             }
           }
-        ]
+        }
       },
       {
         "rank": 1,
         "use": {
-          "when": "start",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.1"
@@ -27319,318 +27026,148 @@
       },
       {
         "rank": 2,
-        "ref": "turret1",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "NOT": {
-                        "HAS": "turretGuard"
-                      }
-                    },
-                    {
-                      "NOT": {
-                        "HAS": "prevTurret"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
-            },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
-            }
-          ]
-        },
+        "ref": "skill_useTurret",
         "use": [
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret2",
-                    "turret3"
-                  ]
-                }
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 3
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
+            "action": "elementalSkill.4"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret2",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret2"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 2
               }
             },
-            "cooldown": 3000,
             "action": "elementalSkill.3"
           },
           {
-            "when": "interval",
+            "when": "command",
             "filter": {
               "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret2"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
+                "SUM": [
+                  "skill_turret1",
+                  "skill_turret2",
+                  "skill_turret3"
+                ],
+                "==": 1
               }
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.4"
+            "action": "elementalSkill.2"
           }
         ]
       },
       {
         "rank": 2,
-        "ref": "turret2",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
+        "stores": "$team",
+        "buff": [
+          {
+            "filter": {
+              "AND": [
+                {
+                  "OR": [
                     {
-                      "NOT": {
-                        "HAS": "turretGuard"
+                      "character": {
+                        "id": 10000058
                       }
                     },
                     {
-                      "prevTurret": 1
+                      "field": "onField"
                     }
                   ]
+                },
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "skill_turret1",
+                      "skill_turret2",
+                      "skill_turret3"
+                    ],
+                    "==": 1
+                  }
                 }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
+              ]
             },
-            {
-              "type": "apply",
-              "ref": "prevTurret"
+            "stats": {
+              "elementalMastery": 90
             }
-          ]
-        },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret3"
-                  ]
-                }
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
           },
           {
-            "when": "interval",
             "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret3"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret3"
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret3"
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.4"
-          }
-        ]
-      },
-      {
-        "rank": 2,
-        "ref": "turret3",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalSkill.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "AND": [
+              "AND": [
+                {
+                  "OR": [
                     {
-                      "NOT": {
-                        "HAS": "turretGuard"
+                      "character": {
+                        "id": 10000058
                       }
                     },
                     {
-                      "prevTurret": 2
+                      "field": "onField"
                     }
                   ]
+                },
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "skill_turret1",
+                      "skill_turret2",
+                      "skill_turret3"
+                    ],
+                    "==": 2
+                  }
                 }
-              }
-            ]
-          },
-          "duration": 24000,
-          "offset": 2000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "turretGuard"
+              ]
             },
-            {
-              "type": "remove",
-              "ref": "prevTurret"
+            "stats": {
+              "elementalMastery": 120
             }
-          ]
-        },
-        "use": [
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "NOT": {
-                  "HAS": [
-                    "turret1",
-                    "turret2"
-                  ]
-                }
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.2"
           },
           {
-            "when": "interval",
             "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": [
-                      "turret1",
-                      "turret2"
-                    ]
-                  },
-                  {
-                    "NOT": {
-                      "AND": [
-                        {
-                          "HAS": "turret1"
-                        },
-                        {
-                          "HAS": "turret2"
-                        }
-                      ]
+              "AND": [
+                {
+                  "OR": [
+                    {
+                      "character": {
+                        "id": 10000058
+                      }
+                    },
+                    {
+                      "field": "onField"
                     }
+                  ]
+                },
+                {
+                  "effectStacks": {
+                    "SUM": [
+                      "skill_turret1",
+                      "skill_turret2",
+                      "skill_turret3"
+                    ],
+                    "==": 3
                   }
-                ]
-              }
+                }
+              ]
             },
-            "cooldown": 3000,
-            "action": "elementalSkill.3"
-          },
-          {
-            "when": "interval",
-            "filter": {
-              "effectStacks": {
-                "AND": [
-                  {
-                    "HAS": "turret1"
-                  },
-                  {
-                    "HAS": "turret2"
-                  }
-                ]
-              }
-            },
-            "cooldown": 3000,
-            "action": "elementalSkill.4"
+            "stats": {
+              "elementalMastery": 200
+            }
           }
         ]
       },
@@ -28078,7 +27615,6 @@
     "name": "Shikanoin Heizou",
     "version": 2.8,
     "id": 10000059,
-    "icon": "genshin-impact/character/10000059.webp",
     "quality": 4,
     "element": "anemo",
     "type": "catalyst",
@@ -28900,7 +28436,6 @@
     "name": "Yelan",
     "version": 2.7,
     "id": 10000060,
-    "icon": "genshin-impact/character/10000060.webp",
     "quality": 5,
     "element": "hydro",
     "type": "bow",
@@ -29433,7 +28968,6 @@
     "name": "Kirara",
     "version": 3.7,
     "id": 10000061,
-    "icon": "genshin-impact/character/10000061.webp",
     "quality": 4,
     "element": "dendro",
     "type": "sword",
@@ -30066,7 +29600,6 @@
     "name": "Aloy",
     "version": 2.2,
     "id": 10000062,
-    "icon": "genshin-impact/character/10000062.webp",
     "quality": 5,
     "element": "cryo",
     "type": "bow",
@@ -30638,7 +30171,6 @@
     "name": "Shenhe",
     "version": 2.4,
     "id": 10000063,
-    "icon": "genshin-impact/character/10000063.webp",
     "quality": 5,
     "element": "cryo",
     "type": "polearm",
@@ -31198,7 +30730,6 @@
     "name": "Yun Jin",
     "version": 2.4,
     "id": 10000064,
-    "icon": "genshin-impact/character/10000064.webp",
     "quality": 4,
     "element": "geo",
     "type": "polearm",
@@ -31872,7 +31403,6 @@
     "name": "Kuki Shinobu",
     "version": 2.7,
     "id": 10000065,
-    "icon": "genshin-impact/character/10000065.webp",
     "quality": 4,
     "element": "electro",
     "type": "sword",
@@ -32414,7 +31944,6 @@
     "name": "Kamisato Ayato",
     "version": 2.6,
     "id": 10000066,
-    "icon": "genshin-impact/character/10000066.webp",
     "quality": 5,
     "element": "hydro",
     "type": "sword",
@@ -33046,7 +32575,6 @@
     "name": "Collei",
     "version": 3.0,
     "id": 10000067,
-    "icon": "genshin-impact/character/10000067.webp",
     "quality": 4,
     "element": "dendro",
     "type": "bow",
@@ -33669,7 +33197,6 @@
     "name": "Dori",
     "version": 3.0,
     "id": 10000068,
-    "icon": "genshin-impact/character/10000068.webp",
     "quality": 4,
     "element": "electro",
     "type": "claymore",
@@ -34174,7 +33701,6 @@
     "name": "Tighnari",
     "version": 3.0,
     "id": 10000069,
-    "icon": "genshin-impact/character/10000069.webp",
     "quality": 5,
     "element": "dendro",
     "type": "bow",
@@ -34688,7 +34214,6 @@
     "name": "Nilou",
     "version": 3.1,
     "id": 10000070,
-    "icon": "genshin-impact/character/10000070.webp",
     "quality": 5,
     "element": "hydro",
     "type": "sword",
@@ -35451,7 +34976,6 @@
     "name": "Cyno",
     "version": 3.1,
     "id": 10000071,
-    "icon": "genshin-impact/character/10000071.webp",
     "quality": 5,
     "element": "electro",
     "type": "polearm",
@@ -36351,7 +35875,6 @@
     "name": "Candace",
     "version": 3.1,
     "id": 10000072,
-    "icon": "genshin-impact/character/10000072.webp",
     "quality": 4,
     "element": "hydro",
     "type": "polearm",
@@ -36914,7 +36437,6 @@
     "name": "Nahida",
     "version": 3.2,
     "id": 10000073,
-    "icon": "genshin-impact/character/10000073.webp",
     "quality": 5,
     "element": "dendro",
     "type": "catalyst",
@@ -38099,7 +37621,6 @@
     "name": "Layla",
     "version": 3.2,
     "id": 10000074,
-    "icon": "genshin-impact/character/10000074.webp",
     "quality": 4,
     "element": "cryo",
     "type": "sword",
@@ -38761,7 +38282,6 @@
     "name": "Wanderer",
     "version": 3.3,
     "id": 10000075,
-    "icon": "genshin-impact/character/10000075.webp",
     "quality": 5,
     "element": "anemo",
     "type": "catalyst",
@@ -39179,7 +38699,6 @@
     "name": "Faruzan",
     "version": 3.3,
     "id": 10000076,
-    "icon": "genshin-impact/character/10000076.webp",
     "quality": 4,
     "element": "anemo",
     "type": "bow",
@@ -39744,7 +39263,6 @@
     "name": "Yaoyao",
     "version": 3.4,
     "id": 10000077,
-    "icon": "genshin-impact/character/10000077.webp",
     "quality": 4,
     "element": "dendro",
     "type": "polearm",
@@ -40467,7 +39985,6 @@
     "name": "Alhaitham",
     "version": 3.4,
     "id": 10000078,
-    "icon": "genshin-impact/character/10000078.webp",
     "quality": 5,
     "element": "dendro",
     "type": "sword",
@@ -41215,7 +40732,6 @@
     "name": "Dehya",
     "version": 3.5,
     "id": 10000079,
-    "icon": "genshin-impact/character/10000079.webp",
     "quality": 5,
     "element": "pyro",
     "type": "claymore",
@@ -41812,7 +41328,6 @@
     "name": "Mika",
     "version": 3.5,
     "id": 10000080,
-    "icon": "genshin-impact/character/10000080.webp",
     "quality": 4,
     "element": "cryo",
     "type": "polearm",
@@ -42477,7 +41992,6 @@
     "name": "Kaveh",
     "version": 3.6,
     "id": 10000081,
-    "icon": "genshin-impact/character/10000081.webp",
     "quality": 4,
     "element": "dendro",
     "type": "claymore",
@@ -42491,7 +42005,7 @@
     "energy": 80,
     "effects": [
       {
-        "ref": "fireCores",
+        "ref": "skill_fireCores",
         "use": {
           "when": "use",
           "filter": {
@@ -42504,8 +42018,7 @@
           },
           "commands": {
             "type": "rule",
-            "ref": "skillRadialScan",
-            "rule": "kavehFireCores"
+            "rule": "kaveh_fireCores"
           }
         }
       },
@@ -43042,7 +42555,6 @@
     "name": "Baizhu",
     "version": 3.6,
     "id": 10000082,
-    "icon": "genshin-impact/character/10000082.webp",
     "quality": 5,
     "element": "dendro",
     "type": "catalyst",
@@ -43607,7 +43119,6 @@
     "name": "Lynette",
     "version": 4.0,
     "id": 10000083,
-    "icon": "genshin-impact/character/10000083.webp",
     "quality": 4,
     "element": "anemo",
     "type": "sword",
@@ -44259,7 +43770,6 @@
     "name": "Lyney",
     "version": 4.0,
     "id": 10000084,
-    "icon": "genshin-impact/character/10000084.webp",
     "quality": 5,
     "element": "pyro",
     "type": "bow",
@@ -44930,7 +44440,6 @@
     "name": "Freminet",
     "version": 4.0,
     "id": 10000085,
-    "icon": "genshin-impact/character/10000085.webp",
     "quality": 4,
     "element": "cryo",
     "type": "claymore",
@@ -45905,7 +45414,6 @@
     "name": "Wriothesley",
     "version": 4.1,
     "id": 10000086,
-    "icon": "genshin-impact/character/10000086.webp",
     "quality": 5,
     "element": "cryo",
     "type": "catalyst",
@@ -45920,28 +45428,7 @@
     "arkhe": true,
     "effects": [
       {
-        "ref": "skill_particles",
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "type": "normalAttack"
-            },
-            "health": {
-              ">": 0.5
-            },
-            "effectStacks": {
-              "HAS": "chillingPenalty"
-            }
-          },
-          "cooldown": 2000,
-          "action": {
-            "particles": 1
-          }
-        }
-      },
-      {
-        "ref": "chillingPenalty",
+        "ref": "skill_chillingPenalty",
         "apply": {
           "when": "use",
           "filter": {
@@ -45957,24 +45444,12 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.0",
-                    "normalAttack.1",
-                    "normalAttack.2",
-                    "normalAttack.3",
-                    "normalAttack.4"
-                  ]
-                }
-              },
-              {
-                "health": {
-                  ">": 0.5
-                }
-              }
-            ]
+            "action": {
+              "type": "normalAttack"
+            },
+            "health": {
+              ">": 0.5
+            }
           },
           "cooldown": 100,
           "action": {
@@ -45985,24 +45460,12 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.0",
-                    "normalAttack.1",
-                    "normalAttack.2",
-                    "normalAttack.3",
-                    "normalAttack.4"
-                  ]
-                }
-              },
-              {
-                "health": {
-                  ">": 0.5
-                }
-              }
-            ]
+            "action": {
+              "type": "normalAttack"
+            },
+            "health": {
+              ">": 0.5
+            }
           },
           "statRefs": {
             "damageMv%": "elementalSkill.1"
@@ -46015,6 +45478,42 @@
           }
         },
         "maxExtensions": 1
+      },
+      {
+        "ref": "skill_particles",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "OR": [
+              {
+                "action": {
+                  "type": "normalAttack"
+                },
+                "health": {
+                  ">": 0.5
+                },
+                "effectStacks": {
+                  "HAS": "skill_chillingPenalty"
+                }
+              },
+              {
+                "action": {
+                  "ref": "normalAttack.5"
+                },
+                "effectStacks": {
+                  "HAS": [
+                    "a1_graciousRebuke",
+                    "witchsRevelation_graciousRebukeUnveiling"
+                  ]
+                }
+              }
+            ]
+          },
+          "cooldown": 2000,
+          "action": {
+            "particles": 1
+          }
+        }
       },
       {
         "ref": "surgingBlade",
@@ -46030,95 +45529,76 @@
         }
       },
       {
-        "ref": "a1",
+        "rank": -1,
+        "ref": "a1_applyGraciousRebuke",
         "use": {
           "when": "interval",
           "filter": {
-            "AND": [
-              {
-                "NOT": {
-                  "radiance": "stellarConduct"
-                }
-              },
-              {
-                "health": {
-                  "<": 0.6
-                }
-              },
-              {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": [
-                      "graciousRebukeBuff",
-                      "graciousRebukeHealth"
-                    ]
-                  }
-                }
-              }
-            ]
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "health": {
+              "<": 0.6
+            },
+            "effectStacks": {
+              "NOT_HAS": "a1_graciousRebuke"
+            }
           },
           "cooldown": 5000,
           "commands": {
             "type": "apply",
-            "ref": "graciousRebuke",
-            "spec": {
-              "uses": 1
-            }
+            "ref": "a1_graciousRebuke"
           }
         }
       },
       {
-        "ref": "graciousRebuke",
+        "ref": "a1_graciousRebuke",
         "apply": {
           "when": "command"
-        },
+        }
+      },
+      {
+        "ref": "a1_rebukeVaultingFist",
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "NOT": {
-                  "radiance": "stellarConduct"
-                }
-              },
-              {
-                "action": {
-                  "ref": "normalAttack.5"
-                }
-              }
-            ]
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "a1_graciousRebuke"
+            }
           },
           "action": {
             "health": {
-              "targets": [
-                10000086
-              ],
               "value": 0.3
             }
-          }
-        }
-      },
-      {
-        "ref": "rebukeVaultingFist",
+          },
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "a1_graciousRebuke"
+            },
+            {
+              "type": "use",
+              "ref": "c1_extendChillingPenalty"
+            }
+          ]
+        },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "NOT": {
-                  "radiance": "stellarConduct"
-                }
-              },
-              {
-                "action": {
-                  "ref": "normalAttack.5"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "graciousRebuke"
-                }
-              }
-            ]
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "a1_graciousRebuke"
+            }
           },
           "stats": {
             "dmgBonus%": 0.5
@@ -46131,7 +45611,7 @@
           "when": "healthUpdate",
           "filter": {
             "effectStacks": {
-              "HAS": "chillingPenalty"
+              "HAS": "skill_chillingPenalty"
             }
           }
         },
@@ -46146,115 +45626,181 @@
         "maxStacks": 5
       },
       {
-        "ref": "p4_1",
+        "ref": "witchsRevelation_applyGraciousRebukeUnveiling",
+        "use": {
+          "when": "interval",
+          "filter": {
+            "radiance": "stellarConduct",
+            "health": {
+              "<": 0.6
+            },
+            "effectStacks": {
+              "NOT_HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "witchsRevelation_graciousRebukeUnveiling"
+          }
+        }
+      },
+      {
+        "ref": "witchsRevelation_graciousRebukeUnveiling",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "ref": "witchsRevelation_lusterVaultingFist",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "commands": [
+            {
+              "type": "use",
+              "ref": "witchsRevelation_lusterVaultingFistHealing",
+              "spec": {
+                "respectCooldown": true
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "witchsRevelation_graciousRebukeUnveiling"
+            },
+            {
+              "type": "apply",
+              "ref": "c1_hit5Buff",
+              "spec": {
+                "duration": 5000,
+                "uses": 1
+              }
+            },
+            {
+              "type": "use",
+              "ref": "c1_extendChillingPenalty"
+            }
+          ]
+        },
         "modify": {
           "type": "action",
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarConduct"
-              },
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.2",
-                    "normalAttack.4",
-                    "normalAttack.5"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "chillingPenalty"
-                }
-              }
-            ]
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
           },
           "spec": {
             "damage": {
               "type": "stellarConduct"
             }
           }
-        },
+        }
+      },
+      {
+        "ref": "witchsRevelation_lusterVaultingFistHealing",
         "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "radiance": "stellarConduct"
-              },
-              {
-                "health": {
-                  "<": 0.6
-                }
-              },
-              {
-                "action": {
-                  "ref": "normalAttack.5"
-                }
-              }
-            ]
-          },
+          "when": "command",
           "cooldown": 2000,
           "action": {
             "health": {
-              "targets": [
-                10000086
-              ],
               "value": 0.3
             }
           }
-        },
+        }
+      },
+      {
+        "ref": "witchsRevelation_normalDamageType",
+        "modify": {
+          "type": "action",
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": [
+                "normalAttack.2",
+                "normalAttack.4"
+              ]
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty"
+            }
+          },
+          "spec": {
+            "damage": {
+              "type": "stellarConduct"
+            }
+          }
+        }
+      },
+      {
+        "rank": -2,
+        "ref": "witchsRevelation_normalDamageMultiplier",
         "buff": [
           {
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.2"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "chillingPenalty"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.2"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
             },
-            "stats": {
-              "damageMv": -0.4
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": -0.4
+              }
             }
           },
           {
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.4"
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "chillingPenalty"
-                  }
-                }
-              ]
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
             },
-            "stats": {
-              "damageMv": -0.2
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": -0.2
+              }
             }
           }
         ]
       },
       {
-        "ref": "p4_2",
+        "ref": "witchsRevelation_buff",
         "buff": {
+          "filter": {
+            "radiance": "stellarConduct"
+          },
           "stats": {
             "stellarConductReactionBonus%": 0.3
           }
@@ -46262,57 +45808,356 @@
       },
       {
         "rank": 1,
+        "ref": "a1_applyGraciousRebuke",
+        "use": {
+          "when": "interval",
+          "filter": {
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
+            "health": {
+              "<": 0.6
+            },
+            "effectStacks": {
+              "NOT_HAS": [
+                "a1_graciousRebuke",
+                "c1_graciousRebukeCooldown"
+              ]
+            }
+          },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "a1_graciousRebuke"
+            },
+            {
+              "type": "apply",
+              "ref": "c1_graciousRebukeCooldown",
+              "spec": {
+                "duration": 2500
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_applyGraciousRebukeHit5",
         "use": {
           "when": "hit",
           "filter": {
+            "NOT": {
+              "radiance": "stellarConduct"
+            },
             "action": {
-              "ref": "normalAttack.5"
+              "ref": "normalAttack.4"
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty",
+              "NOT_HAS": "c1_graciousRebukeCooldown"
             }
           },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "a1_graciousRebuke"
+            },
+            {
+              "type": "apply",
+              "ref": "c1_graciousRebukeCooldown",
+              "spec": {
+                "duration": 2500
+              }
+            }
+          ]
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_graciousRebukeCooldown",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "rank": 1,
+        "modify": {
+          "type": "effect",
+          "ref": "a1_rebukeVaultingFist",
+          "spec": {
+            "buff": {
+              "stats": {
+                "dmgBonus%": 1.5
+              }
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_hit5Buff",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.4"
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty"
+            }
+          },
+          "stats": {
+            "stellarConductReactionBonus%": 0.5
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_lusterVaultingFistBuff",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.4"
+            },
+            "health": {
+              ">": 0.5
+            },
+            "effectStacks": {
+              "HAS": "skill_chillingPenalty"
+            }
+          },
+          "duration": 5000
+        },
+        "buff": {
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "stats": {
+            "stellarConductReactionBonus%": 0.5
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1_extendChillingPenalty",
+        "use": {
+          "when": "command",
           "commands": {
             "type": "apply",
-            "ref": "chillingPenalty",
+            "ref": "skill_chillingPenalty",
             "spec": {
               "duration": 4000,
               "extend": true
             }
           }
-        },
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_burstBuff",
         "buff": [
           {
             "filter": {
-              "AND": [
-                {
-                  "NOT": {
-                    "radiance": "stellarConduct"
-                  }
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.5"
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 5
+              }
             },
             "stats": {
-              "dmgBonus%": 1.5
+              "dmgBonus%": 2
             }
           },
           {
             "filter": {
-              "AND": [
-                {
-                  "radiance": "stellarConduct"
-                },
-                {
-                  "action": {
-                    "ref": "normalAttack.5"
-                  }
-                }
-              ]
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 4
+              }
             },
             "stats": {
-              "stellarConductReactionBonus%": 0.5
+              "dmgBonus%": 1.6
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 3
+              }
+            },
+            "stats": {
+              "dmgBonus%": 1.2
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 2
+              }
+            },
+            "stats": {
+              "dmgBonus%": 0.8
+            }
+          },
+          {
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 1
+              }
+            },
+            "stats": {
+              "dmgBonus%": 0.4
+            }
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "ref": "witchsRevelation_normalDamageMultiplier",
+        "buff": [
+          {
+            "filter": {
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.2"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": -0.1
+              }
+            }
+          },
+          {
+            "filter": {
+              "radiance": "stellarConduct",
+              "action": {
+                "ref": "normalAttack.4"
+              },
+              "health": {
+                ">": 0.5
+              },
+              "effectStacks": {
+                "HAS": "skill_chillingPenalty"
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": 0.2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "ref": "c2_lusterVaultingFistDamageMultiplier",
+        "buff": {
+          "filter": {
+            "radiance": "stellarConduct",
+            "action": {
+              "ref": "normalAttack.5"
+            },
+            "effectStacks": {
+              "HAS": "witchsRevelation_graciousRebukeUnveiling"
+            }
+          },
+          "specs": {
+            "damageMv%": {
+              "attr": "damageMv%",
+              "step": 1,
+              "offset": -1,
+              "value": 0.5
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_nonStellarDamageMultiplier",
+        "buff": [
+          {
+            "filter": {
+              "NOT": {
+                "radiance": "stellarConduct"
+              },
+              "action": {
+                "damage": {
+                  "type": "normalAttack"
+                }
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 5
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": 0.25
+              }
+            }
+          },
+          {
+            "filter": {
+              "NOT": {
+                "radiance": "stellarConduct"
+              },
+              "action": {
+                "damage": {
+                  "type": "chargedAttack"
+                }
+              },
+              "effectStacks": {
+                "a4_prosecutionEdict": 5
+              }
+            },
+            "specs": {
+              "damageMv%": {
+                "attr": "damageMv%",
+                "step": 1,
+                "offset": -1,
+                "value": 0.3
+              }
             }
           }
         ]
@@ -46662,14 +46507,13 @@
       10000086,
       10000058,
       10000150,
-      10000024
+      10000147
     ]
   },
   "10000087": {
     "name": "Neuvillette",
     "version": 4.1,
     "id": 10000087,
-    "icon": "genshin-impact/character/10000087.webp",
     "quality": 5,
     "element": "hydro",
     "type": "catalyst",
@@ -47438,7 +47282,6 @@
     "name": "Charlotte",
     "version": 4.2,
     "id": 10000088,
-    "icon": "genshin-impact/character/10000088.webp",
     "quality": 4,
     "element": "cryo",
     "type": "catalyst",
@@ -48120,7 +47963,6 @@
     "name": "Furina",
     "version": 4.2,
     "id": 10000089,
-    "icon": "genshin-impact/character/10000089.webp",
     "quality": 5,
     "element": "hydro",
     "type": "sword",
@@ -48373,7 +48215,7 @@
         "buff": [
           {
             "filter": {
-              "special": "furina1"
+              "special": "furina_1"
             },
             "stats": {
               "damageMv%": 0.1
@@ -48381,7 +48223,7 @@
           },
           {
             "filter": {
-              "special": "furina2"
+              "special": "furina_2"
             },
             "stats": {
               "damageMv%": 0.2
@@ -48389,7 +48231,7 @@
           },
           {
             "filter": {
-              "special": "furina3"
+              "special": "furina_3"
             },
             "stats": {
               "damageMv%": 0.3
@@ -48397,7 +48239,7 @@
           },
           {
             "filter": {
-              "special": "furina4"
+              "special": "furina_4"
             },
             "stats": {
               "damageMv%": 0.4
@@ -49074,7 +48916,6 @@
     "name": "Chevreuse",
     "version": 4.3,
     "id": 10000090,
-    "icon": "genshin-impact/character/10000090.webp",
     "quality": 4,
     "element": "pyro",
     "type": "polearm",
@@ -49835,7 +49676,6 @@
     "name": "Navia",
     "version": 4.3,
     "id": 10000091,
-    "icon": "genshin-impact/character/10000091.webp",
     "quality": 5,
     "element": "geo",
     "type": "claymore",
@@ -50464,7 +50304,6 @@
     "name": "Gaming",
     "version": 4.4,
     "id": 10000092,
-    "icon": "genshin-impact/character/10000092.webp",
     "quality": 4,
     "element": "pyro",
     "type": "claymore",
@@ -50912,7 +50751,6 @@
     "name": "Xianyun",
     "version": 4.4,
     "id": 10000093,
-    "icon": "genshin-impact/character/10000093.webp",
     "quality": 5,
     "element": "anemo",
     "type": "catalyst",
@@ -51485,7 +51323,6 @@
     "name": "Chiori",
     "version": 4.5,
     "id": 10000094,
-    "icon": "genshin-impact/character/10000094.webp",
     "quality": 5,
     "element": "geo",
     "type": "sword",
@@ -52122,7 +51959,6 @@
     "name": "Sigewinne",
     "version": 4.7,
     "id": 10000095,
-    "icon": "genshin-impact/character/10000095.webp",
     "quality": 5,
     "element": "hydro",
     "type": "bow",
@@ -52762,7 +52598,6 @@
     "name": "Arlecchino",
     "version": 4.6,
     "id": 10000096,
-    "icon": "genshin-impact/character/10000096.webp",
     "quality": 5,
     "element": "pyro",
     "type": "polearm",
@@ -52776,26 +52611,20 @@
     "energy": 60,
     "effects": [
       {
-        "ref": "masqueOfTheRedDeath",
+        "ref": "normal_masqueOfTheRedDeath",
         "modify": {
           "type": "action",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": [
-                    "normalAttack",
-                    "chargedAttack",
-                    "plungingAttack"
-                  ]
-                }
-              },
-              {
-                "bondOfLife": {
-                  ">=": 0.3
-                }
-              }
-            ]
+            "action": {
+              "type": [
+                "normalAttack",
+                "chargedAttack",
+                "plungingAttack"
+              ]
+            },
+            "bondOfLife": {
+              ">=": 0.3
+            }
           },
           "spec": {
             "damage": {
@@ -52806,20 +52635,14 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "normalAttack"
-                  }
-                }
-              },
-              {
-                "bondOfLife": {
-                  ">=": 0.3
-                }
+            "action": {
+              "damage": {
+                "type": "normalAttack"
               }
-            ]
+            },
+            "bondOfLife": {
+              ">=": 0.3
+            }
           },
           "cooldown": 30,
           "action": {
@@ -52828,20 +52651,14 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "normalAttack"
-                  }
-                }
-              },
-              {
-                "bondOfLife": {
-                  ">=": 0.3
-                }
+            "action": {
+              "damage": {
+                "type": "normalAttack"
               }
-            ]
+            },
+            "bondOfLife": {
+              ">=": 0.3
+            }
           },
           "specRefs": {
             "damageFlat": {
@@ -52850,11 +52667,11 @@
               "value": "normalAttack.8"
             }
           },
-          "rule": "arlecchinoMasque"
+          "rule": "arlecchino_masque"
         }
       },
       {
-        "ref": "skillCleave",
+        "ref": "skill_cleave",
         "apply": {
           "when": "use",
           "filter": {
@@ -52871,7 +52688,7 @@
         }
       },
       {
-        "ref": "bloodDebtDirective",
+        "ref": "skill_bloodDebtDirective",
         "apply": {
           "when": "hit",
           "filter": {
@@ -52880,80 +52697,21 @@
             }
           },
           "duration": 30000,
-          "uses": 1,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "bloodDebtDirectiveTicks",
-              "spec": {
-                "uses": 2,
-                "offset": 5000
-              }
-            },
-            {
-              "type": "apply",
-              "ref": "bloodDebtDueApplier",
-              "spec": {
-                "uses": 1,
-                "offset": 5000
-              }
-            }
-          ]
+          "uses": 1
         },
         "use": [
           {
             "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": [
-                      "normalAttack.6",
-                      "elementalBurst.0"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "NOT": {
-                      "HAS": "bloodDebtDue"
-                    }
-                  }
-                }
-              ]
-            },
-            "action": {
-              "bondOfLife": 0.65
-            },
-            "commands": [
-              {
-                "type": "remove",
-                "ref": "bloodDebtDirectiveTicks"
+              "action": {
+                "ref": [
+                  "normalAttack.6",
+                  "elementalBurst.0"
+                ]
               },
-              {
-                "type": "remove",
-                "ref": "bloodDebtDueApplier"
+              "effectStacks": {
+                "HAS": "a1_bloodDebtDue"
               }
-            ]
-          },
-          {
-            "when": "use",
-            "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": [
-                      "normalAttack.6",
-                      "elementalBurst.0"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "HAS": "bloodDebtDue"
-                  }
-                }
-              ]
             },
             "action": {
               "bondOfLife": 1.3
@@ -52961,20 +52719,51 @@
             "commands": [
               {
                 "type": "remove",
-                "ref": "bloodDebtDirectiveTicks"
+                "ref": "skill_bloodDebtDirectiveTicks"
               },
               {
                 "type": "remove",
-                "ref": "bloodDebtDue"
+                "ref": "a1_bloodDebtDue"
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "normalAttack.6",
+                  "elementalBurst.0"
+                ]
+              }
+            },
+            "action": {
+              "bondOfLife": 0.65
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_bloodDebtDirectiveTicks"
+              },
+              {
+                "type": "remove",
+                "ref": "a1_applyBloodDebtDue"
               }
             ]
           }
         ]
       },
       {
-        "ref": "bloodDebtDirectiveTicks",
+        "ref": "skill_bloodDebtDirectiveTicks",
         "apply": {
-          "when": "command"
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "uses": 2,
+          "offset": 5000
         },
         "use": {
           "when": "interval",
@@ -52983,7 +52772,7 @@
         }
       },
       {
-        "ref": "balemoonRising",
+        "ref": "burst_balemoonRising",
         "use": {
           "when": "hit",
           "filter": {
@@ -52993,31 +52782,40 @@
           },
           "commands": {
             "type": "rule",
-            "ref": "balemoonRising",
-            "rule": "arlecchinoBalemoon"
+            "rule": "arlecchino_balemoon"
           }
         }
       },
       {
-        "ref": "bloodDebtDueApplier",
+        "ref": "a1_applyBloodDebtDue",
         "apply": {
-          "when": "command"
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          },
+          "duration": 5000
         },
-        "use": {
-          "when": "interval",
+        "expire": {
           "commands": {
             "type": "apply",
-            "ref": "bloodDebtDue"
+            "ref": "a1_bloodDebtDue"
           }
         }
       },
       {
-        "ref": "bloodDebtDue",
+        "ref": "a1_bloodDebtDue",
         "apply": {
           "when": "command"
         }
       },
       {
+        "ref": "passive",
+        "apply": {
+          "by": "$any",
+          "when": "enterCombat"
+        },
         "buff": {
           "stats": {
             "pyroDmgBonus%": 0.4
@@ -53028,7 +52826,7 @@
         "rank": 1,
         "modify": {
           "type": "effect",
-          "ref": "masqueOfTheRedDeath",
+          "ref": "normal_masqueOfTheRedDeath",
           "spec": {
             "buff": {
               "specs": {
@@ -53481,7 +53279,6 @@
     "name": "Sethos",
     "version": 4.7,
     "id": 10000097,
-    "icon": "genshin-impact/character/10000097.webp",
     "quality": 4,
     "element": "electro",
     "type": "bow",
@@ -54152,7 +53949,6 @@
     "name": "Clorinde",
     "version": 4.7,
     "id": 10000098,
-    "icon": "genshin-impact/character/10000098.webp",
     "quality": 5,
     "element": "electro",
     "type": "sword",
@@ -54972,7 +54768,6 @@
     "name": "Emilie",
     "version": 4.8,
     "id": 10000099,
-    "icon": "genshin-impact/character/10000099.webp",
     "quality": 5,
     "element": "dendro",
     "type": "polearm",
@@ -55655,13 +55450,7 @@
     },
     "teamPreset": [
       10000101,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
-        ]
-      },
+      10000106,
       10000099,
       10000032
     ]
@@ -55670,7 +55459,6 @@
     "name": "Kachina",
     "version": 5.0,
     "id": 10000100,
-    "icon": "genshin-impact/character/10000100.webp",
     "quality": 4,
     "element": "geo",
     "type": "polearm",
@@ -56208,7 +55996,6 @@
     "name": "Kinich",
     "version": 5.0,
     "id": 10000101,
-    "icon": "genshin-impact/character/10000101.webp",
     "quality": 5,
     "element": "dendro",
     "type": "claymore",
@@ -56741,13 +56528,7 @@
     },
     "teamPreset": [
       10000101,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
-        ]
-      },
+      10000106,
       10000099,
       10000032
     ]
@@ -56756,7 +56537,6 @@
     "name": "Mualani",
     "version": 5.0,
     "id": 10000102,
-    "icon": "genshin-impact/character/10000102.webp",
     "quality": 5,
     "element": "hydro",
     "type": "catalyst",
@@ -57272,13 +57052,7 @@
     },
     "teamPreset": [
       10000102,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
-        ]
-      },
+      10000106,
       10000103,
       10000043
     ]
@@ -57287,7 +57061,6 @@
     "name": "Xilonen",
     "version": 5.1,
     "id": 10000103,
-    "icon": "genshin-impact/character/10000103.webp",
     "quality": 5,
     "element": "geo",
     "type": "sword",
@@ -57639,8 +57412,7 @@
           },
           "commands": {
             "type": "rule",
-            "ref": "a4_1",
-            "rule": "xilonenFakeNightsoulBurst"
+            "rule": "xilonen_nightsoulBurst"
           }
         }
       },
@@ -58138,7 +57910,6 @@
     "name": "Chasca",
     "version": 5.2,
     "id": 10000104,
-    "icon": "genshin-impact/character/10000104.webp",
     "quality": 5,
     "element": "anemo",
     "type": "bow",
@@ -60178,7 +59949,6 @@
     "name": "Ororon",
     "version": 5.2,
     "id": 10000105,
-    "icon": "genshin-impact/character/10000105.webp",
     "quality": 4,
     "element": "electro",
     "type": "bow",
@@ -60390,15 +60160,19 @@
               ]
             },
             "cooldown": 1000,
-            "action": {
-              "restoreEnergy": {
-                "targets": [
-                  "$onField",
-                  10000105
-                ],
-                "flat": 3
+            "action": [
+              {
+                "restoreEnergy": {
+                  "targets": "$onField",
+                  "flat": 3
+                }
+              },
+              {
+                "restoreEnergy": {
+                  "flat": 3
+                }
               }
-            }
+            ]
           }
         ]
       },
@@ -60785,7 +60559,6 @@
     "name": "Mavuika",
     "version": 5.3,
     "id": 10000106,
-    "icon": "genshin-impact/character/10000106.webp",
     "quality": 5,
     "element": "pyro",
     "type": "claymore",
@@ -60799,38 +60572,224 @@
     "nightsoul": 80,
     "effects": [
       {
+        "stores": "global",
+        "rule": "mavuika_fightingSpirit"
+      },
+      {
+        "ref": "blessing_enter",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": true
+            }
+          }
+        }
+      },
+      {
+        "ref": "blessing_leave",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": false
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill_enterBlessing",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": 80
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_flamestrider"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_flamestriderDrain"
+              },
+              {
+                "type": "use",
+                "ref": "blessing_enter"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_ringDrain",
+                "spec": {
+                  "offset": 200
+                }
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.1"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": 80
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_ringOfSearingRadiance"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_ringDrain"
+              },
+              {
+                "type": "use",
+                "ref": "blessing_enter"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_flamestriderDrain",
+                "spec": {
+                  "offset": 111
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "skill_ringOfSearingRadiance",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "offset": 2000,
-          "commands": {
-            "type": "apply",
-            "ref": "passiveDrain",
-            "spec": {
-              "offset": 200
-            }
-          }
-        },
-        "remove": {
-          "when": "nightsoulUpdate",
-          "filter": {
-            "nightsoul": {
-              "points": 0
-            }
-          }
+          "offset": 2000
         },
         "use": {
           "when": "interval",
+          "filter": {
+            "effectStacks": {
+              "NOT": {
+                "HAS": "burst_crucibleOfDeathAndLife"
+              }
+            }
+          },
           "cooldown": 2000,
-          "action": "elementalSkill.1"
+          "action": "elementalSkill.3"
         }
       },
       {
-        "ref": "passiveDrain",
+        "ref": "skill_flamestrider",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill_swapForm",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              },
+              "effectStacks": {
+                "HAS": "skill_ringOfSearingRadiance"
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_ringOfSearingRadiance"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_ringDrain"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_flamestrider"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_flamestriderDrain",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "HAS": "burst_crucibleOfDeathAndLife"
+                    }
+                  }
+                },
+                "spec": {
+                  "offset": 111
+                }
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              },
+              "effectStacks": {
+                "HAS": "skill_flamestrider"
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "skill_flamestrider"
+              },
+              {
+                "type": "remove",
+                "ref": "skill_flamestriderDrain"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_ringOfSearingRadiance"
+              },
+              {
+                "type": "apply",
+                "ref": "skill_ringDrain",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "HAS": "burst_crucibleOfDeathAndLife"
+                    }
+                  }
+                },
+                "spec": {
+                  "offset": 200
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "skill_ringDrain",
         "apply": {
           "when": "command"
         },
@@ -60841,13 +60800,16 @@
               "points": 0
             }
           },
-          "commands": {
-            "type": "apply",
-            "ref": "endBlessing",
-            "spec": {
-              "uses": 1
+          "commands": [
+            {
+              "type": "use",
+              "ref": "blessing_leave"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_ringOfSearingRadiance"
             }
-          }
+          ]
         },
         "use": {
           "when": "interval",
@@ -60860,21 +60822,118 @@
         }
       },
       {
-        "ref": "endBlessing",
+        "ref": "skill_flamestriderDrain",
         "apply": {
           "when": "command"
         },
+        "remove": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "nightsoul": {
+              "points": 0
+            }
+          },
+          "commands": [
+            {
+              "type": "use",
+              "ref": "blessing_leave"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_flamestrider"
+            }
+          ]
+        },
         "use": {
           "when": "interval",
+          "cooldown": 111,
           "action": {
             "nightsoul": {
-              "blessing": false
+              "value": -1
             }
           }
         }
       },
       {
-        "ref": "fightingSpirit",
+        "ref": "skill_nightsoulConsumption",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.2"
+              },
+              "effectStacks": {
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -3
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "elementalSkill.4",
+                  "elementalSkill.5",
+                  "elementalSkill.6",
+                  "elementalSkill.7",
+                  "elementalSkill.8"
+                ]
+              },
+              "effectStacks": {
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -1
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.9"
+              },
+              "effectStacks": {
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -10
+              }
+            }
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": [
+                  "elementalSkill.10",
+                  "elementalSkill.11"
+                ]
+              },
+              "effectStacks": {
+                "NOT_HAS": "burst_crucibleOfDeathAndLife"
+              }
+            },
+            "action": {
+              "nightsoul": {
+                "value": -2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ref": "burst_fightingSpirit",
         "apply": {
           "by": "$team",
           "when": "hit",
@@ -60885,45 +60944,64 @@
               }
             }
           },
-          "cooldown": 200,
-          "stacks": 3
+          "cooldown": 100,
+          "stacks": 1.5,
+          "commands": {
+            "type": "apply",
+            "ref": "c1",
+            "spec": {
+              "duration": 8000
+            }
+          }
         },
         "use": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "fightingSpirit": {
-                    ">=": 100
-                  }
-                }
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "effectStacks": {
+              "burst_fightingSpirit": {
+                ">=": 100
               }
-            ]
+            }
           },
           "commands": [
             {
               "type": "apply",
-              "ref": "crucibleOfDeathAndLife",
+              "ref": "burst_nightsoul",
               "spec": {
-                "duration": 9000
+                "uses": 1
               }
             },
             {
               "type": "apply",
-              "ref": "crucibleOfDeathAndLifeOnField",
+              "ref": "skill_flamestrider"
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestriderDrain",
               "spec": {
-                "duration": 9000
+                "offset": 111
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "burst_crucibleOfDeathAndLife",
+              "spec": {
+                "duration": 8000
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "a4",
+              "spec": {
+                "duration": 21000
               }
             },
             {
               "type": "remove",
-              "ref": "fightingSpirit",
+              "ref": "burst_fightingSpirit",
               "spec": {
                 "stacks": 1
               }
@@ -60933,22 +61011,119 @@
         "maxStacks": 200
       },
       {
-        "ref": "crucibleOfDeathAndLife",
+        "ref": "burst_nightsoul",
         "apply": {
           "when": "command"
+        },
+        "use": {
+          "when": "interval",
+          "action": {
+            "nightsoul": {
+              "value": 10
+            }
+          },
+          "commands": {
+            "type": "use",
+            "ref": "blessing_enter"
+          }
+        }
+      },
+      {
+        "ref": "burst",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "effectStacks": {
+              "HAS": "burst_crucibleOfDeathAndLife"
+            }
+          },
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "skill_ringDrain"
+            },
+            {
+              "type": "remove",
+              "ref": "skill_flamestriderDrain"
+            },
+            {
+              "type": "use",
+              "ref": "burst_sunfellSlice"
+            },
+            {
+              "type": "apply",
+              "ref": "a4_strength",
+              "spec": {
+                "stacks": 20
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "a4_decay",
+              "spec": {
+                "duration": 20000,
+                "offset": 1000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "burst_sunfellSlice",
+        "use": {
+          "when": "command",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_crucibleOfDeathAndLife",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff",
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_ringDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_ringOfSearingRadiance"
+                }
+              },
+              "spec": {
+                "offset": 200
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestriderDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_flamestrider"
+                }
+              },
+              "spec": {
+                "offset": 111
+              }
+            }
+          ]
         },
         "buff": {
           "filter": {
             "action": {
               "ref": [
                 "elementalBurst.1",
-                "elementalSkill.2",
-                "elementalSkill.3",
-                "elementalSkill.4",
                 "elementalSkill.5",
                 "elementalSkill.6",
+                "elementalSkill.7",
                 "elementalSkill.8",
-                "elementalSkill.9"
+                "elementalSkill.9",
+                "elementalSkill.10",
+                "elementalSkill.11"
               ]
             }
           },
@@ -60956,10 +61131,51 @@
             "damageMv": "elementalBurst.2"
           }
         },
+        "expire": {
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "skill_ringDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_ringOfSearingRadiance"
+                }
+              },
+              "spec": {
+                "offset": 200
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "skill_flamestriderDrain",
+              "filter": {
+                "effectStacks": {
+                  "HAS": "skill_flamestrider"
+                }
+              },
+              "spec": {
+                "offset": 111
+              }
+            }
+          ]
+        },
         "maxStacks": 200
       },
       {
-        "ref": "crucibleOfDeathAndLifeOnField",
+        "ref": "a1",
+        "apply": {
+          "by": "$any",
+          "when": "nightsoulBurst",
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.3
+          }
+        }
+      },
+      {
+        "ref": "a4",
         "stores": "$team",
         "apply": {
           "when": "command"
@@ -60970,53 +61186,61 @@
           },
           "stats": {
             "dmgBonus%": 0.002
-          }
+          },
+          "rule": "mavuika_a4"
         },
         "maxStacks": 200
       },
       {
-        "stores": "global",
-        "rule": "fightingSpirit"
+        "ref": "a4_strength",
+        "apply": {
+          "when": "command"
+        },
+        "maxStacks": 20
       },
       {
+        "ref": "a4_decay",
+        "apply": {
+          "when": "command"
+        },
         "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
-              },
-              {
-                "effectStacks": {
-                  "crucibleOfDeathAndLife": {
-                    ">=": 100
-                  }
-                }
-              }
-            ]
-          },
-          "action": [
-            {
-              "nightsoul": {
-                "blessing": true,
-                "value": 10
-              }
-            },
-            "elementalBurst.1"
-          ]
+          "when": "interval",
+          "cooldown": 1000,
+          "commands": {
+            "type": "remove",
+            "ref": "a4_strength",
+            "spec": {
+              "stacks": 1
+            }
+          }
         }
       },
       {
+        "rank": 1,
+        "stores": "global",
+        "rule": "mavuika_c1"
+      },
+      {
+        "rank": 1,
+        "modify": {
+          "type": "effect",
+          "ref": "burst_fightingSpirit",
+          "spec": {
+            "apply": {
+              "stacks": 0.375
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "ref": "c1",
         "apply": {
-          "by": "$any",
-          "when": "nightsoulBurst",
-          "duration": 10000
+          "when": "command"
         },
         "buff": {
           "stats": {
-            "atk%": 0.3
+            "atk%": 0.4
           }
         }
       }
@@ -61199,10 +61423,6 @@
             "name": "Elemental Skill",
             "type": "elementalSkill",
             "particles": 5,
-            "nightsoul": {
-              "blessing": true,
-              "value": 80
-            },
             "damage": {
               "nightsoulAligned": true,
               "gauge": 1,
@@ -61230,10 +61450,41 @@
             }
           },
           {
+            "name": "Elemental Skill: Hold",
+            "type": "elementalSkill",
+            "particles": 5,
+            "damage": {
+              "nightsoulAligned": true,
+              "gauge": 1,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.744,
+                    0.7998,
+                    0.8556,
+                    0.93,
+                    0.9858,
+                    1.0416,
+                    1.116,
+                    1.1904,
+                    1.2648,
+                    1.3392,
+                    1.4136,
+                    1.488,
+                    1.581,
+                    1.674,
+                    1.767
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Elemental Skill: Switch form",
+            "type": "elementalSkill"
+          },
+          {
             "name": "Ring of Searing Radiance",
-            "nightsoul": {
-              "value": -3
-            },
             "damage": {
               "type": "elementalSkill",
               "nightsoulAligned": true,
@@ -61540,13 +61791,14 @@
         "actions": [
           {
             "name": "Elemental Burst",
-            "type": "elementalBurst"
+            "type": "elementalBurst",
+            "duration": 1500
           },
           {
             "name": "Sunfell Slice",
             "damage": {
-              "nightsoulAligned": true,
               "type": "elementalBurst",
+              "nightsoulAligned": true,
               "gauge": 1,
               "multipliers": [
                 {
@@ -61658,22 +61910,28 @@
         "15038": 4
       },
       "rotation": [
-        "elementalSkill.0",
         "elementalBurst.0",
-        "elementalSkill.7",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.8",
-        "elementalSkill.9"
+        "elementalSkill.0"
       ]
     },
     "teamPreset": [
-      10000106,
+      {
+        "id": 10000106,
+        "rotation": [
+          "elementalBurst.0",
+          "elementalSkill.9",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.10",
+          "elementalSkill.11",
+          "elementalSkill.0"
+        ]
+      },
       10000032,
       10000107,
       10000103
@@ -61683,7 +61941,6 @@
     "name": "Citlali",
     "version": 5.3,
     "id": 10000107,
-    "icon": "genshin-impact/character/10000107.webp",
     "quality": 5,
     "element": "cryo",
     "type": "catalyst",
@@ -62245,7 +62502,6 @@
     "name": "Lan Yan",
     "version": 5.3,
     "id": 10000108,
-    "icon": "genshin-impact/character/10000108.webp",
     "quality": 4,
     "element": "anemo",
     "type": "catalyst",
@@ -62772,7 +63028,6 @@
     "name": "Yumemizuki Mizuki",
     "version": 5.4,
     "id": 10000109,
-    "icon": "genshin-impact/character/10000109.webp",
     "quality": 5,
     "element": "anemo",
     "type": "catalyst",
@@ -63750,7 +64005,6 @@
     "name": "Iansan",
     "version": 5.5,
     "id": 10000110,
-    "icon": "genshin-impact/character/10000110.webp",
     "quality": 4,
     "element": "electro",
     "type": "polearm",
@@ -64686,13 +64940,7 @@
     },
     "teamPreset": [
       10000111,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
-        ]
-      },
+      10000106,
       10000110,
       10000090
     ]
@@ -64701,7 +64949,6 @@
     "name": "Varesa",
     "version": 5.5,
     "id": 10000111,
-    "icon": "genshin-impact/character/10000111.webp",
     "quality": 5,
     "element": "electro",
     "type": "catalyst",
@@ -64716,117 +64963,164 @@
     "nightsoul": 40,
     "effects": [
       {
+        "ref": "enterBlessing",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": true
+            }
+          }
+        }
+      },
+      {
+        "ref": "leaveBlessing",
+        "use": {
+          "when": "command",
+          "action": {
+            "nightsoul": {
+              "blessing": false
+            }
+          }
+        }
+      },
+      {
+        "ref": "skill",
         "use": [
           {
-            "when": "nightsoulUpdate",
+            "when": "use",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "ref": "normalAttack.4"
-                  }
-                },
-                {
-                  "nightsoul": {
-                    "points": 40
-                  }
-                }
+              "action": {
+                "ref": "elementalSkill.0"
+              },
+              "effectStacks": {
+                "HAS": "skill_fieryPassion"
+              }
+            },
+            "action": "elementalSkill.2"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalSkill.0"
+              }
+            },
+            "action": "elementalSkill.1"
+          }
+        ]
+      },
+      {
+        "ref": "skill_fieryPassion",
+        "apply": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "action": {
+              "ref": [
+                "normalAttack.4",
+                "elementalBurst.1"
               ]
             },
+            "nightsoul": {
+              "points": 40
+            }
+          },
+          "duration": 15000,
+          "commands": {
+            "type": "use",
+            "ref": "enterBlessing"
+          }
+        },
+        "remove": {
+          "when": "nightsoulUpdate",
+          "filter": {
+            "nightsoul": {
+              "points": 0
+            }
+          },
+          "commands": {
+            "type": "use",
+            "ref": "leaveBlessing"
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "use",
+            "ref": "leaveBlessing"
+          }
+        }
+      },
+      {
+        "ref": "burst",
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              },
+              "effectStacks": {
+                "HAS": "skill_fieryPassion"
+              }
+            },
+            "action": "elementalBurst.2"
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "elementalBurst.0"
+              }
+            },
+            "action": "elementalBurst.1"
+          }
+        ]
+      },
+      {
+        "ref": "a1_rainbowCrash",
+        "apply": {
+          "when": "use",
+          "filter": {
             "action": {
-              "nightsoul": {
-                "blessing": true
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 5000,
+          "uses": 1
+        },
+        "buff": [
+          {
+            "filter": {
+              "action": {
+                "ref": "normalAttack.9"
+              }
+            },
+            "specs": {
+              "damageFlat": {
+                "attr": "atk",
+                "step": 1,
+                "value": 1.8
               }
             }
           },
           {
-            "when": "nightsoulUpdate",
             "filter": {
-              "nightsoul": {
-                "points": 0
+              "action": {
+                "ref": "normalAttack.4"
               }
             },
-            "action": {
-              "nightsoul": {
-                "blessing": false
+            "specs": {
+              "damageFlat": {
+                "attr": "atk",
+                "step": 1,
+                "value": 0.5
               }
             }
           }
         ]
       },
       {
-        "ref": "rainbowCrash",
-        "apply": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": [
-                "elementalSkill.0",
-                "elementalSkill.1"
-              ]
-            }
-          },
-          "duration": 5000,
-          "commands": {
-            "type": "apply",
-            "ref": "rainbowCrashFiery",
-            "spec": {
-              "duration": 5000
-            }
-          }
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "type": "plungingAttack"
-            }
-          }
-        },
-        "buff": {
-          "filter": {
-            "action": {
-              "ref": "normalAttack.4"
-            }
-          },
-          "specs": {
-            "damageFlat": {
-              "attr": "atk",
-              "step": 1,
-              "value": 0.5
-            }
-          }
-        }
-      },
-      {
-        "ref": "rainbowCrashFiery",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "end",
-          "filter": {
-            "action": {
-              "type": "plungingAttack"
-            }
-          }
-        },
-        "buff": {
-          "filter": {
-            "action": {
-              "ref": "normalAttack.9"
-            }
-          },
-          "specs": {
-            "damageFlat": {
-              "attr": "atk",
-              "step": 1,
-              "value": 1.8
-            }
-          }
-        }
-      },
-      {
+        "ref": "a4",
         "apply": {
           "by": "$any",
           "when": "nightsoulBurst",
@@ -64988,7 +65282,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Normal Attack 1",
+            "name": "Normal Attack 1 (Fiery Passion)",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -65015,7 +65309,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Normal Attack 2",
+            "name": "Normal Attack 2 (Fiery Passion)",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -65042,7 +65336,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Normal Attack 3",
+            "name": "Normal Attack 3 (Fiery Passion)",
             "type": "normalAttack",
             "damage": {
               "multipliers": [
@@ -65069,7 +65363,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Charged Attack",
+            "name": "Charged Attack (Fiery Passion)",
             "type": "chargedAttack",
             "damage": {
               "nightsoulAligned": true,
@@ -65098,7 +65392,7 @@
             }
           },
           {
-            "name": "Fiery Passion: Plunging Attack",
+            "name": "Plunging Attack (Fiery Passion)",
             "type": "plungingAttack",
             "nightsoul": {
               "value": -40
@@ -65139,8 +65433,12 @@
             "particles": 2.5,
             "nightsoul": {
               "value": 20
-            },
+            }
+          },
+          {
+            "name": "Rush",
             "damage": {
+              "type": "elementalSkill",
               "nightsoulAligned": true,
               "gauge": 1,
               "icd": "Varesa General",
@@ -65168,10 +65466,9 @@
             }
           },
           {
-            "name": "Fiery Passion: Elemental Skill",
-            "type": "elementalSkill",
-            "particles": 2.5,
+            "name": "Rush (Fiery Passion)",
             "damage": {
+              "type": "elementalSkill",
               "nightsoulAligned": true,
               "gauge": 1,
               "icd": "Varesa General",
@@ -65207,11 +65504,15 @@
           {
             "name": "Elemental Burst",
             "type": "elementalBurst",
-            "energyCost": 70,
+            "energyCost": 70
+          },
+          {
+            "name": "Flying Kick",
             "nightsoul": {
               "value": 40
             },
             "damage": {
+              "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
               "multipliers": [
@@ -65238,9 +65539,9 @@
             }
           },
           {
-            "name": "Fiery Passion: Elemental Burst",
-            "type": "elementalBurst",
+            "name": "Flying Kick (Fiery Passion)",
             "damage": {
+              "type": "elementalBurst",
               "nightsoulAligned": true,
               "gauge": 1,
               "multipliers": [
@@ -65267,8 +65568,9 @@
             }
           },
           {
-            "name": "Volcano Kablam",
+            "name": "Elemental Burst: Volcano Kablam",
             "type": "elementalBurst",
+            "energyCost": 30,
             "damage": {
               "type": "plungingAttack",
               "nightsoulAligned": true,
@@ -65308,21 +65610,30 @@
       },
       "rotation": [
         "elementalSkill.0",
-        "normalAttack.3",
-        "normalAttack.4",
-        "elementalSkill.1",
         "normalAttack.8",
         "normalAttack.9",
-        "elementalBurst.2",
+        "elementalBurst.3",
         "elementalSkill.0",
         "normalAttack.3",
         "normalAttack.4",
-        "elementalSkill.1",
+        "elementalSkill.0",
         "normalAttack.8",
         "normalAttack.9",
-        "elementalBurst.2",
+        "elementalBurst.3",
+        "elementalSkill.0",
         "normalAttack.3",
         "normalAttack.4",
+        "elementalSkill.0",
+        "normalAttack.8",
+        "normalAttack.9",
+        "elementalBurst.3",
+        "normalAttack.3",
+        "normalAttack.4",
+        "normalAttack.3",
+        "normalAttack.4"
+      ],
+      "rotationInit": [
+        "elementalSkill.0",
         "normalAttack.3",
         "normalAttack.4"
       ],
@@ -65330,13 +65641,7 @@
     },
     "teamPreset": [
       10000111,
-      {
-        "id": 10000106,
-        "rotation": [
-          "elementalSkill.0",
-          "elementalBurst.0"
-        ]
-      },
+      10000106,
       10000110,
       10000090
     ]
@@ -65345,7 +65650,6 @@
     "name": "Escoffier",
     "version": 5.6,
     "id": 10000112,
-    "icon": "genshin-impact/character/10000112.webp",
     "quality": 5,
     "element": "cryo",
     "type": "polearm",
@@ -65899,7 +66203,6 @@
     "name": "Ifa",
     "version": 5.6,
     "id": 10000113,
-    "icon": "genshin-impact/character/10000113.webp",
     "quality": 4,
     "element": "anemo",
     "type": "catalyst",
@@ -66648,7 +66951,6 @@
     "name": "Skirk",
     "version": 5.7,
     "id": 10000114,
-    "icon": "genshin-impact/character/10000114.webp",
     "quality": 5,
     "element": "cryo",
     "type": "sword",
@@ -67936,7 +68238,6 @@
     "name": "Dahlia",
     "version": 5.7,
     "id": 10000115,
-    "icon": "genshin-impact/character/10000115.webp",
     "quality": 4,
     "element": "hydro",
     "type": "sword",
@@ -68524,12 +68825,10 @@
     "name": "Ineffa",
     "version": 5.8,
     "id": 10000116,
-    "icon": "genshin-impact/character/10000116.webp",
     "quality": 5,
     "element": "electro",
     "type": "polearm",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12613,
       "baseAtk": 330,
@@ -69001,12 +69300,10 @@
     "name": "Lauma",
     "version": 6.0,
     "id": 10000119,
-    "icon": "genshin-impact/character/10000119.webp",
     "quality": 5,
     "element": "dendro",
     "type": "catalyst",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 10654,
       "baseAtk": 255,
@@ -69779,12 +70076,10 @@
     "name": "Flins",
     "version": 6.0,
     "id": 10000120,
-    "icon": "genshin-impact/character/10000120.webp",
     "quality": 5,
     "element": "electro",
     "type": "polearm",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12491,
       "baseAtk": 352,
@@ -69816,6 +70111,93 @@
         }
       },
       {
+        "ref": "burst_middle",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 2,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 100,
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_final",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            }
+          },
+          "uses": 1,
+          "offset": 300
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.2"
+        }
+      },
+      {
+        "enable": {
+          "ascendantGleam": true
+        },
+        "ref": "burst_additionalMiddle",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.0"
+            },
+            "states": {
+              "aura": {
+                "HAS": "lunarCharged"
+              }
+            }
+          },
+          "uses": 2,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "cooldown": 100,
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "enable": {
+          "ascendantGleam": true
+        },
+        "ref": "burst_additionalThunderous",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.3"
+            },
+            "states": {
+              "aura": {
+                "HAS": "lunarCharged"
+              }
+            }
+          },
+          "uses": 1,
+          "offset": 100
+        },
+        "use": {
+          "when": "interval",
+          "action": "elementalBurst.4"
+        }
+      },
+      {
+        "ref": "a1",
         "enable": {
           "ascendantGleam": true
         },
@@ -69826,70 +70208,7 @@
         }
       },
       {
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "ref": "elementalBurst.0"
-            }
-          },
-          "action": [
-            "elementalBurst.1",
-            "elementalBurst.2"
-          ]
-        }
-      },
-      {
-        "enable": {
-          "ascendantGleam": true
-        },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.0"
-                }
-              },
-              {
-                "states": {
-                  "aura": {
-                    "HAS": "lunarCharged"
-                  }
-                }
-              }
-            ]
-          },
-          "action": "elementalBurst.1"
-        }
-      },
-      {
-        "enable": {
-          "ascendantGleam": true
-        },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "elementalBurst.3"
-                }
-              },
-              {
-                "states": {
-                  "aura": {
-                    "HAS": "lunarCharged"
-                  }
-                }
-              }
-            ]
-          },
-          "action": "elementalBurst.4"
-        }
-      },
-      {
+        "ref": "a4",
         "buff": {
           "specs": {
             "elementalMastery": {
@@ -70379,8 +70698,7 @@
                     0.3451,
                     0.3654,
                     0.3857
-                  ],
-                  "times": 2
+                  ]
                 }
               ]
             }
@@ -70415,6 +70733,7 @@
           {
             "name": "Elemental Burst: Thunderous Symphony",
             "type": "elementalBurst",
+            "energyCost": 30,
             "damage": {
               "type": "lunarCharged",
               "multipliers": [
@@ -70478,6 +70797,8 @@
       },
       "rotation": [
         "elementalSkill.0",
+        "elementalSkill.7",
+        "elementalBurst.3",
         "elementalSkill.1",
         "elementalSkill.2",
         "elementalSkill.3",
@@ -70489,9 +70810,7 @@
         "elementalSkill.2",
         "elementalSkill.3",
         "elementalSkill.4",
-        "elementalSkill.5",
-        "elementalSkill.7",
-        "elementalBurst.3"
+        "elementalSkill.5"
       ],
       "duration": 11000
     },
@@ -70506,7 +70825,6 @@
     "name": "Aino",
     "version": 6.0,
     "id": 10000121,
-    "icon": "genshin-impact/character/10000121.webp",
     "quality": 4,
     "element": "hydro",
     "type": "claymore",
@@ -71037,12 +71355,10 @@
     "name": "Nefer",
     "version": 6.1,
     "id": 10000122,
-    "icon": "genshin-impact/character/10000122.webp",
     "quality": 5,
     "element": "dendro",
     "type": "catalyst",
     "region": "nodKrai",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12704,
       "baseAtk": 344,
@@ -71114,8 +71430,7 @@
           "duration": 15000,
           "commands": {
             "type": "rule",
-            "rule": "seedsOfDeceit1",
-            "ref": "seedsOfDeceit"
+            "rule": "nefer_seedsOfDeceit1"
           }
         },
         "rule": "seedsOfDeceit"
@@ -71133,7 +71448,7 @@
           },
           "commands": {
             "type": "rule",
-            "rule": "seedsOfDeceit2",
+            "rule": "nefer_seedsOfDeceit2",
             "ref": "veilsOfFalsehood",
             "spec": {
               "uses": 1
@@ -71711,7 +72026,6 @@
     "name": "Durin",
     "version": 6.2,
     "id": 10000123,
-    "icon": "genshin-impact/character/10000123.webp",
     "quality": 5,
     "element": "pyro",
     "type": "sword",
@@ -72715,7 +73029,6 @@
     "name": "Jahoda",
     "version": 6.2,
     "id": 10000124,
-    "icon": "genshin-impact/character/10000124.webp",
     "quality": 4,
     "element": "anemo",
     "type": "bow",
@@ -73244,7 +73557,6 @@
     "name": "Columbina",
     "version": 6.3,
     "id": 10000125,
-    "icon": "genshin-impact/character/10000125.webp",
     "quality": 5,
     "element": "hydro",
     "type": "catalyst",
@@ -74233,12 +74545,10 @@
     "name": "Zibai",
     "version": 6.3,
     "id": 10000126,
-    "icon": "genshin-impact/character/10000126.webp",
     "quality": 5,
     "element": "geo",
     "type": "sword",
     "region": "liyue",
-    "vision": "moonWheel",
     "stats": {
       "baseHp": 12919,
       "baseAtk": 225,
@@ -75079,7 +75389,6 @@
     "name": "Illuga",
     "version": 6.3,
     "id": 10000127,
-    "icon": "genshin-impact/character/10000127.webp",
     "quality": 4,
     "element": "geo",
     "type": "polearm",
@@ -76116,7 +76425,6 @@
     "name": "Varka",
     "version": 6.4,
     "id": 10000128,
-    "icon": "genshin-impact/character/10000128.webp",
     "quality": 5,
     "element": "anemo",
     "type": "claymore",
@@ -77581,7 +77889,6 @@
     "name": "Lohen",
     "version": 6.6,
     "id": 10000129,
-    "icon": "genshin-impact/character/10000129.webp",
     "quality": 5,
     "element": "cryo",
     "type": "polearm",
@@ -77665,7 +77972,9 @@
           {
             "when": "hit",
             "filter": {
-              "special": "lohen_willToWin"
+              "action": {
+                "HAS": "damage"
+              }
             },
             "cooldown": 100,
             "commands": {
@@ -78461,7 +78770,6 @@
     "name": "Linnea",
     "version": 6.5,
     "id": 10000130,
-    "icon": "genshin-impact/character/10000130.webp",
     "quality": 5,
     "element": "geo",
     "type": "bow",
@@ -78474,7 +78782,6 @@
     },
     "energy": 60,
     "moonsign": true,
-    "vision": "moonWheel",
     "effects": [
       {
         "ref": "skill_lumiSuper",
@@ -79072,7 +79379,6 @@
     "name": "Nicole",
     "version": 6.6,
     "id": 10000131,
-    "icon": "genshin-impact/character/10000131.webp",
     "quality": 5,
     "element": "pyro",
     "type": "catalyst",
@@ -79650,7 +79956,6 @@
     "name": "Prune",
     "version": 6.6,
     "id": 10000132,
-    "icon": "genshin-impact/character/10000132.webp",
     "quality": 4,
     "element": "anemo",
     "type": "catalyst",
@@ -80404,12 +80709,10 @@
     "name": "Sandrone",
     "version": 6.7,
     "id": 10000133,
-    "icon": "genshin-impact/character/10000133.webp",
     "quality": 5,
     "element": "cryo",
     "type": "claymore",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 13226,
       "baseAtk": 342,
@@ -81175,8 +81478,7 @@
         "normalAttack.3",
         "elementalSkill.0",
         "normalAttack.3",
-        "elementalSkill.0",
-        "elementalBurst.0"
+        "elementalSkill.0"
       ]
     },
     "teamPreset": [
@@ -81190,12 +81492,10 @@
     "name": "Mitya",
     "version": 7.2,
     "id": 10000136,
-    "icon": "genshin-impact/character/10000136.webp",
     "quality": 5,
     "element": "electro",
     "type": "catalyst",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 11634,
       "baseAtk": 263,
@@ -82131,7 +82431,6 @@
     "name": "Valeriy",
     "version": 7.2,
     "id": 10000137,
-    "icon": "genshin-impact/character/10000137.webp",
     "quality": 4,
     "element": "electro",
     "type": "sword",
@@ -83033,7 +83332,6 @@
     "name": "Vodyanitsa",
     "version": 7.1,
     "id": 10000140,
-    "icon": "genshin-impact/character/10000140.webp",
     "quality": 5,
     "element": "hydro",
     "type": "catalyst",
@@ -83753,21 +84051,19 @@
     },
     "teamPreset": [
       10000143,
-      10000140,
+      10000149,
       10000150,
-      10000076
+      10000140
     ]
   },
   "10000143": {
     "name": "Vesna",
     "version": 7.1,
     "id": 10000143,
-    "icon": "genshin-impact/character/10000143.webp",
     "quality": 5,
     "element": "anemo",
     "type": "sword",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 13262,
       "baseAtk": 354,
@@ -84735,16 +85031,15 @@
     },
     "teamPreset": [
       10000143,
-      10000140,
+      10000149,
       10000150,
-      10000076
+      10000140
     ]
   },
   "10000147": {
     "name": "Danica",
     "version": 7.3,
     "id": 10000147,
-    "icon": "genshin-impact/character/10000147.webp",
     "quality": 5,
     "element": "electro",
     "type": "claymore",
@@ -85041,7 +85336,10 @@
             "filter": {
               "radiance": "stellarConduct"
             },
-            "action": "elementalBurst.2"
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.2"
+            ]
           },
           {
             "when": "interval",
@@ -85085,7 +85383,10 @@
             "filter": {
               "radiance": "stellarConduct"
             },
-            "action": "elementalBurst.5"
+            "action": [
+              "elementalBurst.4",
+              "elementalBurst.5"
+            ]
           },
           {
             "when": "interval",
@@ -85110,6 +85411,7 @@
         "stores": "$team",
         "buff": {
           "filter": {
+            "radiance": "stellarConduct",
             "effectStacks": {
               "AND": [
                 {
@@ -85135,6 +85437,7 @@
         "ref": "burst_cleanerEnhancement",
         "buff": {
           "filter": {
+            "radiance": "stellarConduct",
             "action": {
               "ref": "elementalSkill.2"
             },
@@ -85271,6 +85574,11 @@
             "name": "Normal Attack 1",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85298,6 +85606,11 @@
             "name": "Normal Attack 2",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85325,6 +85638,11 @@
             "name": "Normal Attack 3",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85353,6 +85671,11 @@
             "name": "Normal Attack 4",
             "type": "normalAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85380,6 +85703,11 @@
             "name": "Charged Attack",
             "type": "chargedAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85407,6 +85735,11 @@
             "name": "Charged Attack: Final",
             "type": "chargedAttack",
             "damage": {
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85623,7 +85956,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85652,7 +85989,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85681,7 +86022,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85711,7 +86056,11 @@
             "type": "normalAttack",
             "damage": {
               "gauge": 1,
-              "icd": "Normal Attack",
+              "icd": {
+                "tag": "Normal Attack",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -85805,6 +86154,8 @@
             "name": "Hit 2/3/4",
             "damage": {
               "type": "elementalBurst",
+              "gauge": 1,
+              "icd": "Elemental Burst",
               "multipliers": [
                 {
                   "mv": [
@@ -85976,13 +86327,18 @@
       "rotationInit": [
         "elementalSkill.0"
       ]
-    }
+    },
+    "teamPreset": [
+      10000086,
+      10000058,
+      10000150,
+      10000147
+    ]
   },
   "10000148": {
     "name": "Alyosha",
     "version": 7.0,
     "id": 10000148,
-    "icon": "genshin-impact/character/10000148.webp",
     "quality": 4,
     "element": "electro",
     "type": "polearm",
@@ -86614,7 +86970,6 @@
     "name": "Anastasya",
     "version": 7.3,
     "id": 10000149,
-    "icon": "genshin-impact/character/10000149.webp",
     "quality": 5,
     "element": "cryo",
     "type": "bow",
@@ -87604,7 +87959,7 @@
               "type": "elementalSkill",
               "gauge": 1,
               "icd": {
-                "tag": "Crown",
+                "tag": "Elemental Skill",
                 "time": 1600,
                 "hits": 2
               },
@@ -88462,6 +88817,12 @@
             "name": "Palestar Edict: Doom 1",
             "damage": {
               "type": "elementalSkill",
+              "gauge": 1,
+              "icd": {
+                "tag": "Elemental Skill",
+                "time": 2500,
+                "hits": 2
+              },
               "multipliers": [
                 {
                   "mv": [
@@ -88673,18 +89034,40 @@
         "elementalSkill.0",
         "elementalBurst.0"
       ]
-    }
+    },
+    "teamPreset": [
+      {
+        "id": 10000149,
+        "rotation": [
+          "elementalSkill.1",
+          "elementalSkill.5",
+          "elementalSkill.9",
+          "elementalSkill.13",
+          "elementalBurst.0",
+          "elementalSkill.5",
+          "elementalSkill.9",
+          "elementalSkill.13",
+          "elementalSkill.17",
+          "elementalSkill.21",
+          "elementalBurst.10",
+          "elementalBurst.14",
+          "elementalBurst.17"
+        ],
+        "rotationInit": []
+      },
+      10000058,
+      10000150,
+      10000147
+    ]
   },
   "10000150": {
     "name": "Odette",
     "version": 7.0,
     "id": 10000150,
-    "icon": "genshin-impact/character/10000150.webp",
     "quality": 5,
     "element": "cryo",
     "type": "sword",
     "region": "snezhnaya",
-    "vision": "stellarLynchpin",
     "stats": {
       "baseHp": 12981,
       "baseAtk": 335,

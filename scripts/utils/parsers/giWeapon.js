@@ -38,7 +38,6 @@ export function giWeapon(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `genshin-impact/weapon/${id}.webp`,
     quality: Number(data.rarity),
     type: pick(types, data.weapon_type),
     stats: {

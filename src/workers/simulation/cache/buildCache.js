@@ -13,8 +13,19 @@ import {
   cacheTeamResonance,
 } from './game-specific/genshin-impact';
 import {
-  cacheTuneResponses,
+  cacheTuneStrainMaxStacks,
 } from './game-specific/wuthering-waves';
+
+function buildEffectKeys(effects) {
+  const lookup = {};
+
+  for (const effectKey in effects) {
+    const { ref } = effects[effectKey];
+    if (ref) lookup[ref] = effectKey;
+  }
+
+  return lookup;
+}
 
 function buildCacheMember(cache, member) {
   const { gameId, memberIds, counts } = cache;
@@ -23,20 +34,14 @@ function buildCacheMember(cache, member) {
   const baseMap = mCache.baseMap = buildBaseMap(gameId, member.id, member.weaponId);
   const actionDefs = mCache.actions = getActionDefs(gameId, member, memberIds, baseMap);
 
-  const { rotation, duration } = getConvertedRotation(gameId, member, member.rotation, actionDefs, memberIds, true);
-  mCache.rotation = rotation;
-  mCache.duration = duration;
+  mCache.rotation = getConvertedRotation(gameId, member, member.rotation, actionDefs, memberIds, true);
 
   if (Object.hasOwn(mCache, 'rotationAlt')) {
-    const { rotation, duration } = getConvertedRotation(gameId, member, member.rotationAlt, actionDefs, memberIds);
-    mCache.rotationAlt = rotation;
-    mCache.durationAlt = duration;
+    mCache.rotationAlt = getConvertedRotation(gameId, member, member.rotationAlt, actionDefs, memberIds);
   }
 
   if (Object.hasOwn(mCache, 'rotationInit')) {
-    const { rotation, duration } = getConvertedRotation(gameId, member, member.rotationInit, actionDefs, memberIds);
-    mCache.rotationInit = rotation;
-    mCache.durationInit = duration;
+    mCache.rotationInit = getConvertedRotation(gameId, member, member.rotationInit, actionDefs, memberIds);
   }
 
   if (member.build?.equipList) {
@@ -54,6 +59,8 @@ function buildCacheMember(cache, member) {
   mCache.charEffectDefs = charEffectDefs;
   mCache.weapEffectDefs = weapEffectDefs;
   mCache.setEffectDefs = setEffectDefs;
+
+  mCache.effectKeys = buildEffectKeys(charEffectDefs);
 
   const effectDefs = {
     ...charEffectDefs,
@@ -115,7 +122,7 @@ export const buildCache = ({ gameId, charId, team }) => {
   }
 
   if (gameId === WW) {
-    cacheTuneResponses(cache);
+    cacheTuneStrainMaxStacks(cache);
   }
 
   return cache;

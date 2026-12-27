@@ -20,7 +20,6 @@ export function hsrWeapon(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `honkai-star-rail/weapon/${id}.webp`,
     quality: Number(data.rarity.at(-1)),
     type: pick(types, data.base_type),
     stats: {

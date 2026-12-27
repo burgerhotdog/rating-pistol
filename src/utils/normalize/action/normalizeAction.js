@@ -1,4 +1,4 @@
-import { CHARACTER, GI, WW } from '@/data';
+import { GI, WW } from '@/data';
 import { toArray, lerp } from '@/utils';
 import { normalizeActionBuff } from './buff';
 import { normalizeGauge } from './gauge';
@@ -71,14 +71,6 @@ export function normalizeAction(gameId, rawAction, spec) {
   if (action.restoreEnergy) {
     const restoreEnergy = action.restoreEnergy = { ...action.restoreEnergy };
 
-    if (restoreEnergy.targets === '$team') {
-      restoreEnergy.targets = spec.memberIds;
-    } else if (restoreEnergy.targets === '$ally') {
-      restoreEnergy.targets = spec.memberIds.filter((id) => id !== ownerId);
-    } else {
-      restoreEnergy.targets = toArray(restoreEnergy.targets ?? spec.ownerId);
-    }
-
     if (restoreEnergy.flat && Array.isArray(restoreEnergy.flat)) {
       if (restoreEnergy.flat.length === 2) {
         const [r1, r5] = restoreEnergy.flat;
@@ -103,11 +95,6 @@ export function normalizeAction(gameId, rawAction, spec) {
       } else {
         damage.type ??= action.type;
       }
-    }
-
-    if (gameId === WW && Array.isArray(damage.type)) {
-      const modeIndex = CHARACTER[WW][spec.ownerId].modes.indexOf(spec.mode);
-      damage.type = damage.type[modeIndex];
     }
 
     const isGiPhysNa =
@@ -148,6 +135,8 @@ export function normalizeAction(gameId, rawAction, spec) {
       normalizeGauge(action, spec.weaponType);
       normalizeIcd(action, spec.weaponType);
     }
+  } else if (action.type && !action.hitOffsets) {
+    action.hitOffsets = [Math.round(action.duration * 0.65)];
   }
 
   if (action.healing) {
@@ -187,59 +176,6 @@ export function normalizeAction(gameId, rawAction, spec) {
       daze.attr,
       { index: spec.mvIndex, weaponRank: spec.weaponRank },
     );
-  }
-
-  // Resolve inflict status $mode
-  if (action.inflict?.status) {
-    action.inflict = { ...action.inflict };
-
-    const shiftMode = spec.mode;
-    const isValid = (
-      shiftMode === 'glacioChafe' ||
-      shiftMode === 'fusionBurst' ||
-      shiftMode === 'electroFlare' ||
-      shiftMode === 'aeroErosion' ||
-      shiftMode === 'spectroFrazzle' ||
-      shiftMode === 'havocBane'
-    );
-
-    const resolveMode = (statusId) => {
-      if (statusId !== '$mode') {
-        return statusId;
-      }
-
-      if (isValid) {
-        return shiftMode;
-      }
-    };
-
-    const resolved = {};
-    for (const status in action.inflict.status) {
-      const resolvedStatus = resolveMode(status);
-      if (!resolvedStatus) continue;
-      resolved[resolvedStatus] = action.inflict.status[status];
-    }
-
-    if (Object.keys(resolved).length) {
-      action.inflict.status = resolved;
-    } else {
-      delete action.inflict.status;
-    }
-  }
-
-  // Resolve inflict shifting $mode
-  if (action.inflict?.shifting === '$mode') {
-    action.inflict = { ...action.inflict };
-
-    if (
-      spec.mode === 'tuneRupture' ||
-      spec.mode === 'tuneStrain' ||
-      spec.mode === 'hack'
-    ) {
-      action.inflict.shifting = spec.mode;
-    } else {
-      delete action.inflict.shifting;
-    }
   }
 
   if (action.health) {

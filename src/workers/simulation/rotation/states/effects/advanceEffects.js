@@ -39,7 +39,7 @@ function expireEffectState(ctx, state, storeOwnerId) {
 
   if (!expire) return;
 
-  if (ctx.eventFilter(expire.filter, effect.ownerId, {}, storeOwnerId ?? effect.ownerId)) {
+  if (ctx.runFilter(expire.filter, effect.ownerId, {}, storeOwnerId ?? effect.ownerId)) {
     ctx.runCommands(expire.commands, effect.ownerId, storeOwnerId ?? effect.ownerId, state);
   };
 }
@@ -146,7 +146,7 @@ function fireIntervalUses(ctx, state, storeOwnerId) {
 
   for (const [index, use] of effect.use.entries()) {
     if (use.when !== 'interval') continue;
-    if (!ctx.eventFilter(use.filter, effect.ownerId, {}, storeOwnerId ?? effect.ownerId)) continue;
+    if (!ctx.runFilter(use.filter, effect.ownerId, {}, storeOwnerId ?? effect.ownerId)) continue;
 
     const spec = {};
     if (effect.snapshotBuffs) {

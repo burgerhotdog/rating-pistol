@@ -4,13 +4,14 @@ import { COMPARISON_OPS, compare } from './comparison';
 /* ------------------------------------------------------------------ *
  * FILTER GRAMMAR
  *
- *   null / undefined            -> always passes
- *   "cryo"                      -> context equals / contains "cryo"
- *   [a, b, c]                   -> implicit OR of the items
- *   { key: filter, ... }        -> implicit AND; each key descends into context[key]
- *   { AND|OR|NOT|NOR|XOR: ... } -> logical operators
- *   { HAS: "key" | [..] | "*" } -> key existence check
- *   { ">=": 2 }                 -> numeric comparison against the context (number only)
+ *   null / undefined                -> always passes
+ *   "cryo"                          -> context equals / contains "cryo"
+ *   [a, b, c]                       -> implicit OR of the items
+ *   { key: filter, ... }            -> implicit AND; each key descends into context[key]
+ *   { AND|OR|NOT|NOR|XOR: ... }     -> logical operators
+ *   { HAS: "key" | [..] | "*" }     -> key existence check
+ *   { NOT_HAS: "key" | [..] | "*" } -> negated key existence check
+ *   { ">=": 2 }                     -> numeric comparison against the context (number only)
  *
  * EXPRESSION NODES (detected by an arithmetic key; compute a number)
  *   { SUM: ["liyue", "arkhe"], ">=": 2, "<=": 3 }
@@ -129,6 +130,7 @@ export function evaluateFilter(context, node) {
 
   return Object.entries(node).every(([key, value]) => {
     if (key === 'HAS') return evaluateHas(context, value);
+    if (key === 'NOT_HAS') return !evaluateHas(context, value);
     if (Object.hasOwn(LOGICAL, key)) return LOGICAL[key](context, value);
     if (COMPARISON_OPS.has(key)) return compare(context, key, value);
     return evaluateFilter(context?.[key], value);

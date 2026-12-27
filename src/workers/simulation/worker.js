@@ -1,14 +1,12 @@
-import { linearRegression } from 'simple-statistics';
 import { CHARACTER } from '@/data';
-import { estimateDps } from '@/utils';
 import { buildCache } from './cache';
 import { getRotationOrder } from './rotation-order';
-import { calibrate } from './calibrate';
+import { calibrate, getTrialBuild } from './calibrate';
 import { benchmarkSkillLevels } from './skill-level-tests';
-import { runEquipTests, runTrials } from './equip-tests';
-import { runLabTests } from './lab-tests';
+import { runEquipTests } from './equip-tests';
+import { createEvaluateEquipMap } from './equip-tests/evaluateEquipMap';
 
-async function resolveEquipMaps(cache, allowBlank = false) {
+function resolveEquipMaps(cache, allowBlank = false) {
   const equipMaps = {};
 
   for (const member of Object.values(cache.member)) {
@@ -22,39 +20,23 @@ async function resolveEquipMaps(cache, allowBlank = false) {
       continue;
     }
 
-    const memberName = CHARACTER[cache.gameId][member.id].name;
-    self.postMessage({ title: `Generating trial build for ${memberName}` });
+    const trialEquipMaps = resolveEquipMaps(cache, true);
+    const runEquipMap = createEvaluateEquipMap(cache, trialEquipMaps, member.id);
 
-    const trialEquipMaps = await resolveEquipMaps(cache, true);
-    const { meanEquipMap } = await runTrials(cache, trialEquipMaps, member.id);
-
-    equipMaps[member.id] = meanEquipMap;
+    equipMaps[member.id] = getTrialBuild(cache.gameId, runEquipMap, member.id);
   }
 
   return equipMaps;
 }
 
-const getFit = (mpsProgression, mpsCeiling) => {
-  const logPoints = mpsProgression
-    .slice(-5)
-    .map(({ day, mean }) => [
-      Math.log(day),
-      Math.log(mpsCeiling - mean),
-    ]);
-
-  const { m, b } = linearRegression(logPoints);
-
-  return { k: -m, A: Math.exp(b) };
-};
-
-function findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit) {
+function findBenchmark(scoreProgression, dpsProgression) {
   let benchmarkDay = 0;
-  let benchmarkScore = estimateDps(0, scoreCeiling, scoreProgression, fit);
+  let benchmarkScore = scoreProgression[0].mean;
   let previousImprovement = null;
   let increaseCount = 0;
 
-  while (benchmarkDay < 30) {
-    const nextDps = estimateDps(benchmarkDay + 1, scoreCeiling, scoreProgression, fit);
+  while (benchmarkDay < 60) {
+    const nextDps = scoreProgression[benchmarkDay + 1].mean;
     const improvement = nextDps / benchmarkScore - 1;
 
     if (previousImprovement !== null && improvement >= previousImprovement) {
@@ -83,7 +65,7 @@ self.onmessage = async ({ data }) => {
     userMember: rawCache.member[charId],
   });
 
-  const equipMaps = await resolveEquipMaps(rawCache);
+  const equipMaps = resolveEquipMaps(rawCache);
 
   const {
     rotationOrder,
@@ -99,23 +81,16 @@ self.onmessage = async ({ data }) => {
     ]),
   ));
 
-  self.postMessage({
-    rotationOrder,
-    userSnapshots,
-    userDps,
-  });
+  self.postMessage({ rotationOrder, userSnapshots, userDps });
 
   const cache = {
     ...rawCache,
-    ...(rotationOrder.length === 5 ? {
-      rotationOrder,
-    } : {
-      memberIds: rotationOrder,
-    }),
+    ...(rotationOrder.length === 5 ? { rotationOrder } : { memberIds: rotationOrder }),
   };
 
-  const { calibration, scoreCeiling, dpsCeiling } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
-  self.postMessage({ scoreCeiling, dpsCeiling });
+  self.postMessage({ labContext: { cache, equipMaps } });
+
+  const { calibration } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
 
   const { benchmarkLevels, benchmarkLevelsSource } = benchmarkSkillLevels(cache, equipMaps, charId, userDps);
   self.postMessage({ benchmarkLevels, benchmarkLevelsSource });
@@ -127,7 +102,7 @@ self.onmessage = async ({ data }) => {
     extraSubstats,
     extraSubstatsControl,
     userScore,
-  } = await runEquipTests(cache, equipMaps, charId, calibration);
+  } = await runEquipTests(cache, equipMaps, charId, equipEnergyReqs, calibration);
   self.postMessage({
     scoreProgression,
     equipListConfigs,
@@ -136,16 +111,8 @@ self.onmessage = async ({ data }) => {
     userScore,
   });
 
-  const fit = getFit(scoreProgression, scoreCeiling);
-  const {
-    benchmarkDay,
-    benchmarkScore,
-    benchmarkDps,
-  } = findBenchmark(scoreCeiling, scoreProgression, dpsProgression, fit);
-  self.postMessage({ fit, benchmarkDay, benchmarkScore, benchmarkDps });
-
-  const { weaponResults, setResults } = runLabTests(cache, equipMaps);
-  self.postMessage({ weaponResults, setResults });
+  const { benchmarkDay, benchmarkScore, benchmarkDps } = findBenchmark(scoreProgression, dpsProgression);
+  self.postMessage({ benchmarkDay, benchmarkScore, benchmarkDps });
 
   self.postMessage({ status: 'done' });
 };

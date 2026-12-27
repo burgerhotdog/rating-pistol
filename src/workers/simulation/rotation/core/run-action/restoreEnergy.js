@@ -1,5 +1,5 @@
 import { CHARACTER, WW } from '@/data';
-import { toMergedObj, getEnergyLevel } from '@/utils';
+import { toStatMap, getEnergyLevel } from '@/utils';
 
 export function handleRestoreEnergy(ctx, action) {
   if (!Object.hasOwn(action, 'restoreEnergy')) return;
@@ -8,10 +8,23 @@ export function handleRestoreEnergy(ctx, action) {
   const { onFieldId, runtime, energy: energyStore } = ctx.states;
   const { targets, mv, flat } = action.restoreEnergy;
 
-  for (const target of targets) {
-    const targetId = target === '$onField' ? onFieldId : target;
+  if (gameId === WW) {
+    if (
+      action.ownerId === 1603 &&
+      (action.category === 'normalAttack' || action.category === 'resonanceSkill') &&
+      ctx.hasRule('camellya_buddingNoRestoreEnergy')
+    ) return;
+  }
 
-    if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) continue;
+  const isCamellyaPistils = (
+    gameId === WW &&
+    action.ownerId === 1603 &&
+    (action.category === 'normalAttack' || action.category === 'resonanceSkill') &&
+    ctx.hasRule('camellya_pistilsMoreRestoreEnergy')
+  );
+
+  const handleTarget = (targetId) => {
+    if (!Object.hasOwn(CHARACTER[gameId][targetId], 'energy')) return;
 
     const maxEnergy = CHARACTER[gameId][targetId].energy;
 
@@ -29,19 +42,20 @@ export function handleRestoreEnergy(ctx, action) {
     }
 
     if (mv) {
+      const adjustedMv = isCamellyaPistils ? mv * 1.5 : mv;
       const prev = energyStore[targetId];
 
       const { buffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
-      const statMap = toMergedObj(ctx.buildMaps[targetId], buffMap);
+      const statMap = toStatMap(gameId, ctx.buildMaps[targetId], buffMap);
       const energyRate = getEnergyLevel(gameId, statMap);
 
-      energyStore[targetId] = Math.min(maxEnergy, prev + mv * energyRate);
+      energyStore[targetId] = Math.min(maxEnergy, prev + adjustedMv * energyRate);
 
       if (ctx.saveSnapshots) {
         ctx.energyRecord[targetId].push({
           runtime,
           type: 'mv',
-          value: mv,
+          value: adjustedMv,
           energyRate,
         });
       }
@@ -53,21 +67,44 @@ export function handleRestoreEnergy(ctx, action) {
           const offFieldMaxEnergy = CHARACTER[gameId][memberId].energy;
 
           const { buffMap } = ctx.getBuffMap({ memberId, resolveNow: true });
-          const statMap = toMergedObj(ctx.buildMaps[memberId], buffMap);
+          const statMap = toStatMap(gameId, ctx.buildMaps[memberId], buffMap);
           const energyRate = getEnergyLevel(gameId, statMap);
 
-          energyStore[memberId] = Math.min(offFieldMaxEnergy, energyStore[memberId] + 0.5 * mv * energyRate);
+          energyStore[memberId] = Math.min(offFieldMaxEnergy, energyStore[memberId] + 0.5 * adjustedMv * energyRate);
 
           if (ctx.saveSnapshots) {
             ctx.energyRecord[memberId].push({
               runtime,
               type: 'mv',
-              value: 0.5 * mv,
+              value: 0.5 * adjustedMv,
               energyRate,
             });
           }
         }
       }
     }
+  };
+
+  switch (targets) {
+    case undefined:
+      handleTarget(action.ownerId);
+      break;
+
+    case '$team':
+      for (const memberId of ctx.cache.memberIds) {
+        handleTarget(memberId);
+      }
+      break;
+
+    case '$ally':
+      for (const memberId of ctx.cache.memberIds) {
+        if (memberId === action.ownerId) continue;
+        handleTarget(memberId);
+      }
+      break;
+
+    case '$onField':
+      handleTarget(onFieldId);
+      break;
   }
 }

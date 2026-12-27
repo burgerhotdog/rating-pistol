@@ -1,11 +1,10 @@
 import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
-import { useData } from '@/hooks';
-import { getDefaultWeapRank } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { getDefaultWeapRank, getIdIcon } from '@/utils';
 import { Autocomplete } from '../../../Autocomplete';
 
 const WeaponId = ({ memberId, weaponId, member, setMember }) => {
-  const { gameId } = useParams();
+  const { gameId } = usePageParams();
   const charDatas = useData('character');
   const weapDatas = useData('weapon');
 
@@ -18,8 +17,12 @@ const WeaponId = ({ memberId, weaponId, member, setMember }) => {
         b.quality - a.quality ||
         b.version - a.version ||
         b.id - a.id
-      ),
-    [weapDatas, memberType],
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'weapon', data.id),
+      })),
+    [gameId, weapDatas, memberType],
   );
 
   return (

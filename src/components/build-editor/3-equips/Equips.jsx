@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import {
   Card,
   InputAdornment,
@@ -12,11 +11,11 @@ import {
 } from '@mui/material';
 import { Autocomplete } from '@/components/Autocomplete';
 import { WW } from '@/data';
-import { useData } from '@/hooks';
-import { formatStr } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { formatStr, getIdIcon } from '@/utils';
 
 const Equips = ({ draft, setDraft }) => {
-  const { gameId } = useParams();
+  const { gameId } = usePageParams();
   const [tab, setTab] = useState(0);
 
   const equipList = draft?.equipList ?? [];
@@ -28,8 +27,12 @@ const Equips = ({ draft, setDraft }) => {
       .sort((a, b) =>
         b.version - a.version ||
         b.id - a.id
-      ),
-    [setData],
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'set', data.id),
+      })),
+    [gameId, setData],
   );
 
   const echoData = useData('echo');
@@ -42,8 +45,12 @@ const Equips = ({ draft, setDraft }) => {
         b.cost - a.cost ||
         b.version - a.version ||
         b.id - a.id
-      ),
-    [echoData, equip],
+      )
+      .map((data) => ({
+        ...data,
+        icon: getIdIcon(gameId, 'echo', data.id),
+      })),
+    [gameId, echoData, equip],
   );
 
   const mainstatData = useData('mainstat');

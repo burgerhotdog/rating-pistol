@@ -116,10 +116,9 @@ Characters:
         No hp restrictions on A1
         No constellations
     Mavuika
-        Double check logic
-        No A4 decay
+        No constellations
     Mona
-        Omen duration not skill level reliant
+        C2 no 20% chance auto charged attack
         C6 first half not enabled
     Mika
         No C1
@@ -160,13 +159,7 @@ Characters:
     Qiqi
         A4 always 100% chance
     Raiden
-        Remember E no snapshot
-        E no 20% less for offField proc
-        E burst buff hardcoded
-        Resolve stacks gained hardcoded
-        A1 is simulated
-        A4 no energy restoration
-        No C1, C4, C6
+        No C6
     Razor
         No C1
     Rosaria
@@ -214,8 +207,7 @@ Characters:
     Wanderer
         No constellations
     Wriothesley
-        Rebuke vaulting fist no particle
-        No constellations
+        No C4, C6
     Xianyun
         Storm Pinion stuck at 1 stack
         No constellations
@@ -268,22 +260,12 @@ Weapons:
         Clear BoL gives max buff
     Frostbearer
         Effect always hits
-    Hamayumi
-        No 100% energy effect
     Heretic's Molten Blade
         No effect
     Messenger
         Not guaranteed crit dmg
-    Mistsplitter Reforged
-        Assumes 100% uptime on below full energy
-    Oathsworn Eye
-        ER might not work in calcs
-    Otherworldly Story
-        Doesn't scale on number of particles
     Prospectors Drill
         Might double count healing performed on self
-    Sapwood Blade
-        Leaf buff applied to $first instantly
     Skyward Atlas
         Favor of the Clouds always triggers
     Skyward Harp
@@ -295,7 +277,7 @@ Weapons:
     Sturdy Bone
         No effect
     Sword of Descension
-        effect always hits
+        Effect always hits
     Talking Stick
         Effect disabled
     The Alley Flash
@@ -306,21 +288,25 @@ Weapons:
         Might double count healing performed on self
     The Viridescent Hunt
         Effect always hits
-    Traveler's Handy Sword
-        Doesn't scale on number of particles
-    Wandering Evenstar
-        buff is constant instead of snapshotting
     Wolf's Gravestone
         Team buff disabled
+
+    Favonius Weapons
+        Don't need crit
+
+    Otherworldly Story
+    Traveler's Handy Sword
+        Doesn't scale on number of particles
+
     Xiphos' Moonlight
-        Permanent buff, not interval application
-        Might not apply to rotation time calculation
+    Wandering Evenstar
+    Makhaira Aquamarine
+        Don't snapshot over their intervals
 
-    Favonius weapons don't need crit
-
-    Weapon series with inactive effects
-        Sacrificial
-        Blackcliff
+    Blackcliff Weapons
+    Sacrificial Weapons
+    Royal Weapons
+        No effect
 
 Sets:
     Bloodstained Chivalry

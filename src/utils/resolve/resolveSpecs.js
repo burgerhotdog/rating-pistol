@@ -1,47 +1,24 @@
-
 import { getAttr } from '../getAttr';
 
-function getRoyalCritBonus(baseCritRate, stackBonus) {
-  const base = Math.max(0, Math.min(1, baseCritRate));
-
-  let chance = 1;
-  let expectedHits = 0;
-
-  for (let stacks = 0; stacks < 5; stacks++) {
-    expectedHits += chance;
-
-    const critRate = Math.min(1, base + stacks * stackBonus);
-    chance *= 1 - critRate;
-  }
-
-  const maxCritRate = Math.min(1, base + 5 * stackBonus);
-
-  if (maxCritRate === 0) return 0;
-
-  expectedHits += chance / maxCritRate;
-
-  return Math.max(0, 1 / expectedHits - base);
-}
-
-export const resolveSpecs = (specs, sourceMap) => {
+// statMap is the source's live (in-combat) stat map. buildMap is its static,
+// pre-combat build map; it defaults to statMap so callers that never use
+// `preCombat` specs (e.g. GI, WW) can omit it. A spec flagged `preCombat: true`
+// (e.g. ZZZ's Astra scaling off her own initial ATK) reads attr from buildMap
+// instead of statMap (e.g. ZZZ's Miyabi scaling off her current crit rate).
+export const resolveSpecs = (specs, statMap, buildMap = statMap) => {
   const resolved = {};
 
   for (const stat in specs) {
     const {
       attr,
-      formula,
       step,
       value,
       offset = 0,
       maxValue = Infinity,
+      preCombat,
     } = specs[stat];
 
-    const attrValue = getAttr(attr, sourceMap);
-
-    if (formula === 'royalCrit') {
-      resolved[stat] = getRoyalCritBonus(attrValue, value);
-      continue;
-    }
+    const attrValue = getAttr(attr, preCombat ? buildMap : statMap);
 
     if (attrValue <= offset) continue;
 
@@ -52,14 +29,14 @@ export const resolveSpecs = (specs, sourceMap) => {
   return resolved;
 };
 
-export const resolveBuffSpecs = (buffSpecs, sourceMap) => {
+export const resolveBuffSpecs = (buffSpecs, statMap, buildMap = statMap) => {
   const resolved = {};
 
   for (const { specs, buffMult } of buffSpecs) {
-    const statMap = resolveSpecs(specs, sourceMap);
+    const resolvedSpecs = resolveSpecs(specs, statMap, buildMap);
 
-    for (const stat in statMap) {
-      resolved[stat] = (resolved[stat] ?? 0) + statMap[stat] * buffMult;
+    for (const stat in resolvedSpecs) {
+      resolved[stat] = (resolved[stat] ?? 0) + resolvedSpecs[stat] * buffMult;
     }
   }
 

@@ -1,4 +1,4 @@
-import { toMergedObj, resolveBuffSpecs } from '@/utils';
+import { toStatMap, resolveBuffSpecs } from '@/utils';
 import { getUsedAttrs } from '../formula/solver';
 import { resolveElevationSnapshot } from './resolveElevationSnapshot';
 
@@ -59,7 +59,8 @@ export const resolveSnapshot = (ctx, snapshot) => {
   // Can be resolved now
   // Not in spec mode
   if (!ctx.specId) {
-    const statMap = toMergedObj(
+    const statMap = toStatMap(
+      gameId,
       statMapOwnerIdBuildMap,
       buffMap,
       { damageFlat: scaleFlat },
@@ -82,7 +83,8 @@ export const resolveSnapshot = (ctx, snapshot) => {
   // Can be resolved now
   // Action is not from specId and uses no variable buffs from specId
   if (!isSpecIdAction && !usesSpecs) {
-    const statMap = toMergedObj(
+    const statMap = toStatMap(
+      gameId,
       statMapOwnerIdBuildMap,
       buffMap,
       { damageFlat: scaleFlat },
@@ -101,7 +103,8 @@ export const resolveSnapshot = (ctx, snapshot) => {
           ? scaleFlat
           : scaleFlat(testBuildMap);
 
-        const statMap = toMergedObj(
+        const statMap = toStatMap(
+          gameId,
           testBuildMap,
           buffMap,
           { damageFlat },
@@ -122,17 +125,18 @@ export const resolveSnapshot = (ctx, snapshot) => {
 
   // Action is not from specId but has variable buffs from specId
   if (!isSpecIdAction) {
-    const partiallyBuffedMap = toMergedObj(statMapOwnerIdBuildMap, buffMap);
     snapshot[part] = (testBuildMap) => {
       if (partMemo.buildMap !== testBuildMap) {
-        const testBuffedMap = toMergedObj(testBuildMap, specSourceBuffMap);
-        const resolvedBuffs = resolveBuffSpecs(buffSpecs, testBuffedMap);
+        const testBuffedMap = toStatMap(gameId, testBuildMap, specSourceBuffMap);
+        const resolvedBuffs = resolveBuffSpecs(buffSpecs, testBuffedMap, testBuildMap);
         const damageFlat = typeof scaleFlat !== 'function'
           ? scaleFlat
           : scaleFlat(testBuildMap);
 
-        const statMap = toMergedObj(
-          partiallyBuffedMap,
+        const statMap = toStatMap(
+          gameId,
+          statMapOwnerIdBuildMap,
+          buffMap,
           resolvedBuffs,
           { damageFlat },
         );
@@ -153,13 +157,14 @@ export const resolveSnapshot = (ctx, snapshot) => {
   // Action is from specId and has variable buffs from specId
   snapshot[part] = (testBuildMap) => {
     if (partMemo.buildMap !== testBuildMap) {
-      const testBuffedMap = toMergedObj(testBuildMap, specSourceBuffMap);
-      const resolvedBuffs = resolveBuffSpecs(buffSpecs, testBuffedMap);
+      const testBuffedMap = toStatMap(gameId, testBuildMap, specSourceBuffMap);
+      const resolvedBuffs = resolveBuffSpecs(buffSpecs, testBuffedMap, testBuildMap);
       const damageFlat = typeof scaleFlat !== 'function'
         ? scaleFlat
         : scaleFlat(testBuildMap);
 
-      const statMap = toMergedObj(
+      const statMap = toStatMap(
+        gameId,
         testBuildMap,
         buffMap,
         resolvedBuffs,

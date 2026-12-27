@@ -10,20 +10,16 @@ const baseStackLimits = {
 export function getStackLimit(ctx, statusKey) {
   let stackLimit = baseStackLimits[statusKey];
 
-  for (const effectKey in ctx.states.globalEffects) {
-    const { rule } = ctx.states.globalEffects[effectKey].effect
+  if (statusKey === 'aeroErosion' && ctx.hasRule('roverAero_outro')) {
+    stackLimit += 3;
+  }
 
-    if (rule === 'roverAero2' && statusKey !== 'aeroErosion') {
-      stackLimit += 3;
-    }
+  if (ctx.hasRule('chisa')) {
+    stackLimit += 3;
+  }
 
-    if (rule === 'chisa') {
-      stackLimit += 3;
-    }
-
-    if (rule === 'suisui' && statusKey !== 'havocBane') {
-      stackLimit += 3;
-    }
+  if (statusKey !== 'havocBane' && ctx.hasRule('suisui')) {
+    stackLimit += 3;
   }
 
   return stackLimit;

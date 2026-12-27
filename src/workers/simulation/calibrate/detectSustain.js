@@ -1,40 +1,38 @@
 import { MAINSTAT, SUBSTAT } from '@/data';
 
-export const detectSustain = (gameId, runEquipMap) => {
-  const baseRates = runEquipMap({}).rates;
-  let hasHealing = false;
-  let hasShield = false;
-  const alreadyTested = new Set();
+function tryEveryStat(gameId, tryStat) {
+  const tried = new Set();
+  const iterateStatLookup = (statLookup) => {
+    for (const { stat, value } of Object.values(statLookup)) {
+      if (tried.has(stat)) continue;
 
-  function testStat({ stat, value }) {
-    if (alreadyTested.has(stat)) return;
-    alreadyTested.add(stat);
-
-    const statRates = runEquipMap({ [stat]: value }).rates;
-
-    if (!hasHealing && statRates.healing > baseRates.healing) {
-      hasHealing = true;
+      tryStat(stat, value);
+      tried.add(stat);
     }
+  };
 
-    if (!hasShield && statRates.shield > baseRates.shield) {
-      hasShield = true;
-    }
+  for (const mainstatLookup of Object.values(MAINSTAT[gameId])) {
+    iterateStatLookup(mainstatLookup);
   }
 
-  for (const mainstatDatas of Object.values(MAINSTAT[gameId])) {
-    for (const statData of Object.values(mainstatDatas)) {
-      testStat(statData);
-      if (hasHealing && hasShield) return ['healing', 'shield'];
-    }
-  }
+  iterateStatLookup(SUBSTAT[gameId]);
+}
 
-  for (const statData of Object.values(SUBSTAT[gameId])) {
-    testStat(statData);
-    if (hasHealing && hasShield) return ['healing', 'shield'];
-  }
+export function detectSustain(gameId, runEquipMap) {
+  const { totals: baseline } = runEquipMap({});
+  const healingStats = [];
+  const shieldStats = [];
 
-  return [
-    ...(hasHealing ? ['healing'] : []),
-    ...(hasShield ? ['shield'] : []),
-  ];
-};
+  const tryStat = (stat, value) => {
+    const { totals } = runEquipMap({ [stat]: value });
+    if (totals.healing > baseline.healing) healingStats.push(stat);
+    if (totals.shield > baseline.shield) shieldStats.push(stat);
+  };
+
+  tryEveryStat(gameId, tryStat);
+
+  return {
+    ...(healingStats.length && { healing: healingStats }),
+    ...(shieldStats.length && { shield: shieldStats }),
+  };
+}

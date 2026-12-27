@@ -31,7 +31,7 @@ function selectRemove(ctx, when, state, event, storeOwnerId) {
     if (remove.when !== when) continue;
     if (!handleBy(ctx, remove.by, triggerId, storeOwnerId, effect.ownerId)) continue;
     if (remove.field && remove.field !== ownerField) continue;
-    if (!ctx.eventFilter(remove.filter, effect.ownerId, event, triggerId)) continue;
+    if (!ctx.runFilter(remove.filter, effect.ownerId, event, triggerId)) continue;
 
     return { state, index };
   }
@@ -49,9 +49,25 @@ function selectUse(ctx, when, state, event, storeOwnerId) {
     if (!handleBy(ctx, use.by, triggerId, storeOwnerId, effect.ownerId)) continue;
     if (state.isRunning || state.useCooldown) continue;
     if (use.field && use.field !== ownerField) continue;
-    if (!ctx.eventFilter(use.filter, effect.ownerId, event, triggerId)) continue;
+    if (!ctx.runFilter(use.filter, effect.ownerId, event, triggerId)) continue;
 
     return { state, index };
+  }
+}
+
+function selectApply(ctx, when, effect, event) {
+  if (!effect.apply || ctx.states.applyCooldowns[effect.key]) return;
+
+  const applier = event.ownerId ?? event.action?.ownerId ?? effect.ownerId;
+  const ownerField = effect.ownerId === ctx.states.onFieldId ? 'onField' : 'offField';
+
+  for (const apply of effect.apply) {
+    if (apply.when !== when) continue;
+    if (!handleBy(ctx, apply.by, applier, effect.ownerId, effect.ownerId)) continue;
+    if (apply.field && apply.field !== ownerField) continue;
+    if (!ctx.runFilter(apply.filter, effect.ownerId, event, applier)) continue;
+
+    return { effect, apply, applier };
   }
 }
 
@@ -120,59 +136,55 @@ function executeUse(ctx, state, index, fieldId) {
   }
 }
 
-function tryApply(ctx, when, effect, event) {
-  const { states } = ctx;
-  const { applyCooldowns } = states;
-  if (!effect.apply) return;
-
-  for (const apply of effect.apply) {
-    if (apply.when !== when) continue;
-    if (applyCooldowns[effect.key]) continue;
-
-    const applier = event.ownerId ?? event.action?.ownerId ?? effect.ownerId;
-    if (!handleBy(ctx, apply.by, applier, effect.ownerId, effect.ownerId)) continue;
-
-    const ownerField = effect.ownerId === states.onFieldId ? 'onField' : 'offField';
-    if (apply.field && apply.field !== ownerField) continue;
-
-    if (!ctx.eventFilter(apply.filter, effect.ownerId, event, applier)) continue;
-
-    runApplyEffect(ctx, effect, apply, { applier });
-
-    const commands = apply.commands;
-    if (commands) {
-      ctx.runCommands(commands, effect.ownerId, applier);
-    }
-
-    break;
-  }
-}
-
 export function runEffects(ctx, when, event = {}) {
-  // Handle remove
   const toRemove = scanEffects(ctx, when, event, 'remove');
-  for (const { state, index, fieldId } of toRemove) {
-    executeRemove(ctx, state, index, fieldId);
-  }
-
-  // Handle use
   const toUse = scanEffects(ctx, when, event, 'use');
-  for (const { state, index, fieldId } of toUse) {
-    executeUse(ctx, state, index, fieldId);
-  }
 
-  // Handle apply
+  const toApply = [];
   for (const id in ctx.cache.member) {
     const memberEffectDefs = ctx.cache.member[id].effects;
     for (const effectKey in memberEffectDefs) {
       const effect = memberEffectDefs[effectKey];
-      tryApply(ctx, when, effect, event);
+
+      const result = selectApply(ctx, when, effect, event);
+
+      if (result) {
+        toApply.push(result);
+      }
     }
   }
 
   if (ctx.cache.gameId === GI) {
     for (const effect of ctx.cache.teamResonance.effects) {
-      tryApply(ctx, when, effect, event);
+      const result = selectApply(ctx, when, effect, event);
+
+      if (result) {
+        toApply.push(result);
+      }
+    }
+  }
+
+  // Execute
+  for (const { state, index, fieldId } of toRemove) {
+    const { store, effect } = state;
+    if (store[effect.key] !== state) continue;
+    executeRemove(ctx, state, index, fieldId);
+  }
+
+  for (const { state, index, fieldId } of toUse) {
+    const { store, effect } = state;
+    if (store[effect.key] !== state) continue;
+    if (state.useCooldown) continue;
+    executeUse(ctx, state, index, fieldId);
+  }
+
+  for (const { effect, apply, applier } of toApply) {
+    if (ctx.states.applyCooldowns[effect.key]) continue;
+    runApplyEffect(ctx, effect, apply, { applier });
+
+    const commands = apply.commands;
+    if (commands) {
+      ctx.runCommands(commands, effect.ownerId, applier);
     }
   }
 }

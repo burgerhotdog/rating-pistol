@@ -33,7 +33,7 @@ function runRemoveCommand(ctx, effect, spec) {
   }
 }
 
-function runUseCommand(ctx, effect, spec = {}) {
+function runUseCommand(ctx, effect, spec = {}, applier) {
   const { memberIds } = ctx.cache;
   const { memberEffects, globalEffects } = ctx.states;
 
@@ -44,6 +44,8 @@ function runUseCommand(ctx, effect, spec = {}) {
     if (spec.respectCooldown && state.useCooldown) return;
 
     for (const [index, use] of effect.use.entries()) {
+      if (!ctx.runFilter(use.filter, effect.ownerId, {}, applier)) continue;
+
       const useSpec = {};
       if (effect.snapshotBuffs) {
         useSpec.snapshotBuffs = state.snapshotBuffs[index];
@@ -86,7 +88,7 @@ export function runCommands(ctx, commands, sourceId, applier, state) {
   const effectDefs = ctx.cache.member[sourceId].effects;
 
   for (const { filter, type, key, spec, rule } of commands) {
-    if (!ctx.eventFilter(filter, sourceId, {}, applier)) continue;
+    if (!ctx.runFilter(filter, sourceId, {}, applier)) continue;
 
     if (type === 'rule') {
       runRuleCommand(ctx, rule, effectDefs[key], spec, state);
@@ -102,7 +104,7 @@ export function runCommands(ctx, commands, sourceId, applier, state) {
         break;
 
       case 'use':
-        runUseCommand(ctx, effect, spec);
+        runUseCommand(ctx, effect, spec, applier);
         break;
 
       case 'apply':

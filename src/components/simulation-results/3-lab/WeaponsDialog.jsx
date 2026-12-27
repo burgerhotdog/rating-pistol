@@ -10,8 +10,8 @@ import {
   YAxis,
   matchByDataKey,
 } from 'recharts';
-import { useData } from '@/hooks';
-import { formatDmg, formatNum } from '@/utils';
+import { useData, usePageParams } from '@/hooks';
+import { formatDmg, formatNum, getIdIcon } from '@/utils';
 
 const renderTooltip = ({ payload, label }) => {
   const { empty, dps = 0, pct = 0, isUser } = payload?.[0]?.payload ?? {};
@@ -44,11 +44,10 @@ const renderTooltip = ({ payload, label }) => {
   );
 };
 
-const WeaponsDialog = ({ userMember, userDps, weaponResults, normalize, hideLimited }) => {
+const WeaponsDialog = ({ userMember, userDps, weaponResults, normalize }) => {
+  const { gameId } = usePageParams();
   const { palette, qualityColors } = useTheme();
-  const charDatas = useData('character');
   const weapDatas = useData('weapon');
-  const { memberPreset } = charDatas[userMember.id];
   const userWeaponId = userMember.weaponId;
 
   const getDps = (obj = {}) => {
@@ -56,29 +55,22 @@ const WeaponsDialog = ({ userMember, userDps, weaponResults, normalize, hideLimi
     return Math.max(obj.normalized ?? 0, obj.dps ?? 0);
   };
 
-  const data = weaponResults
-    .filter(({ weaponId }) => {
-      if (!hideLimited || weaponId === userWeaponId) return true;
-      const { quality, standard } = weapDatas[weaponId];
-
-      return (
-        quality < 5 ||
-        standard ||
-        weaponId === memberPreset?.weaponId
-      );
-    })
+  const data = [
+    ...weaponResults,
+    { weaponId: userWeaponId, weaponRank: userMember.weaponRank, dps: userDps },
+  ]
     .toSorted((a, b) => getDps(b) - getDps(a))
     .map((result) => {
       const { weaponId, weaponRank } = result;
       const dps = getDps(result);
-      const { name, icon, quality } = weapDatas[weaponId];
+      const { name, quality } = weapDatas[weaponId];
       const isUser = weaponId === userWeaponId;
 
       return {
         weaponId,
         weaponRank,
-        name: `${name} R${weaponRank}`,
-        icon,
+        name: `${name} R${weaponRank}${isUser ? ' (Current)' : ''}`,
+        icon: getIdIcon(gameId, 'weapon', weaponId),
         dps,
         pct: (dps / userDps) * 100,
         isUser,

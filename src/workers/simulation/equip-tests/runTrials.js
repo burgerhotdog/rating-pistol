@@ -1,17 +1,5 @@
 import { mean } from 'simple-statistics';
 
-function mergeMeanEquipMaps(meanEquipMaps) {
-  const merged = {};
-
-  for (const partial of meanEquipMaps) {
-    for (const stat in partial) {
-      merged[stat] = (merged[stat] ?? 0) + partial[stat] / meanEquipMaps.length;
-    }
-  }
-
-  return merged;
-}
-
 function mergeEquipListConfigs(equipListConfigs) {
   const merged = {};
 
@@ -36,12 +24,11 @@ function mergeEquipListConfigs(equipListConfigs) {
   return merged;
 }
 
-export function collectResults(workers, payload, isMainChar) {
+export function collectResults(workers, payload) {
   return new Promise((resolve) => {
     const pending = new Map();
     const scoreUpdates = [];
     const dpsUpdates = [];
-    const workerMeanEquipMaps = [];
     const workerEquipListConfigs = [];
 
     const handleProgress = ({ day, score: workerScore, dps: workerDps }) => {
@@ -52,19 +39,10 @@ export function collectResults(workers, payload, isMainChar) {
 
       if (workerMeans.score.length !== workers.length) return;
 
-      scoreUpdates.push({
-        day,
-        mean: mean(workerMeans.score),
-      });
+      scoreUpdates.push({ day, mean: mean(workerMeans.score) });
+      dpsUpdates.push({ day, mean: mean(workerMeans.dps) });
 
-      dpsUpdates.push({
-        day,
-        mean: mean(workerMeans.dps),
-      });
-
-      if (isMainChar) {
-        self.postMessage({ message: `Day ${day}`, progressDay: day });
-      }
+      self.postMessage({ message: `Day ${day}`, progressDay: day });
 
       pending.delete(day);
     };
@@ -73,15 +51,6 @@ export function collectResults(workers, payload, isMainChar) {
       switch (data.type) {
         case 'progress':
           handleProgress(data);
-          break;
-
-        case 'meanEquipMap':
-          workerMeanEquipMaps.push(data.meanEquipMap);
-          if (workerMeanEquipMaps.length === workers.length) {
-            resolve({
-              meanEquipMap: mergeMeanEquipMaps(workerMeanEquipMaps),
-            });
-          }
           break;
 
         case 'equipListConfigs':
@@ -104,23 +73,16 @@ export function collectResults(workers, payload, isMainChar) {
   });
 }
 
-export async function runTrials(cache, equipMaps, currId, isMainChar = false, calibration = { damage: 1 }) {
-  if (isMainChar) self.postMessage({ message: `Running Trials` });
+export async function runTrials(cache, equipMaps, currId, calibration = { damage: 1 }) {
+  self.postMessage({ message: `Running Trials` });
 
   const workers = Array.from({ length: 4 }, () => new Worker(
     new URL('./trials-worker/worker.js', import.meta.url),
     { type: 'module' },
   ));
 
-  const payload = {
-    cache,
-    equipMaps,
-    currId,
-    quick: !isMainChar,
-    calibration,
-  };
-
-  const results = await collectResults(workers, payload, isMainChar);
+  const payload = { cache, equipMaps, currId, calibration };
+  const results = await collectResults(workers, payload);
 
   workers.forEach((worker) => worker.terminate());
 

@@ -29,7 +29,7 @@ function tryDecay(ctx, state, action, memberId) {
       if (field !== effOwnerField) continue;
     }
 
-    if (ctx.eventFilter(filter, effect.ownerId, event, memberId)) {
+    if (ctx.runFilter(filter, effect.ownerId, event, memberId)) {
       decayState(state, buff);
       return true;
     }

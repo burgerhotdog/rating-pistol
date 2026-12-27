@@ -5,7 +5,7 @@ import Star from '@mui/icons-material/Star';
 import StarBorder from '@mui/icons-material/StarBorder';
 import { useUser } from '@/contexts';
 import { useData, usePageParams } from '@/hooks';
-import { formatStr } from '@/utils';
+import { formatStr, getIdIcon } from '@/utils';
 import EditDialog from './EditDialog';
 
 const Header = () => {
@@ -20,7 +20,7 @@ const Header = () => {
 
   return (
     <CardHeader
-      avatar={<Avatar src={charData.icon} alt={charData.name} />}
+      avatar={<Avatar src={getIdIcon(gameId, 'character', charId)} alt={charData.name} />}
       title={charData.name}
       slotProps={{
         title: {

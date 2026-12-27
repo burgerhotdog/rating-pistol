@@ -109,7 +109,6 @@ export function hsrCharacter(id, data) {
     name: String(data.name),
     version: null,
     id: Number(id),
-    icon: `honkai-star-rail/character/${id}.webp`,
     quality: Number(data.rarity.at(-1)),
     element: charElement,
     type: pick(types, data.base_type),
