@@ -154,8 +154,7 @@ Characters:
     Ororon
         C2 simplified for single target
     Prune
-        Effects are fragile, may need checking
-        No constellations
+        No C4, C6
     Qiqi
         A4 always 100% chance
     Raiden

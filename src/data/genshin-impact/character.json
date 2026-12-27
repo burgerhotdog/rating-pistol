@@ -79969,118 +79969,27 @@
     "energy": 70,
     "effects": [
       {
+        "ref": "skill_infusePyro",
         "apply": {
-          "when": "use",
+          "when": "reaction",
           "filter": {
+            "reaction": {
+              "reaction": "swirl",
+              "elements": "pyro"
+            },
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 1,
-          "uses": 1
+          "duration": 6000
         },
-        "use": [
-          {
-            "when": "reaction",
-            "filter": {
-              "reaction": {
-                "AND": [
-                  {
-                    "reaction": "swirl"
-                  },
-                  {
-                    "elements": "pyro"
-                  }
-                ]
-              }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "infuseEPyro",
-              "spec": {
-                "duration": 6000,
-                "uses": 1
-              }
-            }
-          },
-          {
-            "when": "reaction",
-            "filter": {
-              "reaction": {
-                "AND": [
-                  {
-                    "reaction": "swirl"
-                  },
-                  {
-                    "elements": "hydro"
-                  }
-                ]
-              }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "infuseEHydro",
-              "spec": {
-                "duration": 6000,
-                "uses": 1
-              }
-            }
-          },
-          {
-            "when": "reaction",
-            "filter": {
-              "reaction": {
-                "AND": [
-                  {
-                    "reaction": "swirl"
-                  },
-                  {
-                    "elements": "electro"
-                  }
-                ]
-              }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "infuseEElectro",
-              "spec": {
-                "duration": 6000,
-                "uses": 1
-              }
-            }
-          },
-          {
-            "when": "reaction",
-            "filter": {
-              "reaction": {
-                "AND": [
-                  {
-                    "reaction": [
-                      "swirl",
-                      "stellarSwirl"
-                    ]
-                  },
-                  {
-                    "elements": "cryo"
-                  }
-                ]
-              }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "infuseECryo",
-              "spec": {
-                "duration": 6000,
-                "uses": 1
-              }
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
             }
           }
-        ]
-      },
-      {
-        "ref": "infuseEPyro",
-        "apply": {
-          "when": "command"
         },
         "modify": {
           "type": "action",
@@ -80097,9 +80006,27 @@
         }
       },
       {
-        "ref": "infuseEHydro",
+        "ref": "skill_infuseHydro",
         "apply": {
-          "when": "command"
+          "when": "reaction",
+          "filter": {
+            "reaction": {
+              "reaction": "swirl",
+              "elements": "hydro"
+            },
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 6000
+        },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
         },
         "modify": {
           "type": "action",
@@ -80116,9 +80043,27 @@
         }
       },
       {
-        "ref": "infuseEElectro",
+        "ref": "skill_infuseElectro",
         "apply": {
-          "when": "command"
+          "when": "reaction",
+          "filter": {
+            "reaction": {
+              "reaction": "swirl",
+              "elements": "electro"
+            },
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 6000
+        },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
         },
         "modify": {
           "type": "action",
@@ -80135,9 +80080,30 @@
         }
       },
       {
-        "ref": "infuseECryo",
+        "ref": "skill_infuseCryo",
         "apply": {
-          "when": "command"
+          "when": "reaction",
+          "filter": {
+            "reaction": {
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ],
+              "elements": "cryo"
+            },
+            "action": {
+              "ref": "elementalSkill.0"
+            }
+          },
+          "duration": 6000
+        },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalSkill.1"
+            }
+          }
         },
         "modify": {
           "type": "action",
@@ -80154,50 +80120,50 @@
         }
       },
       {
+        "ref": "burst_hunterSeeker",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
             }
           },
           "duration": 12000,
-          "offset": 1000
+          "offset": 2000,
+          "commands": {
+            "type": "remove",
+            "ref": "c2_huntTheWitchStacking"
+          }
         },
         "use": {
           "when": "interval",
           "cooldown": 2000,
           "action": "elementalBurst.1"
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "c2_huntTheWitchStacking"
+          }
         }
       },
       {
-        "apply": {
-          "when": "start",
-          "filter": {
-            "action": {
-              "ref": "elementalBurst.1"
-            }
-          },
-          "duration": 1,
-          "uses": 1
-        },
+        "ref": "a1",
         "use": [
           {
             "when": "reaction",
             "filter": {
               "reaction": {
-                "AND": [
-                  {
-                    "reaction": "swirl"
-                  },
-                  {
-                    "elements": "pyro"
-                  }
-                ]
+                "reaction": "swirl",
+                "elements": "pyro"
+              },
+              "action": {
+                "ref": "elementalBurst.1"
               }
             },
             "action": {
               "damage": {
+                "type": "elementalBurst",
                 "element": "pyro",
                 "multipliers": [
                   {
@@ -80205,31 +80171,22 @@
                   }
                 ]
               }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "tollingRally",
-              "spec": {
-                "duration": 5000
-              }
             }
           },
           {
             "when": "reaction",
             "filter": {
               "reaction": {
-                "AND": [
-                  {
-                    "reaction": "swirl"
-                  },
-                  {
-                    "elements": "hydro"
-                  }
-                ]
+                "reaction": "swirl",
+                "elements": "hydro"
+              },
+              "action": {
+                "ref": "elementalBurst.1"
               }
             },
             "action": {
               "damage": {
+                "type": "elementalBurst",
                 "element": "hydro",
                 "multipliers": [
                   {
@@ -80237,31 +80194,22 @@
                   }
                 ]
               }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "tollingRally",
-              "spec": {
-                "duration": 5000
-              }
             }
           },
           {
             "when": "reaction",
             "filter": {
               "reaction": {
-                "AND": [
-                  {
-                    "reaction": "swirl"
-                  },
-                  {
-                    "elements": "electro"
-                  }
-                ]
+                "reaction": "swirl",
+                "elements": "electro"
+              },
+              "action": {
+                "ref": "elementalBurst.1"
               }
             },
             "action": {
               "damage": {
+                "type": "elementalBurst",
                 "element": "electro",
                 "multipliers": [
                   {
@@ -80269,34 +80217,25 @@
                   }
                 ]
               }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "tollingRally",
-              "spec": {
-                "duration": 5000
-              }
             }
           },
           {
             "when": "reaction",
             "filter": {
               "reaction": {
-                "AND": [
-                  {
-                    "reaction": [
-                      "swirl",
-                      "stellarSwirl"
-                    ]
-                  },
-                  {
-                    "elements": "cryo"
-                  }
-                ]
+                "reaction": [
+                  "swirl",
+                  "stellarSwirl"
+                ],
+                "elements": "cryo"
+              },
+              "action": {
+                "ref": "elementalBurst.1"
               }
             },
             "action": {
               "damage": {
+                "type": "elementalBurst",
                 "element": "cryo",
                 "multipliers": [
                   {
@@ -80304,25 +80243,25 @@
                   }
                 ]
               }
-            },
-            "commands": {
-              "type": "apply",
-              "ref": "tollingRally",
-              "spec": {
-                "duration": 5000
-              }
             }
           }
         ]
       },
       {
-        "ref": "tollingRally",
-        "stores": "$team",
+        "ref": "a4_tollingRally",
+        "stores": "$ally",
         "apply": {
           "when": "hit",
           "filter": {
             "action": {
-              "ref": "elementalSkill.0"
+              "damage": {
+                "element": [
+                  "pyro",
+                  "hydro",
+                  "electro",
+                  "cryo"
+                ]
+              }
             }
           },
           "duration": 5000
@@ -80342,7 +80281,7 @@
             }
           },
           "specs": {
-            "damageMv%": {
+            "dmgBonus%": {
               "attr": "atk",
               "step": 1,
               "offset": 2000,
@@ -80356,22 +80295,17 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchsEveRite_self",
         "apply": {
-          "by": "$team",
+          "by": "$ally",
           "when": "reaction",
           "filter": {
-            "AND": [
-              {
-                "character": {
-                  "HAS": "hexerei"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "tollingRally"
-                }
-              }
-            ]
+            "character": {
+              "HAS": "hexerei"
+            },
+            "effectStacks": {
+              "HAS": "a4_tollingRally"
+            }
           },
           "duration": 5000
         },
@@ -80385,31 +80319,24 @@
         "enable": {
           "secretRite": true
         },
+        "ref": "witchsEveRite_applier",
         "stores": "$applier",
         "apply": {
-          "by": "$team",
+          "by": "$ally",
           "when": "reaction",
           "filter": {
-            "AND": [
-              {
-                "reaction": {
-                  "reaction": [
-                    "swirl",
-                    "stellarSwirl"
-                  ]
-                }
-              },
-              {
-                "character": {
-                  "HAS": "hexerei"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "tollingRally"
-                }
-              }
-            ]
+            "character": {
+              "HAS": "hexerei"
+            },
+            "reaction": {
+              "reaction": [
+                "swirl",
+                "stellarSwirl"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "a4_tollingRally"
+            }
           },
           "duration": 5000
         },
@@ -80418,6 +80345,72 @@
             "atk%": 0.3
           }
         }
+      },
+      {
+        "rank": 1,
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "element": [
+                  "pyro",
+                  "hydro",
+                  "electro",
+                  "cryo"
+                ]
+              }
+            }
+          },
+          "cooldown": 1800,
+          "action": {
+            "restoreEnergy": {
+              "flat": 2
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_huntTheWitchInitial",
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": "burst_hunterSeeker"
+            }
+          },
+          "stats": {
+            "atk%": 0.1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "ref": "c2_huntTheWitchStacking",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "element": [
+                  "pyro",
+                  "hydro",
+                  "electro",
+                  "cryo"
+                ]
+              }
+            },
+            "effectStacks": {
+              "HAS": "burst_hunterSeeker"
+            }
+          }
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.05
+          }
+        },
+        "maxStacks": 6
       }
     ],
     "skills": {
