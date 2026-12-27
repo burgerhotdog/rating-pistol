@@ -6499,9 +6499,9 @@
     "liyue": true,
     "effects": [
       {
-        "ref": "rainbowBladework",
+        "ref": "burst_rainbowBladework",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -6518,17 +6518,64 @@
               "type": "normalAttack"
             }
           },
-          "action": [
-            "elementalBurst.1",
-            "elementalBurst.1",
-            "elementalBurst.1"
-          ]
+          "cooldown": 1000,
+          "commands": {
+            "type": "use",
+            "ref": "burst_swordRain"
+          }
+        },
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "burst_swordIndex"
+          }
         }
       },
       {
-        "ref": "orbitalSwords",
+        "rank": -6,
+        "ref": "burst_swordRain",
+        "use": [
+          {
+            "when": "command",
+            "filter": {
+              "effectStacks": {
+                "burst_swordIndex": 1
+              }
+            },
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.1",
+              "elementalBurst.1"
+            ],
+            "commands": {
+              "type": "remove",
+              "ref": "burst_swordIndex"
+            }
+          },
+          {
+            "when": "command",
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.1"
+            ],
+            "commands": {
+              "type": "apply",
+              "ref": "burst_swordIndex"
+            }
+          }
+        ]
+      },
+      {
+        "ref": "burst_swordIndex",
         "apply": {
-          "when": "hit",
+          "when": "command"
+        },
+        "maxStacks": 2
+      },
+      {
+        "ref": "burst_orbitalSwords",
+        "apply": {
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -6552,6 +6599,7 @@
         }
       },
       {
+        "ref": "a4",
         "buff": {
           "stats": {
             "hydroDmgBonus%": 0.2
@@ -6562,7 +6610,7 @@
         "rank": 2,
         "modify": {
           "type": "effect",
-          "ref": "rainbowBladework",
+          "ref": "burst_rainbowBladework",
           "spec": {
             "apply": {
               "duration": 3000
@@ -6574,7 +6622,7 @@
         "rank": 2,
         "modify": {
           "type": "effect",
-          "ref": "orbitalSwords",
+          "ref": "burst_orbitalSwords",
           "spec": {
             "apply": {
               "duration": 3000
@@ -6608,13 +6656,71 @@
               "ref": "elementalSkill.0"
             },
             "effectStacks": {
-              "HAS": "rainbowBladework"
+              "HAS": "burst_rainbowBladework"
             }
           },
           "stats": {
             "damageMv%": 0.5
           }
         }
+      },
+      {
+        "rank": 6,
+        "ref": "burst_swordRain",
+        "use": [
+          {
+            "when": "command",
+            "filter": {
+              "effectStacks": {
+                "burst_swordIndex": 2
+              }
+            },
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.1",
+              "elementalBurst.1",
+              "elementalBurst.1",
+              "elementalBurst.1",
+              {
+                "restoreEnergy": {
+                  "flat": 3
+                }
+              }
+            ],
+            "commands": {
+              "type": "remove",
+              "ref": "burst_swordIndex"
+            }
+          },
+          {
+            "when": "command",
+            "filter": {
+              "effectStacks": {
+                "burst_swordIndex": 1
+              }
+            },
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.1",
+              "elementalBurst.1"
+            ],
+            "commands": {
+              "type": "apply",
+              "ref": "burst_swordIndex"
+            }
+          },
+          {
+            "when": "command",
+            "action": [
+              "elementalBurst.1",
+              "elementalBurst.1"
+            ],
+            "commands": {
+              "type": "apply",
+              "ref": "burst_swordIndex"
+            }
+          }
+        ]
       }
     ],
     "skills": {

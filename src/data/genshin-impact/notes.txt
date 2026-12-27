@@ -218,9 +218,9 @@ Characters:
     Xinyan
         C1 doesn't need crit
     Xingqiu
-        No energy recovery
-        3 sword always
-        no orbitals from skill
+        No a1
+        No orbitals from skill
+        No c1
     Yanfei
         A4 always happens
     Yaoyao

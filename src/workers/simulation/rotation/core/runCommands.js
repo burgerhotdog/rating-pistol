@@ -52,6 +52,12 @@ function runUseCommand(ctx, effect, spec = {}, applier) {
       }
 
       runUseEffect(ctx, state, use, useSpec);
+
+      if (use.commands) {
+        for (let i = 0; i < Math.round(state.stacks); i++) {
+          ctx.runCommands(use.commands, effect.ownerId, applier);
+        }
+      }
       break;
     }
   }
