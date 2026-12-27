@@ -55,22 +55,6 @@ function selectUse(ctx, when, state, event, storeOwnerId) {
   }
 }
 
-function selectApply(ctx, when, effect, event) {
-  if (!effect.apply || ctx.states.applyCooldowns[effect.key]) return;
-
-  const applier = event.ownerId ?? event.action?.ownerId ?? effect.ownerId;
-  const ownerField = effect.ownerId === ctx.states.onFieldId ? 'onField' : 'offField';
-
-  for (const apply of effect.apply) {
-    if (apply.when !== when) continue;
-    if (!handleBy(ctx, apply.by, applier, effect.ownerId, effect.ownerId)) continue;
-    if (apply.field && apply.field !== ownerField) continue;
-    if (!ctx.runFilter(apply.filter, effect.ownerId, event, applier)) continue;
-
-    return { effect, apply, applier };
-  }
-}
-
 function scanEffects(ctx, when, event, type) {
   const queue = [];
 
@@ -136,49 +120,67 @@ function executeUse(ctx, state, index, fieldId) {
   }
 }
 
+function selectApply(ctx, when, effect, event) {
+  const { onFieldId, applyCooldowns } = ctx.states;
+  if (!effect.apply || applyCooldowns[effect.key]) return;
+
+  const applier = event.ownerId ?? event.action?.ownerId ?? effect.ownerId;
+  const ownerField = effect.ownerId === onFieldId ? 'onField' : 'offField';
+
+  for (const apply of effect.apply) {
+    if (apply.when !== when) continue;
+    if (!handleBy(ctx, apply.by, applier, effect.ownerId, effect.ownerId)) continue;
+    if (apply.field && apply.field !== ownerField) continue;
+    if (!ctx.runFilter(apply.filter, effect.ownerId, event, applier)) continue;
+
+    return { effect, apply, applier };
+  }
+}
+
+function scanApply(ctx, when, event) {
+  const { cache } = ctx;
+  const queue = [];
+
+  for (const id in cache.member) {
+    const memberEffects = cache.member[id].effects;
+
+    for (const effectKey in memberEffects) {
+      const effect = memberEffects[effectKey];
+      const result = selectApply(ctx, when, effect, event);
+      if (result) queue.push(result);
+    }
+  }
+
+  if (cache.gameId === GI) {
+    for (const effect of cache.teamResonance.effects) {
+      const result = selectApply(ctx, when, effect, event);
+      if (result) queue.push(result);
+    }
+  }
+
+  return queue;
+}
+
 export function runEffects(ctx, when, event = {}) {
-  const toRemove = scanEffects(ctx, when, event, 'remove');
-  const toUse = scanEffects(ctx, when, event, 'use');
-
-  const toApply = [];
-  for (const id in ctx.cache.member) {
-    const memberEffectDefs = ctx.cache.member[id].effects;
-    for (const effectKey in memberEffectDefs) {
-      const effect = memberEffectDefs[effectKey];
-
-      const result = selectApply(ctx, when, effect, event);
-
-      if (result) {
-        toApply.push(result);
-      }
-    }
-  }
-
-  if (ctx.cache.gameId === GI) {
-    for (const effect of ctx.cache.teamResonance.effects) {
-      const result = selectApply(ctx, when, effect, event);
-
-      if (result) {
-        toApply.push(result);
-      }
-    }
-  }
+  const removeQueue = scanEffects(ctx, when, event, 'remove');
+  const useQueue = scanEffects(ctx, when, event, 'use');
+  const applyQueue = scanApply(ctx, when, event);
 
   // Execute
-  for (const { state, index, fieldId } of toRemove) {
+  for (const { state, index, fieldId } of removeQueue) {
     const { store, effect } = state;
     if (store[effect.key] !== state) continue;
     executeRemove(ctx, state, index, fieldId);
   }
 
-  for (const { state, index, fieldId } of toUse) {
+  for (const { state, index, fieldId } of useQueue) {
     const { store, effect } = state;
     if (store[effect.key] !== state) continue;
     if (state.useCooldown) continue;
     executeUse(ctx, state, index, fieldId);
   }
 
-  for (const { effect, apply, applier } of toApply) {
+  for (const { effect, apply, applier } of applyQueue) {
     if (ctx.states.applyCooldowns[effect.key]) continue;
     runApplyEffect(ctx, effect, apply, { applier });
 
