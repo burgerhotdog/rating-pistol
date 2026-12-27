@@ -15232,7 +15232,7 @@
     "hexerei": true,
     "effects": [
       {
-        "ref": "skill_Phantom",
+        "ref": "skill_phantomTicks",
         "apply": {
           "when": "use",
           "filter": {
@@ -15250,7 +15250,7 @@
         }
       },
       {
-        "ref": "skill_PhantomExplosion",
+        "ref": "skill_phantomExplosion",
         "apply": {
           "when": "use",
           "filter": {
@@ -15267,7 +15267,7 @@
         }
       },
       {
-        "ref": "illusoryBubble",
+        "ref": "burst_illusoryBubble",
         "apply": {
           "when": "use",
           "filter": {
@@ -15287,45 +15287,31 @@
             },
             "states": {
               "aura": {
-                "NOT": {
-                  "HAS": "frozen"
-                }
+                "NOT_HAS": "frozen"
               }
             }
           },
-          "action": "elementalBurst.1",
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "omen",
-              "spec": {
-                "duration": 5000
-              }
-            },
-            {
-              "type": "use",
-              "ref": "witchsEveRite_unpoppedExtension"
-            }
-          ]
+          "commands": {
+            "type": "use",
+            "ref": "burst_illusoryBubbleExplosion"
+          }
         },
         "expire": {
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "omen",
-              "spec": {
-                "duration": 5000
-              }
-            },
-            {
-              "type": "use",
-              "ref": "witchsEveRite_unpoppedExtension"
-            }
-          ]
+          "commands": {
+            "type": "use",
+            "ref": "burst_illusoryBubbleExplosion"
+          }
         }
       },
       {
-        "ref": "omen",
+        "ref": "burst_illusoryBubbleExplosion",
+        "use": {
+          "when": "command",
+          "action": "elementalBurst.1"
+        }
+      },
+      {
+        "ref": "burst_omenUnpopped",
         "stores": "global",
         "apply": {
           "when": "use",
@@ -15335,6 +15321,32 @@
             }
           }
         },
+        "remove": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          }
+        },
+        "buff": {
+          "statRefs": {
+            "dmgBonus%": "elementalBurst.2"
+          }
+        }
+      },
+      {
+        "ref": "burst_omen",
+        "stores": "global",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
+          "durationRef": "elementalBurst.3"
+        },
         "buff": {
           "statRefs": {
             "dmgBonus%": "elementalBurst.2"
@@ -15343,7 +15355,7 @@
         "expire": {
           "commands": {
             "type": "remove",
-            "ref": "witchsEveRite_3"
+            "ref": "witchsEveRite_extendOmen"
           }
         }
       },
@@ -15363,7 +15375,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchsEveRite_1",
+        "ref": "witchsEveRite_astralGlowOfMercury",
         "stores": "$ally",
         "apply": {
           "when": "hit",
@@ -15391,7 +15403,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchsEveRite_2",
+        "ref": "witchsEveRite_consumeAstralGlowOfMercury",
         "use": {
           "by": "$ally",
           "when": "reaction",
@@ -15402,7 +15414,7 @@
           },
           "commands": {
             "type": "remove",
-            "ref": "witchsEveRite_1"
+            "ref": "witchsEveRite_astralGlowOfMercury"
           }
         }
       },
@@ -15410,7 +15422,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchsEveRite_3",
+        "ref": "witchsEveRite_extendOmen",
         "apply": {
           "when": "use",
           "filter": {
@@ -15420,50 +15432,51 @@
           },
           "uses": 4
         },
-        "use": {
-          "when": "hit",
-          "filter": {
-            "action": {
-              "damage": {
-                "type": [
-                  "normalAttack",
-                  "chargedAttack"
-                ]
+        "use": [
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
+                }
+              },
+              "effectStacks": {
+                "HAS": "burst_omen"
+              }
+            },
+            "cooldown": 500,
+            "commands": {
+              "type": "apply",
+              "ref": "burst_omen",
+              "spec": {
+                "duration": 2000,
+                "extend": true
               }
             }
           },
-          "cooldown": 500,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "witchsEveRite_unpoppedExtension",
-              "filter": {
-                "effectStacks": {
-                  "HAS": "illusoryBubble"
+          {
+            "when": "hit",
+            "filter": {
+              "action": {
+                "damage": {
+                  "type": [
+                    "normalAttack",
+                    "chargedAttack"
+                  ]
                 }
-              },
-              "spec": {
-                "duration": 2000,
-                "extend": true
               }
             },
-            {
+            "cooldown": 500,
+            "commands": {
               "type": "apply",
-              "ref": "omen",
-              "filter": {
-                "effectStacks": {
-                  "NOT": {
-                    "HAS": "illusoryBubble"
-                  }
-                }
-              },
-              "spec": {
-                "duration": 2000,
-                "extend": true
-              }
+              "ref": "witchsEveRite_unpoppedExtension"
             }
-          ]
-        }
+          }
+        ]
       },
       {
         "enable": {
@@ -15474,10 +15487,15 @@
           "when": "command"
         },
         "use": {
-          "when": "command",
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": "elementalBurst.1"
+            }
+          },
           "commands": {
             "type": "apply",
-            "ref": "omen",
+            "ref": "burst_omen",
             "spec": {
               "duration": 2000,
               "extend": true
@@ -15497,7 +15515,10 @@
               "HAS": "damage"
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "duration": 8000
@@ -15506,20 +15527,10 @@
           {
             "filter": {
               "action": {
-                "AND": [
-                  {
-                    "damage": {
-                      "type": "swirl",
-                      "element": "hydro"
-                    }
-                  },
-                  {
-                    "NOT": {
-                      "ownerId": 10000041,
-                      "ref": "elementalBurst.1"
-                    }
-                  }
-                ]
+                "damage": {
+                  "type": "swirl",
+                  "element": "hydro"
+                }
               }
             },
             "stats": {
@@ -15546,7 +15557,6 @@
       },
       {
         "rank": 1,
-        "ref": "c1Enhancement",
         "stores": "global",
         "apply": {
           "by": "$team",
@@ -15557,7 +15567,10 @@
               "HAS": "damage"
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "duration": 8000
@@ -15569,10 +15582,6 @@
                 "damage": {
                   "type": "swirl",
                   "element": "hydro"
-                },
-                "NOT": {
-                  "ownerId": 10000041,
-                  "ref": "elementalBurst.1"
                 }
               }
             },
@@ -15600,6 +15609,7 @@
       },
       {
         "rank": 2,
+        "ref": "c2_chargedAttackAfterBurst",
         "apply": {
           "when": "use",
           "filter": {
@@ -15621,7 +15631,7 @@
           },
           "commands": {
             "type": "apply",
-            "ref": "triggeredCa",
+            "ref": "c2_chargedAttack",
             "spec": {
               "uses": 1,
               "offset": 500
@@ -15631,7 +15641,7 @@
       },
       {
         "rank": 2,
-        "ref": "triggeredCa",
+        "ref": "c2_chargedAttack",
         "apply": {
           "when": "command"
         },
@@ -15666,7 +15676,10 @@
         "buff": {
           "filter": {
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "stats": {
@@ -15683,7 +15696,10 @@
               "HAS": "hexerei"
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "stats": {
@@ -15701,7 +15717,10 @@
               }
             },
             "effectStacks": {
-              "HAS": "omen"
+              "HAS": [
+                "burst_unpoppedOmen",
+                "burst_omen"
+              ]
             }
           },
           "stats": {
@@ -16025,21 +16044,21 @@
               "multipliers": [
                 {
                   "flat": [
-                    4,
-                    4,
-                    4,
-                    4.5,
-                    4.5,
-                    4.5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5,
-                    5
+                    4000,
+                    4000,
+                    4000,
+                    4500,
+                    4500,
+                    4500,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000,
+                    5000
                   ]
                 }
               ]

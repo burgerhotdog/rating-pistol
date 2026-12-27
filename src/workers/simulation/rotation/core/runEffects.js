@@ -55,6 +55,22 @@ function selectUse(ctx, when, state, event, storeOwnerId) {
   }
 }
 
+function selectApply(ctx, when, effect, event) {
+  if (!effect.apply || ctx.states.applyCooldowns[effect.key]) return;
+
+  const applier = event.ownerId ?? event.action?.ownerId ?? effect.ownerId;
+  const ownerField = effect.ownerId === ctx.states.onFieldId ? 'onField' : 'offField';
+
+  for (const apply of effect.apply) {
+    if (apply.when !== when) continue;
+    if (!handleBy(ctx, apply.by, applier, effect.ownerId, effect.ownerId)) continue;
+    if (apply.field && apply.field !== ownerField) continue;
+    if (!ctx.runFilter(apply.filter, effect.ownerId, event, applier)) continue;
+
+    return { effect, apply, applier };
+  }
+}
+
 function scanEffects(ctx, when, event, type) {
   const queue = [];
 
@@ -162,17 +178,35 @@ export function runEffects(ctx, when, event = {}) {
   }
 
   // Handle apply
+  const toApply = [];
   for (const id in ctx.cache.member) {
     const memberEffectDefs = ctx.cache.member[id].effects;
     for (const effectKey in memberEffectDefs) {
       const effect = memberEffectDefs[effectKey];
-      tryApply(ctx, when, effect, event);
+
+      const result = selectApply(ctx, when, effect, event);
+
+      if (result) {
+        toApply.push(result);
+      }
     }
   }
 
   if (ctx.cache.gameId === GI) {
     for (const effect of ctx.cache.teamResonance.effects) {
-      tryApply(ctx, when, effect, event);
+      const result = selectApply(ctx, when, effect, event);
+
+      if (result) {
+        toApply.push(result);
+      }
+    }
+  }
+  for (const { effect, apply, applier } of toApply) {
+    runApplyEffect(ctx, effect, apply, { applier });
+
+    const commands = apply.commands;
+    if (commands) {
+      ctx.runCommands(commands, effect.ownerId, applier);
     }
   }
 }

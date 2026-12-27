@@ -118,7 +118,7 @@ Characters:
     Mavuika
         No constellations
     Mona
-        Omen duration not skill level reliant
+        C2 no 20% chance auto charged attack
         C6 first half not enabled
     Mika
         No C1
