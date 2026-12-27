@@ -142,7 +142,6 @@ Characters:
         A4 is every 10%
         No C6
     Nicole
-        coordinated attack uses own stats
         No constellations
     Ningguang
         No A4

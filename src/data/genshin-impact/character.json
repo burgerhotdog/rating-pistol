@@ -9188,7 +9188,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchesEveRite_1",
+        "ref": "witchsEveRite_1",
         "stores": "$team",
         "apply": {
           "by": "$team",
@@ -9250,7 +9250,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchesEveRite_2",
+        "ref": "witchsEveRite_2",
         "stores": "$team",
         "apply": {
           "by": "$team",
@@ -17108,7 +17108,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchesEveRite_small",
+        "ref": "witchsEveRite_small",
         "stores": "$team",
         "apply": {
           "when": "use",
@@ -17133,7 +17133,7 @@
         "enable": {
           "secretRite": true
         },
-        "ref": "witchesEveRite_large",
+        "ref": "witchsEveRite_large",
         "stores": "$team",
         "apply": {
           "when": "use",
@@ -78211,7 +78211,7 @@
         }
       },
       {
-        "ref": "witchesEveRite",
+        "ref": "witchsEveRite",
         "enable": {
           "secretRite": true
         },
@@ -79499,25 +79499,16 @@
     "hexerei": true,
     "effects": [
       {
-        "ref": "graceOfKenosis",
+        "ref": "skill_graceOfKenosis",
         "stores": "$team",
         "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalSkill.0"
             }
           },
-          "duration": 20000,
-          "commands": [
-            {
-              "type": "apply",
-              "ref": "guidanceOfKenosis",
-              "spec": {
-                "duration": 20000
-              }
-            }
-          ]
+          "duration": 20000
         },
         "buff": {
           "specRefs": {
@@ -79528,140 +79519,24 @@
               "maxValue": "elementalSkill.2"
             }
           }
-        }
-      },
-      {
-        "ref": "guidanceOfKenosis",
-        "stores": "$team",
-        "apply": {
-          "when": "command"
         },
-        "buff": {
-          "filter": {
-            "OR": [
-              {
-                "AND": [
-                  {
-                    "field": "onField"
-                  },
-                  {
-                    "OR": [
-                      {
-                        "character": {
-                          "hexerei": true
-                        }
-                      },
-                      {
-                        "effectStacks": {
-                          "HAS": "observeDone"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "AND": [
-                  {
-                    "character": {
-                      "id": 10000131
-                    }
-                  },
-                  {
-                    "effectStacks": {
-                      "HAS": "nicoleGuidanceUpgrade"
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          "stats": {
-            "atk": 300
-          }
+        "expire": {
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "a1_guidanceOfTheosis"
+            },
+            {
+              "type": "remove",
+              "ref": "a4_selfGuidanceOfTheosis"
+            }
+          ]
         }
       },
       {
-        "ref": "observeStart",
+        "ref": "burst_silentContemplation",
         "apply": {
-          "by": "$team",
-          "when": "swapOn",
-          "filter": {
-            "AND": [
-              {
-                "character": {
-                  "NOT": {
-                    "HAS": "hexerei"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "graceOfKenosis"
-                }
-              }
-            ]
-          },
-          "uses": 1,
-          "offset": 3000
-        },
-        "remove": {
-          "when": "swapOff"
-        },
-        "use": {
-          "when": "interval",
-          "commands": {
-            "type": "apply",
-            "ref": "observeDone"
-          }
-        }
-      },
-      {
-        "ref": "observeDone",
-        "apply": {
-          "when": "command"
-        },
-        "remove": {
-          "when": "swapOff"
-        }
-      },
-      {
-        "ref": "nicoleGuidanceUpgrade",
-        "apply": {
-          "by": "$team",
-          "when": "hit",
-          "filter": {
-            "AND": [
-              {
-                "action": {
-                  "AND": [
-                    {
-                      "HAS": "damage"
-                    },
-                    {
-                      "damage": {
-                        "NOT": {
-                          "element": "physical"
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "graceOfKenosis"
-                }
-              }
-            ]
-          },
-          "duration": 8000
-        }
-      },
-      {
-        "ref": "silentContemplation",
-        "apply": {
-          "when": "hit",
+          "when": "use",
           "filter": {
             "action": {
               "ref": "elementalBurst.0"
@@ -79674,29 +79549,103 @@
           "by": "$team",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 3000,
-          "action": "elementalBurst.1"
+          "commands": {
+            "type": "rule",
+            "rule": "nicole_arcaneProjection"
+          }
+        }
+      },
+      {
+        "ref": "a1_observe",
+        "stores": "$applier",
+        "apply": {
+          "by": "$ally",
+          "when": "swapOn",
+          "filter": {
+            "character": {
+              "NOT_HAS": "hexerei"
+            },
+            "effectStacks": {
+              "HAS": "skill_graceOfKenosis"
+            }
+          },
+          "duration": 3000
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "expire": {
+          "commands": {
+            "type": "apply",
+            "ref": "a1_guidanceOfTheosis"
+          }
+        }
+      },
+      {
+        "ref": "a1_guidanceOfTheosis",
+        "stores": "$applier",
+        "apply": {
+          "by": "$ally",
+          "when": "swapOn",
+          "filter": {
+            "character": {
+              "HAS": "hexerei"
+            },
+            "effectStacks": {
+              "HAS": "skill_graceOfKenosis"
+            }
+          }
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "atk": 300
+          }
+        }
+      },
+      {
+        "ref": "a4_selfGuidanceOfTheosis",
+        "apply": {
+          "by": "$team",
+          "when": "hit",
+          "filter": {
+            "field": "onField",
+            "action": {
+              "HAS": "damage"
+            },
+            "effectStacks": {
+              "HAS": "skill_graceOfKenosis"
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "stats": {
+            "atk": 300
+          }
         }
       },
       {
         "enable": {
           "secretRite": true
         },
+        "ref": "witchsEveRite",
+        "stores": "$team",
         "buff": {
           "filter": {
+            "character": {
+              "HAS": "hexerei"
+            },
             "action": {
-              "ref": "elementalBurst.1"
+              "key": "10000131.10000131:elementalBurst.1"
             }
           },
           "specs": {
@@ -80012,7 +79961,7 @@
             }
           },
           {
-            "name": "Elemental Burst: Arcane Projection",
+            "name": "Arcane Projection",
             "damage": {
               "type": "elementalBurst",
               "multipliers": [
@@ -80047,8 +79996,7 @@
         "15045": 4
       },
       "rotation": [
-        "elementalSkill.0",
-        "elementalBurst.0"
+        "elementalSkill.0"
       ]
     },
     "teamPreset": [

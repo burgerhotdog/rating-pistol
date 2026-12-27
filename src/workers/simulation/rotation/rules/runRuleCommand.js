@@ -152,6 +152,22 @@ const ruleHandlers = {
     }
   },
 
+  nicole_arcaneProjection(ctx) {
+    const { onFieldId } = ctx.states;
+    const { element } = CHARACTER[GI][onFieldId];
+
+    const projectionAction = ctx.cache.member[10000131].actions['elementalBurst.1'];
+
+    ctx.runAction({
+      ...projectionAction,
+      ownerId: onFieldId,
+      damage: {
+        ...projectionAction.damage,
+        element,
+      },
+    });
+  },
+
   oceanHuedClam(ctx, effect) {
     ctx.states.rules['oceanHuedClam'] = {
       ownerId: effect.ownerId,
@@ -170,29 +186,6 @@ const ruleHandlers = {
     delete ctx.states.rules.oceanHuedClam;
   },
 
-  hsin_extraBoon(ctx) {
-    applyUnisonBoon(ctx, 'hsin_extraBoon');
-  },
-
-  hsin_extraBoonS6(ctx) {
-    applyUnisonBoon(ctx, 'hsin_extraBoonS6');
-  },
-
-  luuk_tuneStrainStacks(ctx) {
-    ctx.states.tune.ruleStacks += 2;
-  },
-
-  qingxiao_tuneStrainStack(ctx) {
-    ctx.states.tune.ruleStacks++;
-  },
-
-  denia_resetStrainTimeLeft(ctx) {
-    const tuneState = ctx.states.tune;
-    if (tuneState.interfered === 'tuneStrain') {
-      tuneState.interferedTimeLeft = 30000;
-    }
-  },
-
   roverAero_skill(ctx) {
     const negativeStatusStore = ctx.states.negativeStatuses;
   
@@ -203,6 +196,29 @@ const ruleHandlers = {
   
       inflictStatus(ctx, 'aeroErosion', stacks);
     }
+  },
+
+  luuk_tuneStrainStacks(ctx) {
+    ctx.states.tune.ruleStacks += 2;
+  },
+
+  denia_resetStrainTimeLeft(ctx) {
+    const tuneState = ctx.states.tune;
+    if (tuneState.interfered === 'tuneStrain') {
+      tuneState.interferedTimeLeft = 30000;
+    }
+  },
+
+  qingxiao_tuneStrainStack(ctx) {
+    ctx.states.tune.ruleStacks++;
+  },
+
+  hsin_extraBoon(ctx) {
+    applyUnisonBoon(ctx, 'hsin_extraBoon');
+  },
+
+  hsin_extraBoonS6(ctx) {
+    applyUnisonBoon(ctx, 'hsin_extraBoonS6');
   },
 };
 
