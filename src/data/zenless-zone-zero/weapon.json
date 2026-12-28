@@ -1227,7 +1227,6 @@
     "effects": []
   },
   "14118": {
-    "disabled": true,
     "name": "Fusion Compiler",
     "version": 1.0,
     "id": 14118,
@@ -1238,7 +1237,42 @@
       "baseAtk": 684,
       "penRatio%": 0.24
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.12,
+              0.24
+            ]
+          }
+        }
+      },
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": [
+                "specialAttack",
+                "exSpecialAttack"
+              ]
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "stats": {
+            "anomalyProficiency": [
+              25,
+              50
+            ]
+          }
+        },
+        "maxStacks": 3,
+        "independentStacks": true
+      }
+    ]
   },
   "14119": {
     "disabled": true,

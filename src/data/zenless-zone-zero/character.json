@@ -22022,7 +22022,13 @@
         ]
       }
     },
-    "memberPreset": {}
+    "memberPreset": {
+      "weaponId": 14118,
+      "setCounts": {
+        "32400": 4,
+        "31100": 2
+      }
+    }
   },
   "1191": {
     "disabled": true,
