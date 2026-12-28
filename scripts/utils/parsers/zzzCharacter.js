@@ -253,14 +253,36 @@ export function parseSkills(data) {
 
         const multipliers = [];
         let anomalySum = 0;
+        let energyRegenSum = 0;
+        let adrenalineSum = 0;
+        let decibelRegenSum = 0;
+        let corruptionShieldReductionSum = 0;
         for (const { skillId, n } of terms) {
           const data = propSubEntry.param[skillId];
           if (!data) continue;
 
-          const { main, growth, attribute_infliction } = data;
+          const { main, growth, attribute_infliction, sp_recovery: energyRegen, rp_recovery: adrenaline, fever_recovery: decibelRegen, ether_purify: corruptionShieldReduction } = data;
 
-          if (part === 'damage' && attribute_infliction > 0) {
-            anomalySum += attribute_infliction / n;
+          if (part === 'damage') {
+            if (attribute_infliction > 0) {
+              anomalySum += attribute_infliction / n;
+            }
+
+            if (energyRegen > 0) {
+              energyRegenSum += energyRegen / n;
+            }
+
+            if (adrenaline > 0) {
+              adrenalineSum += adrenaline / n;
+            }
+
+            if (decibelRegen > 0) {
+              decibelRegenSum += decibelRegen / n;
+            }
+
+            if (corruptionShieldReduction > 0) {
+              corruptionShieldReductionSum += corruptionShieldReduction / n;
+            }
           }
 
           multipliers.push({
@@ -270,7 +292,11 @@ export function parseSkills(data) {
             ...(n > 1 && { times: n }),
           });
         }
-        anomalySum = round(anomalySum / 10000, 4);
+        anomalySum = round(anomalySum / 100, 2);
+        energyRegenSum = round(energyRegenSum / 10000, 4);
+        adrenalineSum = round(adrenalineSum / 10000, 4);
+        decibelRegenSum = round(decibelRegenSum / 10000, 4);
+        corruptionShieldReductionSum = round(corruptionShieldReductionSum / 100, 2);
 
         if (!multipliers.length) continue;
 
@@ -287,6 +313,22 @@ export function parseSkills(data) {
 
         if (anomalySum) {
           action.anomaly = anomalySum;
+        }
+
+        if (energyRegenSum) {
+          action.energyRegen = energyRegenSum;
+        }
+
+        if (adrenalineSum) {
+          action.adrenaline = adrenalineSum;
+        }
+
+        if (decibelRegenSum) {
+          action.decibelRegen = decibelRegenSum;
+        }
+
+        if (corruptionShieldReductionSum) {
+          action.corruptionShieldReduction = corruptionShieldReductionSum;
         }
 
         action[part] = { multipliers };

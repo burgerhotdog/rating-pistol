@@ -1,4 +1,4 @@
-const LIMIT = 30;
+const LIMIT = 3000;
 
 const HANDLERS = {
   physical(ctx, action) {
