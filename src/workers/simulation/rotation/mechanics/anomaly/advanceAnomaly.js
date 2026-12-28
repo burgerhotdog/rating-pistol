@@ -1,9 +1,9 @@
 export function getAnomalyBoundary(ctx) {
-  const anomalyStore = ctx.states.anomaly;
+  const { cooldown, timeLeft } = ctx.states.anomaly;
   let boundary = Infinity;
 
-  boundary = Math.min(boundary, anomalyStore.cooldown);
-  boundary = Math.min(boundary, anomalyStore.timeLeft);
+  boundary = Math.min(boundary, cooldown > 0 ? cooldown : Infinity);
+  boundary = Math.min(boundary, timeLeft > 0 ? timeLeft : Infinity);
 
   return boundary;
 }
@@ -11,24 +11,40 @@ export function getAnomalyBoundary(ctx) {
 export function advanceAnomalyState(ctx, step) {
   const anomalyStore = ctx.states.anomaly;
 
-  anomalyStore.cooldown -= step;
-  anomalyStore.timeLeft -= step;
+  if (anomalyStore.cooldown) {
+    anomalyStore.cooldown = Math.max(0, anomalyStore.cooldown - step);
+  }
+
+  if (anomalyStore.timeLeft) {
+    anomalyStore.timeLeft = Math.max(0, anomalyStore.timeLeft - step);
+  }
 }
 
 export function fireAnomalyState(ctx) {
   const anomalyStore = ctx.states.anomaly;
 
   if (anomalyStore.current === 'burn' && anomalyStore.cooldown === 0) {
-    // burn tick
-    anomalyStore.usesLeft--;
+    if (ctx.saveSnapshots) {
+      ctx.snapshots.push({
+        ...anomalyStore.snapshot,
+        onFieldId: ctx.states.onFieldId,
+        runtime: ctx.states.runtime,
+      });
+    }
+
+    ctx.runEffects('hit', { action: { damage: { type: 'burn', element: 'fire' } } })
+
     anomalyStore.cooldown = 500;
   }
 
-  if (anomalyStore.usesLeft === 0 || anomalyStore.timeLeft === 0) {
+  if (anomalyStore.timeLeft === 0) {
     // if freeze, do shatter tick
     anomalyStore.current = null;
+    anomalyStore.element = null;
+    anomalyStore.timeLeft = 0;
     anomalyStore.usesLeft = 0;
     anomalyStore.cooldown = 0;
-    anomalyStore.ownerId = null;
+    anomalyStore.ratio = null;
+    anomalyStore.snapshot = null;
   }
 }

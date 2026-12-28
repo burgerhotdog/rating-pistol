@@ -50,13 +50,15 @@ function getUsedAttrs(rxnElement) {
 
 export function buildSnapshot(ctx, rxnMultiplier, element) {
   const mockAction = { damage: { type: 'stellarSwirl', element } };
+  const specSourceBuffMap = ctx.specId
+    ? ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap
+    : null;
 
   const allMemberBuffs = {};
   for (const memberId of ctx.cache.memberIds) {
     const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId, action: mockAction });
-    const { buffMap: sourceBuffMap } = ctx.getBuffMap({ memberId, ignoreSpecs: true });
 
-    allMemberBuffs[memberId] = { buffMap, buffSpecs, sourceBuffMap };
+    allMemberBuffs[memberId] = { buffMap, buffSpecs };
   }
 
   return {
@@ -71,6 +73,7 @@ export function buildSnapshot(ctx, rxnMultiplier, element) {
       elevation: true,
       memo: {},
       allMemberBuffs,
+      specSourceBuffMap,
       scale: 1,
       part: 'damage',
       formula: (statMap) => damageFormula(statMap, rxnMultiplier, element),

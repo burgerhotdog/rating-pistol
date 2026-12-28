@@ -13,7 +13,7 @@ import {
 import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
 import { calcStunMult } from '../../mechanics/daze';
-import { applyAnomaly } from '../../mechanics/anomaly';
+import { applyAnomaly, fireAnomaly } from '../../mechanics/anomaly';
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './modifyAction';
 import { handleHealing } from './healing';
@@ -190,6 +190,10 @@ export function runAction(ctx, rawAction, options = {}) {
     }
 
     ctx.runEffects('hit', { action, damageSnapshot: hitDamageSnapshot });
+
+    if (gameId === ZZZ) {
+      fireAnomaly(ctx, action);
+    }
   }
 
   advanceTimeTo(duration);

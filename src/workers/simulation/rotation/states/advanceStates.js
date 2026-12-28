@@ -28,6 +28,11 @@ import {
   fireUnison,
 } from '../mechanics/unison';
 import {
+  getAnomalyBoundary,
+  advanceAnomalyState,
+  fireAnomalyState,
+} from '../mechanics/anomaly';
+import {
   advanceDaze,
 } from '../mechanics/daze';
 import {
@@ -61,6 +66,13 @@ const getBoundary = (ctx) => {
     );
   }
 
+  if (gameId === ZZZ) {
+    boundary = Math.min(
+      boundary,
+      getAnomalyBoundary(ctx),
+    );
+  }
+
   return boundary;
 };
 
@@ -83,6 +95,7 @@ const advanceTimers = (ctx, step) => {
   }
 
   if (gameId === ZZZ) {
+    advanceAnomalyState(ctx, step);
     advanceDaze(ctx, step);
   }
 
@@ -103,6 +116,10 @@ const fireDue = (ctx) => {
   if (gameId === WW) {
     fireNegativeStatusTicks(ctx);
     fireUnison(ctx);
+  }
+
+  if (gameId === ZZZ) {
+    fireAnomalyState(ctx);
   }
 
   fireEffectUses(ctx);

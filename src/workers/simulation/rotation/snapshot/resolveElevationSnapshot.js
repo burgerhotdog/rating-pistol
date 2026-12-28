@@ -13,7 +13,9 @@ export function resolveElevationSnapshot(ctx, snapshot) {
   const { memberIds } = ctx.cache;
   const {
     memo,
+    ratio,
     allMemberBuffs,
+    specSourceBuffMap,
     formula,
     splitScale = 1,
     scale = 1,
@@ -22,10 +24,14 @@ export function resolveElevationSnapshot(ctx, snapshot) {
 
   const calculate = (testBuildMap) => {
     const testBuffMap = ctx.specId
-      ? toMergedObj(testBuildMap, allMemberBuffs[ctx.specId].sourceBuffMap)
+      ? toMergedObj(testBuildMap, specSourceBuffMap)
       : null;
 
-    const memberDamageValues = memberIds.map((memberId) => {
+    const membersToResolve = ratio
+      ? Object.keys(ratio).map(Number)
+      : memberIds;
+
+    const memberDamageValues = membersToResolve.map((memberId) => {
       const isSpecMember = memberId === ctx.specId;
       const buildMap = isSpecMember ? testBuildMap : ctx.buildMaps[memberId];
       const { buffMap, buffSpecs } = allMemberBuffs[memberId];
@@ -44,9 +50,14 @@ export function resolveElevationSnapshot(ctx, snapshot) {
       return formula(statMap);
     });
 
-    return splitScale * memberDamageValues
-      .sort((a, b) => b - a)
-      .reduce((acc, value, index) => acc + value * ELEVATIONS[index], 0);
+    const completeValue = ratio
+      ? memberDamageValues
+        .reduce((acc, value, index) => acc + value * Object.values(ratio)[index], 0)
+      : memberDamageValues
+        .sort((a, b) => b - a)
+        .reduce((acc, value, index) => acc + value * ELEVATIONS[index], 0);
+
+    return splitScale * completeValue;
   };
 
   if (!ctx.specId) {

@@ -64,6 +64,12 @@ export const initStates = (gameId, memberIds) => {
       },
       anomaly: {
         buildup: {},
+        current: null,
+        timeLeft: 0,
+        usesLeft: 0,
+        cooldown: 0,
+        ratio: null,
+        snapshot: null,
       },
     }),
   };

@@ -71,13 +71,15 @@ function handleLunarCrystallize(snapshot) {
 export function buildSnapshot(ctx, rxnKey) {
   const rxnElem = rxnKey === 'lunarCharged' ? 'electro' : 'geo';
   const mockAction = { damage: { type: rxnKey, element: rxnElem } };
+  const specSourceBuffMap = ctx.specId
+    ? ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap
+    : null;
 
   const allMemberBuffs = {};
   for (const memberId of ctx.cache.memberIds) {
     const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId, action: mockAction });
-    const { buffMap: sourceBuffMap } = ctx.getBuffMap({ memberId, ignoreSpecs: true });
 
-    allMemberBuffs[memberId] = { buffMap, buffSpecs, sourceBuffMap };
+    allMemberBuffs[memberId] = { buffMap, buffSpecs };
   }
 
   const snapshot = {
@@ -88,6 +90,7 @@ export function buildSnapshot(ctx, rxnKey) {
       elevation: true,
       memo: {},
       allMemberBuffs,
+      specSourceBuffMap,
       scale: 1,
       part: 'damage',
     },
