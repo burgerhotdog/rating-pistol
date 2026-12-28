@@ -142,14 +142,8 @@
                   ]
                 },
                 {
-                  "AND": [
-                    {
-                      "reaction": "swirl"
-                    },
-                    {
-                      "elements": "electro"
-                    }
-                  ]
+                  "reaction": "swirl",
+                  "elements": "electro"
                 }
               ]
             }
@@ -1279,21 +1273,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "stoicsSymbol": 1
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "stoicsSymbol": 1
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -1316,21 +1304,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "stoicsSymbol": 2
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "stoicsSymbol": 2
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -1354,21 +1336,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "stoicsSymbol": 3
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "stoicsSymbol": 3
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -1584,25 +1560,19 @@
       {
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "states": {
-                  "shielded": {
-                    ">": 0
-                  }
-                }
-              },
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "normalAttack",
-                      "chargedAttack"
-                    ]
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
               }
-            ]
+            },
+            "states": {
+              "shielded": {
+                ">": 0
+              }
+            }
           },
           "stats": {
             "critRate%": [
@@ -3150,23 +3120,17 @@
       {
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "stellarConduct",
-                      "stellarSwirl"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "lakeHuedLament": 3
-                }
+            "action": {
+              "damage": {
+                "type": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "lakeHuedLament": 3
+            }
           },
           "stats": {
             "critDmg%": [
@@ -3602,20 +3566,14 @@
         "use": {
           "when": "interval",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "states": {
-                  "shielded": {
-                    "NOT": {
-                      ">": 0
-                    }
-                  }
+            "field": "onField",
+            "states": {
+              "shielded": {
+                "NOT": {
+                  ">": 0
                 }
               }
-            ]
+            }
           },
           "cooldown": 45000,
           "action": {
@@ -3835,20 +3793,14 @@
         "use": {
           "when": "interval",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "states": {
-                  "shielded": {
-                    "NOT": {
-                      ">": 0
-                    }
-                  }
+            "field": "onField",
+            "states": {
+              "shielded": {
+                "NOT": {
+                  ">": 0
                 }
               }
-            ]
+            }
           },
           "cooldown": 1000,
           "commands": {
@@ -4456,21 +4408,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "stoicsSymbol": 1
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "stoicsSymbol": 1
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -4493,21 +4439,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "stoicsSymbol": 2
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "stoicsSymbol": 2
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -4531,21 +4471,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "stoicsSymbol": 3
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "stoicsSymbol": 3
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -4911,21 +4845,15 @@
           {
             "when": "reaction",
             "filter": {
-              "AND": [
-                {
-                  "reaction": {
-                    "reaction": [
-                      "stellarConduct",
-                      "stellarSwirl"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "whichBuff": 1
-                  }
-                }
-              ]
+              "reaction": {
+                "reaction": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              },
+              "effectStacks": {
+                "whichBuff": 1
+              }
             },
             "cooldown": 12000,
             "commands": {
@@ -4939,21 +4867,15 @@
           {
             "when": "reaction",
             "filter": {
-              "AND": [
-                {
-                  "reaction": {
-                    "reaction": [
-                      "stellarConduct",
-                      "stellarSwirl"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "whichBuff": 2
-                  }
-                }
-              ]
+              "reaction": {
+                "reaction": [
+                  "stellarConduct",
+                  "stellarSwirl"
+                ]
+              },
+              "effectStacks": {
+                "whichBuff": 2
+              }
             },
             "cooldown": 12000,
             "commands": {
@@ -6934,21 +6856,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "unitySymbol": 1
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "unitySymbol": 1
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -6961,21 +6877,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "unitySymbol": 2
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "unitySymbol": 2
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -6988,21 +6898,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "unitySymbol": 3
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "unitySymbol": 3
+              }
             },
             "cooldown": 15000,
             "duration": 10000,
@@ -7843,22 +7747,16 @@
             "when": "hit",
             "field": "*",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "damage": {
-                      "element": "dendro"
-                    }
-                  }
-                },
-                {
-                  "states": {
-                    "aura": {
-                      "HAS": "burning"
-                    }
-                  }
+              "action": {
+                "damage": {
+                  "element": "dendro"
                 }
-              ]
+              },
+              "states": {
+                "aura": {
+                  "HAS": "burning"
+                }
+              }
             },
             "duration": 8000,
             "commands": {
@@ -8022,18 +7920,12 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "shield"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "atkBuff"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "shield"
+            },
+            "effectStacks": {
+              "HAS": "atkBuff"
+            }
           },
           "duration": 20000
         },
@@ -8221,23 +8113,17 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "normalAttack",
-                      "chargedAttack"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "pathOfConflict"
-                }
+            "action": {
+              "damage": {
+                "type": [
+                  "normalAttack",
+                  "chargedAttack"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "pathOfConflict"
+            }
           },
           "cooldown": 100,
           "commands": {
@@ -8254,23 +8140,17 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "pathOfConflict"
-                }
+            "action": {
+              "damage": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "pathOfConflict"
+            }
           },
           "cooldown": 100,
           "commands": {
@@ -8490,14 +8370,8 @@
                   ]
                 },
                 {
-                  "AND": [
-                    {
-                      "reaction": "swirl"
-                    },
-                    {
-                      "elements": "hydro"
-                    }
-                  ]
+                  "reaction": "swirl",
+                  "elements": "hydro"
                 }
               ]
             }
@@ -9891,20 +9765,14 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "chargedAttack"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "lawsOfTheBoard"
-                }
+            "action": {
+              "damage": {
+                "type": "chargedAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "lawsOfTheBoard"
+            }
           },
           "commands": {
             "type": "apply",
@@ -11318,20 +11186,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "damage": {
-                    "type": "normalAttack"
-                  }
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "skillUnleashed"
-                }
+            "action": {
+              "damage": {
+                "type": "normalAttack"
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "skillUnleashed"
+            }
           },
           "stacks": 2
         },
@@ -11937,16 +11799,10 @@
           "filter": {
             "action": {
               "damage": {
-                "AND": [
-                  {
-                    "type": "elementalSkill"
-                  },
-                  {
-                    "element": [
-                      "hydro",
-                      "dendro"
-                    ]
-                  }
+                "type": "elementalSkill",
+                "element": [
+                  "hydro",
+                  "dendro"
                 ]
               }
             }
@@ -12504,16 +12360,10 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "effectStacks": {
-                  "HAS": "buffIncreased"
-                }
-              }
-            ]
+            "field": "onField",
+            "effectStacks": {
+              "HAS": "buffIncreased"
+            }
           },
           "specs": {
             "atk%": {
@@ -12634,18 +12484,12 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "radiance": "stellarConduct"
-              },
-              {
-                "action": {
-                  "damage": {
-                    "type": "stellarConduct"
-                  }
-                }
+            "radiance": "stellarConduct",
+            "action": {
+              "damage": {
+                "type": "stellarConduct"
               }
-            ]
+            }
           },
           "stats": {
             "critDmg%": [
@@ -12928,14 +12772,8 @@
           "filter": {
             "action": {
               "damage": {
-                "AND": [
-                  {
-                    "type": "chargedAttack"
-                  },
-                  {
-                    "headshot": true
-                  }
-                ]
+                "type": "chargedAttack",
+                "headshot": true
               }
             }
           },
@@ -13756,21 +13594,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "unitySymbol": 1
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "unitySymbol": 1
+              }
             },
             "cooldown": 15000,
             "commands": [
@@ -13790,21 +13622,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "unitySymbol": 2
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "unitySymbol": 2
+              }
             },
             "cooldown": 15000,
             "commands": [
@@ -13824,21 +13650,15 @@
           {
             "when": "start",
             "filter": {
-              "AND": [
-                {
-                  "action": {
-                    "type": [
-                      "elementalSkill",
-                      "elementalBurst"
-                    ]
-                  }
-                },
-                {
-                  "effectStacks": {
-                    "unitySymbol": 3
-                  }
-                }
-              ]
+              "action": {
+                "type": [
+                  "elementalSkill",
+                  "elementalBurst"
+                ]
+              },
+              "effectStacks": {
+                "unitySymbol": 3
+              }
             },
             "cooldown": 15000,
             "commands": [

@@ -1,6 +1,6 @@
 // Keep in sync with the evaluator (or export ARITHMETIC_KEYS from there and import it).
-const ARITHMETIC_KEYS = new Set(['SUM', 'DIFF', 'MIN', 'MAX']);
-const LOGICAL_KEYS = new Set(['AND', 'OR', 'XOR', 'NOR', 'NOT']);
+const ARITHMETIC_KEYS = new Set(['SUM', 'DIFF']);
+const LOGICAL_KEYS = new Set(['AND', 'OR', 'XOR', 'NOT']);
 
 const isExpressionNode = (node) => Object.keys(node).some((key) => ARITHMETIC_KEYS.has(key));
 

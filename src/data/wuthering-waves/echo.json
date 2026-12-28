@@ -477,20 +477,14 @@
         "apply": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "blessingOfTime"
-                }
-              },
-              {
-                "action": {
-                  "damage": {
-                    "type": "resonanceSkill"
-                  }
-                }
+            "action": {
+              "damage": {
+                "type": "resonanceSkill"
               }
-            ]
+            },
+            "effectStacks": {
+              "HAS": "blessingOfTime"
+            }
           },
           "cooldown": 20000,
           "duration": 15000
@@ -1195,20 +1189,14 @@
       {
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "echoSkill.0"
-                }
-              },
-              {
-                "states": {
-                  "negativeStatuses": {
-                    "HAS": "spectroFrazzle"
-                  }
-                }
+            "action": {
+              "ref": "echoSkill.0"
+            },
+            "states": {
+              "negativeStatuses": {
+                "HAS": "spectroFrazzle"
               }
-            ]
+            }
           },
           "stats": {
             "dmgBonus%": 1

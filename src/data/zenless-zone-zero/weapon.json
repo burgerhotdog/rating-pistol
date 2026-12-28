@@ -1607,19 +1607,13 @@
           "when": "hit",
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "type": [
-                    "exSpecialAttack",
-                    "basicAttack"
-                  ]
-                },
-                {
-                  "damage": {
-                    "element": "ether"
-                  }
-                }
-              ]
+              "type": [
+                "exSpecialAttack",
+                "basicAttack"
+              ],
+              "damage": {
+                "element": "ether"
+              }
             }
           },
           "duration": 40000
@@ -1810,16 +1804,10 @@
         "buff": {
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "type": "exSpecialAttack"
-                },
-                {
-                  "damage": {
-                    "element": "wind"
-                  }
-                }
-              ]
+              "type": "exSpecialAttack",
+              "damage": {
+                "element": "wind"
+              }
             }
           },
           "stats": {
@@ -1836,16 +1824,10 @@
           "when": "use",
           "filter": {
             "action": {
-              "AND": [
-                {
-                  "type": "exSpecialAttack"
-                },
-                {
-                  "damage": {
-                    "element": "wind"
-                  }
-                }
-              ]
+              "type": "exSpecialAttack",
+              "damage": {
+                "element": "wind"
+              }
             }
           },
           "duration": 50000

@@ -8,7 +8,7 @@ import { COMPARISON_OPS, compare } from './comparison';
  *   "cryo"                          -> context equals / contains "cryo"
  *   [a, b, c]                       -> implicit OR of the items
  *   { key: filter, ... }            -> implicit AND; each key descends into context[key]
- *   { AND|OR|NOT|NOR|XOR: ... }     -> logical operators
+ *   { NOT|AND|OR|XOR: ... }         -> logical operators
  *   { HAS: "key" | [..] | "*" }     -> key existence check
  *   { NOT_HAS: "key" | [..] | "*" } -> negated key existence check
  *   { ">=": 2 }                     -> numeric comparison against the context (number only)
@@ -31,21 +31,51 @@ import { COMPARISON_OPS, compare } from './comparison';
  * ------------------------------------------------------------------ */
 
 const LOGICAL = {
-  NOT: (context, node)  => !evaluateFilter(context, node),
-  AND: (context, nodes) => nodes.every((n) => evaluateFilter(context, n)),
-  OR:  (context, nodes) => nodes.some((n) => evaluateFilter(context, n)),
-  NOR: (context, nodes) => !nodes.some((n) => evaluateFilter(context, n)),
-  XOR: (context, nodes) => nodes.filter((n) => evaluateFilter(context, n)).length === 1,
+  NOT: (context, node) => {
+    return !evaluateFilter(context, node);
+  },
+
+  AND: (context, nodes) => {
+    for (const node of nodes) {
+      if (!evaluateFilter(context, node)) return false;
+    }
+    return true;
+  },
+
+  OR: (context, nodes) => {
+    for (const node of nodes) {
+      if (evaluateFilter(context, node)) return true;
+    }
+    return false;
+  },
+
+  XOR: (context, nodes) => {
+    let count = 0;
+    for (const node of nodes) {
+      if (evaluateFilter(context, node)) count++;
+      if (count > 1) return false;
+    }
+    return count === 1;
+  },
 };
 
 const ARITHMETIC = {
-  SUM:  (terms) => terms.reduce((acc, term) => acc + term, 0),
-  DIFF: ([first = 0, ...rest]) => rest.reduce((acc, term) => acc - term, first),
-  MIN:  (terms) => Math.min(...terms),
-  MAX:  (terms) => Math.max(...terms),
-};
+  SUM: (terms) => {
+    let sum = 0;
+    for (const term of terms) {
+      sum += term;
+    }
+    return sum;
+  },
 
-const findArithmeticKey = (obj) => Object.keys(obj).find((key) => key in ARITHMETIC);
+  DIFF: ([first = 0, ...terms]) => {
+    let diff = first;
+    for (const term of terms) {
+      diff -= term;
+    }
+    return diff;
+  },
+};
 
 // Dotted path lookup, always returns a number (missing -> 0)
 function lookup(context, path) {
@@ -73,9 +103,16 @@ function resolveArithmetic(context, arithmeticKey, rawTerms) {
     if (typeof rawTerm === 'number') return rawTerm;
     if (typeof rawTerm === 'string') return lookup(context, rawTerm);
 
-    const termArithmeticKey = findArithmeticKey(rawTerm);
-    if (termArithmeticKey && Object.keys(rawTerm).length === 1) {
-      return resolveArithmetic(context, termArithmeticKey, rawTerm[termArithmeticKey]);
+    if (Object.hasOwn(rawTerm, 'SUM')) {
+      if (Object.keys(rawTerm).length === 1) {
+        return resolveArithmetic(context, 'SUM', rawTerm.SUM);
+      }
+    }
+
+    if (Object.hasOwn(rawTerm, 'DIFF')) {
+      if (Object.keys(rawTerm).length === 1) {
+        return resolveArithmetic(context, 'DIFF', rawTerm.DIFF);
+      }
     }
 
     return Number(evaluateFilter(context, rawTerm)); // filter -> 1 or 0
@@ -120,19 +157,25 @@ function evaluateHas(context, value) {
   return Object.hasOwn(context, value);
 }
 
+function evaluateNode(context, key, value) {
+  if (key === 'HAS') return evaluateHas(context, value);
+  if (key === 'NOT_HAS') return !evaluateHas(context, value);
+  if (Object.hasOwn(LOGICAL, key)) return LOGICAL[key](context, value);
+  if (COMPARISON_OPS.has(key)) return compare(context, key, value);
+  return evaluateFilter(context?.[key], value);
+}
+
 export function evaluateFilter(context, node) {
   if (node == null) return true;
   if (typeof node !== 'object') return toArray(context).includes(node);
   if (Array.isArray(node)) return node.some((sub) => evaluateFilter(context, sub));
 
-  const arithmeticKey = findArithmeticKey(node);
-  if (arithmeticKey) return evalExprNode(context, node, arithmeticKey);
+  if (Object.hasOwn(node, 'SUM')) return evalExprNode(context, node, 'SUM');
+  if (Object.hasOwn(node, 'DIFF')) return evalExprNode(context, node, 'DIFF');
 
-  return Object.entries(node).every(([key, value]) => {
-    if (key === 'HAS') return evaluateHas(context, value);
-    if (key === 'NOT_HAS') return !evaluateHas(context, value);
-    if (Object.hasOwn(LOGICAL, key)) return LOGICAL[key](context, value);
-    if (COMPARISON_OPS.has(key)) return compare(context, key, value);
-    return evaluateFilter(context?.[key], value);
-  });
+  for (const key in node) {
+    const value = node[key];
+    if (!evaluateNode(context, key, value)) return false;
+  }
+  return true;
 }

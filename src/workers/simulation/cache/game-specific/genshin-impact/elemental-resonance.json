@@ -137,29 +137,23 @@
           "by": "$team",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "states": {
-                  "OR": [
-                    {
-                      "shielded": {
-                        ">": 0
-                      }
-                    },
-                    {
-                      "aura": {
-                        "HAS": "lunarCrystallize"
-                      }
-                    }
-                  ]
+            "action": {
+              "HAS": "damage"
+            },
+            "states": {
+              "OR": [
+                {
+                  "shielded": {
+                    ">": 0
+                  }
+                },
+                {
+                  "aura": {
+                    "HAS": "lunarCrystallize"
+                  }
                 }
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+              ]
+            }
           },
           "duration": 15000
         },

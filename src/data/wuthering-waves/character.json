@@ -17693,31 +17693,25 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "demonHypostasis"
-                }
-              },
-              {
-                "action": {
-                  "ref": [
-                    "forteCircuit.0",
-                    "forteCircuit.1",
-                    "forteCircuit.2",
-                    "forteCircuit.3",
-                    "forteCircuit.4",
-                    "forteCircuit.5",
-                    "forteCircuit.6",
-                    "forteCircuit.7",
-                    "forteCircuit.8",
-                    "forteCircuit.9",
-                    "forteCircuit.10",
-                    "forteCircuit.11"
-                  ]
-                }
-              }
-            ]
+            "action": {
+              "ref": [
+                "forteCircuit.0",
+                "forteCircuit.1",
+                "forteCircuit.2",
+                "forteCircuit.3",
+                "forteCircuit.4",
+                "forteCircuit.5",
+                "forteCircuit.6",
+                "forteCircuit.7",
+                "forteCircuit.8",
+                "forteCircuit.9",
+                "forteCircuit.10",
+                "forteCircuit.11"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "demonHypostasis"
+            }
           },
           "stats": {
             "dmgBonus%": 0.015
@@ -21195,21 +21189,15 @@
         "use": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "forteCircuit.0",
-                    "forteCircuit.1"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "stardustResonance"
-                }
-              }
-            ]
+            "action": {
+              "ref": [
+                "forteCircuit.0",
+                "forteCircuit.1"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "stardustResonance"
+            }
           },
           "action": [
             "forteCircuit.3",
@@ -25314,25 +25302,19 @@
         "use": {
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "AND": [
-                    {
-                      "HAS": "earthCharm"
-                    },
-                    {
-                      "HAS": "yingHuo"
-                    }
-                  ]
+            "action": {
+              "HAS": "damage"
+            },
+            "effectStacks": {
+              "AND": [
+                {
+                  "HAS": "earthCharm"
+                },
+                {
+                  "HAS": "yingHuo"
                 }
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+              ]
+            }
           },
           "cooldown": 500,
           "action": {
@@ -30445,16 +30427,10 @@
           "by": "$team",
           "when": "hit",
           "filter": {
-            "AND": [
-              {
-                "field": "onField"
-              },
-              {
-                "action": {
-                  "HAS": "damage"
-                }
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "HAS": "damage"
+            }
           },
           "cooldown": 1200,
           "action": "resonanceSkill.1"
@@ -34028,18 +34004,12 @@
           "by": "$team",
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "type": "introSkill"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "rulersRealm"
-                }
-              }
-            ]
+            "action": {
+              "type": "introSkill"
+            },
+            "effectStacks": {
+              "HAS": "rulersRealm"
+            }
           },
           "action": {
             "shield": {
@@ -51190,18 +51160,12 @@
         "apply": {
           "when": "end",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "normalAttack.8"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "swordOfDivinitysShadow"
-                }
-              }
-            ]
+            "action": {
+              "ref": "normalAttack.8"
+            },
+            "effectStacks": {
+              "HAS": "swordOfDivinitysShadow"
+            }
           }
         },
         "rule": "mandateOfDivinity"
@@ -51212,18 +51176,12 @@
         "apply": {
           "when": "end",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "normalAttack.8"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "swordOfDiscordsShadow"
-                }
-              }
-            ]
+            "action": {
+              "ref": "normalAttack.8"
+            },
+            "effectStacks": {
+              "HAS": "swordOfDiscordsShadow"
+            }
           }
         }
       },
@@ -53300,18 +53258,12 @@
           "by": "$team",
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "HAS": "shield"
-                }
-              },
-              {
-                "effectStacks": {
-                  "HAS": "fullMoonDomain"
-                }
-              }
-            ]
+            "action": {
+              "HAS": "shield"
+            },
+            "effectStacks": {
+              "HAS": "fullMoonDomain"
+            }
           },
           "cooldown": 500,
           "duration": 10000
@@ -54847,26 +54799,20 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "flowingPanaceaReady"
-                }
-              },
-              {
-                "action": {
-                  "ref": [
-                    "normalAttack.2",
-                    "forteCircuit.0",
-                    "forteCircuit.1",
-                    "forteCircuit.2",
-                    "forteCircuit.3",
-                    "normalAttack.5",
-                    "introSkill.0"
-                  ]
-                }
-              }
-            ]
+            "action": {
+              "ref": [
+                "normalAttack.2",
+                "forteCircuit.0",
+                "forteCircuit.1",
+                "forteCircuit.2",
+                "forteCircuit.3",
+                "normalAttack.5",
+                "introSkill.0"
+              ]
+            },
+            "effectStacks": {
+              "HAS": "flowingPanaceaReady"
+            }
           },
           "duration": 20000,
           "commands": [
@@ -81475,25 +81421,19 @@
         "use": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "HAS": "maestroHecateEnhancedFollowUp"
+            "action": {
+              "OR": [
+                {
+                  "type": "echoSkill"
+                },
+                {
+                  "extraType": "echoSkill"
                 }
-              },
-              {
-                "action": {
-                  "OR": [
-                    {
-                      "type": "echoSkill"
-                    },
-                    {
-                      "extraType": "echoSkill"
-                    }
-                  ]
-                }
-              }
-            ]
+              ]
+            },
+            "effectStacks": {
+              "HAS": "maestroHecateEnhancedFollowUp"
+            }
           },
           "commands": [
             {
@@ -81508,20 +81448,14 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "field": "offField"
-              },
-              {
-                "action": {
-                  "ref": [
-                    "resonanceLiberation.3",
-                    "resonanceLiberation.4",
-                    "resonanceLiberation.5"
-                  ]
-                }
-              }
-            ]
+            "field": "offField",
+            "action": {
+              "ref": [
+                "resonanceLiberation.3",
+                "resonanceLiberation.4",
+                "resonanceLiberation.5"
+              ]
+            }
           }
         },
         "buff": {
@@ -81544,25 +81478,17 @@
         "apply": {
           "when": "start",
           "filter": {
-            "AND": [
-              {
-                "field": "offField"
-              },
-              {
-                "action": {
-                  "ref": [
-                    "resonanceLiberation.3",
-                    "resonanceLiberation.4",
-                    "resonanceLiberation.5"
-                  ]
-                }
-              },
-              {
-                "effectStacks": {
-                  "aftersound": 14
-                }
-              }
-            ]
+            "field": "offField",
+            "action": {
+              "ref": [
+                "resonanceLiberation.3",
+                "resonanceLiberation.4",
+                "resonanceLiberation.5"
+              ]
+            },
+            "effectStacks": {
+              "aftersound": 14
+            }
           }
         },
         "buff": {
@@ -82607,16 +82533,10 @@
         "ref": "basedBreath",
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": "forteCircuit.2"
-                }
-              },
-              {
-                "field": "onField"
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "ref": "forteCircuit.2"
+            }
           },
           "cooldown": 25000,
           "stats": {
@@ -82638,25 +82558,19 @@
         },
         "buff": {
           "filter": {
-            "AND": [
-              {
-                "action": {
-                  "ref": [
-                    "forteCircuit.3",
-                    "forteCircuit.4",
-                    "forteCircuit.5",
-                    "forteCircuit.6",
-                    "forteCircuit.7",
-                    "forteCircuit.8",
-                    "forteCircuit.9",
-                    "forteCircuit.10"
-                  ]
-                }
-              },
-              {
-                "field": "onField"
-              }
-            ]
+            "field": "onField",
+            "action": {
+              "ref": [
+                "forteCircuit.3",
+                "forteCircuit.4",
+                "forteCircuit.5",
+                "forteCircuit.6",
+                "forteCircuit.7",
+                "forteCircuit.8",
+                "forteCircuit.9",
+                "forteCircuit.10"
+              ]
+            }
           },
           "stats": {
             "critDmg%": 1.6
@@ -82838,21 +82752,15 @@
         "use": {
           "when": "inflict",
           "filter": {
-            "AND": [
-              {
-                "effectStacks": {
-                  "windbound": 6
-                }
-              },
-              {
-                "action": {
-                  "ref": [
-                    "forteCircuit.0",
-                    "forteCircuit.1"
-                  ]
-                }
-              }
-            ]
+            "action": {
+              "ref": [
+                "forteCircuit.0",
+                "forteCircuit.1"
+              ]
+            },
+            "effectStacks": {
+              "windbound": 6
+            }
           },
           "action": {
             "inflict": {
