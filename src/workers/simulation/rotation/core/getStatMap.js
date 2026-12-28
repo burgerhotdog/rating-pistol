@@ -1,4 +1,4 @@
-import { GI, WW } from '@/data';
+import { GI, WW, ZZZ } from '@/data';
 import { toStatMap, resolveSpecs } from '@/utils';
 import { getBuffRuleMult } from '../rules';
 
@@ -109,6 +109,12 @@ export const getBuffMap = (ctx, options = {}) => {
         if (unisonBoonStacks) {
           buffMap['vuln%'] = (buffMap['vuln%'] ?? 0) + unisonBoonStacks * 0.03;
         }
+      }
+    }
+
+    if (gameId === ZZZ) {
+      if (ctx.states.anomaly.frostbite) {
+        buffMap['critDmg'] = (buffMap['critDmg%'] ?? 0) + 0.1;
       }
     }
   }

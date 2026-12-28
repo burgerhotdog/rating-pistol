@@ -1,9 +1,11 @@
 export function getAnomalyBoundary(ctx) {
-  const { cooldown, timeLeft } = ctx.states.anomaly;
+  const { cooldown, timeLeft, flinch, frostbite } = ctx.states.anomaly;
   let boundary = Infinity;
 
   boundary = Math.min(boundary, cooldown > 0 ? cooldown : Infinity);
   boundary = Math.min(boundary, timeLeft > 0 ? timeLeft : Infinity);
+  boundary = Math.min(boundary, flinch > 0 ? flinch : Infinity);
+  boundary = Math.min(boundary, frostbite > 0 ? frostbite : Infinity);
 
   return boundary;
 }
@@ -17,6 +19,14 @@ export function advanceAnomalyState(ctx, step) {
 
   if (anomalyStore.timeLeft) {
     anomalyStore.timeLeft = Math.max(0, anomalyStore.timeLeft - step);
+  }
+
+  if (anomalyStore.flinch) {
+    anomalyStore.flinch = Math.max(0, anomalyStore.flinch - step);
+  }
+
+  if (anomalyStore.frostbite) {
+    anomalyStore.frostbite = Math.max(0, anomalyStore.frostbite - step);
   }
 }
 

@@ -1,4 +1,5 @@
 import { buildSnapshot } from './buildSnapshot';
+import { buildSnapshotDisorder } from './buildSnapshotDisorder';
 
 const LIMIT = 3000;
 
@@ -23,6 +24,8 @@ const HANDLERS = {
 
     ctx.runEffects('anomaly', { action, anomaly: { type: 'assault' } });
 
+    anomalyStore.flinch = 10000;
+
     ctx.runEffects('hit', { action: { damage: { type: 'assault', element: 'physical' } } });
   },
 
@@ -33,6 +36,8 @@ const HANDLERS = {
     anomalyStore.snapshot = snapshot;
 
     ctx.runEffects('anomaly', { action, anomaly: { type: 'freeze' } });
+
+    anomalyStore.frostbite = 10000;
   },
 
   fire(ctx, action) {
@@ -81,6 +86,11 @@ const HANDLERS = {
 
 function handleDisorder(ctx, action) {
   const anomalyStore = ctx.states.anomaly;
+
+  if (ctx.saveSnapshots) {
+    ctx.snapshots.push(buildSnapshotDisorder(ctx, anomalyStore.snapshot, anomalyStore.element, anomalyStore.timeLeft));
+  }
+
   ctx.runEffects('anomaly', { action, anomaly: { type: 'disorder' } });
 
   anomalyStore.current = null;
@@ -91,6 +101,8 @@ function handleDisorder(ctx, action) {
 
   anomalyStore.ratio = null;
   anomalyStore.snapshot = null;
+  anomalyStore.flinch = 0;
+  anomalyStore.frostbite = 0;
 }
 
 export function applyAnomaly(ctx, action) {

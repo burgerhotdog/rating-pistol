@@ -70,6 +70,7 @@ export const initStates = (gameId, memberIds) => {
         cooldown: 0,
         ratio: null,
         snapshot: null,
+        frostbite: 0,
       },
     }),
   };

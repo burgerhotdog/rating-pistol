@@ -49,7 +49,6 @@ function getUsedAttrs(type, element) {
 }
 
 export function buildSnapshot(ctx, type, element, ratio) {
-  const mockAction = { damage: { type, element } };
   const specSourceBuffMap = ctx.specId
     ? ctx.getBuffMap({ memberId: ctx.specId, ignoreSpecs: true }).buffMap
     : null;
@@ -57,9 +56,10 @@ export function buildSnapshot(ctx, type, element, ratio) {
   const allMemberBuffs = {};
   for (const memberIdStr in ratio) {
     const memberId = Number(memberIdStr);
-    const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId, action: mockAction });
+    const { buffMap, buffSpecs } = ctx.getBuffMap({ memberId, action: { damage: { type, element } } });
+    const { buffMap: disorderBuffMap, buffSpecs: disorderBuffSpecs } = ctx.getBuffMap({ memberId, action: { damage: { type: 'disorder', element } } });
 
-    allMemberBuffs[memberId] = { buffMap, buffSpecs };
+    allMemberBuffs[memberId] = { buffMap, buffSpecs, disorderBuffMap, disorderBuffSpecs };
   }
 
   const snapshot = {
