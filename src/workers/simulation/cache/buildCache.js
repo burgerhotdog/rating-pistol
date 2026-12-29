@@ -36,11 +36,11 @@ function buildCacheMember(cache, member) {
 
   mCache.rotation = getConvertedRotation(gameId, member, member.rotation, actionDefs, memberIds, true);
 
-  if (Object.hasOwn(mCache, 'rotationAlt')) {
-    mCache.rotationAlt = getConvertedRotation(gameId, member, member.rotationAlt, actionDefs, memberIds);
+  if (mCache.rotationUnison) {
+    mCache.rotationUnison = getConvertedRotation(gameId, member, member.rotationUnison, actionDefs, memberIds);
   }
 
-  if (Object.hasOwn(mCache, 'rotationInit')) {
+  if (mCache.rotationInit) {
     mCache.rotationInit = getConvertedRotation(gameId, member, member.rotationInit, actionDefs, memberIds);
   }
 
@@ -87,7 +87,7 @@ function buildCacheMember(cache, member) {
   const usesUlt = [
     ...mCache.rotation,
     ...(mCache.rotationInit ?? []),
-    ...(mCache.rotationAlt ?? []),
+    ...(mCache.rotationUnison ?? []),
   ].some((action) =>
     action.type === 'elementalBurst' ||
     action.type === 'ultimate' ||

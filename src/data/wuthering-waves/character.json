@@ -44146,7 +44146,7 @@
         "36": 5
       },
       "mainEcho": 6000225,
-      "rotationAlt": [
+      "rotationUnison": [
         "introSkill.2",
         "normalAttack.2",
         "normalAttack.3",
@@ -46117,7 +46117,7 @@
         "36": 5
       },
       "mainEcho": 6000224,
-      "rotationAlt": [
+      "rotationUnison": [
         "introSkill.0",
         "normalAttack.3",
         "normalAttack.4",

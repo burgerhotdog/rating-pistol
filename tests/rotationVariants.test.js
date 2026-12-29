@@ -7,12 +7,12 @@ import { runRotation } from '@/workers/simulation/rotation';
 describe('rotation variants', () => {
   it('inserts the main echo only in the main rotation', () => {
     const member = initMember(WW, 1311);
-    member.rotationInit = [...member.rotationAlt];
+    member.rotationInit = [...member.rotationUnison];
     const cache = buildCache({ gameId: WW, charId: member.id, team: [member] });
     const cachedMember = cache.member[member.id];
 
     expect(cachedMember.rotation.some((action) => action.type === 'echoSkill')).toBe(true);
-    for (const rotation of [cachedMember.rotationAlt, cachedMember.rotationInit]) {
+    for (const rotation of [cachedMember.rotationUnison, cachedMember.rotationInit]) {
       expect(rotation.some((action) => action.type === 'echoSkill')).toBe(false);
     }
   });
@@ -34,12 +34,12 @@ describe('rotation variants', () => {
       const member = cache.member[id];
       const action = { ownerId: id, type: 'basicAttack', hitOffsets: [0] };
       member.rotation = [{ ...action, duration: main * 1000 }];
-      member.rotationAlt = [{ ...action, duration: alternate * 1000 }];
+      member.rotationUnison = [{ ...action, duration: alternate * 1000 }];
     }
     const equipMaps = Object.fromEntries(memberIds.map((id) => [id, {}]));
 
     expect(runRotation(cache, equipMaps).durationSeconds).toBe(140);
-    delete cache.member[a].rotationAlt;
+    delete cache.member[a].rotationUnison;
     expect(runRotation(cache, equipMaps).durationSeconds).toBe(135);
   });
 });

@@ -41,8 +41,8 @@ export function updateSkillLevelAction(action, charSkills, skillId, mvIndex) {
 export function getSkillLevelRotations(member, charSkills, skillId, mvIndex) {
   const rotations = {};
 
-  for (const key of ['rotation', 'rotationAlt', 'rotationInit']) {
-    if (!Object.hasOwn(member, key)) continue;
+  for (const key of ['rotation', 'rotationUnison', 'rotationInit']) {
+    if (!member[key]) continue;
 
     const rotation = rotations[key] = structuredClone(member[key]);
     for (const action of rotation) {

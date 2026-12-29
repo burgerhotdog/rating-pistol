@@ -11,7 +11,7 @@ vi.mock('@/workers/simulation/lab-tests/variantDps', () => ({
 
 it('replaces echo actions only in the main rotation during set tests', () => {
   const member = initMember(WW, 1311);
-  member.rotationInit = [...member.rotationAlt];
+  member.rotationInit = [...member.rotationUnison];
   const cache = buildCache({ gameId: WW, charId: member.id, team: [member] });
   const original = structuredClone(cache);
 
@@ -25,7 +25,7 @@ it('replaces echo actions only in the main rotation during set tests', () => {
   for (const override of overrides) {
     const variant = { ...cache.member[member.id], ...override };
     expect(variant.rotation.filter((action) => action.type === 'echoSkill').length).toBeLessThanOrEqual(1);
-    expect(variant.rotationAlt.some((action) => action.type === 'echoSkill')).toBe(false);
+    expect(variant.rotationUnison.some((action) => action.type === 'echoSkill')).toBe(false);
     expect(variant.rotationInit.some((action) => action.type === 'echoSkill')).toBe(false);
   }
   expect(cache).toEqual(original);

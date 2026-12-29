@@ -27,18 +27,12 @@ function runCycle(ctx, order, appearances, init = false) {
   function getRotation(memberId) {
     const mCache = ctx.cache.member[memberId];
 
-    if (init) {
-      if (mCache.rotationInit) {
-        return mCache.rotationInit;
-      } else {
-        return [];
-      }
-    }
+    if (init) return mCache.rotationInit ?? [];
 
     if (appearances[memberId] % 2) {
       return mCache.rotation;
     } else {
-      return mCache.rotationAlt ?? mCache.rotation;
+      return mCache.rotationUnison ?? mCache.rotation;
     }
   }
 
@@ -60,7 +54,7 @@ function runCycle(ctx, order, appearances, init = false) {
     }
 
     if (gameId === WW) {
-      if (ctx.logsEnabled && !init &&ctx.saveSnapshots) {
+      if (ctx.logsEnabled && !init && ctx.saveSnapshots) {
         const concerto = ctx.states.concerto[memberId];
         const { name } = CHARACTER[WW][memberId];
         console.log(`Concerto: ${name}`, concerto);

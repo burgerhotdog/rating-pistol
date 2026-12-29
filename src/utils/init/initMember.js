@@ -32,6 +32,8 @@ export function initMember(gameId, memberId, build, overrides) {
     setCounts: {},
     ...(gameId === WW && { mainEcho: null }),
     rotation: [],
+    rotationInit: [],
+    rotationUnison: null,
     duration: null,
   };
 
@@ -84,21 +86,19 @@ export function initMember(gameId, memberId, build, overrides) {
   };
 
   member.rotation = [...(overrides?.rotation ?? preset.rotation ?? [])];
-  member.duration = preset.duration ?? null;
 
-  if (overrides?.rotationAlt || preset?.rotationAlt) {
-    member.rotationAlt = [...(overrides?.rotationAlt ?? preset.rotationAlt ?? [])];
+  if (overrides?.rotationUnison || preset?.rotationUnison) {
+    member.rotationUnison = [...(overrides?.rotationUnison ?? preset.rotationUnison ?? [])];
   }
 
   if (overrides?.rotationInit || preset?.rotationInit) {
     member.rotationInit = [...(overrides?.rotationInit ?? preset.rotationInit ?? [])];
   }
 
+  member.duration = preset.duration ?? null;
+
   if (gameId === WW && charData.modes) {
-    member.mode =
-      build?.mode ??
-      overrides?.mode ??
-      charData.modes[0];
+    member.mode = build?.mode ?? overrides?.mode ?? preset.mode ?? charData.modes[0];
   }
 
   return member;

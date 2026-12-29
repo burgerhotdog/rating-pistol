@@ -169,7 +169,7 @@ describe('rotation phases', () => {
         cache.member[id].staticMap = {};
         cache.member[id].rotation = [];
         delete cache.member[id].rotationInit;
-        delete cache.member[id].rotationAlt;
+        delete cache.member[id].rotationUnison;
       }
 
       const damage = {

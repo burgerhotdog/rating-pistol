@@ -18,7 +18,7 @@ function makeMember(gameId, id, skillId, actionRef) {
   member.rank = 0;
   member.skillLevels[skillId] = 1;
   member.rotation = [actionRef];
-  member.rotationAlt = [actionRef];
+  member.rotationUnison = [actionRef];
   member.rotationInit = [actionRef];
   return member;
 }
@@ -28,7 +28,7 @@ function buildMemberCache(gameId, member) {
 }
 
 function expectUpdatedRotations(actual, original, expected, actionRef) {
-  for (const key of ['rotation', 'rotationAlt', 'rotationInit']) {
+  for (const key of ['rotation', 'rotationUnison', 'rotationInit']) {
     const compressed = (member) => member[key].find((action) => action.ref === actionRef).damage.compressed;
     expect(compressed(actual)).toEqual(compressed(expected));
     expect(compressed(actual)).not.toEqual(compressed(original));
