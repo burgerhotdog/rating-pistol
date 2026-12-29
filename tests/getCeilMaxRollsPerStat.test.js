@@ -21,10 +21,10 @@ vi.mock('@/data', () => ({
   // unconstrained search should pile every available roll onto it.
   SUBSTAT: {
     'test-game': {
-      'hp%': { value: 10 },
-      'atk%': { value: 1 },
-      'def%': { value: 1 },
-      'critRate%': { value: 1 },
+      'hp%': { stat: 'hp%', value: 10 },
+      'atk%': { stat: 'atk%', value: 1 },
+      'def%': { stat: 'def%', value: 1 },
+      'critRate%': { stat: 'critRate%', value: 1 },
     },
   },
 }));
@@ -53,13 +53,11 @@ const runEquipMap = (equipMap = {}) => ({
 });
 
 describe('getCeil maxRollsPerStat', () => {
-  it('stacks every available roll onto hp% when uncapped', () => {
-    // 5 artifacts * 6 rolls each (1 initial + 5 upgrades) * value 10
-    expect(getCeil(GAME, runEquipMap, 1, 0).hpPct).toBe(300);
+  it('limits each artifact to three rolls of the best substat', () => {
+    expect(getCeil(GAME, runEquipMap, 1, 0).hpPct).toBe(150);
   });
 
-  it('limits hp% to maxRollsPerStat rolls per artifact when capped', () => {
-    // 5 artifacts * 3 rolls each (1 initial + 2 upgrades) * value 10
-    expect(getCeil(GAME, runEquipMap, 1, 0, 3).hpPct).toBe(150);
+  it('uses the fixed roll cap instead of the removed configurable argument', () => {
+    expect(getCeil(GAME, runEquipMap, 1, 0, 6).hpPct).toBe(150);
   });
 });

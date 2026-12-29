@@ -6324,7 +6324,6 @@
     ]
   },
   "21050126": {
-    "disabled": true,
     "name": "Nightmare's Desire",
     "version": 4.0,
     "id": 21050126,
@@ -6334,6 +6333,85 @@
       "baseAtk": 587,
       "critRate%": 0.243
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.12,
+              0.24
+            ]
+          }
+        }
+      },
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceSkill"
+            }
+          },
+          "duration": 8000
+        },
+        "buff": {
+          "stats": {
+            "basicAttackDmgBonus%": [
+              0.12,
+              0.24
+            ]
+          }
+        }
+      },
+      {
+        "apply": {
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": [
+                  "tuneConcord",
+                  "tuneRupture"
+                ]
+              }
+            }
+          },
+          "duration": 30000
+        },
+        "buff": {
+          "stats": {
+            "fusionDmgBonus%": [
+              0.24,
+              0.48
+            ]
+          }
+        }
+      },
+      {
+        "stores": "$team",
+        "apply": {
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": [
+                  "tuneConcord",
+                  "tuneRupture"
+                ]
+              }
+            }
+          },
+          "duration": 30000
+        },
+        "buff": {
+          "stats": {
+            "dmgBonus%": [
+              0.24,
+              0.48
+            ]
+          }
+        }
+      }
+    ]
   }
 }

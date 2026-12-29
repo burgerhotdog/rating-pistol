@@ -41,11 +41,12 @@ export const resolveSnapshot = (ctx, snapshot) => {
     specSourceBuffMap,
     formula,
     splitScale = 1,
-    dew = 1,
-    scaleFlat = 0,
   } = unresolved;
 
-  const scale = unresolved.scale ?? 1;
+  const isTrueDamage = part === 'damage' && action.damage.true;
+  const dew = isTrueDamage ? 1 : unresolved.dew ?? 1;
+  const scale = isTrueDamage ? 1 : unresolved.scale ?? 1;
+  const scaleFlat = isTrueDamage ? 0 : unresolved.scaleFlat ?? 0;
 
   const statMapOwnerId = action?.ownerId ?? ownerId;
   const statMapOwnerIdBuildMap = ctx.buildMaps[statMapOwnerId];

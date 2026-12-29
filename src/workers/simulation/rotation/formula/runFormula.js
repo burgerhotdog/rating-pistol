@@ -15,6 +15,10 @@ export function runFormula(gameId, part, action, statMap, stellarConductRxnMult)
     return runShieldFormula(action, statMap);
   }
 
+  if (action.damage.true) {
+    return action.damage.compressed.flat * (action.times ?? 1);
+  }
+
   const damageType = action.damage.type;
 
   if (

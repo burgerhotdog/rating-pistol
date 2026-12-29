@@ -68,6 +68,10 @@ function handleDamageAttrs(usedAttrs, gameId, action) {
 export function getUsedAttrs(gameId, action, part) {
   const usedAttrs = new Set();
 
+  if (part === 'damage' && action.damage.true) {
+    return usedAttrs;
+  }
+
   usedAttrs.add(`${part}Mv%`);
   usedAttrs.add(`${part}Mv`);
   usedAttrs.add(`${part}Flat`);
@@ -89,7 +93,9 @@ export function getUsedAttrs(gameId, action, part) {
       break;
 
     case 'healing':
-      usedAttrs.add('healingBonus%');
+      if (!action.healing.true) {
+        usedAttrs.add('healingBonus%');
+      }
       break;
 
     case 'shield':

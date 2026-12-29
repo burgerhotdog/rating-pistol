@@ -19256,6 +19256,7 @@
           {
             "name": "Hellstride",
             "damage": {
+              "true": true,
               "multipliers": [
                 {
                   "flat": 666
@@ -27304,6 +27305,7 @@
           "cooldown": 25000,
           "action": {
             "healing": {
+              "true": true,
               "multipliers": [
                 {
                   "flat": 3000
@@ -27325,6 +27327,7 @@
           "cooldown": 25000,
           "action": {
             "healing": {
+              "true": true,
               "multipliers": [
                 {
                   "flat": 2000

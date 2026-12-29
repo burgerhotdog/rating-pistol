@@ -1,11 +1,10 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { useParams } from 'react-router-dom';
 import { BarChart } from 'recharts';
+import { usePageParams } from '@/hooks';
 import SetsDialog from '@/components/simulation-results/3-lab/SetsDialog';
 
-vi.mock('react-router-dom', () => ({ useParams: vi.fn() }));
 vi.mock('@mui/material', () => ({ Paper: 'div', Stack: 'div', Typography: 'span' }));
 vi.mock('@mui/material/styles', () => ({
   alpha: vi.fn(),
@@ -29,6 +28,7 @@ vi.mock('@/data', () => ({
 vi.mock('@/hooks', () => ({
   useAccent: () => '#fff',
   useData: () => ({}),
+  usePageParams: vi.fn(),
 }));
 vi.mock('@/utils', () => ({
   formatDmg: vi.fn(),
@@ -38,7 +38,7 @@ vi.mock('@/utils', () => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.mocked(useParams).mockReturnValue({ gameId: 'wuthering-waves' });
+  vi.mocked(usePageParams).mockReturnValue({ gameId: 'wuthering-waves' });
 });
 
 const chartData = (userMember, setResults) => {
@@ -88,7 +88,7 @@ it('adds a no-echo user build when the tested set has an echo', () => {
 });
 
 it('keeps the current DPS when the same set is tested for other games', () => {
-  vi.mocked(useParams).mockReturnValue({ gameId: 'genshin-impact' });
+  vi.mocked(usePageParams).mockReturnValue({ gameId: 'genshin-impact' });
   const data = chartData(
     { setCounts: { 1: 4 } },
     [{ comboKey: '1_4', dps: 110 }, { comboKey: 'none', dps: 80 }],

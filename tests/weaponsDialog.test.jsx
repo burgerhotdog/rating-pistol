@@ -19,12 +19,17 @@ vi.mock('recharts', () => ({
   matchByDataKey: vi.fn(),
 }));
 vi.mock('@/hooks', () => ({
+  usePageParams: () => ({ gameId: 'wuthering-waves' }),
   useData: () => ({
     1: { name: 'Current', quality: 5 },
     2: { name: 'Alternative', quality: 5 },
   }),
 }));
-vi.mock('@/utils', () => ({ formatDmg: vi.fn(), formatNum: vi.fn() }));
+vi.mock('@/utils', () => ({
+  formatDmg: vi.fn(),
+  formatNum: vi.fn(),
+  getIdIcon: vi.fn(() => 'icon'),
+}));
 
 it('keeps the actual current DPS while optionally normalizing selected weapons', () => {
   const props = {

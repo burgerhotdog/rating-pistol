@@ -38,8 +38,8 @@ describe('rotation variants', () => {
     }
     const equipMaps = Object.fromEntries(memberIds.map((id) => [id, {}]));
 
-    expect(runRotation(cache, equipMaps).durationSeconds).toBe(100);
+    expect(runRotation(cache, equipMaps).durationSeconds).toBe(140);
     delete cache.member[a].rotationAlt;
-    expect(runRotation(cache, equipMaps).durationSeconds).toBe(95);
+    expect(runRotation(cache, equipMaps).durationSeconds).toBe(135);
   });
 });

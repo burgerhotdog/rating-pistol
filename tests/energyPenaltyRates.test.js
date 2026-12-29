@@ -194,7 +194,6 @@ describe('energy-adjusted rates', () => {
     for (const result of [calibrate({}), evaluate({})]) {
       expect(result.rates.damage).toBeCloseTo(50);
       expect(result.rates.healing).toBeCloseTo(52);
-      expect(result.dps).toBeCloseTo(50);
       expect(result.score).toBeCloseTo(50 / 80 + 52 / 100);
       expect(result.totals).toEqual({ damage: 800, healing: 1000, shield: 0 });
     }

@@ -97,7 +97,9 @@ export function convertHealingToValue(ctx, healingSnapshot, targetId) {
   const { buffMap: targetBuffMap } = ctx.getBuffMap({ memberId: targetId, resolveNow: true });
   const targetStatMap = toStatMap(gameId, ctx.buildMaps[targetId], targetBuffMap);
   const maxHp = getAttr('hp', targetStatMap);
-  const healingReceivedMultiplier = 1 + getAttr('healingReceived%', targetStatMap);
+  const healingReceivedMultiplier = action.healing.true
+    ? 1
+    : 1 + getAttr('healingReceived%', targetStatMap);
 
   const healing = healingValue * healingReceivedMultiplier;
   const value = healing / maxHp;

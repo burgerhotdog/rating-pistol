@@ -26,7 +26,7 @@ function createCache(duration = 2000) {
     duration: 2000,
     hitOffsets: [0],
     energyCost: 80,
-    restoreEnergy: { targets: [id], flat: 15 },
+    restoreEnergy: { flat: 15 },
     particles: { element: 'cryo', value: 5 },
   }];
   cachedMember.rotation = [{
@@ -34,7 +34,7 @@ function createCache(duration = 2000) {
     duration,
     hitOffsets: [0],
     energyCost: 30,
-    restoreEnergy: { targets: [id], flat: 10 },
+    restoreEnergy: { flat: 10 },
     particles: { element: 'cryo', value: 2 },
   }];
 
@@ -42,7 +42,7 @@ function createCache(duration = 2000) {
 }
 
 describe('rotation phases', () => {
-  it('carries warmup energy forward but records only the second cycle', () => {
+  it('carries warmup energy forward but records only the final cycle', () => {
     const { cache, id, equipMaps } = createCache();
     const result = runRotation(cache, equipMaps);
 
@@ -226,8 +226,8 @@ describe('rotation phases', () => {
     const order = getRotationOrder(cache, equipMaps);
     expect(order.snapshots).toEqual(runRotation(cache, equipMaps).snapshots);
     expect(order.dps).toBeCloseTo(expectedDps);
-    expect(calibration(equipMaps[id]).dps).toBeCloseTo(expectedDps);
-    expect(evaluate(equipMaps[id]).dps).toBeCloseTo(expectedDps);
+    expect(calibration(equipMaps[id]).rates.damage).toBeCloseTo(expectedDps);
+    expect(evaluate(equipMaps[id]).rates.damage).toBeCloseTo(expectedDps);
   });
 
   it('preserves elapsed time when the only action is a skipped ult', () => {

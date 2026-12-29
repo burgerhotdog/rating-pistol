@@ -97,14 +97,19 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
         action, buffMap, buffSpecs, specSourceBuffMap, formula,
         splitScale = 1, dew = 1, scale = 1, scaleFlat = 0,
       } = event.damageSnapshot.unresolved;
+      const isTrueDamage = action.damage.true;
       const specBuildMap = ctx.buildMaps[ctx.specId];
       const resolvedBuffs = ctx.specId
         ? resolveBuffSpecs(buffSpecs, toMergedObj(specBuildMap, specSourceBuffMap))
         : {};
-      const damageFlat = typeof scaleFlat === 'function' ? scaleFlat(specBuildMap) : scaleFlat;
-      const damageScale = typeof scale === 'function' ? scale(specBuildMap) : scale;
+      let damageFlat = typeof scaleFlat === 'function' ? scaleFlat(specBuildMap) : scaleFlat;
+      let damageScale = typeof scale === 'function' ? scale(specBuildMap) : scale;
+      if (isTrueDamage) {
+        damageFlat = 0;
+        damageScale = 1;
+      }
       const statMap = toMergedObj(ctx.buildMaps[action.ownerId], buffMap, resolvedBuffs, { damageFlat });
-      const damage = formula(statMap) * splitScale * dew * damageScale;
+      const damage = formula(statMap) * splitScale * (isTrueDamage ? 1 : dew) * damageScale;
 
       const threshold = Number(special.slice(15)) * ctx.buildMaps[10000129].baseAtk;
 

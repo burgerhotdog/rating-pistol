@@ -59,7 +59,7 @@ describe('particle-based ER requirements', () => {
     generateParticles(ctx, { particles: { element: 'electro', value: 2 } });
     advanceParticles(ctx, 1000);
     fireParticles(ctx);
-    handleRestoreEnergy(ctx, { restoreEnergy: { targets: [ayaka], flat: 10 } });
+    handleRestoreEnergy(ctx, { ownerId: ayaka, restoreEnergy: { flat: 10 } });
 
     ctx.energyRecord[ayaka].push({ type: 'cost', value: 80 });
     ctx.energyRecord[fischl].push({ type: 'cost', value: 60 });

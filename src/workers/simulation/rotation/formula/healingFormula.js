@@ -7,7 +7,9 @@ export function runHealingFormula(action, statMap) {
 
   let healingValue = computeBase('healing', compressed, statMap);
 
-  healingValue *= 1 + getAttr('healingBonus%', statMap);
+  if (!healing.true) {
+    healingValue *= 1 + getAttr('healingBonus%', statMap);
+  }
 
   return healingValue * times;
 }
