@@ -3855,7 +3855,6 @@
     ]
   },
   "6000244": {
-    "disabled": true,
     "name": "Polemos",
     "version": 4.0,
     "id": 6000244,
@@ -3863,7 +3862,43 @@
       39
     ],
     "cost": 4,
-    "effects": [],
+    "effects": [
+      {
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "echoSkill.0"
+            }
+          },
+          "duration": 15000,
+          "uses": 1
+        },
+        "use": {
+          "by": "$ally",
+          "when": "swapOn",
+          "commands": {
+            "type": "apply",
+            "ref": "buff",
+            "spec": {
+              "duration": 15000
+            }
+          }
+        }
+      },
+      {
+        "ref": "buff",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.1
+          }
+        }
+      }
+    ],
     "action": [
       {
         "name": "Echo Skill: Polemos",
@@ -3873,30 +3908,11 @@
           "multipliers": [
             {
               "mv": 0.4104
-            }
-          ]
-        },
-        "duration": 0
-      },
-      {
-        "name": "Echo Skill: Polemos",
-        "type": "echoSkill",
-        "damage": {
-          "element": "fusion",
-          "multipliers": [
+            },
             {
-              "mv": 0.0912
-            }
-          ]
-        },
-        "duration": 0
-      },
-      {
-        "name": "Echo Skill: Polemos",
-        "type": "echoSkill",
-        "damage": {
-          "element": "fusion",
-          "multipliers": [
+              "mv": 0.0912,
+              "times": 6
+            },
             {
               "mv": 1.7784
             }

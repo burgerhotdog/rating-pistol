@@ -14428,7 +14428,7 @@
         }
       },
       {
-        "ref": "outroApply",
+        "ref": "outro_apply",
         "apply": {
           "when": "use",
           "filter": {
@@ -14443,7 +14443,7 @@
           "when": "swapOn",
           "commands": {
             "type": "apply",
-            "ref": "outroBuff",
+            "ref": "outro_buff",
             "spec": {
               "duration": 14000
             }
@@ -14451,7 +14451,7 @@
         }
       },
       {
-        "ref": "outroBuff",
+        "ref": "outro_buff",
         "stores": "$applier",
         "apply": {
           "when": "command"
@@ -26883,7 +26883,6 @@
     ]
   },
   "1213": {
-    "disabled": true,
     "name": "Anna",
     "version": 4.0,
     "id": 1213,
@@ -26903,7 +26902,567 @@
       "tuneConcord"
     ],
     "energy": 125,
-    "effects": [],
+    "effects": [
+      {
+        "ref": "forte_eclipsePhantom",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          }
+        },
+        "remove": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          }
+        }
+      },
+      {
+        "ref": "forte_bloodthirst",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "stacks": 40
+        },
+        "use": [
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "normalAttack.9"
+              }
+            },
+            "commands": [
+              {
+                "type": "remove",
+                "ref": "forte_bloodthirst",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "forte_applyBloodbathed": 40
+                    }
+                  }
+                },
+                "spec": {
+                  "stacks": 1
+                }
+              },
+              {
+                "type": "apply",
+                "ref": "forte_applyBloodbathed",
+                "filter": {
+                  "effectStacks": {
+                    "NOT": {
+                      "forte_applyBloodbathed": 40
+                    }
+                  }
+                },
+                "spec": {
+                  "duration": 8000,
+                  "uses": 1,
+                  "stacks": 1
+                }
+              }
+            ]
+          },
+          {
+            "when": "use",
+            "filter": {
+              "action": {
+                "ref": "forteCircuit.1"
+              }
+            },
+            "commands": [
+              {
+                "type": "apply",
+                "ref": "forte_bloodthirstVoracityEclipse",
+                "spec": {
+                  "uses": 1,
+                  "stacks": 1
+                }
+              },
+              {
+                "type": "remove",
+                "ref": "forte_bloodthirst",
+                "spec": {
+                  "stacks": 1
+                }
+              }
+            ]
+          }
+        ],
+        "maxStacks": 100
+      },
+      {
+        "mode": "tuneConcord",
+        "ref": "forte_teamApplyBloodthirst",
+        "stores": "$team",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "tuneResponse",
+              "damage": {
+                "type": "tuneConcord"
+              }
+            }
+          },
+          "cooldown": 1000,
+          "commands": {
+            "type": "apply",
+            "ref": "forte_bloodthirst",
+            "spec": {
+              "stacks": 2
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_teamApplyBloodthirst",
+        "stores": "$team",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "tuneResponse",
+              "damage": {
+                "type": "tuneRupture"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "commands": {
+            "type": "apply",
+            "ref": "forte_bloodthirst",
+            "spec": {
+              "stacks": 10
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneConcord",
+        "ref": "forte_shifting",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "introSkill.0",
+                "normalAttack.8",
+                "normalAttack.9",
+                "forteCircuit.0",
+                "resonanceSkill.1",
+                "forteCircuit.1",
+                "forteCircuit.2",
+                "resonanceLiberation.0"
+              ]
+            }
+          },
+          "action": {
+            "inflict": {
+              "shifting": "tuneConcord"
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_shifting",
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "introSkill.0",
+                "normalAttack.8",
+                "normalAttack.9",
+                "forteCircuit.0",
+                "resonanceSkill.1",
+                "forteCircuit.1",
+                "forteCircuit.2",
+                "resonanceLiberation.0"
+              ]
+            }
+          },
+          "action": {
+            "inflict": {
+              "shifting": "tuneRupture"
+            }
+          }
+        }
+      },
+      {
+        "ref": "forte_applyBloodbathed",
+        "apply": {
+          "when": "command"
+        },
+        "use": {
+          "by": "$ally",
+          "when": "swapOn",
+          "commands": {
+            "type": "apply",
+            "ref": "forte_bloodbathed",
+            "spec": {
+              "duration": 16000
+            }
+          }
+        },
+        "maxStacks": 40
+      },
+      {
+        "mode": "tuneConcord",
+        "ref": "forte_bloodbathed",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "use": {
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": "tuneConcord"
+              }
+            },
+            "effectStacks": {
+              "NOT_HAS": "forte_bloodbathedExtra"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "forte_bloodbathedExtra",
+            "spec": {
+              "duration": 30000
+            }
+          }
+        },
+        "buff": {
+          "stats": {
+            "dmgBonus%": 0.01
+          }
+        },
+        "maxStacks": 40
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "forte_bloodbathed",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "use": {
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": "tuneRupture"
+              }
+            },
+            "effectStacks": {
+              "NOT_HAS": "forte_bloodbathedExtra"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "forte_bloodbathedExtra",
+            "spec": {
+              "duration": 30000
+            }
+          }
+        },
+        "buff": {
+          "stats": {
+            "dmgBonus%": 0.01
+          }
+        },
+        "maxStacks": 40
+      },
+      {
+        "ref": "forte_bloodbathedExtra",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "tuneBreakBoost": 8
+          },
+          "rule": "anna_tuneBreakBoost"
+        }
+      },
+      {
+        "ref": "forte_bloodthirstVoracityEclipse",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.1"
+            }
+          },
+          "stats": {
+            "dmgBonus%": 0.02
+          }
+        },
+        "maxStacks": 100
+      },
+      {
+        "ref": "inherent1",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 8000,
+          "uses": 1
+        },
+        "use": {
+          "when": "interval",
+          "filter": {
+            "effectStacks": {
+              "HAS": "forte_eclipsePhantom"
+            }
+          },
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "inherent1_buff1",
+              "spec": {
+                "duration": 30000
+              }
+            },
+            {
+              "type": "apply",
+              "ref": "inherent1_buff2",
+              "spec": {
+                "duration": 8000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "inherent1_buff1",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "tuneBreakBoost": 40
+          }
+        }
+      },
+      {
+        "ref": "inherent1_buff2",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "basicAttackDmgBonus%": 0.4
+          }
+        }
+      },
+      {
+        "ref": "inherent2_liberation",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "cooldown": 25000,
+          "action": {
+            "healing": {
+              "multipliers": [
+                {
+                  "flat": 3000
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "inherent2_skill",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "forteCircuit.0"
+            }
+          },
+          "cooldown": 25000,
+          "action": {
+            "healing": {
+              "multipliers": [
+                {
+                  "flat": 2000
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "outro_apply",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "uses": 1
+        },
+        "use": {
+          "by": "$ally",
+          "when": "swapOn",
+          "commands": {
+            "type": "apply",
+            "ref": "outro_buff",
+            "spec": {
+              "duration": 16000
+            }
+          }
+        }
+      },
+      {
+        "mode": "tuneConcord",
+        "ref": "outro_buff",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "dmgAmp%": 0.15,
+            "basicAttackDmgAmp%": 0.25
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "outro_buff",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff",
+          "commands": {
+            "type": "remove",
+            "ref": "outro_enhance"
+          }
+        },
+        "use": {
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": "tuneRupture"
+              }
+            },
+            "effectStacks": {
+              "NOT_HAS": "outro_enhance"
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "outro_enhance"
+          }
+        },
+        "buff": [
+          {
+            "filter": {
+              "effectStacks": {
+                "HAS": "outro_enhance"
+              }
+            },
+            "stats": {
+              "dmgAmp%": 0.4
+            }
+          },
+          {
+            "stats": {
+              "dmgAmp%": 0.15
+            }
+          }
+        ],
+        "expire": {
+          "commands": {
+            "type": "remove",
+            "ref": "outro_enhance"
+          }
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "outro_enhance",
+        "apply": {
+          "when": "command"
+        }
+      },
+      {
+        "mode": "tuneConcord",
+        "ref": "tune_concord",
+        "use": {
+          "by": "$team",
+          "when": "tuneConcord",
+          "action": "forteCircuit.3"
+        }
+      },
+      {
+        "mode": "tuneRupture",
+        "ref": "tune_rupture",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneRupture"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.4"
+        }
+      }
+    ],
     "skills": {
       "normalAttack": {
         "name": "Crimson Banquet",
@@ -27103,6 +27662,105 @@
                     1.7765,
                     1.8606
                   ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Mid-air Attack",
+            "type": "mid-airAttack",
+            "concerto": 4.26,
+            "restoreEnergy": {
+              "mv": 2.13
+            },
+            "damage": {
+              "offTuneBuildup": 0.6808,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.5106,
+                    0.5525,
+                    0.5944,
+                    0.653,
+                    0.6949,
+                    0.743,
+                    0.81,
+                    0.877,
+                    0.944,
+                    1.0152,
+                    1.0989,
+                    1.1827,
+                    1.2664,
+                    1.3501,
+                    1.4339,
+                    1.5176,
+                    1.6013,
+                    1.6851,
+                    1.7688,
+                    1.8526
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Dodge Counter",
+            "type": "dodgeCounter",
+            "concerto": 4.97,
+            "restoreEnergy": {
+              "mv": 2.5
+            },
+            "damage": {
+              "offTuneBuildup": 0.7937,
+              "multipliers": [
+                {
+                  "mv": [
+                    0.3821,
+                    0.4135,
+                    0.4448,
+                    0.4887,
+                    0.52,
+                    0.556,
+                    0.6061,
+                    0.6563,
+                    0.7064,
+                    0.7597,
+                    0.8223,
+                    0.885,
+                    0.9476,
+                    1.0103,
+                    1.073,
+                    1.1356,
+                    1.1983,
+                    1.261,
+                    1.3236,
+                    1.3863
+                  ]
+                },
+                {
+                  "mv": [
+                    0.2866,
+                    0.3101,
+                    0.3336,
+                    0.3665,
+                    0.39,
+                    0.417,
+                    0.4546,
+                    0.4922,
+                    0.5298,
+                    0.5698,
+                    0.6168,
+                    0.6638,
+                    0.7107,
+                    0.7577,
+                    0.8047,
+                    0.8517,
+                    0.8987,
+                    0.9457,
+                    0.9927,
+                    1.0397
+                  ],
+                  "times": 2
                 }
               ]
             }
@@ -27573,106 +28231,7 @@
             }
           },
           {
-            "name": "Mid-air Attack: Rosed Silverthorn",
-            "type": "mid-airAttack",
-            "concerto": 4.26,
-            "restoreEnergy": {
-              "mv": 2.13
-            },
-            "damage": {
-              "offTuneBuildup": 0.6808,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.5106,
-                    0.5525,
-                    0.5944,
-                    0.653,
-                    0.6949,
-                    0.743,
-                    0.81,
-                    0.877,
-                    0.944,
-                    1.0152,
-                    1.0989,
-                    1.1827,
-                    1.2664,
-                    1.3501,
-                    1.4339,
-                    1.5176,
-                    1.6013,
-                    1.6851,
-                    1.7688,
-                    1.8526
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Dodge Counter: Rosed Silverthorn",
-            "type": "dodgeCounter",
-            "concerto": 4.97,
-            "restoreEnergy": {
-              "mv": 2.5
-            },
-            "damage": {
-              "offTuneBuildup": 0.7937,
-              "multipliers": [
-                {
-                  "mv": [
-                    0.3821,
-                    0.4135,
-                    0.4448,
-                    0.4887,
-                    0.52,
-                    0.556,
-                    0.6061,
-                    0.6563,
-                    0.7064,
-                    0.7597,
-                    0.8223,
-                    0.885,
-                    0.9476,
-                    1.0103,
-                    1.073,
-                    1.1356,
-                    1.1983,
-                    1.261,
-                    1.3236,
-                    1.3863
-                  ]
-                },
-                {
-                  "mv": [
-                    0.2866,
-                    0.3101,
-                    0.3336,
-                    0.3665,
-                    0.39,
-                    0.417,
-                    0.4546,
-                    0.4922,
-                    0.5298,
-                    0.5698,
-                    0.6168,
-                    0.6638,
-                    0.7107,
-                    0.7577,
-                    0.8047,
-                    0.8517,
-                    0.8987,
-                    0.9457,
-                    0.9927,
-                    1.0397
-                  ],
-                  "times": 2
-                }
-              ]
-            }
-          },
-          {
-            "name": "Mid-air Attack: Eclipse Phantom",
+            "name": "Mid-air Attack (Eclipse Phantom)",
             "type": "mid-airAttack",
             "concerto": 5.61,
             "restoreEnergy": {
@@ -27709,7 +28268,7 @@
             }
           },
           {
-            "name": "Dodge Counter: Eclipse Phantom",
+            "name": "Dodge Counter (Eclipse Phantom)",
             "type": "dodgeCounter",
             "concerto": 5.44,
             "restoreEnergy": {
@@ -27800,7 +28359,7 @@
         "name": "Rosette Voracity",
         "actions": [
           {
-            "name": "Resonance Skill: Rosette Voracity",
+            "name": "Resonance Skill",
             "type": "resonanceSkill",
             "concerto": 4.89,
             "restoreEnergy": {
@@ -27928,74 +28487,6 @@
         "name": "Bloodmoon Elegy",
         "actions": [
           {
-            "name": "Tune Concord Response: Bloom of Voracity",
-            "type": "tuneResponse",
-            "damage": {
-              "type": "tuneConcord",
-              "attr": "tuneAmp",
-              "multipliers": [
-                {
-                  "mv": [
-                    1,
-                    1.082,
-                    1.164,
-                    1.2788,
-                    1.3608,
-                    1.4551,
-                    1.5863,
-                    1.7175,
-                    1.8487,
-                    1.9881,
-                    2.1521,
-                    2.3161,
-                    2.4801,
-                    2.6441,
-                    2.8081,
-                    2.9721,
-                    3.1361,
-                    3.3001,
-                    3.4641,
-                    3.6281
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "name": "Tune Rupture Response: Bloom of Voracity",
-            "type": "tuneResponse",
-            "damage": {
-              "type": "tuneRupture",
-              "attr": "tuneAmp",
-              "multipliers": [
-                {
-                  "mv": [
-                    11.3623,
-                    12.2941,
-                    13.2258,
-                    14.5302,
-                    15.4619,
-                    16.5333,
-                    18.0241,
-                    19.5148,
-                    21.0055,
-                    22.5894,
-                    24.4529,
-                    26.3163,
-                    28.1797,
-                    30.0431,
-                    31.9065,
-                    33.7699,
-                    35.6334,
-                    37.4968,
-                    39.3602,
-                    41.2236
-                  ]
-                }
-              ]
-            }
-          },
-          {
             "name": "Resonance Skill: Pyre of Desire",
             "type": "resonanceSkill",
             "concerto": 24.05,
@@ -28089,6 +28580,7 @@
               "mv": 20
             },
             "damage": {
+              "type": "basicAttack",
               "offTuneBuildup": 4.8,
               "multipliers": [
                 {
@@ -28176,6 +28668,7 @@
               "mv": 20
             },
             "damage": {
+              "type": "basicAttack",
               "offTuneBuildup": 4.8,
               "multipliers": [
                 {
@@ -28250,6 +28743,74 @@
                     3.1681,
                     3.3256,
                     3.483
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Tune Concord Response: Bloom of Voracity",
+            "type": "tuneResponse",
+            "damage": {
+              "type": "tuneConcord",
+              "attr": "tuneAmp",
+              "multipliers": [
+                {
+                  "mv": [
+                    1,
+                    1.082,
+                    1.164,
+                    1.2788,
+                    1.3608,
+                    1.4551,
+                    1.5863,
+                    1.7175,
+                    1.8487,
+                    1.9881,
+                    2.1521,
+                    2.3161,
+                    2.4801,
+                    2.6441,
+                    2.8081,
+                    2.9721,
+                    3.1361,
+                    3.3001,
+                    3.4641,
+                    3.6281
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "Tune Rupture Response: Bloom of Voracity",
+            "type": "tuneResponse",
+            "damage": {
+              "type": "tuneRupture",
+              "attr": "tuneAmp",
+              "multipliers": [
+                {
+                  "mv": [
+                    11.3623,
+                    12.2941,
+                    13.2258,
+                    14.5302,
+                    15.4619,
+                    16.5333,
+                    18.0241,
+                    19.5148,
+                    21.0055,
+                    22.5894,
+                    24.4529,
+                    26.3163,
+                    28.1797,
+                    30.0431,
+                    31.9065,
+                    33.7699,
+                    35.6334,
+                    37.4968,
+                    39.3602,
+                    41.2236
                   ]
                 }
               ]
@@ -28370,8 +28931,32 @@
       "setCounts": {
         "39": 5
       },
-      "mainEcho": 6000244
-    }
+      "mainEcho": 6000244,
+      "rotation": [
+        "introSkill.0",
+        "resonanceSkill.0",
+        "resonanceLiberation.0",
+        "forteCircuit.0",
+        "resonanceSkill.1",
+        "normalAttack.7",
+        "normalAttack.8",
+        "normalAttack.9",
+        "forteCircuit.1"
+      ],
+      "mode": "tuneConcord"
+    },
+    "teamPreset": [
+      1210,
+      {
+        "id": 1213,
+        "setCounts": {
+          "31": 5
+        },
+        "mainEcho": 6000198,
+        "mode": "tuneRupture"
+      },
+      1209
+    ]
   },
   "1301": {
     "name": "Calcharo",

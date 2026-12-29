@@ -57,6 +57,10 @@ const handlers = {
   denia_tuneBreakBoost(ctx) {
     return ctx.hasRule('mornye_offTuneBuildupRate') ? 5 : 0;
   },
+
+  anna_tuneBreakBoost(ctx) {
+    return ctx.hasRule('mornye_offTuneBuildupRate') ? 5 : 0;
+  },
 };
 
 export function getBuffRuleMult(ctx, rule, memberId) {

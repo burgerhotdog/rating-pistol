@@ -2069,9 +2069,94 @@
       5
     ],
     "halfStat": "fusionDmgBonus%",
-    "effects": []
+    "effects": [
+      {
+        "bonus": 2,
+        "buff": {
+          "stats": {
+            "fusionDmgBonus%": 0.1
+          }
+        }
+      },
+      {
+        "bonus": 5,
+        "ref": "truce",
+        "apply": {
+          "when": "healed",
+          "filter": {
+            "special": "thornsOfAmbition"
+          },
+          "duration": 10000
+        }
+      },
+      {
+        "bonus": 5,
+        "ref": "compulsion",
+        "apply": {
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": "tuneConcord"
+              }
+            }
+          },
+          "duration": 10000
+        }
+      },
+      {
+        "bonus": 5,
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            },
+            "effectStacks": {
+              "AND": [
+                {
+                  "HAS": "truce"
+                },
+                {
+                  "HAS": "compulsion"
+                }
+              ]
+            }
+          },
+          "uses": 1
+        },
+        "use": {
+          "by": "$ally",
+          "when": "swapOn",
+          "commands": {
+            "type": "apply",
+            "ref": "buff",
+            "spec": {
+              "duration": 15000
+            }
+          }
+        }
+      },
+      {
+        "bonus": 5,
+        "ref": "buff",
+        "stores": "$applier",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "swapOff"
+        },
+        "buff": {
+          "stats": {
+            "atk%": 0.4
+          }
+        }
+      }
+    ]
   },
   "40": {
+    "disabled": true,
     "name": "Vow for Tomorrow",
     "version": 4.0,
     "id": 40,

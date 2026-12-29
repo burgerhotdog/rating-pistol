@@ -1,4 +1,7 @@
 Characters:
+    Anna
+        Inherent 2: Not fixed healing, no revive
+        No ranks
     Baizhi
         Euphonia goes to $first when swapOn
         No S5

@@ -152,6 +152,10 @@ function evaluateSpecial(ctx, special, effOwnerId, event, fieldId) {
         (special.at(-1) === '2' && damageElement === onFieldElement)
       );
     }
+
+    case 'thornsOfAmbition': {
+      return event?.action?.ownerId === effOwnerId;
+    }
   }
 }
 
