@@ -20,7 +20,7 @@ function recordTuneBreak(ctx) {
 
     const tuneAmp = action?.damage?.compressed?.mvs?.tuneAmp ?? 16;
     const element = action?.damage?.element ?? 'physical';
-    const damage = runTuneFormula(statMap, tuneAmp, element);
+    const damage = runTuneFormula(statMap, tuneAmp, element, false);
 
     return {
       ...(action ?? tuneBreakAction),
@@ -52,8 +52,8 @@ export function runTuneBreak(ctx) {
   if (!tuneState.shifting) return;
 
   if (tuneState.shifting !== tuneState.interfered) {
+    tuneState.resetInterfered();
     tuneState.interfered = tuneState.shifting;
-    tuneState.interferedStacks = 0;
   }
 
   tuneState.shifting = null;
@@ -74,6 +74,12 @@ export function runTuneBreak(ctx) {
       tuneState.interferedStacks = Math.min(tuneStrainMaxStacks, tuneState.interferedStacks + 1 + tuneState.ruleStacks);
       tuneState.ruleStacks = 0;
       break;
+    }
+
+    case 'tuneConcord': {
+      tuneState.interferedTimeLeft = 30000;
+      tuneState.interferedStacks = 5;
+      tuneState.ruleStacks = 0;
     }
   }
 }

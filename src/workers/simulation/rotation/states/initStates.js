@@ -1,4 +1,5 @@
 import { CHARACTER, GI, WW, ZZZ } from '@/data';
+import { resetInterfered } from '../mechanics/tune-break';
 
 function initEnergyStates(gameId, memberIds) {
   const energyStates = {};
@@ -50,7 +51,11 @@ export const initStates = (gameId, memberIds) => {
         interfered: null,
         interferedTimeLeft: 0,
         interferedStacks: 0,
+        interferedCooldown: 0,
         ruleStacks: 0,
+        resetInterfered() {
+          return resetInterfered(this);
+        },
       },
       unison: initPerMember(() => ({
         timeLeft: 0,

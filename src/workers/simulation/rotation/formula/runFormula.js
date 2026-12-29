@@ -37,10 +37,10 @@ export function runFormula(gameId, part, action, statMap, stellarConductRxnMult)
   }
 
   if (action.damage.attr === 'tuneAmp') {
-    const { element, compressed } = action.damage;
+    const { type, element, compressed } = action.damage;
     const { tuneAmp } = compressed.mvs;
 
-    return runTuneFormula(statMap, tuneAmp, element);
+    return runTuneFormula(statMap, tuneAmp, element, type === 'tuneConcord');
   }
 
   return runDamageFormula(gameId, action, statMap);
