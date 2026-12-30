@@ -1,5 +1,6 @@
 import { buildSnapshot } from './buildSnapshot';
 import { buildSnapshotDisorder } from './buildSnapshotDisorder';
+import { resetAnomaly } from './resetAnomaly';
 
 const LIMIT = 3000;
 
@@ -16,36 +17,35 @@ function getRatio(memberBuildup) {
 const HANDLERS = {
   physical(ctx, action) {
     const anomalyStore = ctx.states.anomaly;
-    const snapshot = buildSnapshot(ctx, 'assault', 'physical', anomalyStore.ratio);
-
+    anomalyStore.snapshot = buildSnapshot(ctx, 'assault', 'physical', anomalyStore.ratio);
     if (ctx.saveSnapshots) {
-      ctx.snapshots.push(snapshot);
+      ctx.snapshots.push(anomalyStore.snapshot);
     }
-
     ctx.runEffects('anomaly', { action, anomaly: { type: 'assault' } });
 
-    anomalyStore.flinch = 10000;
+    anomalyStore.current = 'flinch';
+    anomalyStore.element = 'physical';
+    anomalyStore.timeLeft = 10000;
+    anomalyStore.usesLeft = Infinity;
 
     ctx.runEffects('hit', { action: { damage: { type: 'assault', element: 'physical' } } });
   },
 
   ice(ctx, action) {
     const anomalyStore = ctx.states.anomaly;
-    const snapshot = buildSnapshot(ctx, 'shatter', 'ice', anomalyStore.ratio);
-
-    anomalyStore.snapshot = snapshot;
-
+    anomalyStore.snapshot = buildSnapshot(ctx, 'shatter', 'ice', anomalyStore.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'freeze' } });
 
-    anomalyStore.frostbite = 10000;
+    anomalyStore.current = 'frostbite';
+    anomalyStore.element = 'ice';
+    anomalyStore.timeLeft = 10000;
+    anomalyStore.usesLeft = Infinity;
+    anomalyStore.shatterTimer = 3000;
   },
 
   fire(ctx, action) {
     const anomalyStore = ctx.states.anomaly;
-    const snapshot = buildSnapshot(ctx, 'burn', 'fire', anomalyStore.ratio);
-
-    anomalyStore.snapshot = snapshot;
-
+    anomalyStore.snapshot = buildSnapshot(ctx, 'burn', 'fire', anomalyStore.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'burn' } });
 
     anomalyStore.current = 'burn';
@@ -57,10 +57,7 @@ const HANDLERS = {
 
   electric(ctx, action) {
     const anomalyStore = ctx.states.anomaly;
-    const snapshot = buildSnapshot(ctx, 'shock', 'electric', anomalyStore.ratio);
-
-    anomalyStore.snapshot = snapshot;
-
+    anomalyStore.snapshot = buildSnapshot(ctx, 'shock', 'electric', anomalyStore.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'shock' } });
 
     anomalyStore.current = 'shock';
@@ -71,10 +68,7 @@ const HANDLERS = {
 
   ether(ctx, action) {
     const anomalyStore = ctx.states.anomaly;
-    const snapshot = buildSnapshot(ctx, 'corruption', 'ether', anomalyStore.ratio);
-
-    anomalyStore.snapshot = snapshot;
-
+    anomalyStore.snapshot = buildSnapshot(ctx, 'corruption', 'ether', anomalyStore.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'corruption' } });
 
     anomalyStore.current = 'corruption';
@@ -93,16 +87,7 @@ function handleDisorder(ctx, action) {
 
   ctx.runEffects('anomaly', { action, anomaly: { type: 'disorder' } });
 
-  anomalyStore.current = null;
-  anomalyStore.element = null;
-  anomalyStore.timeLeft = 0;
-  anomalyStore.usesLeft = 0;
-  anomalyStore.cooldown = 0;
-
-  anomalyStore.ratio = null;
-  anomalyStore.snapshot = null;
-  anomalyStore.flinch = 0;
-  anomalyStore.frostbite = 0;
+  resetAnomaly(ctx);
 }
 
 export function applyAnomaly(ctx, action) {

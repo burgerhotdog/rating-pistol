@@ -113,7 +113,7 @@ export const getBuffMap = (ctx, options = {}) => {
     }
 
     if (gameId === ZZZ) {
-      if (ctx.states.anomaly.frostbite) {
+      if (ctx.states.anomaly.current === 'frostbite') {
         buffMap['critDmg'] = (buffMap['critDmg%'] ?? 0) + 0.1;
       }
     }

@@ -506,7 +506,6 @@
     ]
   },
   "32500": {
-    "disabled": true,
     "name": "Polar Metal",
     "version": 1.0,
     "id": 32500,
@@ -514,7 +513,7 @@
       2,
       4
     ],
-    "halfStat": "",
+    "halfStat": "iceDmgBonus%",
     "effects": [
       {
         "bonus": 2,
@@ -535,6 +534,19 @@
       },
       {
         "bonus": 4,
+        "apply": {
+          "by": "$team",
+          "when": "anomaly",
+          "filter": {
+            "anomaly": {
+              "type": [
+                "freeze",
+                "shatter"
+              ]
+            }
+          },
+          "duration": 12000
+        },
         "buff": {
           "stats": {
             "basicAttackDmgBonus%": 0.2,
@@ -569,7 +581,7 @@
           "when": "anomaly",
           "filter": {
             "anomaly": {
-              "anomaly": "assault"
+              "type": "assault"
             }
           },
           "duration": 12000
@@ -583,7 +595,6 @@
     ]
   },
   "32700": {
-    "disabled": true,
     "name": "Branch & Blade Song",
     "version": 1.4,
     "id": 32700,
@@ -591,7 +602,7 @@
       2,
       4
     ],
-    "halfStat": "",
+    "halfStat": "critDmg%",
     "effects": [
       {
         "bonus": 2,
@@ -618,6 +629,19 @@
       },
       {
         "bonus": 4,
+        "apply": {
+          "by": "$team",
+          "when": "anomaly",
+          "filter": {
+            "anomaly": {
+              "type": [
+                "freeze",
+                "shatter"
+              ]
+            }
+          },
+          "duration": 15000
+        },
         "buff": {
           "stats": {
             "critRate%": 0.12

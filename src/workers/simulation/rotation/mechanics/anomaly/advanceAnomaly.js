@@ -1,11 +1,12 @@
+import { resetAnomaly } from "./resetAnomaly";
+
 export function getAnomalyBoundary(ctx) {
-  const { cooldown, timeLeft, flinch, frostbite } = ctx.states.anomaly;
+  const { cooldown, timeLeft, shatterTimer } = ctx.states.anomaly;
   let boundary = Infinity;
 
   boundary = Math.min(boundary, cooldown > 0 ? cooldown : Infinity);
   boundary = Math.min(boundary, timeLeft > 0 ? timeLeft : Infinity);
-  boundary = Math.min(boundary, flinch > 0 ? flinch : Infinity);
-  boundary = Math.min(boundary, frostbite > 0 ? frostbite : Infinity);
+  boundary = Math.min(boundary, shatterTimer > 0 ? shatterTimer : Infinity);
 
   return boundary;
 }
@@ -21,12 +22,8 @@ export function advanceAnomalyState(ctx, step) {
     anomalyStore.timeLeft = Math.max(0, anomalyStore.timeLeft - step);
   }
 
-  if (anomalyStore.flinch) {
-    anomalyStore.flinch = Math.max(0, anomalyStore.flinch - step);
-  }
-
-  if (anomalyStore.frostbite) {
-    anomalyStore.frostbite = Math.max(0, anomalyStore.frostbite - step);
+  if (anomalyStore.shatterTimer) {
+    anomalyStore.shatterTimer = Math.max(0, anomalyStore.shatterTimer - step);
   }
 }
 
@@ -42,19 +39,26 @@ export function fireAnomalyState(ctx) {
       });
     }
 
-    ctx.runEffects('hit', { action: { damage: { type: 'burn', element: 'fire' } } })
+    ctx.runEffects('hit', { action: { damage: { type: 'burn', element: 'fire' } } });
 
     anomalyStore.cooldown = 500;
   }
 
+  if (anomalyStore.shatterTimer === 0) {
+    if (ctx.saveSnapshots) {
+      ctx.snapshots.push({
+        ...anomalyStore.snapshot,
+        onFieldId: ctx.states.onFieldId,
+        runtime: ctx.states.runtime,
+      });
+    }
+
+    ctx.runEffects('hit', { action: { damage: { type: 'shatter', element: 'ice' } } });
+
+    anomalyStore.shatterTimer = null;
+  }
+
   if (anomalyStore.timeLeft === 0) {
-    // if freeze, do shatter tick
-    anomalyStore.current = null;
-    anomalyStore.element = null;
-    anomalyStore.timeLeft = 0;
-    anomalyStore.usesLeft = 0;
-    anomalyStore.cooldown = 0;
-    anomalyStore.ratio = null;
-    anomalyStore.snapshot = null;
+    resetAnomaly(ctx);
   }
 }

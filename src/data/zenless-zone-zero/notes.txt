@@ -7,6 +7,8 @@ Characters:
 Weapons:
     Steel Cushion
         No buff when hitting from behind
+    Sharpened Stinger
+        No perfect dodge buff
 
 Sets:
     Soul Rock

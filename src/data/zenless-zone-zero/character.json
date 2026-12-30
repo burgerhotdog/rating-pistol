@@ -29480,7 +29480,24 @@
       "baseAnomalyMastery": 148,
       "baseAnomalyProficiency": 114
     },
-    "effects": [],
+    "effects": [
+      {
+        "ref": "core_gnawed",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "HAS": "damage"
+            }
+          },
+          "duration": 10000
+        },
+        "use": {
+          "by": "$team",
+          "when": "anomaly"
+        }
+      }
+    ],
     "skills": {
       "basicAttack": {
         "name": "Basic Attack",
@@ -30817,7 +30834,9 @@
         ]
       }
     },
-    "memberPreset": {}
+    "memberPreset": {
+      "weaponId": 14126
+    }
   },
   "1271": {
     "disabled": true,

@@ -1364,7 +1364,56 @@
       "baseAtk": 713,
       "anomalyProficiency": 90
     },
-    "effects": []
+    "effects": [
+      {
+        "ref": "predatoryInstinct",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "dashAttack"
+            }
+          },
+          "cooldown": 500,
+          "duration": 10000
+        },
+        "buff": {
+          "stats": {
+            "physicalDmgBonus%": [
+              0.12,
+              0.24
+            ]
+          }
+        },
+        "maxStacks": 3
+      },
+      {
+        "use": {
+          "by": "$any",
+          "when": "enterCombat",
+          "commands": {
+            "type": "apply",
+            "ref": "predatoryInstinct",
+            "spec": {
+              "duration": 10000,
+              "stacks": 3
+            }
+          }
+        }
+      },
+      {
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "predatoryInstinct": 3
+            }
+          },
+          "stats": {
+            "anomalyBuildupRate%": 0.4
+          }
+        }
+      }
+    ]
   },
   "14129": {
     "disabled": true,
