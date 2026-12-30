@@ -2156,7 +2156,6 @@
     ]
   },
   "40": {
-    "disabled": true,
     "name": "Vow for Tomorrow",
     "version": 4.0,
     "id": 40,
@@ -2165,6 +2164,117 @@
       5
     ],
     "halfStat": "healingBonus%",
-    "effects": []
+    "effects": [
+      {
+        "bonus": 2,
+        "buff": {
+          "stats": {
+            "healingBonus%": 0.1
+          }
+        }
+      },
+      {
+        "bonus": 5,
+        "ref": "dusk",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "HAS": "healing"
+            }
+          },
+          "duration": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "applyBuff",
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "HAS": "dusk"
+                  },
+                  {
+                    "HAS": "dawn"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "bonus": 5,
+        "ref": "dawn",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "health": {
+                "value": {
+                  "<": 0
+                }
+              }
+            }
+          },
+          "duration": 3000,
+          "commands": {
+            "type": "use",
+            "ref": "applyBuff",
+            "filter": {
+              "effectStacks": {
+                "AND": [
+                  {
+                    "HAS": "dusk"
+                  },
+                  {
+                    "HAS": "dawn"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "ref": "applyBuff",
+        "use": {
+          "when": "command",
+          "commands": [
+            {
+              "type": "remove",
+              "ref": "dusk"
+            },
+            {
+              "type": "remove",
+              "ref": "dawn"
+            },
+            {
+              "type": "apply",
+              "ref": "buff",
+              "spec": {
+                "duration": 30000
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ref": "buff",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "specs": {
+            "dmgBonus%": {
+              "attr": "energyRegen%",
+              "step": 0.001,
+              "value": 0.0001,
+              "maxValue": 0.25
+            }
+          }
+        }
+      }
+    ]
   }
 }

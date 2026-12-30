@@ -37,29 +37,16 @@ function recordTuneBreak(ctx) {
   }
 }
 
-export function runTuneBreak(ctx) {
-  const { onFieldId, tune: tuneState } = ctx.states;
+function inflictInterfered(ctx, tuneState) {
+  const { shifting } = tuneState;
 
-  recordTuneBreak(ctx);
-
-  ctx.runEffects('tuneBreak', {
-    ownerId: onFieldId,
-    action: { key: 'system:tuneBreak' },
-  });
-
-  tuneState.offTune = 0;
-  tuneState.offTuneCooldown = 4000;
-  if (!tuneState.shifting) return;
-
-  if (tuneState.shifting !== tuneState.interfered) {
+  if (tuneState.interfered !== shifting) {
     tuneState.resetInterfered();
-    tuneState.interfered = tuneState.shifting;
   }
 
-  tuneState.shifting = null;
-  tuneState.shiftingTimeLeft = 0;
+  tuneState.interfered = shifting;
 
-  switch (tuneState.interfered) {
+  switch (shifting) {
     case 'tuneRupture':
     case 'hack':
       tuneState.interferedTimeLeft = 8000;
@@ -80,6 +67,27 @@ export function runTuneBreak(ctx) {
       tuneState.interferedTimeLeft = 30000;
       tuneState.interferedStacks = 5;
       tuneState.ruleStacks = 0;
+      break;
     }
+  }
+
+  tuneState.resetShifting();
+}
+
+export function runTuneBreak(ctx) {
+  const { onFieldId, tune: tuneState } = ctx.states;
+
+  recordTuneBreak(ctx);
+
+  ctx.runEffects('tuneBreak', {
+    ownerId: onFieldId,
+    action: { key: 'system:tuneBreak' },
+  });
+
+  tuneState.offTune = 0;
+  tuneState.offTuneCooldown = 4000;
+
+  if (tuneState.shifting) {
+    inflictInterfered(ctx, tuneState);
   }
 }

@@ -74625,7 +74625,6 @@
     ]
   },
   "1513": {
-    "disabled": true,
     "name": "Lucielle",
     "version": 4.0,
     "id": 1513,
@@ -74641,7 +74640,226 @@
       "tuneBreakBoost": 10
     },
     "energy": 175,
-    "effects": [],
+    "effects": [
+      {
+        "ref": "skill_selfHeal",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceSkill.0"
+            }
+          },
+          "action": {
+            "healing": {
+              "true": true,
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": 0.3
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "forte_heartforgeSynchrony",
+        "stores": "$applier",
+        "apply": {
+          "by": "$team",
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": [
+                  "tuneRupture",
+                  "tuneConcord"
+                ]
+              }
+            }
+          },
+          "duration": 30000
+        },
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": "liberation_reelInReady"
+            }
+          },
+          "specs": {
+            "atk%": {
+              "attr": "energyRegen%",
+              "step": 0.01,
+              "offset": 1,
+              "value": 0.001,
+              "maxValue": 0.2
+            }
+          }
+        }
+      },
+      {
+        "ref": "forte_heartforgePursuit",
+        "stores": "$applier",
+        "apply": {
+          "by": "$team",
+          "when": "inflict",
+          "filter": {
+            "action": {
+              "inflict": {
+                "shifting": [
+                  "tuneRupture",
+                  "tuneConcord"
+                ]
+              }
+            }
+          },
+          "duration": 30000
+        },
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": "liberation_reelInReady"
+            }
+          },
+          "specs": {
+            "atk%": {
+              "attr": "energyRegen%",
+              "step": 0.01,
+              "offset": 1,
+              "value": 0.001,
+              "maxValue": 0.2
+            }
+          }
+        }
+      },
+      {
+        "ref": "liberation_buff",
+        "buff": {
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "specs": {
+            "critRate%": {
+              "attr": "energyRegen%",
+              "step": 0.01,
+              "offset": 1,
+              "value": 0.005,
+              "maxValue": 0.8
+            },
+            "spectroDmgBonus%": {
+              "attr": "energyRegen%",
+              "step": 0.01,
+              "offset": 1,
+              "value": 0.0075,
+              "maxValue": 1.2
+            }
+          }
+        }
+      },
+      {
+        "ref": "liberation_reelInReady",
+        "stores": "global",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "resonanceLiberation.0"
+            }
+          },
+          "duration": 30000
+        },
+        "rule": "lucielle_offTuneBuildupRate"
+      },
+      {
+        "ref": "intro_selfHeal",
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "ref": "introSkill.0"
+            }
+          },
+          "action": {
+            "healing": {
+              "true": true,
+              "attr": "hp",
+              "multipliers": [
+                {
+                  "mv": 0.3
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ref": "outro",
+        "stores": "$team",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "duration": 30000
+        },
+        "buff": {
+          "stats": {
+            "dmgAmp%": 0.25
+          }
+        }
+      },
+      {
+        "ref": "outro_mobyJrsWatch",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "outroSkill"
+            }
+          },
+          "duration": 30000,
+          "uses": 8
+        },
+        "use": {
+          "by": "$ally",
+          "when": "hit",
+          "filter": {
+            "action": {
+              "HAS": "damage"
+            }
+          }
+        }
+      },
+      {
+        "ref": "tune_rupture",
+        "use": {
+          "by": "$team",
+          "when": "tuneBreak",
+          "filter": {
+            "states": {
+              "tune": {
+                "shifting": "tuneRupture"
+              }
+            }
+          },
+          "cooldown": 8000,
+          "action": "forteCircuit.5"
+        }
+      },
+      {
+        "ref": "tune_concord",
+        "use": {
+          "by": "$team",
+          "when": "tuneConcord",
+          "action": "forteCircuit.6"
+        }
+      }
+    ],
     "skills": {
       "normalAttack": {
         "name": "Take the Bait",

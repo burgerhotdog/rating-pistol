@@ -10,7 +10,7 @@ import {
   consumeNegativeStatuses,
   inflictNegativeStatuses,
 } from '../../mechanics/negative-status';
-import { applyOffTuneBuildup, inflictTuneShifting } from '../../mechanics/tune-break';
+import { applyOffTuneBuildup } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
 import { calcStunMult } from '../../mechanics/daze';
 import { applyAnomaly, fireAnomaly } from '../../mechanics/anomaly';
@@ -139,7 +139,10 @@ export function runAction(ctx, rawAction, options = {}) {
     handleConcerto(ctx, action);
     consumeNegativeStatuses(ctx, action);
     inflictNegativeStatuses(ctx, action);
-    inflictTuneShifting(ctx, action);
+
+    if (action.inflict?.shifting) {
+      ctx.states.tune.inflictShifting(action.inflict.shifting);
+    }
   }
 
   runEffectsWhen('inflict');

@@ -14,7 +14,7 @@ export function runVariantDps(cache, equipMaps, charId, memberOverride) {
     },
   };
 
-  const fullRotation = runRotation(variantCache, equipMaps, charId);
+  const fullRotation = runRotation(variantCache, equipMaps, { specId: charId });
   const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, fullRotation.energyRecord, equipMaps);
   const getAdjustedRates = createGetPenaltyMult(variantCache, equipMaps, charId, equipEnergyReqs, fullRotation);
   return getAdjustedRates(equipMaps[charId]).damage;

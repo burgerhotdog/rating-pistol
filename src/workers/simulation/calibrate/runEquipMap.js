@@ -35,7 +35,7 @@ function runEquipMap(preMerged, equipMap, resolveSnapshots, partWeights, baseRat
 export function createRunEquipMap(cache, equipMaps, specId, equipEnergyReqs, calibration, simulation = {}) {
   const preMergedMap = getPreMergedMap(cache, specId);
 
-  const fullRotation = simulation.fullRotation ?? runRotation(cache, equipMaps, specId);
+  const fullRotation = simulation.fullRotation ?? runRotation(cache, equipMaps, { specId });
   const { snapshots: resolveSnapshots } = fullRotation;
 
   const { reference, ...weights } = calibration;

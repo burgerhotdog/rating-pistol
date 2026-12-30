@@ -39,7 +39,7 @@ export function getEquipEnergyReqs(gameId, energyRecord, equipMaps) {
   return equipEnergyReqs;
 }
 
-export function createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, fullRotation = runRotation(cache, equipMaps, specId)) {
+export function createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, fullRotation = runRotation(cache, equipMaps, { specId })) {
   const { gameId, memberIds } = cache;
   const { baseMap, staticMap } = cache.member[specId];
   const rotations = [];
@@ -48,7 +48,7 @@ export function createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, 
 
   for (const memberId of memberIds) {
     if (equipEnergyReqs[memberId] === 0) continue;
-    const rotation = runRotation(cache, equipMaps, specId, memberId);
+    const rotation = runRotation(cache, equipMaps, { specId, disableUlt: memberId });
     rotations.push({
       memberId,
       ...rotation,

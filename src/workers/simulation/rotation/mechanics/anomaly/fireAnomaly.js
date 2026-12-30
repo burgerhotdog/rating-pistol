@@ -1,15 +1,14 @@
-import { resetAnomaly } from './resetAnomaly';
-
 export function fireAnomaly(ctx, action) {
-  if (!Object.hasOwn(action, 'damage')) return;
-  const anomalyStore = ctx.states.anomaly;
-  const { current, element } = anomalyStore;
+  if (!action.damage) return;
+
+  const anomalyState = ctx.states.anomaly;
+  const { current, element } = anomalyState;
   if (!(current === 'shock' || current === 'corruption')) return;
-  if (anomalyStore.cooldown) return;
+  if (anomalyState.cooldown) return;
 
   if (ctx.saveSnapshots) {
     ctx.snapshots.push({
-      ...anomalyStore.snapshot,
+      ...anomalyState.snapshot,
       onFieldId: ctx.states.onFieldId,
       runtime: ctx.states.runtime,
     });
@@ -17,10 +16,10 @@ export function fireAnomaly(ctx, action) {
 
   ctx.runEffects('hit', { action: { damage: { type: current, element } } });
 
-  anomalyStore.cooldown = current === 'shock' ? 1000 : 500;
-  anomalyStore.usesLeft--;
+  anomalyState.cooldown = current === 'shock' ? 1000 : 500;
+  anomalyState.usesLeft--;
 
-  if (anomalyStore.usesLeft === 0) {
-    resetAnomaly(ctx);
+  if (anomalyState.usesLeft === 0) {
+    anomalyState.reset();
   }
 }

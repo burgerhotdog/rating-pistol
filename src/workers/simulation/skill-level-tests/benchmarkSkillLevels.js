@@ -79,7 +79,7 @@ export function benchmarkSkillLevels(cache, equipMaps, charId, userDps) {
         },
       };
 
-      const fullRotation = runRotation(testCache, equipMaps, charId);
+      const fullRotation = runRotation(testCache, equipMaps, { specId: charId });
       const equipEnergyReqs = getEquipEnergyReqs(gameId, fullRotation.energyRecord, equipMaps);
       const getAdjustedRates = createGetPenaltyMult(testCache, equipMaps, charId, equipEnergyReqs, fullRotation);
       const dps = getAdjustedRates(equipMaps[charId]).damage;

@@ -1,4 +1,5 @@
 import { CHARACTER, GI } from '@/data';
+import { getOffTuneBuildupRate } from '../mechanics/tune-break';
 
 const handlers = {
   raiden_eyeOfStormyJudgment(_, memberId) {
@@ -46,7 +47,7 @@ const handlers = {
   },
 
   haloOfStarryRadiance_offTuneBuildupRate(ctx) {
-    return ctx.hasRule('mornye_offTuneBuildupRate') ? 1.25 : 1;
+    return getOffTuneBuildupRate(ctx) > 1 ? 1.25 : 1;
   },
 
   tuneStrain(ctx) {
@@ -55,11 +56,11 @@ const handlers = {
   },
 
   denia_tuneBreakBoost(ctx) {
-    return ctx.hasRule('mornye_offTuneBuildupRate') ? 5 : 0;
+    return getOffTuneBuildupRate(ctx) > 1 ? 5 : 0;
   },
 
   anna_tuneBreakBoost(ctx) {
-    return ctx.hasRule('mornye_offTuneBuildupRate') ? 5 : 0;
+    return getOffTuneBuildupRate(ctx) > 1 ? 5 : 0;
   },
 };
 

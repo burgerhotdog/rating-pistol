@@ -191,7 +191,7 @@ describe('rotation phases', () => {
         }],
       };
 
-      const result = runRotation(cache, { [lohenId]: {}, [attackerId]: {} }, attackerId);
+      const result = runRotation(cache, { [lohenId]: {}, [attackerId]: {} }, { specId: attackerId });
       const snapshots = result.snapshots({ baseAtk: 0 });
 
       expect(snapshots.some((snapshot) => snapshot.key === 'lohen-proc')).toBe(true);
@@ -201,7 +201,7 @@ describe('rotation phases', () => {
 
   it('completes recorded cycles longer than two minutes', () => {
     const { cache, id, equipMaps } = createCache(121000);
-    const result = runRotation(cache, equipMaps, id);
+    const result = runRotation(cache, equipMaps, { specId: id });
 
     expect(result.durationSeconds).toBe(121);
     expect(result.snapshots({})).toHaveLength(1);
@@ -216,7 +216,7 @@ describe('rotation phases', () => {
     delete action.particles;
     cache.member[id].rotation.unshift(action);
 
-    const result = runRotation(cache, equipMaps, id);
+    const result = runRotation(cache, equipMaps, { specId: id });
     const requirements = getEquipEnergyReqs(GI, result.energyRecord, equipMaps);
     const expectedDps = createGetPenaltyMult(cache, equipMaps, id, requirements, result)({}).damage;
     const calibration = createRunEquipMap(cache, equipMaps, id, requirements, { damage: 1 });
@@ -232,9 +232,9 @@ describe('rotation phases', () => {
 
   it('preserves elapsed time when the only action is a skipped ult', () => {
     const { cache, id, equipMaps } = createCache();
-    const result = runRotation(cache, equipMaps, id);
+    const result = runRotation(cache, equipMaps, { specId: id });
     const requirements = getEquipEnergyReqs(GI, result.energyRecord, equipMaps);
-    const skipped = runRotation(cache, equipMaps, id, id);
+    const skipped = runRotation(cache, equipMaps, { specId: id, disableUlt: id });
 
     expect(skipped.durationSeconds).toBe(2);
     expect(skipped.snapshots({})).toEqual([]);
@@ -243,7 +243,7 @@ describe('rotation phases', () => {
 
   it('reports an error when a rotation cannot advance time', () => {
     const { cache, id, equipMaps } = createCache(0);
-    expect(() => runRotation(cache, equipMaps, id))
+    expect(() => runRotation(cache, equipMaps, { specId: id }))
       .toThrow('Rotation cannot advance simulation time');
   });
 

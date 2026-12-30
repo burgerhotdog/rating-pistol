@@ -5,56 +5,53 @@ import { handleUnisonResponse } from './mechanics/unison';
 import { tryOutro } from './mechanics/concerto';
 import { initCtx } from './initCtx';
 
-function updateOnFieldId(ctx, prev, next) {
-  if (prev) {
-    ctx.runEffects('swapOff', { ownerId: prev });
-  }
+function swapOnFieldId(ctx, memberId) {
+  const { cache, states } = ctx;
+  const { gameId } = cache;
+  const { onFieldId: prevId } = states;
+  if (memberId === prevId) return;
 
-  ctx.states.onFieldId = next;
+  if (prevId) ctx.runEffects('swapOff', { ownerId: prevId });
+  states.onFieldId = memberId;
+  ctx.runEffects('swapOn', { ownerId: memberId });
 
-  if (next) {
-    ctx.runEffects('swapOn', { ownerId: next });
-  }
-
-  if (ctx.cache.gameId === WW && prev && next) {
-    handleUnisonResponse(ctx, prev, next);
+  if (gameId === WW) {
+    if (prevId) handleUnisonResponse(ctx, prevId, memberId);
   }
 }
 
-function runCycle(ctx, order, appearances, init = false) {
-  const { gameId } = ctx.cache;
+function runCycle(ctx, order, initMode = false) {
+  const { cache } = ctx;
+  const { gameId, memberIds } = cache;
+  const appearances = Object.fromEntries(memberIds.map((id) => [id, 0]));
 
   function getRotation(memberId) {
-    const mCache = ctx.cache.member[memberId];
+    const { rotation, rotationInit, rotationUnison } = cache.member[memberId];
 
-    if (init) return mCache.rotationInit ?? [];
+    if (initMode) return rotationInit ?? [];
 
     if (appearances[memberId] % 2) {
-      return mCache.rotation;
+      return rotation;
     } else {
-      return mCache.rotationUnison ?? mCache.rotation;
+      return rotationUnison ?? rotation;
     }
   }
 
   for (const memberId of order) {
-    if (memberId !== ctx.states.onFieldId) {
-      updateOnFieldId(ctx, ctx.states.onFieldId, memberId);
-    }
+    swapOnFieldId(ctx, memberId);
 
     for (const action of getRotation(memberId)) {
       ctx.runAction(action);
 
-      if (
-        gameId === WW &&
-        action.type !== 'outroSkill' &&
-        ctx.states.tune.offTune === 36
-      ) {
-        runTuneBreak(ctx);
+      if (gameId === WW) {
+        if (action.type !== 'outroSkill' && ctx.states.tune.isMistune()) {
+          runTuneBreak(ctx);
+        }
       }
     }
 
     if (gameId === WW) {
-      if (ctx.logsEnabled && !init && ctx.saveSnapshots) {
+      if (ctx.logsEnabled && !initMode && ctx.saveSnapshots) {
         const concerto = ctx.states.concerto[memberId];
         const { name } = CHARACTER[WW][memberId];
         console.log(`Concerto: ${name}`, concerto);
@@ -67,19 +64,20 @@ function runCycle(ctx, order, appearances, init = false) {
   }
 }
 
-export const runRotation = (cache, equipMaps, specId, disableUlt = undefined, logsEnabled = false) => {
+export const runRotation = (cache, equipMaps, options = {}) => {
+  const { specId, disableUlt = undefined, logsEnabled = false } = options;
   const { memberIds } = cache;
 
   const ctx = initCtx(cache, equipMaps, specId, disableUlt, logsEnabled);
+  ctx.runEffects('enterCombat');
 
   // Rotation loop
   const memberOrder = cache.rotationOrder ?? memberIds.toReversed();
-  const appearances = Object.fromEntries(memberIds.map((id) => [id, 0]));
-  ctx.runEffects('enterCombat');
-  runCycle(ctx, memberOrder, appearances, true);
-  runCycle(ctx, memberOrder, appearances);
+
+  runCycle(ctx, memberOrder, true);
+  runCycle(ctx, memberOrder);
   ctx.saveSnapshots = true;
-  runCycle(ctx, memberOrder, appearances);
+  runCycle(ctx, memberOrder);
 
   const durationSeconds = ctx.states.runtime / 1000;
   if (durationSeconds <= 0) throw new Error('Rotation cannot advance simulation time');

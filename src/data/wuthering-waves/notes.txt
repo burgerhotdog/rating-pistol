@@ -17,6 +17,8 @@ Characters:
         Sillage no 20s cd
         Wish of Praying Dream permanent uptime
         No ranks
+    Lucielle
+        Unfinished
     Luuk Herssen
         No golden rule concerto
     Mornye

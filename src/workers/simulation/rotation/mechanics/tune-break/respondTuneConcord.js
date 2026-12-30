@@ -1,5 +1,5 @@
 export function respondTuneConcord(ctx, action) {
-  if (!Object.hasOwn(action, 'damage')) return;
+  if (!action.damage) return;
 
   const tuneState = ctx.states.tune;
 

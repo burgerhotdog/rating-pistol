@@ -1,119 +1,99 @@
 import { buildSnapshot } from './buildSnapshot';
 import { buildSnapshotDisorder } from './buildSnapshotDisorder';
-import { resetAnomaly } from './resetAnomaly';
-
-const LIMIT = 3000;
-
-function getRatio(memberBuildup) {
-  const ratio = {};
-
-  for (const member in memberBuildup) {
-    ratio[member] = memberBuildup[member] / LIMIT;
-  }
-
-  return ratio;
-}
 
 const HANDLERS = {
   physical(ctx, action) {
-    const anomalyStore = ctx.states.anomaly;
-    anomalyStore.snapshot = buildSnapshot(ctx, 'assault', 'physical', anomalyStore.ratio);
+    const anomalyState = ctx.states.anomaly;
+    anomalyState.snapshot = buildSnapshot(ctx, 'assault', 'physical', anomalyState.ratio);
     if (ctx.saveSnapshots) {
-      ctx.snapshots.push(anomalyStore.snapshot);
+      ctx.snapshots.push(anomalyState.snapshot);
     }
     ctx.runEffects('anomaly', { action, anomaly: { type: 'assault' } });
 
-    anomalyStore.current = 'flinch';
-    anomalyStore.element = 'physical';
-    anomalyStore.timeLeft = 10000;
-    anomalyStore.usesLeft = Infinity;
+    anomalyState.current = 'flinch';
+    anomalyState.element = 'physical';
+    anomalyState.timeLeft = 10000;
+    anomalyState.usesLeft = Infinity;
 
     ctx.runEffects('hit', { action: { damage: { type: 'assault', element: 'physical' } } });
   },
 
   ice(ctx, action) {
-    const anomalyStore = ctx.states.anomaly;
-    anomalyStore.snapshot = buildSnapshot(ctx, 'shatter', 'ice', anomalyStore.ratio);
+    const anomalyState = ctx.states.anomaly;
+    anomalyState.snapshot = buildSnapshot(ctx, 'shatter', 'ice', anomalyState.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'freeze' } });
 
-    anomalyStore.current = 'frostbite';
-    anomalyStore.element = 'ice';
-    anomalyStore.timeLeft = 10000;
-    anomalyStore.usesLeft = Infinity;
-    anomalyStore.shatterTimer = 3000;
+    anomalyState.current = 'frostbite';
+    anomalyState.element = 'ice';
+    anomalyState.timeLeft = 10000;
+    anomalyState.usesLeft = Infinity;
+    anomalyState.shatterTimer = 3000;
   },
 
   fire(ctx, action) {
-    const anomalyStore = ctx.states.anomaly;
-    anomalyStore.snapshot = buildSnapshot(ctx, 'burn', 'fire', anomalyStore.ratio);
+    const anomalyState = ctx.states.anomaly;
+    anomalyState.snapshot = buildSnapshot(ctx, 'burn', 'fire', anomalyState.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'burn' } });
 
-    anomalyStore.current = 'burn';
-    anomalyStore.element = 'fire';
-    anomalyStore.timeLeft = 10000;
-    anomalyStore.usesLeft = Infinity;
-    anomalyStore.cooldown = 500;
+    anomalyState.current = 'burn';
+    anomalyState.element = 'fire';
+    anomalyState.timeLeft = 10000;
+    anomalyState.usesLeft = Infinity;
+    anomalyState.cooldown = 500;
   },
 
   electric(ctx, action) {
-    const anomalyStore = ctx.states.anomaly;
-    anomalyStore.snapshot = buildSnapshot(ctx, 'shock', 'electric', anomalyStore.ratio);
+    const anomalyState = ctx.states.anomaly;
+    anomalyState.snapshot = buildSnapshot(ctx, 'shock', 'electric', anomalyState.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'shock' } });
 
-    anomalyStore.current = 'shock';
-    anomalyStore.element = 'electric';
-    anomalyStore.timeLeft = 10000;
-    anomalyStore.usesLeft = 10;
+    anomalyState.current = 'shock';
+    anomalyState.element = 'electric';
+    anomalyState.timeLeft = 10000;
+    anomalyState.usesLeft = 10;
   },
 
   ether(ctx, action) {
-    const anomalyStore = ctx.states.anomaly;
-    anomalyStore.snapshot = buildSnapshot(ctx, 'corruption', 'ether', anomalyStore.ratio);
+    const anomalyState = ctx.states.anomaly;
+    anomalyState.snapshot = buildSnapshot(ctx, 'corruption', 'ether', anomalyState.ratio);
     ctx.runEffects('anomaly', { action, anomaly: { type: 'corruption' } });
 
-    anomalyStore.current = 'corruption';
-    anomalyStore.element = 'ether';
-    anomalyStore.timeLeft = 10000;
-    anomalyStore.usesLeft = 20;
+    anomalyState.current = 'corruption';
+    anomalyState.element = 'ether';
+    anomalyState.timeLeft = 10000;
+    anomalyState.usesLeft = 20;
   },
 };
 
 function handleDisorder(ctx, action) {
-  const anomalyStore = ctx.states.anomaly;
+  const anomalyState = ctx.states.anomaly;
 
   if (ctx.saveSnapshots) {
-    ctx.snapshots.push(buildSnapshotDisorder(ctx, anomalyStore.snapshot, anomalyStore.element, anomalyStore.timeLeft));
+    ctx.snapshots.push(buildSnapshotDisorder(ctx, anomalyState.snapshot, anomalyState.element, anomalyState.timeLeft));
   }
 
   ctx.runEffects('anomaly', { action, anomaly: { type: 'disorder' } });
 
-  resetAnomaly(ctx);
+  anomalyState.reset();
 }
 
 export function applyAnomaly(ctx, action) {
-  const anomalyStore = ctx.states.anomaly;
-  const buildupState = anomalyStore.buildup;
+  if (!action.anomaly) return;
+
+  const anomalyState = ctx.states.anomaly;
   const element = action.damage?.element;
-  const buildup = action.anomaly;
-  if (!buildup) return;
 
-  if ((buildupState[element]?.total ?? 0) < LIMIT) {
-    buildupState[element] ??= { member: {}, total: 0 };
-    const buildupAvailable = LIMIT - buildupState[element].total;
-    const buildupApplied = Math.min(buildupAvailable, buildup);
-
-    buildupState[element].member[action.ownerId] ??= 0;
-    buildupState[element].member[action.ownerId] += buildupApplied;
-    buildupState[element].total += buildupApplied;
+  if (!anomalyState.isBuildupFull(element)) {
+    anomalyState.applyBuildup(element, action.ownerId, action.anomaly);
     return;
   }
 
-  if (anomalyStore.element && anomalyStore.element !== element) {
+  if (anomalyState.current && anomalyState.element !== element) {
     handleDisorder(ctx, action);
   }
 
-  anomalyStore.ratio = getRatio(anomalyStore.buildup[element].member);
-  anomalyStore.buildup[element] = { member: {}, total: 0 };
+  anomalyState.setRatio(element);
+  anomalyState.resetBuildup(element);
 
   HANDLERS[element](ctx, action);
 }

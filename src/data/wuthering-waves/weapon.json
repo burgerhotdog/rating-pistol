@@ -3796,7 +3796,6 @@
     ]
   },
   "21030086": {
-    "disabled": true,
     "name": "Meow",
     "version": 4.0,
     "id": 21030086,
@@ -3806,7 +3805,90 @@
       "baseAtk": 412,
       "energyRegen%": 0.7704
     },
-    "effects": []
+    "effects": [
+      {
+        "buff": {
+          "stats": {
+            "hp%": [
+              0.12,
+              0.24
+            ]
+          }
+        }
+      },
+      {
+        "use": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "type": "resonanceLiberation"
+            }
+          },
+          "cooldown": 20000,
+          "action": {
+            "concerto": [
+              8,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "ref": "finalBlaze",
+        "apply": {
+          "when": "use",
+          "filter": {
+            "action": {
+              "health": {
+                "value": {
+                  "<=": -0.1
+                }
+              }
+            }
+          },
+          "duration": 10000,
+          "commands": [
+            {
+              "type": "apply",
+              "ref": "buff",
+              "filter": {
+                "effectStacks": {
+                  "finalBlaze": 3
+                }
+              },
+              "spec": {
+                "duration": 30000
+              }
+            },
+            {
+              "type": "remove",
+              "ref": "finalBlaze",
+              "filter": {
+                "effectStacks": {
+                  "finalBlaze": 3
+                }
+              }
+            }
+          ]
+        },
+        "maxStacks": 3
+      },
+      {
+        "ref": "buff",
+        "stores": "$team",
+        "apply": {
+          "when": "command"
+        },
+        "buff": {
+          "stats": {
+            "atk%": [
+              0.2,
+              0.4
+            ]
+          }
+        }
+      }
+    ]
   },
   "21030094": {
     "name": "Romance in Farewell",

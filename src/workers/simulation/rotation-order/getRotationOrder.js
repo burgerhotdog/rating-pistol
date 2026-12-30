@@ -15,7 +15,7 @@ function getPermutations(arr) {
 function testOrder(cache, equipMaps, order) {
   const testCache = withRotationOrder(cache, order);
   const { charId } = testCache;
-  const fullRotation = runRotation(testCache, equipMaps, charId);
+  const fullRotation = runRotation(testCache, equipMaps, { specId: charId });
   const equipEnergyReqs = getEquipEnergyReqs(cache.gameId, fullRotation.energyRecord, equipMaps);
   const getAdjustedRates = createGetPenaltyMult(testCache, equipMaps, charId, equipEnergyReqs, fullRotation);
 

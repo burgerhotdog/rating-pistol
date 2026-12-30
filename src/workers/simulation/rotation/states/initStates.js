@@ -1,5 +1,6 @@
 import { CHARACTER, GI, WW, ZZZ } from '@/data';
-import { resetInterfered } from '../mechanics/tune-break';
+import { initAnomalyState } from '../mechanics/anomaly';
+import { initTuneState } from '../mechanics/tune-break';
 
 function initEnergyStates(gameId, memberIds) {
   const energyStates = {};
@@ -43,20 +44,7 @@ export const initStates = (gameId, memberIds) => {
     ...(gameId === WW && {
       concerto: initPerMember(() => 0),
       negativeStatuses: {},
-      tune: {
-        offTune: 0,
-        offTuneCooldown: 0,
-        shifting: null,
-        shiftingTimeLeft: 0,
-        interfered: null,
-        interferedTimeLeft: 0,
-        interferedStacks: 0,
-        interferedCooldown: 0,
-        ruleStacks: 0,
-        resetInterfered() {
-          return resetInterfered(this);
-        },
-      },
+      tune: initTuneState(),
       unison: initPerMember(() => ({
         timeLeft: 0,
         boon: {},
@@ -67,16 +55,7 @@ export const initStates = (gameId, memberIds) => {
         stunned: false,
         gauge: 0,
       },
-      anomaly: {
-        buildup: {},
-        current: null,
-        timeLeft: 0,
-        usesLeft: 0,
-        cooldown: 0,
-        ratio: null,
-        snapshot: null,
-        frostbite: 0,
-      },
+      anomaly: initAnomalyState(),
     }),
   };
 };
