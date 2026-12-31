@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CHARACTER, WEAPON, SET, ECHO } from '@/data';
-import { usePageParams, useBuilds } from '@/hooks';
+import { usePageParams } from '@/hooks';
 
 const isValid = ({ gameId, charId, team }) => team
   .filter((member) => member.id != null)
@@ -27,17 +27,16 @@ const isValid = ({ gameId, charId, team }) => team
     return true;
   });
 
-export const useSimulation = (team) => {
-  const builds = useBuilds();
+export const useSimulation = (team, config) => {
   const { gameId, charId } = usePageParams();
   const workerRef = useRef(null);
   const prevPayloadRef = useRef(undefined);
   const [result, setResult] = useState({ disabled: true });
 
   const payload = useMemo(() => {
-    const data = { gameId, charId, team, builds };
+    const data = { gameId, charId, team, config };
     return isValid(data) ? data : null;
-  }, [gameId, charId, team, builds]);
+  }, [gameId, charId, team, config]);
 
   if (prevPayloadRef.current !== payload) {
     prevPayloadRef.current = payload;

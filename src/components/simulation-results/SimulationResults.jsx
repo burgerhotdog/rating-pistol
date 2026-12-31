@@ -7,10 +7,10 @@ import Overview from './0-overview';
 import Equips from './1-equips';
 import Lab from './3-lab';
 
-const SimulationResults = ({ team }) => {
+const SimulationResults = ({ team, config }) => {
   const accent = useAccent();
   const langData = useData('lang');
-  const results = useSimulation(team);
+  const results = useSimulation(team, config);
   const [tab, setTab] = useState(0);
 
   if (results.disabled) return;

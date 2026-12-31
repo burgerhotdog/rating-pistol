@@ -12,6 +12,32 @@ function getPermutations(arr) {
   );
 }
 
+export function getTestOrders(gameId, memberIds) {
+  const [firstId, ...rest] = memberIds;
+
+  if (gameId === WW) {
+    if (CHARACTER[WW][firstId].unison && memberIds.length === 3) {
+      const [a, b, c] = memberIds;
+      return [[c, b, a, b, a]];
+    }
+  }
+
+  return getPermutations(rest).map((perm) => [firstId, ...perm]);
+}
+
+export function withRotationOrder(cache, order) {
+  const newCache = { ...cache };
+
+  if (order.length === 5) {
+    newCache.rotationOrder = order;
+  } else {
+    newCache.memberIds = order;
+    newCache.rotationOrder = undefined;
+  }
+
+  return newCache;
+}
+
 function testOrder(cache, equipMaps, order) {
   const testCache = withRotationOrder(cache, order);
   const { charId } = testCache;
@@ -32,40 +58,11 @@ function testOrder(cache, equipMaps, order) {
   };
 }
 
-export function withRotationOrder(cache, order) {
-  return {
-    ...cache,
-    ...(order.length === 5 ? {
-      rotationOrder: order,
-    } : {
-      memberIds: order,
-      rotationOrder: undefined,
-    }),
-  };
-}
-
-export function getTestOrders(gameId, memberIds) {
-  const [first, ...rest] = memberIds;
-
-  if (
-    gameId === WW &&
-    Object.hasOwn(CHARACTER[WW][first], 'unison') &&
-    memberIds.length === 3
-  ) {
-    const [a, b, c] = memberIds;
-    return [[c, b, a, b, a]];
-  }
-
-  const permutations = getPermutations(rest);
-  return permutations.map((perm) => [first, ...perm]);
-}
-
 export function getRotationOrder(cache, equipMaps) {
+  const { gameId, memberIds } = cache;
   let bestResults = { dps: -Infinity };
 
-  const testOrders = getTestOrders(cache.gameId, cache.memberIds);
-
-  for (const order of testOrders) {
+  for (const order of getTestOrders(gameId, memberIds)) {
     const testResults = testOrder(cache, equipMaps, order);
 
     if (testResults.dps > bestResults.dps) {

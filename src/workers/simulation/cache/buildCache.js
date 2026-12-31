@@ -102,13 +102,13 @@ function buildCacheMember(cache, member) {
   return mCache;
 }
 
-export const buildCache = ({ gameId, charId, team }) => {
+export const buildCache = ({ gameId, charId, team, config }) => {
   const fTeam = team.filter((member) => member.id);
   const memberIds = fTeam.map((member) => member.id);
   const teamSize = fTeam.length;
 
   const cache = {
-    gameId, charId, memberIds, teamSize,
+    gameId, charId, memberIds, teamSize, config,
     counts: getMemberCounts(gameId, memberIds),
   };
 

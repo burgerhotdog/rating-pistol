@@ -36,7 +36,11 @@ export function getSustainWeight(baseRates, dpsCeilRates, sustainCeilRates, sust
 }
 
 export function calibrate(cache, equipMaps, specId, equipEnergyReqs) {
-  const { gameId } = cache;
+  const { gameId, config } = cache;
+
+  if (config.ignoreSustain) {
+    return { calibration: { damage: 1 } };
+  }
 
   const fullRotation = runRotation(cache, equipMaps, { specId, logsEnabled: true });
   const getAdjustedRates = createGetPenaltyMult(cache, equipMaps, specId, equipEnergyReqs, fullRotation);

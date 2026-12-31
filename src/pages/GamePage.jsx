@@ -2,7 +2,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { Stack } from '@mui/material';
 import { Header, Navbar, ConfigPanel, SimulationResults } from '@/components';
 import { CHARACTER } from '@/data';
-import { useSortedBuilds, useTeam } from '@/hooks';
+import { useSortedBuilds, useTeam, useConfig } from '@/hooks';
 
 const DefaultPage = () => {
   return (
@@ -17,6 +17,8 @@ const DefaultPage = () => {
 
 const CharacterPage = () => {
   const [team, setTeam] = useTeam();
+  const [config, setConfig] = useConfig();
+
   return (
     <Stack sx={{ height: '100dvh', px: 3 }}>
       <Header />
@@ -26,8 +28,8 @@ const CharacterPage = () => {
         sx={{ flex: 1, overflow: 'hidden', pb: 3 }}
       >
         <Navbar />
-        <ConfigPanel team={team} setTeam={setTeam} />
-        <SimulationResults team={team} />
+        <ConfigPanel team={team} setTeam={setTeam} config={config} setConfig={setConfig} />
+        <SimulationResults team={team} config={config} />
       </Stack>
     </Stack>
   );

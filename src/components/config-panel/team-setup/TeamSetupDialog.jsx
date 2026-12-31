@@ -24,7 +24,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import MemberCard from './MemberCard';
+import MemberCard from './member-card';
 
 function SortableMemberCard({ id, member, setMember, allyIds }) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });

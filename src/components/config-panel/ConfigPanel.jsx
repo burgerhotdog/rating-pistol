@@ -10,7 +10,8 @@ import { usePageParams } from '@/hooks';
 import { formatDate, formatDays } from '@/utils';
 import Header from './Header';
 import MenuAttrs from './MenuAttrs';
-import TeamSetup from './TeamSetup';
+import TeamSetup from './team-setup';
+import ConfigSetup from './config-setup';
 
 function getDaysAgo(dateString) {
   if (!dateString) return 'Unknown';
@@ -23,7 +24,7 @@ function getDaysAgo(dateString) {
   return diffMs / (1000 * 60 * 60 * 24);
 }
 
-const ConfigPanel = ({ team, setTeam }) => {
+const ConfigPanel = ({ team, setTeam, config, setConfig }) => {
   const { charId } = usePageParams();
 
   const member = team.find((member) => member.id === charId);
@@ -45,6 +46,7 @@ const ConfigPanel = ({ team, setTeam }) => {
       >
         <MenuAttrs team={team} member={member}/>
         <TeamSetup team={team} setTeam={setTeam} />
+        <ConfigSetup config={config} setConfig={setConfig} />
         <Tooltip title={formatDate(dateString)}>
           <Typography variant="caption" color="textSecondary">
             Last updated: {daysAgoStr}

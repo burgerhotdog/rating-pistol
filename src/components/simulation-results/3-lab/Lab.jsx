@@ -20,7 +20,7 @@ import { Switch, Tabs } from '@/components/Colored';
 import { useAccent, useData } from '@/hooks';
 import { getIdIcon } from '@/utils';
 import { MultiAutocomplete } from '../../Autocomplete';
-import SetCounts from '../../config-panel/TeamSetup/MemberCard/SetCounts';
+import SetCounts from '../../config-panel/team-setup/member-card/SetCounts';
 import WeaponsDialog from './WeaponsDialog';
 import SetsDialog from './SetsDialog';
 
