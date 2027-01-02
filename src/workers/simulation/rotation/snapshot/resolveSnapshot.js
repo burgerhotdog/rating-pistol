@@ -1,4 +1,4 @@
-import { toStatMap, resolveBuffSpecs } from '@/utils';
+import { evaluateFilter, getAttr, toStatMap, resolveBuffSpecs } from '@/utils';
 import { getUsedAttrs } from '../formula/solver';
 import { resolveElevationSnapshot } from './resolveElevationSnapshot';
 
@@ -21,6 +21,103 @@ function getMemoEntry(memo, scaleFlat) {
   return entry;
 }
 
+function getThresholdProgress(attrFilter, baseBuildMap, testBuildMap) {
+  let progress = 1;
+
+  for (const attr in attrFilter) {
+    const condition = attrFilter[attr];
+    if (!condition || typeof condition !== 'object' || Array.isArray(condition)) {
+      return 0;
+    }
+
+    const baseValue = getAttr(attr, baseBuildMap);
+    const testValue = getAttr(attr, testBuildMap);
+
+    for (const operator in condition) {
+      const threshold = condition[operator];
+      let attrProgress;
+
+      switch (operator) {
+        case '>':
+        case '>=':
+          if (baseValue >= threshold) return 0;
+          attrProgress = (testValue - baseValue) / (threshold - baseValue);
+          break;
+
+        case '<':
+        case '<=':
+          if (baseValue <= threshold) return 0;
+          attrProgress = (baseValue - testValue) / (baseValue - threshold);
+          break;
+
+        default:
+          return 0;
+      }
+
+      progress = Math.min(progress, Math.max(0, Math.min(1, attrProgress)));
+    }
+  }
+
+  return progress;
+}
+
+function resolveConditionalBuffs(conditionalBuffs, baseBuildMap, testBuildMap) {
+  const buffMap = {};
+  const buffSpecs = [];
+  const attrMap = {};
+
+  for (const { candidates } of conditionalBuffs) {
+    const selectedIndex = candidates.findIndex(({ buff }) => {
+      const attrFilter = buff.filter?.attrMap;
+      if (!attrFilter) return true;
+
+      for (const attr in attrFilter) {
+        attrMap[attr] ??= getAttr(attr, testBuildMap);
+      }
+
+      return evaluateFilter(attrMap, attrFilter);
+    });
+    const selected = candidates[selectedIndex];
+    let thresholdCandidate;
+    let thresholdProgress = 0;
+
+    for (let index = 0; index < candidates.length; index++) {
+      if (selectedIndex !== -1 && index >= selectedIndex) break;
+
+      const candidate = candidates[index];
+      const attrFilter = candidate.buff.filter?.attrMap;
+      if (!attrFilter) continue;
+
+      const progress = getThresholdProgress(attrFilter, baseBuildMap, testBuildMap);
+      if (progress > thresholdProgress) {
+        thresholdCandidate = candidate;
+        thresholdProgress = progress;
+      }
+    }
+
+    const selectedWeight = selected ? 1 - thresholdProgress : 0;
+    const weighted = [
+      selected && { ...selected, weight: selectedWeight },
+      thresholdCandidate && { ...thresholdCandidate, weight: thresholdProgress },
+    ].filter(Boolean);
+
+    for (const { buff, buffMult, weight } of weighted) {
+      for (const stat in buff.stats) {
+        buffMap[stat] = (buffMap[stat] ?? 0) + buff.stats[stat] * buffMult * weight;
+      }
+
+      if (buff.specs && weight > 0) {
+        buffSpecs.push({ specs: buff.specs, buffMult: buffMult * weight });
+      }
+    }
+  }
+
+  return {
+    buffMap,
+    buffSpecs,
+  };
+}
+
 export const resolveSnapshot = (ctx, snapshot) => {
   const { gameId } = ctx.cache;
   const { unresolved } = snapshot;
@@ -38,6 +135,7 @@ export const resolveSnapshot = (ctx, snapshot) => {
     action,
     buffMap,
     buffSpecs,
+    conditionalBuffs = [],
     specSourceBuffMap,
     formula,
     splitScale = 1,
@@ -79,11 +177,17 @@ export const resolveSnapshot = (ctx, snapshot) => {
   const usesSpecs = buffSpecs.some(({ specs }) =>
     typeof scaleFlat === 'function' ||
     Object.keys(specs).some((stat) => usedAttrs.has(stat))
+  ) || conditionalBuffs.some(({ candidates }) =>
+    candidates.some(({ buff }) => buff.specs && (
+      typeof scaleFlat === 'function' ||
+      Object.keys(buff.specs).some((stat) => usedAttrs.has(stat))
+    ))
   );
+  const usesTestBuild = usesSpecs || conditionalBuffs.length > 0;
 
   // Can be resolved now
   // Action is not from specId and uses no variable buffs from specId
-  if (!isSpecIdAction && !usesSpecs) {
+  if (!isSpecIdAction && !usesTestBuild) {
     const statMap = toStatMap(
       gameId,
       statMapOwnerIdBuildMap,
@@ -97,7 +201,7 @@ export const resolveSnapshot = (ctx, snapshot) => {
   }
 
   // Action is from specId but has no variable buffs from specId
-  if (!usesSpecs) {
+  if (!usesTestBuild) {
     snapshot[part] = (testBuildMap) => {
       if (partMemo.buildMap !== testBuildMap) {
         const damageFlat = typeof scaleFlat !== 'function'
@@ -128,8 +232,23 @@ export const resolveSnapshot = (ctx, snapshot) => {
   if (!isSpecIdAction) {
     snapshot[part] = (testBuildMap) => {
       if (partMemo.buildMap !== testBuildMap) {
-        const testBuffedMap = toStatMap(gameId, testBuildMap, specSourceBuffMap);
-        const resolvedBuffs = resolveBuffSpecs(buffSpecs, testBuffedMap, testBuildMap);
+        const baseBuildMap = ctx.cache.member[ctx.specId].baseMap;
+        const conditional = resolveConditionalBuffs(
+          conditionalBuffs,
+          baseBuildMap,
+          testBuildMap,
+        );
+        const testBuffedMap = toStatMap(
+          gameId,
+          testBuildMap,
+          specSourceBuffMap,
+          conditional.buffMap,
+        );
+        const resolvedBuffs = resolveBuffSpecs(
+          [...buffSpecs, ...conditional.buffSpecs],
+          testBuffedMap,
+          testBuildMap,
+        );
         const damageFlat = typeof scaleFlat !== 'function'
           ? scaleFlat
           : scaleFlat(testBuildMap);
@@ -138,6 +257,7 @@ export const resolveSnapshot = (ctx, snapshot) => {
           gameId,
           statMapOwnerIdBuildMap,
           buffMap,
+          conditional.buffMap,
           resolvedBuffs,
           { damageFlat },
         );
@@ -158,8 +278,23 @@ export const resolveSnapshot = (ctx, snapshot) => {
   // Action is from specId and has variable buffs from specId
   snapshot[part] = (testBuildMap) => {
     if (partMemo.buildMap !== testBuildMap) {
-      const testBuffedMap = toStatMap(gameId, testBuildMap, specSourceBuffMap);
-      const resolvedBuffs = resolveBuffSpecs(buffSpecs, testBuffedMap, testBuildMap);
+      const baseBuildMap = ctx.cache.member[ctx.specId].baseMap;
+      const conditional = resolveConditionalBuffs(
+        conditionalBuffs,
+        baseBuildMap,
+        testBuildMap,
+      );
+      const testBuffedMap = toStatMap(
+        gameId,
+        testBuildMap,
+        specSourceBuffMap,
+        conditional.buffMap,
+      );
+      const resolvedBuffs = resolveBuffSpecs(
+        [...buffSpecs, ...conditional.buffSpecs],
+        testBuffedMap,
+        testBuildMap,
+      );
       const damageFlat = typeof scaleFlat !== 'function'
         ? scaleFlat
         : scaleFlat(testBuildMap);
@@ -168,6 +303,7 @@ export const resolveSnapshot = (ctx, snapshot) => {
         gameId,
         testBuildMap,
         buffMap,
+        conditional.buffMap,
         resolvedBuffs,
         { damageFlat },
       );

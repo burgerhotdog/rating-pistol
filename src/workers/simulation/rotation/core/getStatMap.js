@@ -8,6 +8,7 @@ export const getBuffMap = (ctx, options = {}) => {
   const { gameId } = ctx.cache;
   const buffMap = {};
   const buffSpecs = [];
+  const conditionalBuffs = [];
 
   function addToBuffSpecs(buff, buffMult) {
     const { specs = {} } = buff;
@@ -31,7 +32,7 @@ export const getBuffMap = (ctx, options = {}) => {
     const isGlobal = store === ctx.states.globalEffects;
 
     // Only the first buff whose filter passes is used
-    const buff = effect.buff.find((candidate) => {
+    const eligibleBuffs = effect.buff.filter((candidate) => {
       const isLiveOnly = candidate.snapshot === false || isGlobal;
       if (snapshot === 'frozen' && isLiveOnly) return false;
       if (snapshot === 'live' && !isLiveOnly) return false;
@@ -41,8 +42,40 @@ export const getBuffMap = (ctx, options = {}) => {
         if (candidate.field !== ownerField) return false;
       }
 
-      return ctx.runFilter(candidate.filter, effect.ownerId, { action }, memberId);
+      return true;
     });
+    const conditionalIndex = eligibleBuffs.findIndex((candidate) =>
+      effect.ownerId === ctx.specId && candidate.filter?.attrMap
+    );
+    const buff = eligibleBuffs
+      .slice(0, conditionalIndex === -1 ? eligibleBuffs.length : conditionalIndex)
+      .find((candidate) =>
+        ctx.runFilter(candidate.filter, effect.ownerId, { action }, memberId)
+      );
+
+    if (!buff && conditionalIndex !== -1) {
+      const candidates = eligibleBuffs.slice(conditionalIndex).flatMap((candidate) => {
+        const isAttrConditional = Boolean(candidate.filter?.attrMap);
+        const staticFilter = isAttrConditional
+          ? Object.fromEntries(
+            Object.entries(candidate.filter).filter(([key]) => key !== 'attrMap'),
+          )
+          : candidate.filter;
+
+        if (!ctx.runFilter(staticFilter, effect.ownerId, { action }, memberId)) return [];
+
+        return [{
+          buff: candidate,
+          buffMult: stacks * (effect.chance ?? 1) *
+            (getBuffRuleMult(ctx, candidate.rule, memberId) ?? 1),
+        }];
+      });
+      if (candidates.length) {
+        conditionalBuffs.push({ candidates });
+        return;
+      }
+    }
+
     if (!buff) return;
 
     const buffMult = stacks * (effect.chance ?? 1) * (getBuffRuleMult(ctx, buff.rule, memberId) ?? 1);
@@ -119,5 +152,5 @@ export const getBuffMap = (ctx, options = {}) => {
     }
   }
 
-  return { buffMap, buffSpecs };
+  return { buffMap, buffSpecs, conditionalBuffs };
 };

@@ -23,7 +23,7 @@ export const buildSnapshot = (ctx, action, part, options = {}) => {
   const { snapshotBuffs } = options;
   const snapshotOwnerId = action.ownerId;
 
-  let { buffMap, buffSpecs } = snapshotBuffs ?? ctx.getBuffMap({
+  let { buffMap, buffSpecs, conditionalBuffs = [] } = snapshotBuffs ?? ctx.getBuffMap({
     memberId: snapshotOwnerId,
     action,
   });
@@ -36,6 +36,7 @@ export const buildSnapshot = (ctx, action, part, options = {}) => {
     });
     buffMap = toMergedObj(buffMap, live.buffMap);
     buffSpecs = [...buffSpecs, ...live.buffSpecs];
+    conditionalBuffs = [...conditionalBuffs, ...live.conditionalBuffs];
   }
 
   const specSourceBuffMap = ctx.specId
@@ -60,6 +61,7 @@ export const buildSnapshot = (ctx, action, part, options = {}) => {
       action,
       buffMap,
       buffSpecs,
+      conditionalBuffs,
       specSourceBuffMap,
       splitScale: getSplitScale(action, part),
       formula: (statMap) => runFormula(gameId, part, action, statMap, stellarConductRxnMult),

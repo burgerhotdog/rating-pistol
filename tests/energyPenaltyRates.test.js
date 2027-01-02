@@ -46,8 +46,8 @@ describe('energy-adjusted rates', () => {
       1: [cost(100), gain(30), { type: 'flat', value: 10 }],
       2: [],
     };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 200, shield: 0 }, 10, record)
         : rotation({ damage: 800, healing: 1000, shield: 0 }, 10, record));
 
@@ -58,7 +58,11 @@ describe('energy-adjusted rates', () => {
     expect(rates.healing).toBeCloseTo(52);
     expect(rates.shield).toBe(0);
     expect(runRotation).toHaveBeenCalledTimes(2);
-    expect(runRotation).toHaveBeenCalledWith(cache, equipMaps, 1, 1);
+    expect(runRotation).toHaveBeenCalledWith(
+      cache,
+      equipMaps,
+      { specId: 1, disableUlt: 1 },
+    );
 
     const improved = getRates({ 'energyRecharge%': 2, 'atk%': 1 });
     expect(improved.damage).toBeCloseTo(160);
@@ -67,8 +71,8 @@ describe('energy-adjusted rates', () => {
 
   it('interpolates between thresholds above and below base ER, including longer intervals', () => {
     const record = { 1: [cost(100), gain(40)], 2: [] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 0, shield: 0 }, 10, record)
         : rotation({ damage: 800, healing: 0, shield: 0 }, 10, record));
 
@@ -82,8 +86,8 @@ describe('energy-adjusted rates', () => {
 
   it('uses the negative equip-ER threshold without clamping it to zero', () => {
     const record = { 1: [cost(60), gain(40)], 2: [] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 0, shield: 0 }, 10, record)
         : rotation({ damage: 800, healing: 0, shield: 0 }, 10, record));
 
@@ -96,8 +100,8 @@ describe('energy-adjusted rates', () => {
 
   it('does not classify a beneficial ER substat as skippable between thresholds', () => {
     const record = { 1: [cost(100), gain(40)], 2: [] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 0, shield: 0 }, 10, record)
         : rotation({ damage: 800, healing: 0, shield: 0 }, 10, record));
     const scoringCache = { ...cache, teamResonance: { stats: {} } };
@@ -110,8 +114,8 @@ describe('energy-adjusted rates', () => {
   it('uses each rotation’s energy and duration when interpolating', () => {
     const fullRecord = { 1: [cost(100), gain(40), { type: 'flat', value: 10 }], 2: [] };
     const noUltRecord = { 1: [gain(20), { type: 'flat', value: 10 }], 2: [] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 150, healing: 0, shield: 0 }, 5, noUltRecord)
         : rotation({ damage: 800, healing: 0, shield: 0 }, 10, fullRecord));
 
@@ -122,8 +126,8 @@ describe('energy-adjusted rates', () => {
 
   it('keeps the fixed-cycle result when energy does not scale with ER', () => {
     const record = { 1: [cost(100), { type: 'flat', value: 40 }], 2: [] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 0, shield: 0 }, 10, record)
         : rotation({ damage: 800, healing: 0, shield: 0 }, 10, record));
 
@@ -137,9 +141,9 @@ describe('energy-adjusted rates', () => {
       1: [cost(100), gain(50)],
       2: [cost(100), gain(50)],
     };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) => {
-      if (disabled === 1) return rotation({ damage: 400, healing: 0, shield: 0 }, 8, record);
-      if (disabled === 2) return rotation({ damage: 600, healing: 0, shield: 0 }, 10, record);
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) => {
+      if (disableUlt === 1) return rotation({ damage: 400, healing: 0, shield: 0 }, 8, record);
+      if (disableUlt === 2) return rotation({ damage: 600, healing: 0, shield: 0 }, 10, record);
       return rotation({ damage: 1000, healing: 0, shield: 0 }, 10, record);
     });
 
@@ -154,8 +158,8 @@ describe('energy-adjusted rates', () => {
 
   it('interpolates teammate energy without applying the evaluated character’s ER', () => {
     const record = { 1: [], 2: [cost(100), gain(40)] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 2
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 2
         ? rotation({ damage: 500, healing: 0, shield: 0 }, 10, record)
         : rotation({ damage: 1000, healing: 0, shield: 0 }, 10, record));
 
@@ -168,8 +172,8 @@ describe('energy-adjusted rates', () => {
   it('handles impossible recharge and outputs absent from the full rotation', () => {
     const fullRecord = { 1: [cost(100)], 2: [] };
     const noUltRecord = { 1: [], 2: [] };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 50, shield: 0 }, 5, noUltRecord)
         : rotation({ damage: 800, healing: 0, shield: 0 }, 10, fullRecord));
 
@@ -182,8 +186,8 @@ describe('energy-adjusted rates', () => {
       1: [cost(100), gain(30), { type: 'flat', value: 10 }],
       2: [],
     };
-    vi.mocked(runRotation).mockImplementation((_, __, ___, disabled) =>
-      disabled === 1
+    vi.mocked(runRotation).mockImplementation((_, __, { disableUlt }) =>
+      disableUlt === 1
         ? rotation({ damage: 300, healing: 200, shield: 0 }, 10, record)
         : rotation({ damage: 800, healing: 1000, shield: 0 }, 10, record));
     const scoringCache = { ...cache, teamResonance: { stats: {} } };

@@ -4,12 +4,12 @@ import { runRotation } from '@/workers/simulation/rotation';
 import { runBestVariantDps, runVariantDps } from '@/workers/simulation/lab-tests/variantDps';
 
 vi.mock('@/workers/simulation/rotation', () => ({
-  runRotation: vi.fn((cache, _, __, disabled) => ({
-    snapshots: () => [{ damage: disabled === 1 ? 6000 : 12000 }],
+  runRotation: vi.fn((cache, _, { disableUlt }) => ({
+    snapshots: () => [{ damage: disableUlt === 1 ? 6000 : 12000 }],
     energyRecord: Object.fromEntries(cache.memberIds.map((id) => [
       id,
       id === 1 ? [
-        ...(disabled === 1 ? [] : [{ type: 'cost', value: 80 }]),
+        ...(disableUlt === 1 ? [] : [{ type: 'cost', value: 80 }]),
         { type: 'mv', value: cache.member[1].particleValue, energyRate: 1.2 },
       ] : [],
     ])),
@@ -28,17 +28,17 @@ describe('lab variant DPS', () => {
     expect(runRotation).toHaveBeenCalledWith(
       expect.objectContaining({ member: { 1: expect.objectContaining({ particleValue: 80 }) } }),
       equipMaps,
-      1,
+      { specId: 1 },
     );
   });
 
   it('chooses the rotation order by penalized variant DPS', () => {
-    vi.mocked(runRotation).mockImplementation((cache, _, __, disabled) => ({
-      snapshots: () => [{ damage: disabled === 1 ? 6000 : 12000 }],
+    vi.mocked(runRotation).mockImplementation((cache, _, { disableUlt }) => ({
+      snapshots: () => [{ damage: disableUlt === 1 ? 6000 : 12000 }],
       energyRecord: Object.fromEntries(cache.memberIds.map((id) => [
         id,
         id === 1 ? [
-          ...(disabled === 1 ? [] : [{ type: 'cost', value: 80 }]),
+          ...(disableUlt === 1 ? [] : [{ type: 'cost', value: 80 }]),
           { type: 'mv', value: cache.memberIds[1] === 2 ? 40 : 80, energyRate: 1.2 },
         ] : [],
       ])),
