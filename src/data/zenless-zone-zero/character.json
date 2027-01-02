@@ -6,6 +6,7 @@
     "quality": 4,
     "element": "electric",
     "type": "stun",
+    "faction": "cunningHares",
     "stats": {
       "baseHp": 7501,
       "baseAtk": 659,
@@ -14,7 +15,126 @@
       "baseAnomalyMastery": 94,
       "baseAnomalyProficiency": 93
     },
-    "effects": [],
+    "effects": [
+      {
+        "ref": "core_apply",
+        "apply": {
+          "when": "end",
+          "filter": {
+            "action": {
+              "ref": "basicAttack.2"
+            }
+          },
+          "duration": 1,
+          "uses": 1
+        },
+        "use": {
+          "when": "start",
+          "filter": {
+            "action": {
+              "OR": [
+                {
+                  "ref": "basicAttack.4"
+                },
+                {
+                  "type": [
+                    "specialAttack",
+                    "exSpecialAttack"
+                  ]
+                }
+              ]
+            }
+          },
+          "commands": {
+            "type": "apply",
+            "ref": "core_buff"
+          }
+        }
+      },
+      {
+        "ref": "core_buff",
+        "apply": {
+          "when": "command"
+        },
+        "remove": {
+          "when": "end",
+          "filter": {
+            "action": {
+              "OR": [
+                {
+                  "ref": "basicAttack.4"
+                },
+                {
+                  "type": [
+                    "specialAttack",
+                    "exSpecialAttack"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "buff": {
+          "filter": {
+            "action": {
+              "OR": [
+                {
+                  "ref": "basicAttack.4"
+                },
+                {
+                  "type": [
+                    "specialAttack",
+                    "exSpecialAttack"
+                  ]
+                }
+              ]
+            }
+          },
+          "stats": {
+            "daze%": 0.64
+          }
+        }
+      },
+      {
+        "ref": "additional",
+        "enable": {
+          "counts": {
+            "OR": [
+              {
+                "element": {
+                  "electric": {
+                    ">=": 2
+                  }
+                }
+              },
+              {
+                "faction": {
+                  "cunningHares": {
+                    ">=": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "use": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "damage": {
+                "type": "dodgeCounter"
+              }
+            }
+          },
+          "cooldown": 5000,
+          "action": {
+            "restoreEnergy": {
+              "flat": 7.2
+            }
+          }
+        }
+      }
+    ],
     "skills": {
       "basicAttack": {
         "name": "Basic Attack",
@@ -26,6 +146,7 @@
             "decibelRegen": 4.29,
             "corruptionShieldReduction": 15.59,
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -81,6 +202,7 @@
             "decibelRegen": 7.8925,
             "corruptionShieldReduction": 28.65,
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -136,6 +258,7 @@
             "decibelRegen": 24.64,
             "corruptionShieldReduction": 89.59,
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -308,6 +431,7 @@
             "decibelRegen": 7.81,
             "corruptionShieldReduction": 28.32,
             "damage": {
+              "element": "physical",
               "multipliers": [
                 {
                   "mv": [
@@ -854,14 +978,6 @@
         "basicAttack.0",
         "basicAttack.1",
         "basicAttack.2",
-        "specialAttack.1",
-        "basicAttack.0",
-        "basicAttack.1",
-        "basicAttack.2",
-        "specialAttack.1",
-        "basicAttack.0",
-        "basicAttack.1",
-        "basicAttack.2",
         "specialAttack.1"
       ]
     },
@@ -879,6 +995,7 @@
     "quality": 5,
     "element": "physical",
     "type": "attack",
+    "faction": "cunningHares",
     "stats": {
       "baseHp": 7560,
       "baseAtk": 911,
@@ -1843,6 +1960,7 @@
     "quality": 4,
     "element": "ether",
     "type": "support",
+    "faction": "cunningHares",
     "stats": {
       "baseHp": 8146,
       "baseAtk": 649,
@@ -1852,7 +1970,69 @@
       "baseAnomalyProficiency": 93,
       "baseEnergyRegen": 36
     },
-    "effects": [],
+    "effects": [
+      {
+        "ref": "core_debuff",
+        "stores": "global",
+        "apply": {
+          "when": "hit",
+          "filter": {
+            "action": {
+              "ref": [
+                "basicAttack.3",
+                "basicAttack.4",
+                "basicAttack.5",
+                "dodge.2",
+                "specialAttack.1",
+                "specialAttack.3",
+                "chainAttack.1",
+                "chainAttack.3"
+              ]
+            }
+          },
+          "duration": 3500
+        },
+        "buff": {
+          "stats": {
+            "defReduction%": 0.4
+          }
+        }
+      },
+      {
+        "ref": "additional",
+        "stores": "global",
+        "enable": {
+          "counts": {
+            "OR": [
+              {
+                "element": {
+                  "ether": {
+                    ">=": 2
+                  }
+                }
+              },
+              {
+                "faction": {
+                  "cunningHares": {
+                    ">=": 2
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "buff": {
+          "filter": {
+            "effectStacks": {
+              "HAS": "core_debuff"
+            }
+          },
+          "stats": {
+            "etherDmgBonus": 0.25
+          }
+        }
+      }
+    ],
     "skills": {
       "basicAttack": {
         "name": "Basic Attack",
@@ -3612,7 +3792,8 @@
         "33400": 4
       },
       "rotation": [
-        "specialAttack.1"
+        "specialAttack.2",
+        "specialAttack.3"
       ]
     },
     "teamPreset": [
@@ -3629,6 +3810,7 @@
     "quality": 5,
     "element": "fire",
     "type": "attack",
+    "faction": "newEriduDefenseForce",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 889,
@@ -4897,6 +5079,7 @@
     "quality": 5,
     "element": "ice",
     "type": "rupture",
+    "faction": "spookShack",
     "stats": {
       "baseHp": 8497,
       "baseAtk": 860,
@@ -6175,6 +6358,7 @@
     "quality": 4,
     "element": "physical",
     "type": "attack",
+    "faction": "victoriaHousekeepingCo.",
     "stats": {
       "baseHp": 6977,
       "baseAtk": 807,
@@ -7328,6 +7512,7 @@
     "quality": 5,
     "element": "physical",
     "type": "defense",
+    "faction": "sonsOfCalydon",
     "stats": {
       "baseHp": 9526,
       "baseAtk": 712,
@@ -8705,6 +8890,7 @@
     "quality": 4,
     "element": "physical",
     "type": "attack",
+    "faction": "cunningHares",
     "stats": {
       "baseHp": 6907,
       "baseAtk": 787,
@@ -9823,6 +10009,7 @@
     "quality": 5,
     "element": "ice",
     "type": "anomaly",
+    "faction": "hollowSpecialOperationsSection6",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 881,
@@ -11055,6 +11242,7 @@
     "quality": 5,
     "element": "fire",
     "type": "stun",
+    "faction": "belobogHeavyIndustries",
     "stats": {
       "baseHp": 8127,
       "baseAtk": 736,
@@ -12288,6 +12476,7 @@
     "quality": 4,
     "element": "electric",
     "type": "attack",
+    "faction": "belobogHeavyIndustries",
     "stats": {
       "baseHp": 7219,
       "baseAtk": 792,
@@ -13408,6 +13597,7 @@
     "quality": 4,
     "element": "fire",
     "type": "defense",
+    "faction": "belobogHeavyIndustries",
     "stats": {
       "baseHp": 8578,
       "baseAtk": 653,
@@ -14363,6 +14553,7 @@
     "quality": 4,
     "element": "ice",
     "type": "support",
+    "faction": "hollowSpecialOperationsSection6",
     "stats": {
       "baseHp": 8026,
       "baseAtk": 666,
@@ -15639,6 +15830,7 @@
     "quality": 5,
     "element": "ice",
     "type": "stun",
+    "faction": "victoriaHousekeepingCo.",
     "stats": {
       "baseHp": 8416,
       "baseAtk": 729,
@@ -17178,6 +17370,7 @@
     "quality": 4,
     "element": "fire",
     "type": "support",
+    "faction": "sonsOfCalydon",
     "stats": {
       "baseHp": 8026,
       "baseAtk": 659,
@@ -18403,6 +18596,7 @@
     "quality": 5,
     "element": "fire",
     "type": "stun",
+    "faction": "sonsOfCalydon",
     "stats": {
       "baseHp": 8253,
       "baseAtk": 798,
@@ -19917,6 +20111,7 @@
     "quality": 5,
     "element": "fire",
     "type": "anomaly",
+    "faction": "sonsOfCalydon",
     "stats": {
       "baseHp": 7368,
       "baseAtk": 863,
@@ -21160,6 +21355,7 @@
     "quality": 5,
     "element": "electric",
     "type": "anomaly",
+    "faction": "belobogHeavyIndustries",
     "stats": {
       "baseHp": 7483,
       "baseAtk": 826,
@@ -22027,8 +22223,8 @@
     "memberPreset": {
       "weaponId": 14118,
       "setCounts": {
-        "32400": 4,
-        "31100": 2
+        "31100": 2,
+        "32400": 4
       }
     }
   },
@@ -22040,6 +22236,7 @@
     "quality": 5,
     "element": "ice",
     "type": "attack",
+    "faction": "victoriaHousekeepingCo.",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 938,
@@ -23584,6 +23781,7 @@
     "quality": 5,
     "element": "electric",
     "type": "attack",
+    "faction": "hollowSpecialOperationsSection6",
     "stats": {
       "baseHp": 7406,
       "baseAtk": 916,
@@ -24901,6 +25099,7 @@
     "quality": 5,
     "element": "electric",
     "type": "support",
+    "faction": "victoriaHousekeepingCo.",
     "stats": {
       "baseHp": 8609,
       "baseAtk": 717,
@@ -25875,6 +26074,7 @@
     "quality": 5,
     "element": "electric",
     "type": "anomaly",
+    "faction": "hollowSpecialOperationsSection6",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 873,
@@ -27111,6 +27311,7 @@
     "quality": 5,
     "element": "ether",
     "type": "attack",
+    "faction": "newEriduPublicSecurity",
     "stats": {
       "baseHp": 7483,
       "baseAtk": 919,
@@ -28322,6 +28523,7 @@
     "quality": 5,
     "element": "electric",
     "type": "stun",
+    "faction": "newEriduPublicSecurity",
     "stats": {
       "baseHp": 8251,
       "baseAtk": 758,
@@ -29474,6 +29676,7 @@
     "quality": 5,
     "element": "physical",
     "type": "anomaly",
+    "faction": "newEriduPublicSecurity",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 881,
@@ -30848,6 +31051,7 @@
     "quality": 4,
     "element": "electric",
     "type": "defense",
+    "faction": "newEriduPublicSecurity",
     "stats": {
       "baseHp": 8701,
       "baseAtk": 643,
@@ -31863,6 +32067,7 @@
     "quality": 4,
     "element": "physical",
     "type": "anomaly",
+    "faction": "sonsOfCalydon",
     "stats": {
       "baseHp": 6977,
       "baseAtk": 758,
@@ -32888,6 +33093,7 @@
     "quality": 5,
     "element": "ice",
     "type": "attack",
+    "faction": "mockingbird",
     "stats": {
       "baseHp": 7941,
       "baseAtk": 919,
@@ -34225,6 +34431,7 @@
     "quality": 5,
     "element": "fire",
     "type": "attack",
+    "faction": "newEriduDefenseForce",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 930,
@@ -35403,6 +35610,7 @@
     "quality": 5,
     "element": "ether",
     "type": "support",
+    "faction": "starsOfLyra",
     "stats": {
       "baseHp": 8609,
       "baseAtk": 716,
@@ -36647,6 +36855,7 @@
     "quality": 5,
     "element": "fire",
     "type": "attack",
+    "faction": "starsOfLyra",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 930,
@@ -37827,6 +38036,7 @@
     "quality": 5,
     "element": "ether",
     "type": "anomaly",
+    "faction": "mockingbird",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 881,
@@ -38894,6 +39104,7 @@
     "quality": 5,
     "element": "ice",
     "type": "defense",
+    "faction": "krampusComplianceAuthority",
     "stats": {
       "baseHp": 9117,
       "baseAtk": 766,
@@ -40019,6 +40230,7 @@
     "quality": 4,
     "element": "physical",
     "type": "stun",
+    "faction": "sonsOfCalydon",
     "stats": {
       "baseHp": 7613,
       "baseAtk": 666,
@@ -40837,6 +41049,7 @@
     "quality": 5,
     "element": "electric",
     "type": "stun",
+    "faction": "newEriduDefenseForce",
     "stats": {
       "baseHp": 7923,
       "baseAtk": 751,
@@ -41956,6 +42169,7 @@
     "quality": 5,
     "element": "ether",
     "type": "rupture",
+    "faction": "yunkuiSummit",
     "stats": {
       "baseHp": 8374,
       "baseAtk": 873,
@@ -43304,6 +43518,7 @@
     "quality": 5,
     "element": "electric",
     "type": "attack",
+    "faction": "newEriduDefenseForce",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 930,
@@ -44427,6 +44642,7 @@
     "quality": 5,
     "element": "fire",
     "type": "stun",
+    "faction": "yunkuiSummit",
     "stats": {
       "baseHp": 8251,
       "baseAtk": 766,
@@ -45485,6 +45701,7 @@
     "quality": 5,
     "element": "physical",
     "type": "anomaly",
+    "faction": "spookShack",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 881,
@@ -46625,6 +46842,7 @@
     "quality": 5,
     "element": "physical",
     "type": "support",
+    "faction": "spookShack",
     "stats": {
       "baseHp": 8829,
       "baseAtk": 758,
@@ -47889,6 +48107,7 @@
     "quality": 4,
     "element": "physical",
     "type": "defense",
+    "faction": "yunkuiSummit",
     "stats": {
       "baseHp": 8454,
       "baseAtk": 662,
@@ -48902,6 +49121,7 @@
     "quality": 5,
     "element": "physical",
     "type": "attack",
+    "faction": "yunkuiSummit",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 938,
@@ -50785,6 +51005,7 @@
     "quality": 4,
     "element": "fire",
     "type": "rupture",
+    "faction": "spookShack",
     "stats": {
       "baseHp": 7725,
       "baseAtk": 755,
@@ -52294,6 +52515,7 @@
     "quality": 5,
     "element": "ether",
     "type": "support",
+    "faction": "spookShack",
     "stats": {
       "baseHp": 8477,
       "baseAtk": 758,
@@ -53664,6 +53886,7 @@
     "quality": 5,
     "element": "electric",
     "type": "attack",
+    "faction": "newEriduDefenseForce",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 930,
@@ -54669,6 +54892,7 @@
     "quality": 5,
     "element": "fire",
     "type": "rupture",
+    "faction": "krampusComplianceAuthority",
     "stats": {
       "baseHp": 8497,
       "baseAtk": 860,
@@ -56159,6 +56383,7 @@
     "quality": 5,
     "element": "physical",
     "type": "stun",
+    "faction": "krampusComplianceAuthority",
     "stats": {
       "baseHp": 8251,
       "baseAtk": 758,
@@ -57346,6 +57571,7 @@
     "quality": 5,
     "element": "physical",
     "type": "support",
+    "faction": "angelsOfDelusion",
     "stats": {
       "baseHp": 8477,
       "baseAtk": 751,
@@ -58443,6 +58669,7 @@
     "quality": 5,
     "element": "ether",
     "type": "anomaly",
+    "faction": "angelsOfDelusion",
     "stats": {
       "baseHp": 7750,
       "baseAtk": 863,
@@ -59766,6 +59993,7 @@
     "quality": 5,
     "element": "ether",
     "type": "stun",
+    "faction": "angelsOfDelusion",
     "stats": {
       "baseHp": 8374,
       "baseAtk": 747,
@@ -60770,6 +60998,7 @@
     "quality": 5,
     "element": "electric",
     "type": "attack",
+    "faction": "newEriduPublicSecurity",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 938,
@@ -61770,6 +61999,7 @@
     "quality": 5,
     "element": "physical",
     "type": "rupture",
+    "faction": "cunningHares",
     "stats": {
       "baseHp": 8497,
       "baseAtk": 860,
@@ -62846,6 +63076,7 @@
     "quality": 5,
     "element": "ice",
     "type": "anomaly",
+    "faction": "krampusComplianceAuthority",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 873,
@@ -63951,6 +64182,7 @@
     "quality": 5,
     "element": "ether",
     "type": "attack",
+    "faction": "phaethon",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 924,
@@ -65106,6 +65338,7 @@
     "quality": 5,
     "element": "wind",
     "type": "anomaly",
+    "faction": "roscaelifer",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 873,
@@ -66203,6 +66436,7 @@
     "quality": 5,
     "element": "fire",
     "type": "stun",
+    "faction": "roscaelifer",
     "stats": {
       "baseHp": 7800,
       "baseAtk": 762,
@@ -67490,6 +67724,7 @@
     "quality": 5,
     "element": "lumiflux",
     "type": "anomaly",
+    "faction": "covenantOfDayat",
     "stats": {
       "baseHp": 7483,
       "baseAtk": 823,
@@ -68682,6 +68917,7 @@
     "quality": 5,
     "element": "ice",
     "type": "attack",
+    "faction": "roscaelifer",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 938,
@@ -69701,6 +69937,7 @@
     "quality": 5,
     "element": "fire",
     "type": "armorer",
+    "faction": "roscaelifer",
     "stats": {
       "baseHp": 5737,
       "baseAtk": 626,
@@ -71701,6 +71938,7 @@
     "quality": 5,
     "element": "electric",
     "type": "armorer",
+    "faction": "roscaelifer",
     "stats": {
       "baseHp": 5652,
       "baseAtk": 626,
@@ -73180,6 +73418,7 @@
     "quality": 5,
     "element": "wind",
     "type": "stun",
+    "faction": "roscaelifer",
     "stats": {
       "baseHp": 8418,
       "baseAtk": 741,
@@ -74355,6 +74594,7 @@
     "quality": 5,
     "element": "wind",
     "type": "attack",
+    "faction": "newEriduPublicSecurity",
     "stats": {
       "baseHp": 7826,
       "baseAtk": 934,
@@ -75431,6 +75671,7 @@
     "quality": 5,
     "element": "fire",
     "type": "anomaly",
+    "faction": "krampusComplianceAuthority",
     "stats": {
       "baseHp": 7674,
       "baseAtk": 873,
@@ -76557,6 +76798,7 @@
     "quality": 5,
     "element": "electric",
     "type": "anomaly",
+    "faction": "unknownRealm",
     "stats": {
       "baseHp": 7789,
       "baseAtk": 873,
@@ -77817,6 +78059,7 @@
     "quality": 5,
     "element": "ether",
     "type": "defense",
+    "faction": "unknownRealm",
     "stats": {
       "baseHp": 8755,
       "baseAtk": 751,

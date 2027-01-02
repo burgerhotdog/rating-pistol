@@ -183,6 +183,13 @@ const cleanName = (str) => {
   };
 };
 
+function parseFaction(data) {
+  return Object.values(data.camp)[0]
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-zA-Z0-9]+(.)/g, (_, chr) => chr.toUpperCase());
+}
+
 export function parseSkills(data) {
   const skills = {};
 
@@ -401,6 +408,7 @@ export function zzzCharacter(id, data) {
     quality: Number(data.rarity) + 1,
     element: Object.values(data.element_type)[0].toLowerCase(),
     type: Object.values(data.weapon_type)[0].toLowerCase(),
+    faction: parseFaction(data),
     stats: s,
     effects: [],
     skills: parseSkills(data),

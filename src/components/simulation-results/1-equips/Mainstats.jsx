@@ -69,24 +69,6 @@ const Mainstats = ({ equipListConfigs, equipList }) => {
               </Box>
 
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexShrink: 0 }}>
-                {isUser && (
-                  <Box
-                    sx={{
-                      bgcolor: alpha(accent, 0.12),
-                      color: accent,
-                      border: '0.5px solid',
-                      borderColor: alpha(accent, 0.4),
-                      borderRadius: 0.75,
-                      px: 0.75,
-                      fontSize: 10,
-                      fontWeight: 500,
-                      lineHeight: 1.8,
-                    }}
-                  >
-                    you
-                  </Box>
-                )}
-
                 <Tooltip title={`${config.trialCount} of ${numTrials} simulated builds`}>
                   <Typography
                     variant="caption"

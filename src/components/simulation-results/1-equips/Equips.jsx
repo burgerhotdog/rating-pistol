@@ -98,9 +98,9 @@ const Equips = ({ results }) => {
           )}
         </Card>
 
-        <Card component={Stack} sx={{ flex: 0.75 }}>
+        <Card component={Stack} sx={{ flex: 0.6 }}>
           <CardHeader
-            title="Diff w/ extra substat"
+            title="+1 substat diff"
             subheader={`Control: ${formatNum(results.extraSubstatsControl ?? 0)}`}
           />
           {extraSubstatsReady ? (

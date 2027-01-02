@@ -1,4 +1,4 @@
-import { CHARACTER, GI } from '@/data';
+import { CHARACTER, GI, ZZZ } from '@/data';
 
 export function getMemberCounts(gameId, memberIds) {
   const counts = {
@@ -10,6 +10,10 @@ export function getMemberCounts(gameId, memberIds) {
       nightsoul: 0,
       moonsign: 0,
       hexerei: 0,
+    }),
+    ...(gameId === ZZZ && {
+      type: {},
+      faction: {},
     }),
   };
 
@@ -25,6 +29,14 @@ export function getMemberCounts(gameId, memberIds) {
       if (Object.hasOwn(charData, 'nightsoul')) counts.nightsoul++;
       if (Object.hasOwn(charData, 'moonsign')) counts.moonsign++;
       if (Object.hasOwn(charData, 'hexerei')) counts.hexerei++;
+    }
+
+    if (gameId === ZZZ) {
+      const { type } = charData;
+      counts.type[type] = (counts.type[type] ?? 0) + 1;
+
+      const { faction } = charData;
+      counts.faction[faction] = (counts.faction[faction] ?? 0) + 1;
     }
   }
 
