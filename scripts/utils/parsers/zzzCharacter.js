@@ -261,7 +261,17 @@ export function parseSkills(data) {
           const data = propSubEntry.param[skillId];
           if (!data) continue;
 
-          const { main, growth, attribute_infliction, sp_recovery: energyRegen, rp_recovery: adrenaline, fever_recovery: decibelRegen, ether_purify: corruptionShieldReduction } = data;
+          const {
+            main,
+            growth,
+            stun_ratio,
+            stun_ratio_growth,
+            attribute_infliction,
+            sp_recovery: energyRegen,
+            rp_recovery: adrenaline,
+            fever_recovery: decibelRegen,
+            ether_purify: corruptionShieldReduction,
+          } = data;
 
           if (part === 'damage') {
             if (attribute_infliction > 0) {

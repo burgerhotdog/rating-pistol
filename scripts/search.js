@@ -8,18 +8,12 @@ function toArr(value) {
   return [value];
 }
 
-const gameId = 'genshin-impact';
+const gameId = 'zenless-zone-zero';
 const dataType = 'character';
 
-function isMatch(effect) {
-  if (effect.stores !== 'global') return;
-  if (!effect.buff) return;
-
-  for (const apply of toArr(effect.apply)) {
-    if (apply.uses) {
-      return true;
-    }
-  }
+function isMatch(action) {
+  const multipliers = action.daze?.multipliers ?? [];
+  if (multipliers.length > 1 || multipliers[0]?.hits > 1) return true;
 }
 
 async function main() {
@@ -27,12 +21,12 @@ async function main() {
   const file = path.join(root, 'src/data', gameId, `${dataType}.json`);
   const data = await readJson(file);
 
-  for (const charData of Object.values(data)) {
-    const { name, effects = [] } = charData;
-
-    for (const [index, effect] of effects.entries()) {
-      if (isMatch(effect)) {
-        console.log(`${name}: Effect Index: ${index + 1}`);
+  for (const { name, skills } of Object.values(data)) {
+    for (const { name: skillName, actions } of Object.values(skills)) {
+      for (const action of actions) {
+        if (isMatch(action)) {
+          console.log(`${name} ${skillName}`);
+        }
       }
     }
   }

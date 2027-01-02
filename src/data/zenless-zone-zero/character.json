@@ -8891,7 +8891,8 @@
                   ]
                 }
               ]
-            }
+            },
+            "duration": 100
           },
           {
             "name": "Basic Attack: Full Firepower Crouching Fire",
@@ -9003,7 +9004,8 @@
                   ]
                 }
               ]
-            }
+            },
+            "duration": 100
           },
           {
             "name": "Basic Attack: Full Firepower Rolling Shot",

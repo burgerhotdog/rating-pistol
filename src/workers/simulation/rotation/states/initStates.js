@@ -1,6 +1,7 @@
 import { CHARACTER, GI, WW, ZZZ } from '@/data';
 import { initAnomalyState } from '../mechanics/anomaly';
 import { initTuneState } from '../mechanics/tune-break';
+import { initDazeState } from '../mechanics/daze';
 
 function initEnergyStates(gameId, memberIds) {
   const energyStates = {};
@@ -51,10 +52,7 @@ export const initStates = (gameId, memberIds) => {
       })),
     }),
     ...(gameId === ZZZ && {
-      daze: {
-        stunned: false,
-        gauge: 0,
-      },
+      daze: initDazeState(),
       anomaly: initAnomalyState(),
     }),
   };

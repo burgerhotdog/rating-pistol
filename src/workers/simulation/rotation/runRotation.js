@@ -1,4 +1,4 @@
-import { CHARACTER, WW } from '@/data';
+import { CHARACTER, WW, ZZZ } from '@/data';
 import { resolveSnapshot } from './snapshot';
 import { runTuneBreak } from './mechanics/tune-break';
 import { handleUnisonResponse } from './mechanics/unison';
@@ -28,7 +28,13 @@ function runCycle(ctx, order, initMode = false) {
   function getRotation(memberId) {
     const { rotation, rotationInit, rotationUnison } = cache.member[memberId];
 
-    if (initMode) return rotationInit ?? [];
+    if (initMode) {
+      return rotationInit ?? [];
+    }
+
+    if (gameId !== WW) {
+      return rotation;
+    }
 
     if (appearances[memberId] % 2) {
       return rotation;
@@ -40,24 +46,35 @@ function runCycle(ctx, order, initMode = false) {
   for (const memberId of order) {
     swapOnFieldId(ctx, memberId);
 
-    for (const action of getRotation(memberId)) {
-      ctx.runAction(action);
+    const rotation = getRotation(memberId);
 
-      if (gameId === WW) {
-        if (action.type !== 'outroSkill' && ctx.states.tune.isMistune()) {
-          runTuneBreak(ctx);
+    if (!initMode && gameId === ZZZ && CHARACTER[ZZZ][memberId].type === 'stun') {
+      while (!ctx.states.daze.stunned) {
+        for (const action of rotation) {
+          ctx.runAction(action);
+          if (ctx.states.daze.stunned) break;
         }
       }
-    }
+    } else {
+      for (const action of rotation) {
+        ctx.runAction(action);
 
-    if (gameId === WW) {
-      if (ctx.logsEnabled && !initMode && ctx.saveSnapshots) {
-        const concerto = ctx.states.concerto[memberId];
-        const { name } = CHARACTER[WW][memberId];
-        console.log(`Concerto: ${name}`, concerto);
+        if (gameId === WW) {
+          if (ctx.states.tune.isMistune()) {
+            runTuneBreak(ctx);
+          }
+        }
       }
 
-      tryOutro(ctx, memberId);
+      if (gameId === WW) {
+        if (ctx.logsEnabled && !initMode && ctx.saveSnapshots) {
+          const concerto = ctx.states.concerto[memberId];
+          const { name } = CHARACTER[WW][memberId];
+          console.log(`Concerto: ${name}`, concerto);
+        }
+
+        tryOutro(ctx, memberId);
+      }
     }
 
     appearances[memberId]++;

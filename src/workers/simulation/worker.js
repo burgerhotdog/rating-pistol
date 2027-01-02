@@ -2,7 +2,6 @@ import { CHARACTER } from '@/data';
 import { buildCache } from './cache';
 import { getRotationOrder } from './rotation-order';
 import { calibrate, getTrialBuild } from './calibrate';
-import { benchmarkSkillLevels } from './skill-level-tests';
 import { runEquipTests } from './equip-tests';
 import { createEvaluateEquipMap } from './equip-tests/evaluateEquipMap';
 
@@ -91,9 +90,6 @@ self.onmessage = async ({ data }) => {
   self.postMessage({ labContext: { cache, equipMaps } });
 
   const { calibration } = calibrate(cache, equipMaps, charId, equipEnergyReqs);
-
-  const { benchmarkLevels, benchmarkLevelsSource } = benchmarkSkillLevels(cache, equipMaps, charId, userDps);
-  self.postMessage({ benchmarkLevels, benchmarkLevelsSource });
 
   const {
     scoreProgression,

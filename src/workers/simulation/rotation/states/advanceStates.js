@@ -33,6 +33,7 @@ import {
   fireAnomalyState,
 } from '../mechanics/anomaly';
 import {
+  getDazeBoundary,
   advanceDaze,
 } from '../mechanics/daze';
 import {
@@ -69,6 +70,7 @@ const getBoundary = (ctx) => {
   if (gameId === ZZZ) {
     boundary = Math.min(
       boundary,
+      getDazeBoundary(ctx),
       getAnomalyBoundary(ctx),
     );
   }
@@ -95,8 +97,8 @@ const advanceTimers = (ctx, step) => {
   }
 
   if (gameId === ZZZ) {
-    advanceAnomalyState(ctx, step);
     advanceDaze(ctx, step);
+    advanceAnomalyState(ctx, step);
   }
 
   advanceEffectTimers(ctx, step);

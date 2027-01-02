@@ -81,6 +81,17 @@ export function normalizeAction(gameId, rawAction, spec) {
     }
   }
 
+  if (action.daze) {
+    const daze = action.daze = { ...action.daze };
+
+    const multipliers = [];
+    for (const { mv, times = 1 } of daze.multipliers) {
+      multipliers.push({ mv: mv[spec.mvIndex], times });
+    }
+
+    daze.multipliers = multipliers;
+  }
+
   if (action.damage) {
     const damage = action.damage = { ...action.damage };
 

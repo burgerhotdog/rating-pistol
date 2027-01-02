@@ -12,7 +12,7 @@ import {
 } from '../../mechanics/negative-status';
 import { applyOffTuneBuildup } from '../../mechanics/tune-break';
 import { updateUnison } from '../../mechanics/unison';
-import { calcStunMult } from '../../mechanics/daze';
+import { inflictDaze, calcStunMult } from '../../mechanics/daze';
 import { applyAnomaly, fireAnomaly } from '../../mechanics/anomaly';
 import { canSnapshot, buildSnapshot } from '../../snapshot';
 import { getModifiedAction } from './modifyAction';
@@ -190,6 +190,10 @@ export function runAction(ctx, rawAction, options = {}) {
 
     if (gameId === GI) {
       tryNightsoulBurst(ctx, action);
+    }
+
+    if (gameId === ZZZ) {
+      inflictDaze(ctx, action, hitIndex);
     }
 
     ctx.runEffects('hit', { action, damageSnapshot: hitDamageSnapshot });
